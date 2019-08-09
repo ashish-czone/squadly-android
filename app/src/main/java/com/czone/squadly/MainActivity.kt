@@ -6,11 +6,14 @@ import android.support.v4.app.Fragment
 import android.support.v4.app.FragmentManager
 import android.support.v4.app.FragmentPagerAdapter
 import android.support.v4.view.ViewPager
+import android.widget.Button
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var viewPager: ViewPager
     private lateinit var demoCollectionPagerAdapter: DemoCollectionPagerAdapter
+
+    private lateinit var nextBtn:Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -19,6 +22,16 @@ class MainActivity : AppCompatActivity() {
         demoCollectionPagerAdapter = DemoCollectionPagerAdapter(supportFragmentManager)
         viewPager = findViewById(R.id.viewPager)
         viewPager.adapter = demoCollectionPagerAdapter
+
+        nextBtn = findViewById(R.id.next_button)
+        nextBtn.setOnClickListener {
+            if(viewPager.currentItem < viewPager.childCount){
+                viewPager.currentItem++
+            }
+
+        }
+
+
     }
 
 
