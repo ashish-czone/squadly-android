@@ -6,22 +6,30 @@
              tools:context=".Intro1Fragment">
 
     <!-- TODO: Update blank fragment layout -->
-    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:weightSum="2"
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:weightSum="10"
     android:orientation="vertical">
         <View android:layout_width="match_parent" android:layout_height="0dp"
               android:background="@color/colorAccent"
-        android:layout_weight="1">
+        android:layout_weight="6">
 
         </View>
-    </LinearLayout>
-    <TextView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:text="@string/intro1_text1"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+        android:layout_weight="4">
+            <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="@string/intro1_text1"
+                    android:textSize="24sp"
+                    android:lineHeight="34sp"
+            />
 
-    <TextView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:text="@string/intro1_subtext1"/>
+            <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="@string/intro1_subtext1"/>
+        </LinearLayout>
+
+    </LinearLayout>
+
 
 </FrameLayout>
