@@ -12,5 +12,7 @@
     <string name="intro2_subtext1">A squad is created when one person from either side likes the profile.</string>
 
     <string name="intro3_text1">Make plans in the group chat</string>
-    <string name="intro3_subtext1">Start chatting with your squad in the group chat &amp; discover each other’s interests.</string>
+    <string name="intro3_subtext1">Start chatting with your squad in the group chat &amp; discover each other’s
+        interests.
+    </string>
 </resources>
