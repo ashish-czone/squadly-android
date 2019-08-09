@@ -8,25 +8,32 @@
     <!-- TODO: Update blank fragment layout -->
     <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:weightSum="10"
     android:orientation="vertical">
-        <View android:layout_width="match_parent" android:layout_height="0dp"
-              android:background="@color/colorAccent"
-        android:layout_weight="6">
+        <LinearLayout android:layout_width="match_parent"
+                   android:layout_height="0dp"
+                   android:background="@color/colorAccent"
+                   android:layout_weight="6">
 
-        </View>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
-        android:layout_weight="4">
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:orientation="vertical"
+                      android:layout_weight="4"
+                      android:layout_margin="16dp">
             <TextView
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:text="@string/intro1_text1"
                     android:textSize="24sp"
-                    android:lineHeight="34sp"
-            />
+                    android:textColor="@color/colorAccent"
+                    android:textStyle="bold"/>
 
             <TextView
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:text="@string/intro1_subtext1"/>
+                    android:layout_height="wrap_content"
+                    android:text="@string/intro1_subtext1"
+                    android:layout_marginTop="16dp"
+                    android:textSize="14sp"
+            />
         </LinearLayout>
 
     </LinearLayout>
