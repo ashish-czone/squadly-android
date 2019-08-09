@@ -3,7 +3,7 @@ package com.czone.squadly
 import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
 
-class login : AppCompatActivity() {
+class LoginActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

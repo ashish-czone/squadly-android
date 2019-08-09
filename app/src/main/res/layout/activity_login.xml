@@ -5,7 +5,7 @@
         xmlns:app="http://schemas.android.com/apk/res-auto"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        tools:context=".login">
+        tools:context="LoginActivity">
 
     <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:weightSum="10"
                   android:orientation="vertical">
@@ -35,6 +35,29 @@
                     android:textColor="@color/colorAccent"
                     android:textSize="16sp"
             />
+            <LinearLayout android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:layout_gravity="center"
+                          android:gravity="center"
+            >
+                <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="We will never write on your wall."
+                        android:layout_marginTop="8dp"
+                        android:textSize="12sp"
+                        android:textColor="#888"
+                />
+                <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Why only FB Login?"
+                        android:layout_marginTop="8dp"
+                        android:textSize="12sp"
+                        android:textColor="#000"
+                />
+            </LinearLayout>
+
         </LinearLayout>
 
     </LinearLayout>

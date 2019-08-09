@@ -9,7 +9,7 @@ import android.support.v4.os.HandlerCompat.postDelayed
 
 
 
-class SplashScreen : AppCompatActivity() {
+class SplashActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
