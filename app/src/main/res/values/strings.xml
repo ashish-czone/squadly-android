@@ -3,5 +3,9 @@
     <string name="intro_next">Next</string>
 
     <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+
+    <string name="intro1_text1">Hello blank fragment</string>
+    <string name="intro2_text1">ent 2</string>
+    <string name="intro3_text1">3</string>
 </resources>

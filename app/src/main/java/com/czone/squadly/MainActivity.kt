@@ -44,9 +44,18 @@ class DemoCollectionPagerAdapter(fm: FragmentManager) : FragmentPagerAdapter(fm)
     override fun getCount(): Int  = 3
 
     override fun getItem(i: Int): Fragment {
-        val fragment = Intro1Fragment();
-
+        var fragment: Fragment;
+        if (i == 0) {
+            fragment = Intro1Fragment()
+        }else if(i ==1) {
+            fragment = Intro2Fragment()
+        }else if( i ==2) {
+            fragment = Intro3Fragment()
+        }else{
+            fragment = Intro3Fragment()
+        }
         return fragment
+
     }
 
     override fun getPageTitle(position: Int): CharSequence {
