@@ -5,7 +5,12 @@
     <!-- TODO: Remove or change this placeholder text -->
 
 
-    <string name="intro1_text1">Hello blank fragment</string>
-    <string name="intro2_text1">ent 2</string>
-    <string name="intro3_text1">3</string>
+    <string name="intro1_text1">Create a Joint Profile with your partner/Friend</string>
+    <string name='intro1_subtext1'>Create a joint profile with your partner &amp; find people nearby.</string>
+
+    <string name="intro2_text1">Like Joint Profiles to create a squad</string>
+    <string name="intro2_subtext1">A squad is created when one person from either side likes the profile.</string>
+
+    <string name="intro3_text1">Make plans in the group chat</string>
+    <string name="intro3_subtext1">Start chatting with your squad in the group chat &amp; discover each other’s interests.</string>
 </resources>
