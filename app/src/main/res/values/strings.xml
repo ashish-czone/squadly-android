@@ -22,12 +22,18 @@
     <string name="invite_code_btn">I have a Invite Code</string>
     <string name="help_btn">?</string>
 
-    <string name="terms_policy">By logging in, you confirm that you\'ve read, understood and agree to our Terms of Service &amp; Privacy Policy.</string>
+    <string name="terms_policy">By logging in, you confirm that you\'ve read, understood and agree to our Terms of
+        Service &amp; Privacy Policy.
+    </string>
 
     <string name="searching_for_heading">What are you Searching For</string>
     <string name="submit_btn_text">Submit</string>
 
     <string name="turn_on_text">Please turn on your Location</string>
-    <string name="location_permission">We need location permission on your device to help you find people nearby.</string>
+    <string name="location_permission">We need location permission on your device to help you find people nearby.
+    </string>
     <string name="turn_on_location_btn">Turn On Location</string>
+    <string name="unique_code_text">This is your Unique Invite Code</string>
+    <string name="invite_partner_text">Invite your Friend/Partner &amp; ask them to use this code while signing up.
+    </string>
 </resources>

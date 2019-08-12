@@ -31,8 +31,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:id="@+id/login_with_facebook"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent"
                     android:background="@drawable/shape"
                     android:textColor="@color/colorAccent"
                     android:textSize="16sp"
@@ -49,7 +47,6 @@
                           android:layout_height="wrap_content"
                           android:orientation="horizontal"
                           android:layout_marginTop="20dp"
-                          android:layout_marginBottom="20dp"
                           android:weightSum="1">
                 <Button
                         android:text="@string/invite_code_btn"
@@ -57,8 +54,6 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:id="@+id/invite_code_btn"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintBottom_toBottomOf="parent"
                         android:background="@drawable/shape"
                         android:textColor="@color/colorAccent"
                         android:textSize="16sp"
