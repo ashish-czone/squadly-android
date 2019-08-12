@@ -7,13 +7,16 @@
         android:layout_height="match_parent"
         tools:context="LoginActivity">
 
-    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:weightSum="10"
+    <LinearLayout android:layout_width="match_parent"
+                  android:layout_height="match_parent"
+                  android:weightSum="10"
                   android:orientation="vertical">
         <LinearLayout android:layout_width="match_parent"
                       android:layout_height="0dp"
                       android:background="@color/colorAccent"
                       android:layout_weight="6">
-            <ImageView android:layout_width="match_parent" android:layout_height="wrap_content"
+            <ImageView android:layout_width="match_parent"
+                       android:layout_height="wrap_content"
                        android:layout_gravity="center"
                        android:src="@drawable/intro1"/>
         </LinearLayout>
@@ -24,14 +27,16 @@
                       android:layout_margin="16dp">
             <Button
                     android:text="@string/fb_btn_text"
+                    android:layout_marginTop="16dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:id="@+id/signup_with_facebook"
+                    android:id="@+id/login_with_facebook"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent"
                     android:background="@drawable/shape"
                     android:textColor="@color/colorAccent"
-                    android:textSize="16sp"/>
+                    android:textSize="16sp"
+                    android:textAllCaps="false"/>
             <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -39,8 +44,7 @@
                         android:layout_marginTop="8dp"
                         android:textSize="12sp"
                         android:textAlignment="center"
-                        android:textColor="#888"/>
-
+                        android:textColor="@color/grey"/>
             <LinearLayout android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:orientation="horizontal"
@@ -57,7 +61,8 @@
                         app:layout_constraintBottom_toBottomOf="parent"
                         android:background="@drawable/shape"
                         android:textColor="@color/colorAccent"
-                        android:textSize="16sp"/>
+                        android:textSize="16sp"
+                        android:textAllCaps="false"/>
                 <Button
                         android:layout_marginStart="20dp"
                         android:text="@string/help_btn"
@@ -66,24 +71,22 @@
                         android:layout_height="50dp"
                         android:background="@drawable/round_button"
                         android:textSize="16sp"
+                        android:textColor="@color/colorAccent"
                 />
-            </LinearLayout>
-            <LinearLayout android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          android:layout_gravity="center"
-                          android:gravity="center"
-                          android:orientation="horizontal"
-                          android:layout_marginTop="8dp">
-                <TextView
-                        android:id="@+id/my_text_view"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="By logging in, you confirm that you've read, understood and agree to our Terms of Service &amp; Privacy Policy."
-
-                        android:textSize="12sp"
-                        android:textColor="#888" android:textAlignment="center"/>
-
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
+    <TextView
+            android:id="@+id/my_text_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/terms_policy"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:textSize="12sp"
+            android:textColor="@color/grey"
+            android:textAlignment="center"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp"
+    />
 </android.support.constraint.ConstraintLayout>

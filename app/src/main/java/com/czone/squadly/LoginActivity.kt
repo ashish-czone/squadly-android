@@ -1,5 +1,6 @@
 package com.czone.squadly
 
+import android.content.Intent
 import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
 import android.text.Selection
@@ -9,12 +10,15 @@ import android.text.Spanned
 import android.text.method.LinkMovementMethod
 import android.text.style.ClickableSpan
 import android.view.View
+import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
 
 class LoginActivity : AppCompatActivity() {
 
     private lateinit var my_text_view:TextView;
+
+    private lateinit var loginBtn:Button;
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -27,6 +31,11 @@ class LoginActivity : AppCompatActivity() {
             Pair("Privacy Policy", View.OnClickListener {
                 Toast.makeText(applicationContext, "Privacy Policy Clicked", Toast.LENGTH_SHORT).show()
             }))
+
+        loginBtn = findViewById(R.id.login_with_facebook);
+        loginBtn.setOnClickListener {
+            startActivity(Intent(this, SearchingForScreen::class.java));
+        }
     }
 
     fun TextView.makeLinks(vararg links: Pair<String, View.OnClickListener>) {

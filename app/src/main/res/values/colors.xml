@@ -3,5 +3,7 @@
     <color name="colorPrimary">#008577</color>
     <color name="colorPrimaryDark">#00574B</color>
     <color name="colorAccent">#5252C3</color>
-    <color name="subheading">#333333</color>
+    <color name="subheading">#333</color>
+    <color name="white">#fff</color>
+    <color name="grey">#888</color>
 </resources>

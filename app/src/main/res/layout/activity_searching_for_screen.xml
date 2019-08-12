@@ -10,20 +10,144 @@
         <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:weightSum="5">
             <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="What are you Searching For"
-                    android:layout_marginTop="8dp"
+                    android:text="@string/searching_for_heading"
+                    android:layout_marginTop="24dp"
                     android:textSize="24sp"
-                    android:textAlignment="center"
-                    android:textColor="#5252C3"/>
-
-
-
+                    android:textColor="@color/colorAccent"
+                    android:layout_marginBottom="20dp"
+                    android:textStyle="bold"
+            />
+            <LinearLayout
+            android:layout_height="wrap_content"
+            android:layout_width="match_parent"
+            android:orientation="vertical"
+            android:weightSum="4"
+            android:layout_weight="5">
+                <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/card"
+                        android:padding="20dp"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginBottom="5dp"
+                        android:layout_weight="1"
+                >
+                    <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Double Date"
+                            android:layout_marginTop="8dp"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/subheading"/>
+                    <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Along with my friend"
+                            android:layout_marginTop="8dp"
+                            android:textSize="12sp"
+                            android:textColor="#333"/>
+                </LinearLayout>
+                <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/card"
+                        android:padding="20dp"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginBottom="5dp"
+                        android:layout_weight="1"
+                >
+                    <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Platonic Friends"
+                            android:layout_marginTop="8dp"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:textColor="#333"/>
+                    <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Along with my friend"
+                            android:layout_marginTop="8dp"
+                            android:textSize="12sp"
+                            android:textColor="#333"/>
+                </LinearLayout>
+                <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/card"
+                        android:padding="20dp"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginBottom="5dp"
+                        android:layout_weight="1"
+                >
+                    <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Couple Friends"
+                            android:layout_marginTop="8dp"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:textColor="#333"/>
+                    <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Along with my Spouse/Partner"
+                            android:layout_marginTop="8dp"
+                            android:textSize="12sp"
+                            android:textColor="#333"/>
+                </LinearLayout>
+                <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/card"
+                        android:padding="20dp"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginBottom="5dp"
+                        android:layout_weight="1"
+                >
+                    <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Couple Friends with Kids"
+                            android:layout_marginTop="8dp"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:textColor="#333"/>
+                    <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Along with my Spouse/Partner &amp; kids"
+                            android:layout_marginTop="8dp"
+                            android:textSize="12sp"
+                            android:textColor="#333"/>
+                </LinearLayout>
+            </LinearLayout>
+            <Button
+                    android:text="@string/submit_btn_text"
+                    android:textAllCaps="false"
+                    android:layout_marginVertical="30dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/searching_for_submit"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    android:background="@drawable/faded_shape"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"/>
         </LinearLayout>
-
 
 
 </android.support.constraint.ConstraintLayout>
