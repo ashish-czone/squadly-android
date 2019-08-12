@@ -15,4 +15,10 @@
     <string name="intro3_subtext1">Start chatting with your squad in the group chat &amp; discover each other’s
         interests.
     </string>
+
+    <string name="fb_btn_text">Log In with Facebook</string>
+    <string name="no_spam">We will never write on your wall. Why only FB Login?</string>
+
+    <string name="invite_code_btn">I have a Invite Code</string>
+    <string name="help_btn">?</string>
 </resources>
