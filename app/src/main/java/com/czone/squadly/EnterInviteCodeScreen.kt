@@ -9,7 +9,7 @@ import android.support.v7.app.AlertDialog
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.Button
-import com.czone.squadly.utils.CustomDialog
+import com.czone.squadly.utils.Utils
 
 
 class EnterInviteCodeScreen : AppCompatActivity() {
@@ -23,7 +23,7 @@ class EnterInviteCodeScreen : AppCompatActivity() {
 
         helpButton = findViewById<Button>(R.id.invite_help_btn);
         helpButton.setOnClickListener {
-            CustomDialog.show(this, "Invite Code doesn't exist", "This invite code doesn’t exist. " +
+            Utils.showCustomDialog(this, "Invite Code doesn't exist", "This invite code doesn’t exist. " +
                     "Please verify the code or ask your partner to share it again.");
         }
 
