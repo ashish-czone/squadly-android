@@ -44,6 +44,7 @@
                         android:layout_weight="1"
                         android:focusable="true"
                         android:clickable="true"
+                        android:id="@+id/option_date"
                 >
                     <TextView
                             android:layout_width="match_parent"
@@ -72,6 +73,7 @@
                         android:layout_weight="1"
                         android:focusable="true"
                         android:clickable="true"
+                        android:id="@+id/option_platonic"
                 >
                     <TextView
                             android:layout_width="match_parent"
@@ -100,6 +102,7 @@
                         android:layout_weight="1"
                         android:focusable="true"
                         android:clickable="true"
+                        android:id="@+id/option_couple_friends"
                 >
                     <TextView
                             android:layout_width="match_parent"
@@ -128,6 +131,7 @@
                         android:layout_weight="1"
                         android:focusable="true"
                         android:clickable="true"
+                        android:id="@+id/option_couple_kids"
                 >
                     <TextView
                             android:layout_width="match_parent"
@@ -157,6 +161,7 @@
                     app:layout_constraintBottom_toBottomOf="parent"
                     android:background="@drawable/faded_shape"
                     android:textColor="@color/white"
+                    android:enabled="false"
                     android:textSize="16sp"/>
         </LinearLayout>
 
