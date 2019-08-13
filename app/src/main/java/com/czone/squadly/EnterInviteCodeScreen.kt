@@ -1,15 +1,23 @@
 package com.czone.squadly
 
+import android.app.Activity
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
 import android.support.v7.app.AlertDialog
+import android.text.TextWatcher
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.EditText
+import android.widget.TextView
 import com.czone.squadly.utils.Utils
+import android.text.Editable
+
+
 
 
 class EnterInviteCodeScreen : AppCompatActivity() {
@@ -18,6 +26,7 @@ class EnterInviteCodeScreen : AppCompatActivity() {
     private lateinit var invite_submit_btn: Button;
 
     override fun onCreate(savedInstanceState: Bundle?) {
+
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_enter_invite_code_screen)
 
@@ -31,7 +40,53 @@ class EnterInviteCodeScreen : AppCompatActivity() {
         invite_submit_btn.setOnClickListener {
             startActivity(Intent(this, InviteCodeValid::class.java));
         }
+
+        val code1:EditText = findViewById(R.id.editInviteCode1)
+        code1.onChange {  }
+        val code2:EditText = findViewById(R.id.editInviteCode2)
+        code2.onChange {  }
+        val code3:EditText = findViewById(R.id.editInviteCode3)
+        code3.onChange {  }
+        val code4:EditText = findViewById(R.id.editInviteCode4)
+        code4.onChange {  }
+        val code5:EditText = findViewById(R.id.editInviteCode5)
+        code5.onChange {  }
+        val code6:EditText = findViewById(R.id.editInviteCode6)
+        code6.onChange {  }
+
+
     }
+
+    fun EditText.onChange(cb: (String) -> Unit) {
+        this.addTextChangedListener(object : TextWatcher {
+
+            override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
+                // TODO Auto-generated method stub
+                val text = currentFocus as TextView
+
+                if (text != null && text.length() > 0) {
+                    val next = text.focusSearch(View.FOCUS_RIGHT) // or FOCUS_FORWARD
+                    next?.requestFocus()
+
+
+                }
+            }
+
+            override fun beforeTextChanged(
+                s: CharSequence, start: Int,
+                count: Int, after: Int
+            ) {
+                // TODO Auto-generated method stub
+
+            }
+
+            override fun afterTextChanged(s: Editable) {
+                // TODO Auto-generated method stub
+            }
+
+        })
+    }
+
 
 
 }
