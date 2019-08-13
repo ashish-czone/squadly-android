@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".LoginForInvite">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:weightSum="10"
+                  android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent"
+                      android:layout_height="0dp"
+                      android:layout_weight="5"
+                      android:weightSum="1"
+        >
+            <ImageView android:layout_width="match_parent"
+                       android:layout_height="wrap_content"
+                       android:layout_gravity="center"
+                       android:src="@drawable/login_for_invite"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:orientation="vertical"
+                      android:layout_weight="5"
+                      android:layout_margin="16dp">
+
+            <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Awesome! You are just 1-step away now"
+                    android:layout_marginTop="24dp"
+                    android:textSize="24sp"
+                    android:textColor="@color/colorAccent"
+                    android:layout_marginBottom="10dp"
+                    android:textStyle="bold"
+            />
+            <LinearLayout android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:orientation="horizontal"
+                          android:weightSum="10">
+                <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="6"
+                        android:text="Log In with Facebook so that we know you are not a robot or a catfish, maybe!"
+                        android:textSize="14sp"
+                        android:textColor="@color/subheading"
+                        android:layout_marginBottom="20dp"
+                />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <Button
+            android:text="Log In with Facebook"
+            android:textAllCaps="false"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/login_with_fb_btn"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/no_spam_text_invite"
+            android:layout_marginBottom="20dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/inverted_shape"
+            android:textColor="@color/white"
+            android:textSize="16sp"/>
+
+    <TextView
+            android:id="@+id/no_spam_text_invite"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/no_spam"
+            android:layout_marginBottom="16dp"
+            android:textSize="12sp"
+            android:textAlignment="center"
+            android:textColor="@color/grey"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
+</android.support.constraint.ConstraintLayout>

@@ -13,7 +13,7 @@ class InviteYourFriendScreen : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_invite_your_friend_screen)
 
-        already_have_code_btn = findViewById(R.id.turn_on_location_btn);
+        already_have_code_btn = findViewById(R.id.invite_friend_btn);
         already_have_code_btn.setOnClickListener {
             startActivity(Intent(this, EnterInviteCodeScreen::class.java));
         }

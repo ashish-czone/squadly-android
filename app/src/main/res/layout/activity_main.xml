@@ -8,6 +8,7 @@
          tools:context=".MainActivity">
     <Button
             android:text="@string/intro_next"
+            android:textAllCaps="false"
             android:layout_width="100dp"
             android:layout_height="40dp"
             android:id="@+id/next_button"

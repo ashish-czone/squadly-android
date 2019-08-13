@@ -1,5 +1,6 @@
 package com.czone.squadly
 
+import android.content.Intent
 import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
 import android.support.v7.app.AlertDialog
@@ -11,6 +12,7 @@ import android.widget.Button
 class EnterInviteCodeScreen : AppCompatActivity() {
 
     private lateinit var helpButton: Button;
+    private lateinit var invite_submit_btn: Button;
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -19,6 +21,11 @@ class EnterInviteCodeScreen : AppCompatActivity() {
         helpButton = findViewById(R.id.invite_help_btn);
         helpButton.setOnClickListener {
             showCustomDialog();
+        }
+
+        invite_submit_btn = findViewById(R.id.invite_submit_btn);
+        invite_submit_btn.setOnClickListener {
+            startActivity(Intent(this, InviteCodeValid::class.java));
         }
     }
 
