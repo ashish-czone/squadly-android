@@ -25,6 +25,8 @@ class EnterInviteCodeScreen : AppCompatActivity() {
     private lateinit var helpButton: Button;
     private lateinit var invite_submit_btn: Button;
 
+    private var pinTxts: ArrayList<EditText> = ArrayList()
+
     override fun onCreate(savedInstanceState: Bundle?) {
 
         super.onCreate(savedInstanceState)
@@ -43,18 +45,32 @@ class EnterInviteCodeScreen : AppCompatActivity() {
 
         val code1:EditText = findViewById(R.id.editInviteCode1)
         code1.onChange {  }
+        pinTxts.add(code1)
         val code2:EditText = findViewById(R.id.editInviteCode2)
         code2.onChange {  }
+        pinTxts.add(code2)
         val code3:EditText = findViewById(R.id.editInviteCode3)
         code3.onChange {  }
+        pinTxts.add(code3)
         val code4:EditText = findViewById(R.id.editInviteCode4)
         code4.onChange {  }
+        pinTxts.add(code4)
         val code5:EditText = findViewById(R.id.editInviteCode5)
         code5.onChange {  }
+        pinTxts.add(code5)
         val code6:EditText = findViewById(R.id.editInviteCode6)
         code6.onChange {  }
+        pinTxts.add(code5)
 
 
+    }
+
+    fun getPinEntry(): String{
+        var pin: String = "";
+        pinTxts.forEach {
+            pin += it.text;
+        }
+        return pin;
     }
 
     fun EditText.onChange(cb: (String) -> Unit) {
@@ -66,7 +82,10 @@ class EnterInviteCodeScreen : AppCompatActivity() {
 
                 if (text != null && text.length() > 0) {
                     val next = text.focusSearch(View.FOCUS_RIGHT) // or FOCUS_FORWARD
-                    next?.requestFocus()
+                    if(next is EditText){
+                        next.requestFocus()
+                        invite_submit_btn.isEnabled = getPinEntry().length == 6
+                    }
 
 
                 }

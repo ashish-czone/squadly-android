@@ -38,6 +38,7 @@
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
                         android:background="@drawable/card"
+
                         android:padding="20dp"
                         android:layout_marginTop="5dp"
                         android:layout_marginBottom="5dp"
@@ -45,6 +46,7 @@
                         android:focusable="true"
                         android:clickable="true"
                         android:id="@+id/option_date"
+                        android:theme="@style/CardView.SearchingFor"
                 >
                     <TextView
                             android:layout_width="match_parent"
@@ -52,15 +54,13 @@
                             android:text="Double Date"
                             android:layout_marginTop="8dp"
                             android:textSize="16sp"
-                            android:textStyle="bold"
-                            android:textColor="@color/subheading"/>
+                            android:textStyle="bold"/>
                     <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="Along with my friend"
                             android:layout_marginTop="8dp"
-                            android:textSize="12sp"
-                            android:textColor="#333"/>
+                            android:textSize="12sp"/>
                 </LinearLayout>
                 <LinearLayout
                         android:layout_width="match_parent"
