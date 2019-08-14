@@ -29,6 +29,15 @@
     <string name="searching_for_heading">What are you Searching For</string>
     <string name="submit_btn_text">Submit</string>
 
+    <string name="option1a">Double Date</string>
+    <string name="option1b">Along with my friend</string>
+    <string name="option2a">Platonic Friends</string>
+    <string name="option2b">Along with my friend</string>
+    <string name="option3a">Couple Friends</string>
+    <string name="option3b">Along with my Spouse/Partner</string>
+    <string name="option4a">Couple Friends with Kids</string>
+    <string name="option4b">Along with my Spouse/Partner &amp; kids</string>
+
     <string name="turn_on_text">Please turn on your Location</string>
     <string name="location_permission">We need location permission on your device to help you find people nearby.
     </string>

@@ -28,7 +28,7 @@
                     android:textStyle="bold"
             />
             <LinearLayout
-            android:layout_height="wrap_content"
+            android:layout_height="0dp"
             android:layout_width="match_parent"
             android:orientation="vertical"
             android:weightSum="4"
@@ -49,7 +49,7 @@
                     <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Double Date"
+                            android:text="@string/option1a"
                             android:layout_marginTop="8dp"
                             android:textSize="16sp"
                             android:textStyle="bold"
@@ -57,7 +57,7 @@
                     <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Along with my friend"
+                            android:text="@string/option1b"
                             android:layout_marginTop="8dp"
                             android:textSize="12sp"
                             android:textColor="#333"/>
@@ -78,7 +78,7 @@
                     <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Platonic Friends"
+                            android:text="@string/option2a"
                             android:layout_marginTop="8dp"
                             android:textSize="16sp"
                             android:textStyle="bold"
@@ -86,7 +86,7 @@
                     <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Along with my friend"
+                            android:text="@string/option2b"
                             android:layout_marginTop="8dp"
                             android:textSize="12sp"
                             android:textColor="#333"/>
@@ -107,7 +107,7 @@
                     <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Couple Friends"
+                            android:text="@string/option3a"
                             android:layout_marginTop="8dp"
                             android:textSize="16sp"
                             android:textStyle="bold"
@@ -115,7 +115,7 @@
                     <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Along with my Spouse/Partner"
+                            android:text="@string/option3b"
                             android:layout_marginTop="8dp"
                             android:textSize="12sp"
                             android:textColor="#333"/>
@@ -136,7 +136,7 @@
                     <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Couple Friends with Kids"
+                            android:text="@string/option4a"
                             android:layout_marginTop="8dp"
                             android:textSize="16sp"
                             android:textStyle="bold"
@@ -144,7 +144,7 @@
                     <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Along with my Spouse/Partner &amp; kids"
+                            android:text="@string/option4b"
                             android:layout_marginTop="8dp"
                             android:textSize="12sp"
                             android:textColor="#333"/>
@@ -153,7 +153,8 @@
             <Button
                     android:text="@string/submit_btn_text"
                     android:textAllCaps="false"
-                    android:layout_marginVertical="30dp"
+                    android:layout_marginTop="30dp"
+                    android:layout_marginBottom="30dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:id="@+id/searching_for_submit"
