@@ -42,11 +42,21 @@
     <string name="location_permission">We need location permission on your device to help you find people nearby.
     </string>
     <string name="turn_on_location_btn">Turn On Location</string>
+    <string name="invite_friend_text">Invite Friend/Partner</string>
+    <string name="already_have_code_text">I already have a Invite Code</string>
     <string name="unique_code_text">This is your Unique Invite Code</string>
     <string name="invite_partner_text">Invite your Friend/Partner &amp; ask them to use this code while signing up.
     </string>
+    <string name="code_of_friend">You entered the Invite Code of Britney</string>
+    <string name="after_acceptance_text">After accepting, both of you would be searching for people nearby. Is it correct?</string>
+    <string name="yes_correct">Yes, It’s correct</string>
+    <string name="no_wrong">No, Take me Back</string>
 
+    <string name="awesome">Awesome! You are just 1-step away now</string>
+    <string name="log_in_fb_text">Log In with Facebook so that we know you are not a robot or a catfish, maybe!</string>
 
-
+    <string name="boom">BOOM! You and Britney are all set</string>
+    <string name="start_liking">Start liking profiles now. A squad is created when a person from either side likes the profile.</string>
+    <string name="got_it">Got it!</string>
 
 </resources>

@@ -28,7 +28,7 @@
             <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="BOOM! You and Britney are all set"
+                    android:text=""
                     android:layout_marginTop="24dp"
                     android:textSize="24sp"
                     android:textColor="@color/colorAccent"
@@ -43,7 +43,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="6"
-                        android:text="Start liking profiles now. A squad is created when a person from either side likes the profile."
+                        android:text="@string/start_liking"
                         android:textSize="14sp"
                         android:textColor="@color/subheading"
                         android:layout_marginBottom="20dp"
@@ -52,7 +52,7 @@
         </LinearLayout>
     </LinearLayout>
     <Button
-            android:text="Got it!"
+            android:text="@string/got_it"
             android:textAllCaps="false"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

@@ -79,7 +79,7 @@
         </LinearLayout>
     </LinearLayout>
     <Button
-            android:text="Invite Friend/Partner"
+            android:text="@string/invite_friend_text"
             android:textAllCaps="false"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -93,7 +93,7 @@
             android:textColor="@color/white"
             android:textSize="16sp"/>
     <Button
-            android:text="I already have a Invite Code"
+            android:text="@string/already_have_code_text"
             android:textAllCaps="false"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

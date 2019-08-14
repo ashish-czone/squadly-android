@@ -46,7 +46,6 @@
                         android:focusable="true"
                         android:clickable="true"
                         android:id="@+id/option_date"
-                        android:theme="@style/CardView.SearchingFor"
                 >
                     <TextView
                             android:layout_width="match_parent"

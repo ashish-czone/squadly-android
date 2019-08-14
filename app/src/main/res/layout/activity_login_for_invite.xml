@@ -28,7 +28,7 @@
             <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Awesome! You are just 1-step away now"
+                    android:text="@string/awesome"
                     android:layout_marginTop="24dp"
                     android:textSize="24sp"
                     android:textColor="@color/colorAccent"
@@ -43,7 +43,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="6"
-                        android:text="Log In with Facebook so that we know you are not a robot or a catfish, maybe!"
+                        android:text=""
                         android:textSize="14sp"
                         android:textColor="@color/subheading"
                         android:layout_marginBottom="20dp"
@@ -52,7 +52,7 @@
         </LinearLayout>
     </LinearLayout>
     <Button
-            android:text="Log In with Facebook"
+            android:text="@string/log_in_fb_text"
             android:textAllCaps="false"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

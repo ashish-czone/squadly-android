@@ -9,7 +9,9 @@
 
 
 
-    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:weightSum="10"
+    <LinearLayout android:layout_width="match_parent"
+                  android:layout_height="match_parent"
+                  android:weightSum="10"
                   android:orientation="vertical">
         <LinearLayout android:layout_width="match_parent"
                       android:layout_height="0dp"
@@ -30,7 +32,7 @@
             <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="You entered the Invite Code of Britney"
+                    android:text="@string/code_of_friend"
                     android:layout_marginTop="24dp"
                     android:textSize="24sp"
                     android:textColor="@color/colorAccent"
@@ -45,7 +47,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="6"
-                        android:text="After accepting, both of you would be searching for people nearby. Is it correct?"
+                        android:text="@string/after_acceptance_text"
                         android:textSize="14sp"
                         android:textColor="@color/subheading"
                         android:layout_marginBottom="20dp"
@@ -54,7 +56,7 @@
         </LinearLayout>
     </LinearLayout>
     <Button
-            android:text="Yes, It’s correct"
+            android:text="@string/yes_correct"
             android:textAllCaps="false"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -68,7 +70,7 @@
             android:textColor="@color/white"
             android:textSize="16sp"/>
     <Button
-            android:text="No, Take me back"
+            android:text="@string/no_wrong"
             android:textAllCaps="false"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
