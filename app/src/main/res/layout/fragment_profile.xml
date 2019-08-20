@@ -15,21 +15,34 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical" android:id="@+id/linearLayout2">
 
-            <LinearLayout android:layout_width="match_parent"
+            <android.support.constraint.ConstraintLayout android:layout_width="match_parent"
                           android:layout_height="wrap_content"
-                          android:orientation="horizontal"
-                          android:weightSum="2">
-                <ImageView android:layout_width="0dp"
-                           android:layout_height="wrap_content"
-                           android:layout_weight="1"
-                           android:src="@drawable/boy"
-                            android:background="@drawable/avatar" />
-                <ImageView android:layout_width="0dp"
-                           android:layout_height="wrap_content"
-                           android:layout_weight="1"
-                           android:src="@drawable/girl"
-                           android:background="@drawable/avatar"  />
-            </LinearLayout>
+            android:layout_marginStart="32dp"
+            android:layout_marginEnd="32dp">
+                <de.hdodenhof.circleimageview.CircleImageView
+                        app:layout_constraintStart_toStartOf="parent"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:src="@drawable/boy"
+                        app:civ_border_width="2dp"
+                        app:civ_border_color="#FFFFFFFF"
+                        android:layout_marginTop="8dp"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintWidth_percent="0.53"
+                />
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                        app:layout_constraintEnd_toEndOf="parent"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:src="@drawable/girl"
+                        app:civ_border_width="2dp"
+                        app:civ_border_color="#FFFFFFFF"
+                        android:layout_marginTop="8dp"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintWidth_percent="0.53"
+                />
+            </android.support.constraint.ConstraintLayout>
             <android.support.constraint.ConstraintLayout android:layout_width="match_parent"
                                                          android:layout_height="wrap_content"
                                                          android:orientation="horizontal"
