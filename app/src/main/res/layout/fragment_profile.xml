@@ -23,12 +23,12 @@
                            android:layout_height="wrap_content"
                            android:layout_weight="1"
                            android:src="@drawable/boy"
-
-                />
+                            android:background="@drawable/avatar" />
                 <ImageView android:layout_width="0dp"
                            android:layout_height="wrap_content"
                            android:layout_weight="1"
-                           android:src="@drawable/girl"/>
+                           android:src="@drawable/girl"
+                           android:background="@drawable/avatar"  />
             </LinearLayout>
             <android.support.constraint.ConstraintLayout android:layout_width="match_parent"
                                                          android:layout_height="wrap_content"
@@ -99,106 +99,107 @@
             <LinearLayout android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:orientation="vertical"
-                          android:paddingStart="20dp"
-                          android:paddingEnd="20dp"
-                          android:background="@drawable/description_bg"
-                          android:layout_marginStart="8dp"
-                          android:layout_marginEnd="8dp"
+                          android:layout_marginTop="20dp"
             >
                 <LinearLayout android:layout_width="match_parent"
                               android:layout_height="wrap_content"
-                              android:orientation="vertical"
-                              android:layout_marginTop="24dp"
-                              android:layout_marginBottom="16dp">
-                    <LinearLayout android:layout_width="match_parent"
+                              android:orientation="horizontal"
+                              android:background="@drawable/description_bg"
+                              android:paddingTop="25dp"
+                              android:paddingBottom="25dp"
+                              android:paddingStart="32dp"
+                              android:paddingEnd="0dp"
+                              android:layout_marginBottom="2dp"
+                              android:clickable="true"
+                              android:focusable="true"
+                              android:id="@+id/edit_your_profile"
+                >
+                    <LinearLayout android:layout_width="40dp"
                                   android:layout_height="wrap_content"
-                                  android:orientation="horizontal"
-                                  android:layout_marginBottom="10dp">
-                        <LinearLayout android:layout_width="40dp"
-                                      android:layout_height="wrap_content"
-                                      android:gravity="center">
-                            <ImageView android:layout_width="wrap_content"
-                                       android:layout_height="wrap_content"
-                                       android:src="@drawable/work_profile"
-                                       android:layout_marginEnd="8dp"
-                            />
-                        </LinearLayout>
-                        <TextView android:id="@+id/work_profile"
-                                  android:layout_height="wrap_content"
-                                  android:layout_width="wrap_content"
-                                  android:text="Product Designer"/>
+                                  android:gravity="center">
+                        <ImageView android:layout_width="wrap_content"
+                                   android:layout_height="wrap_content"
+                                   android:src="@drawable/edit_profile_icon"
+                                   android:layout_marginEnd="8dp"
+                        />
                     </LinearLayout>
-                    <LinearLayout android:layout_width="match_parent"
-                                  android:layout_height="wrap_content"
-                                  android:orientation="horizontal"
-                                  android:layout_marginBottom="10dp">
-                        <LinearLayout android:layout_width="40dp"
-                                      android:layout_height="wrap_content"
-                                      android:gravity="center">
-                            <ImageView android:layout_width="wrap_content"
-                                       android:layout_height="wrap_content"
-                                       android:src="@drawable/education"
-                                       android:layout_marginEnd="8dp"
-                            />
-                        </LinearLayout>
-                        <TextView android:id="@+id/education"
-                                  android:layout_height="wrap_content"
-                                  android:layout_width="wrap_content"
-                                  android:text="Global Business School">
-                        </TextView>
-
-                    </LinearLayout>
-                    <LinearLayout android:layout_width="match_parent"
-                                  android:layout_height="wrap_content"
-                                  android:orientation="horizontal">
-                        <LinearLayout android:layout_width="40dp"
-                                      android:layout_height="wrap_content"
-                                      android:gravity="center"
-                        >
-                            <ImageView android:layout_width="wrap_content"
-                                       android:layout_height="wrap_content"
-                                       android:src="@drawable/location_icon"
-                                       android:layout_marginEnd="8dp"
-
-                            />
-                        </LinearLayout>
-                        <TextView android:id="@+id/location"
-                                  android:layout_height="wrap_content"
-                                  android:layout_width="wrap_content"
-                                  android:text="21 kms away">
-                        </TextView>
-                    </LinearLayout>
-                </LinearLayout>
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                              android:layout_marginBottom="24dp">
-                    <ImageView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:src="@drawable/divider">
-                    </ImageView>
+                    <TextView android:id="@+id/edit_your_profile_text"
+                              android:layout_height="wrap_content"
+                              android:layout_width="wrap_content"
+                              android:text="Edit your Profile"
+                              android:textSize="14sp"/>
                 </LinearLayout>
                 <LinearLayout android:layout_width="match_parent"
                               android:layout_height="wrap_content"
-                              android:orientation="vertical"
-                              android:paddingBottom="24dp">
-                    <TextView
-                            android:id="@+id/profile1_description1"
-                            android:layout_height="wrap_content"
-                            android:layout_width="wrap_content"
-                            android:layout_marginBottom="16dp"
-                            android:text="Adore everything new, interesting, and exciting. Cannot imagine my life without entertainments and having fun. I believe that all happening to us is not by accident. Everything is interconnected in this world."/>
-                    <TextView
-                            android:id="@+id/profile1_description2"
-                            android:layout_height="wrap_content"
-                            android:layout_width="wrap_content"
-                            android:layout_marginBottom="16dp"
-                            android:text="Psychology, science, and art are what helps me to learn the outside world and myself."/>
-                    <TextView
-                            android:id="@+id/profile1_description3"
-                            android:layout_height="wrap_content"
-                            android:layout_width="wrap_content"
-                            android:text="Would like to find a smart girl with a proactive attitude with non-banal views and beaten interests."/>
-
+                              android:orientation="horizontal"
+                              android:background="@drawable/description_bg"
+                              android:paddingTop="25dp"
+                              android:paddingBottom="25dp"
+                              android:paddingStart="32dp"
+                              android:paddingEnd="0dp"
+                              android:layout_marginBottom="2dp">
+                    <LinearLayout android:layout_width="40dp"
+                                  android:layout_height="wrap_content"
+                                  android:gravity="center">
+                        <ImageView android:layout_width="wrap_content"
+                                   android:layout_height="wrap_content"
+                                   android:src="@drawable/preferences_icon"
+                                   android:layout_marginEnd="8dp"
+                        />
+                    </LinearLayout>
+                    <TextView android:id="@+id/preferences_text"
+                              android:layout_height="wrap_content"
+                              android:layout_width="wrap_content"
+                              android:text="Preferences"
+                              android:textSize="14sp"/>
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent"
+                              android:layout_height="wrap_content"
+                              android:orientation="horizontal"
+                              android:background="@drawable/description_bg"
+                              android:paddingTop="25dp"
+                              android:paddingBottom="25dp"
+                              android:paddingStart="32dp"
+                              android:paddingEnd="0dp"
+                              android:layout_marginBottom="2dp">
+                    <LinearLayout android:layout_width="40dp"
+                                  android:layout_height="wrap_content"
+                                  android:gravity="center">
+                        <ImageView android:layout_width="wrap_content"
+                                   android:layout_height="wrap_content"
+                                   android:src="@drawable/settings_icon"
+                                   android:layout_marginEnd="8dp"
+                        />
+                    </LinearLayout>
+                    <TextView android:id="@+id/settings_text"
+                              android:layout_height="wrap_content"
+                              android:layout_width="wrap_content"
+                              android:text="Settings"
+                              android:textSize="14sp"/>
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent"
+                              android:layout_height="wrap_content"
+                              android:orientation="horizontal"
+                              android:background="@drawable/description_bg"
+                              android:paddingTop="25dp"
+                              android:paddingBottom="25dp"
+                              android:paddingStart="32dp"
+                              android:paddingEnd="0dp"
+                              android:layout_marginBottom="2dp">
+                    <LinearLayout android:layout_width="40dp"
+                                  android:layout_height="wrap_content"
+                                  android:gravity="center">
+                        <ImageView android:layout_width="wrap_content"
+                                   android:layout_height="wrap_content"
+                                   android:src="@drawable/help_centre_icon"
+                                   android:layout_marginEnd="8dp"
+                        />
+                    </LinearLayout>
+                    <TextView android:id="@+id/help_centre_text"
+                              android:layout_height="wrap_content"
+                              android:layout_width="wrap_content"
+                              android:text="Help Centre"
+                              android:textSize="14sp"/>
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>

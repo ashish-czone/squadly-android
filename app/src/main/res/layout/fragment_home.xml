@@ -22,13 +22,13 @@
                 <ImageView android:layout_width="0dp"
                            android:layout_height="wrap_content"
                            android:layout_weight="1"
-                           android:src="@drawable/boy"
+                           android:background="@drawable/boy"
 
                 />
                 <ImageView android:layout_width="0dp"
                            android:layout_height="wrap_content"
                            android:layout_weight="1"
-                           android:src="@drawable/girl"/>
+                           android:background="@drawable/girl"/>
             </LinearLayout>
             <android.support.constraint.ConstraintLayout android:layout_width="match_parent"
                                                          android:layout_height="wrap_content"
