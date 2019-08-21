@@ -4,16 +4,13 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import android.support.v4.app.Fragment
-import android.arch.lifecycle.Observer
-import android.arch.lifecycle.ViewModelProviders
 import android.content.Intent
-import android.widget.Button
 import android.widget.LinearLayout
 import com.czone.squadly.EditYourProfileScreen
-import com.czone.squadly.EnterInviteCodeScreen
+import com.czone.squadly.PreferencesScreen
 import com.czone.squadly.R
+import com.czone.squadly.SettingsScreen
 
 /**
  * A placeholder fragment containing a simple view.
@@ -21,6 +18,8 @@ import com.czone.squadly.R
 class ProfileFragment : Fragment() {
 
     private lateinit var edit_your_profile: LinearLayout;
+    private lateinit var preferences: LinearLayout;
+    private lateinit var settings: LinearLayout;
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -36,6 +35,16 @@ class ProfileFragment : Fragment() {
         edit_your_profile = view.findViewById(R.id.edit_your_profile);
         edit_your_profile.setOnClickListener {
             startActivity(Intent(activity, EditYourProfileScreen::class.java));
+        }
+
+        preferences = view.findViewById(R.id.preferences);
+        preferences.setOnClickListener {
+            startActivity(Intent(activity, PreferencesScreen::class.java));
+        }
+
+        settings = view.findViewById(R.id.settings);
+        settings.setOnClickListener {
+            startActivity(Intent(activity, SettingsScreen::class.java));
         }
     }
 
