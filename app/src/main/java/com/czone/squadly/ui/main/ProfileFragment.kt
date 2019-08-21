@@ -18,6 +18,8 @@ class ProfileFragment : Fragment() {
     private lateinit var preferences: LinearLayout;
     private lateinit var settings: LinearLayout;
     private lateinit var help_centre: LinearLayout;
+    private lateinit var partner_account: de.hdodenhof.circleimageview.CircleImageView;
+    private lateinit var self_account: de.hdodenhof.circleimageview.CircleImageView;
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -48,6 +50,16 @@ class ProfileFragment : Fragment() {
         help_centre = view.findViewById(R.id.help_centre);
         help_centre.setOnClickListener {
             startActivity(Intent(activity, HelpCentreScreen::class.java));
+        }
+
+        partner_account = view.findViewById(R.id.partner_account);
+        partner_account.setOnClickListener {
+            startActivity(Intent(activity, ViewProfileOfPartnerScreen::class.java));
+        }
+
+        self_account = view.findViewById(R.id.self_account);
+        self_account.setOnClickListener {
+            startActivity(Intent(activity, ViewProfileOfPartnerScreen::class.java));
         }
     }
 

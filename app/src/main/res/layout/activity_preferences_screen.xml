@@ -59,7 +59,6 @@
         <LinearLayout android:layout_width="match_parent"
                       android:layout_height="wrap_content"
                       app:layout_constraintTop_toBottomOf="@+id/preferences_wrapper"
-                      android:id="@+id/show_me"
                       android:layout_marginTop="10dp"
                       android:layout_marginBottom="5dp"
                       android:orientation="vertical">
@@ -80,6 +79,9 @@
                           android:paddingBottom="18dp"
                           android:paddingStart="18dp"
                           android:paddingEnd="0dp"
+                          android:clickable="true"
+                          android:focusable="true"
+                          android:id="@+id/show_me"
             >
                 <TextView android:text="Couple Friends (Along with my Partner/Spouse)"
                           android:layout_width="match_parent"
