@@ -29,7 +29,8 @@
             >
                 <LinearLayout android:layout_width="40dp"
                               android:layout_height="wrap_content"
-                              android:gravity="center">
+                              android:gravity="center"
+                >
                     <ImageView android:layout_width="wrap_content"
                                android:layout_height="wrap_content"
                                android:src="@drawable/back_icon"
@@ -40,7 +41,7 @@
                 <TextView android:id="@+id/edit_your_profile_text"
                           android:layout_height="wrap_content"
                           android:layout_width="wrap_content"
-                          android:text="Edit Profile"
+                          android:text="@string/edit_profile_text"
                           android:textSize="20sp"
                           android:textColor="@color/subheading"/>
             </LinearLayout>
@@ -79,7 +80,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="center"
-                        android:text="Drag to re-order" />
+                        android:text="@string/drag" />
 
             </LinearLayout>
             <LinearLayout android:layout_width="match_parent"
@@ -89,13 +90,13 @@
                           android:layout_marginTop="10dp"
                           android:layout_marginBottom="5dp"
                           android:orientation="vertical">
-                <TextView android:text="NAME"
+                <TextView android:text="@string/name"
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:textSize="12sp"
                           android:paddingStart="24dp"
                           android:paddingEnd="24dp"
-                          android:textColor="#999999"
+                          android:textColor="@color/light_grey"
                           android:layout_marginBottom="10dp"
                 />
                 <LinearLayout android:layout_width="match_parent"
@@ -138,13 +139,13 @@
                           android:layout_marginTop="10dp"
                           android:layout_marginBottom="5dp"
                           android:orientation="vertical">
-                <TextView android:text="AGE"
+                <TextView android:text="@string/age"
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:textSize="12sp"
                           android:paddingStart="24dp"
                           android:paddingEnd="24dp"
-                          android:textColor="#999999"
+                          android:textColor="@color/light_grey"
                           android:layout_marginBottom="10dp"
                 />
                 <LinearLayout android:layout_width="match_parent"
@@ -176,7 +177,7 @@
                             android:inputType="text"
                             android:background="@android:color/transparent"
                             android:hint="Your Age"
-                            android:textColorHint="#999"
+                            android:textColorHint="@color/light_grey"
                     />
                 </LinearLayout>
             </LinearLayout>
@@ -187,13 +188,13 @@
                           android:layout_marginTop="10dp"
                           android:layout_marginBottom="5dp"
                           android:orientation="vertical">
-                <TextView android:text="WORK"
+                <TextView android:text="@string/work"
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:textSize="12sp"
                           android:paddingStart="24dp"
                           android:paddingEnd="24dp"
-                          android:textColor="#999999"
+                          android:textColor="@color/light_grey"
                           android:layout_marginBottom="10dp"
                 />
                 <LinearLayout android:layout_width="match_parent"
@@ -226,7 +227,7 @@
                             android:inputType="text"
                             android:background="@android:color/transparent"
                             android:hint="Job Profile"
-                            android:textColorHint="#999"
+                            android:textColorHint="@color/light_grey"
                     />
                 </LinearLayout>
                 <LinearLayout android:layout_width="match_parent"
@@ -258,7 +259,7 @@
                             android:inputType="text"
                             android:background="@android:color/transparent"
                             android:hint="Company/Industry"
-                            android:textColorHint="#999"
+                            android:textColorHint="@color/light_grey"
                     />
                 </LinearLayout>
             </LinearLayout>
@@ -269,13 +270,13 @@
                           android:layout_marginTop="10dp"
                           android:layout_marginBottom="5dp"
                           android:orientation="vertical">
-                <TextView android:text="COLLEGE"
+                <TextView android:text="@string/college"
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:textSize="12sp"
                           android:paddingStart="24dp"
                           android:paddingEnd="24dp"
-                          android:textColor="#999999"
+                          android:textColor="@color/light_grey"
                           android:layout_marginBottom="10dp"
                 />
                 <LinearLayout android:layout_width="match_parent"
@@ -307,7 +308,7 @@
                             android:inputType="text"
                             android:background="@android:color/transparent"
                             android:hint="Your School/College"
-                            android:textColorHint="#999"
+                            android:textColorHint="@color/light_grey"
                     />
                 </LinearLayout>
             </LinearLayout>
@@ -318,13 +319,13 @@
                           android:layout_marginTop="10dp"
                           android:layout_marginBottom="5dp"
                           android:orientation="vertical">
-                <TextView android:text="ABOUT ME"
+                <TextView android:text="@string/about_me"
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:textSize="12sp"
                           android:paddingStart="24dp"
                           android:paddingEnd="24dp"
-                          android:textColor="#999999"
+                          android:textColor="@color/light_grey"
                           android:layout_marginBottom="10dp"
                 />
                 <LinearLayout android:layout_width="match_parent"
@@ -344,8 +345,8 @@
                             android:layout_height="150dp"
                             android:inputType="text|textMultiLine"
                             android:gravity="top"
-                            android:hint="Brag about yourself here..."
-                            android:textColorHint="#999"
+                            android:hint="@string/brag"
+                            android:textColorHint="@color/light_grey"
                     />
                 </LinearLayout>
 
@@ -357,13 +358,13 @@
                           android:layout_marginTop="10dp"
                           android:layout_marginBottom="5dp"
                           android:orientation="vertical">
-                <TextView android:text="MY PAIR"
+                <TextView android:text="@string/my_pair"
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:textSize="12sp"
                           android:paddingStart="24dp"
                           android:paddingEnd="24dp"
-                          android:textColor="#999999"
+                          android:textColor="@color/light_grey"
                           android:layout_marginBottom="10dp"
                 />
                 <LinearLayout android:layout_width="match_parent"
@@ -383,10 +384,10 @@
                             android:layout_height="50dp"
                             android:src="@drawable/girl"
                             app:civ_border_width="1dp"
-                            app:civ_border_color="#FFFFFFFF"
+                            app:civ_border_color="@color/white"
                     />
                     <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:text="Britney"
                             android:textSize="14sp"
@@ -400,10 +401,10 @@
                     <ImageView android:layout_width="wrap_content"
                                android:layout_height="wrap_content"
                                android:src="@drawable/link_icon"
-
+                               android:id="@+id/link"
+                               android:clickable="true"
+                               android:focusable="true"
                     />
-
-
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>

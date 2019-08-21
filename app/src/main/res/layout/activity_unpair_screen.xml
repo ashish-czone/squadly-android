@@ -31,7 +31,7 @@
             <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Do you really want to unpair?"
+                    android:text="@string/unpair_title"
                     android:layout_marginTop="24dp"
                     android:textSize="24sp"
                     android:textColor="@color/colorAccent"
@@ -46,7 +46,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="6"
-                        android:text="All your past matches/conversations would be deleted. You would start from beginning."
+                        android:text="@string/unpair_sub"
                         android:textSize="14sp"
                         android:textColor="@color/subheading"
                         android:layout_marginBottom="20dp"
@@ -55,13 +55,13 @@
         </LinearLayout>
     </LinearLayout>
     <Button
-            android:text="Okay!"
+            android:text="@string/ok"
             android:textAllCaps="false"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:id="@+id/correct_code_btn"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toTopOf="@id/incorrect_code_btn"
+            app:layout_constraintBottom_toTopOf="@id/take_me_back_btn"
             android:layout_marginBottom="20dp"
             android:layout_marginStart="16dp"
             android:layout_marginEnd="16dp"
@@ -69,11 +69,11 @@
             android:textColor="@color/white"
             android:textSize="16sp"/>
     <Button
-            android:text="No, Take me back"
+            android:text="@string/no"
             android:textAllCaps="false"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:id="@+id/incorrect_code_btn"
+            android:id="@+id/take_me_back_btn"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             android:layout_marginBottom="20dp"

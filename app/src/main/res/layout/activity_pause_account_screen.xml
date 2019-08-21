@@ -41,7 +41,7 @@
                 <TextView android:id="@+id/edit_your_profile_text"
                           android:layout_height="wrap_content"
                           android:layout_width="wrap_content"
-                          android:text="Pause Account"
+                          android:text="@string/pause_account"
                           android:textSize="20sp"
                           android:textColor="@color/subheading"/>
             </LinearLayout>
@@ -66,16 +66,16 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:textSize="16sp"
-                    android:textColor="#000"
+                    android:textColor="@color/black"
                     android:layout_marginBottom="20dp"
-                    android:text="Turning this on will hide your profile from the Discover section. You can still chat with your existing squads." />
+                    android:text="@string/pause_account_title1" />
 
             <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:textSize="16sp"
-                    android:textColor="#000"
-                    android:text="How long do you want to be invisible for?" />
+                    android:textColor="@color/black"
+                    android:text="@string/pause_account_title2" />
         </LinearLayout>
 
 
@@ -98,7 +98,7 @@
                 android:layout_marginBottom="10dp"
         >
             <TextView
-                    android:text="48 hours"
+                    android:text="@string/pause_time_1"
                     android:layout_weight="1"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -120,7 +120,7 @@
                 android:layout_marginBottom="10dp"
         >
             <TextView
-                    android:text="1 week"
+                    android:text="@string/pause_time_2"
                     android:layout_weight="1"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -142,7 +142,7 @@
                 android:layout_marginBottom="10dp"
         >
             <TextView
-                    android:text="1 month"
+                    android:text="@string/pause_time_3"
                     android:layout_weight="1"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -164,7 +164,7 @@
                 android:layout_marginBottom="10dp"
         >
             <TextView
-                    android:text="Indefinitely"
+                    android:text="@string/pause_time_4"
                     android:layout_weight="1"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -180,7 +180,7 @@
     </LinearLayout>
 
     <Button
-            android:text="Pause My Account"
+            android:text="@string/pause_my_account"
             android:textAllCaps="false"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

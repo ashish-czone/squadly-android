@@ -8,14 +8,16 @@
         tools:context=".NewInviteCodeScreen">
 
 
-    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:weightSum="10"
+    <LinearLayout android:layout_width="match_parent"
+                  android:layout_height="match_parent"
+                  android:weightSum="10"
                   android:orientation="vertical">
         <LinearLayout android:layout_width="match_parent"
                       android:layout_height="0dp"
                       android:layout_weight="5"
                       android:weightSum="1"
         >
-            <LinearLayout android:layout_width="match_parent"
+            <LinearLayout android:layout_width="0dp"
                           android:layout_height="wrap_content"
                           android:layout_weight="0.8"
                           android:background="@drawable/invite"
@@ -36,7 +38,7 @@
                         android:textStyle="bold"
                 />
                 <Button
-                        android:text="Tap to copy"
+                        android:text="@string/tap_to_copy"
                         android:textAllCaps="false"
                         android:layout_width="wrap_content"
                         android:layout_height="30dp"
@@ -56,7 +58,7 @@
             <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Your last squad broke :("
+                    android:text="@string/new_invite_title1"
                     android:layout_marginTop="24dp"
                     android:textSize="24sp"
                     android:textColor="@color/colorAccent"
@@ -66,7 +68,7 @@
             <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Invite a new friend"
+                    android:text=""
                     android:textSize="24sp"
                     android:textColor="@color/colorAccent"
                     android:layout_marginBottom="10dp"
@@ -80,7 +82,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="6"
-                        android:text="Invite your Friend/Partner and ask them to use this code while signing up."
+                        android:text="@string/new_invite_sub"
                         android:textSize="14sp"
                         android:textColor="@color/subheading"
                         android:layout_marginBottom="20dp"

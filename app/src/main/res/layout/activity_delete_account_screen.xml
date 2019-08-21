@@ -42,7 +42,7 @@
                 <TextView android:id="@+id/edit_your_profile_text"
                           android:layout_height="wrap_content"
                           android:layout_width="wrap_content"
-                          android:text="Delete Account"
+                          android:text="@string/delete_account"
                           android:textSize="20sp"
                           android:textColor="@color/subheading"/>
             </LinearLayout>
@@ -67,8 +67,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:textSize="16sp"
-                    android:textColor="#000"
-                    android:text="Please tell us why do you want to delete your account?" />
+                    android:textColor="@color/black"
+                    android:text="@string/delete_account_title" />
         </LinearLayout>
 
 
@@ -91,7 +91,7 @@
                 android:layout_marginBottom="10dp"
         >
             <TextView
-                    android:text="I dont know how to use Squadly"
+                    android:text="@string/delete_option_1"
                     android:layout_weight="1"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -113,7 +113,7 @@
                 android:layout_marginBottom="10dp"
         >
             <TextView
-                    android:text="I can’t match my preference"
+                    android:text="@string/delete_option_2"
                     android:layout_weight="1"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -135,7 +135,7 @@
                 android:layout_marginBottom="10dp"
         >
             <TextView
-                    android:text="This is temporary, I’ll be back"
+                    android:text="@string/delete_option_3"
                     android:layout_weight="1"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -157,7 +157,7 @@
                 android:layout_marginBottom="10dp"
         >
             <TextView
-                    android:text="I get a lot of abusive messages"
+                    android:text="@string/delete_option_4"
                     android:layout_weight="1"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -180,7 +180,7 @@
                 android:layout_marginBottom="10dp"
         >
             <TextView
-                    android:text="I received too many notifications"
+                    android:text="@string/delete_option_5"
                     android:layout_weight="1"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -202,7 +202,7 @@
                 android:layout_marginBottom="10dp"
         >
             <TextView
-                    android:text="Other"
+                    android:text="@string/delete_option_6"
                     android:layout_weight="1"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -223,17 +223,17 @@
                 android:layout_height="100dp"
                 android:inputType="text|textMultiLine"
                 android:gravity="top"
-                android:hint="Input report reason..."
+                android:hint="@string/input_report"
                 android:paddingStart="14dp"
                 android:paddingTop="10dp"
                 android:paddingEnd="14dp"
                 android:paddingBottom="10dp"
-                android:textColorHint="#999"
+                android:textColorHint="@color/light_grey"
         />
     </LinearLayout>
 
     <Button
-            android:text="Delete My Account"
+            android:text="@string/delete_my_account"
             android:textAllCaps="false"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

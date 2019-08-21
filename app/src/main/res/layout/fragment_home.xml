@@ -71,7 +71,8 @@
                               app:layout_constraintTop_toTopOf="parent">
                     <ImageView android:layout_width="wrap_content"
                                android:layout_height="wrap_content"
-                               android:src="@drawable/and" android:scaleType="center"/>
+                               android:src="@drawable/and"
+                               android:scaleType="center"/>
                 </LinearLayout>
                 <LinearLayout
                         android:layout_width="0dp"
@@ -229,7 +230,7 @@
                     <TextView
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
-                            android:text="Report"
+                            android:text="@string/report_text"
                             android:textSize="14sp"
                             android:textColor="@color/faded_black"/>
                 </LinearLayout>
@@ -252,7 +253,7 @@
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
                             android:textSize="14sp"
-                            android:text="Share"
+                            android:text="@string/share_text"
                             android:textColor="@color/faded_black"/>
                 </LinearLayout>
             </LinearLayout>

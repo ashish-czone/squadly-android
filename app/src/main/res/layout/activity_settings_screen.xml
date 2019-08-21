@@ -41,7 +41,7 @@
                 <TextView android:id="@+id/edit_your_profile_text"
                           android:layout_height="wrap_content"
                           android:layout_width="wrap_content"
-                          android:text="Settings"
+                          android:text="@string/settings"
                           android:textSize="20sp"
                           android:textColor="@color/subheading"/>
             </LinearLayout>
@@ -62,13 +62,13 @@
                       android:layout_marginTop="10dp"
                       android:layout_marginBottom="5dp"
                       android:orientation="vertical">
-            <TextView android:text="NOTIFICATIONS"
+            <TextView android:text="@string/notifications"
                       android:layout_width="match_parent"
                       android:layout_height="wrap_content"
                       android:textSize="12sp"
                       android:paddingStart="24dp"
                       android:paddingEnd="24dp"
-                      android:textColor="#999999"
+                      android:textColor="@color/light_grey"
                       android:layout_marginBottom="10dp"
             />
             <LinearLayout android:layout_width="match_parent"
@@ -82,7 +82,7 @@
                           android:layout_marginBottom="1dp"
                           android:weightSum="1"
             >
-                <TextView android:text="Matches"
+                <TextView android:text="@string/matches"
                           android:layout_width="0dp"
                           android:layout_height="wrap_content"
                           android:textSize="14sp"
@@ -101,7 +101,7 @@
                           android:paddingEnd="0dp"
                           android:weightSum="1"
             >
-                <TextView android:text="Messages"
+                <TextView android:text="@string/messages"
                           android:layout_width="0dp"
                           android:layout_height="wrap_content"
                           android:textSize="14sp"
@@ -118,13 +118,13 @@
                       android:layout_marginTop="10dp"
                       android:layout_marginBottom="5dp"
                       android:orientation="vertical">
-            <TextView android:text="MY ACCOUNT"
+            <TextView android:text="@string/my_account"
                       android:layout_width="match_parent"
                       android:layout_height="wrap_content"
                       android:textSize="12sp"
                       android:paddingStart="24dp"
                       android:paddingEnd="24dp"
-                      android:textColor="#999999"
+                      android:textColor="@color/light_grey"
                       android:layout_marginBottom="10dp"
             />
             <LinearLayout android:layout_width="match_parent"
@@ -136,13 +136,15 @@
                           android:paddingStart="18dp"
                           android:paddingEnd="0dp"
                           android:layout_marginBottom="1dp"
+                          android:clickable="true"
+                          android:focusable="true"
+                          android:id="@+id/pause_account"
             >
-                <TextView android:text="Pause Account"
+                <TextView android:text="@string/pause_account"
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:textSize="14sp"
                           android:textColor="@color/subheading"
-
                 />
             </LinearLayout>
             <LinearLayout android:layout_width="match_parent"
@@ -153,13 +155,15 @@
                           android:paddingBottom="18dp"
                           android:paddingStart="18dp"
                           android:paddingEnd="0dp"
+                          android:clickable="true"
+                          android:focusable="true"
+                          android:id="@+id/delete_account"
             >
-                <TextView android:text="Delete Account"
+                <TextView android:text="@string/delete_account"
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:textSize="14sp"
                           android:textColor="@color/subheading"
-
                 />
             </LinearLayout>
         </LinearLayout>
