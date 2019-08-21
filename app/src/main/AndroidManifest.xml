@@ -9,9 +9,8 @@
             android:roundIcon="@mipmap/ic_launcher_round"
             android:supportsRtl="true"
             android:theme="@style/AppTheme">
-        <activity android:name=".ShowMeScreen"
+        <activity android:name=".UnpairScreen"
                   android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
 
@@ -19,9 +18,20 @@
             </intent-filter>
         </activity>
         <activity
+                android:name=".DeleteAccountScreen"
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+        </activity>
+        <activity
+                android:name=".PauseAccountScreen"
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+        </activity>
+        <activity
+                android:name=".ShowMeScreen"
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+        </activity>
+        <activity
                 android:name=".HelpCentreScreen"
                 android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-
         </activity>
         <activity
                 android:name=".SettingsScreen"
