@@ -7,10 +7,7 @@ import android.view.ViewGroup
 import android.support.v4.app.Fragment
 import android.content.Intent
 import android.widget.LinearLayout
-import com.czone.squadly.EditYourProfileScreen
-import com.czone.squadly.PreferencesScreen
-import com.czone.squadly.R
-import com.czone.squadly.SettingsScreen
+import com.czone.squadly.*
 
 /**
  * A placeholder fragment containing a simple view.
@@ -20,6 +17,7 @@ class ProfileFragment : Fragment() {
     private lateinit var edit_your_profile: LinearLayout;
     private lateinit var preferences: LinearLayout;
     private lateinit var settings: LinearLayout;
+    private lateinit var help_centre: LinearLayout;
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -45,6 +43,11 @@ class ProfileFragment : Fragment() {
         settings = view.findViewById(R.id.settings);
         settings.setOnClickListener {
             startActivity(Intent(activity, SettingsScreen::class.java));
+        }
+
+        help_centre = view.findViewById(R.id.help_centre);
+        help_centre.setOnClickListener {
+            startActivity(Intent(activity, HelpCentreScreen::class.java));
         }
     }
 
