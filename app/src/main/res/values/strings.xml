@@ -141,6 +141,18 @@
     <string name="empty_chat_title">Keep Liking</string>
     <string name="empty_chat_sub">Your squads will appear here when someone likes you back.</string>
 
+    <string name="type_a_message">Type a message...</string>
 
+    <string name="clear_chat">Are you sure you want to clear the chat history?</string>
+    <string name="no_btn">No</string>
+    <string name="yes_btn">Yes</string>
+
+    <string name="unmatch">Are you sure you want to unmatch Allan &amp; Joanna?</string>
+    <string name="cancel">Cancel</string>
+    <string name="report_title">Are you sure you want to report Allan &amp; Joanna?</string>
+
+    <string name="report_option_1">Sexual Content</string>
+    <string name="report_option_2">Abusive Language</string>
+    <string name="report_option_3">Harrasment</string>
 
 </resources>
