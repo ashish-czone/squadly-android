@@ -138,5 +138,9 @@
 
     <string name="empty_home_title">There’s no one new nearby!</string>
     <string name="empty_home_sub">Please come back later to find more people.</string>
+    <string name="empty_chat_title">Keep Liking</string>
+    <string name="empty_chat_sub">Your squads will appear here when someone likes you back.</string>
+
+
 
 </resources>
