@@ -92,7 +92,8 @@
     <string name="my_pair">MY PAIR</string>
 
     <string name="unpair_title">Do you really want to unpair?</string>
-    <string name="unpair_sub">All your past matches/conversations would be deleted. You would start from beginning.</string>
+    <string name="unpair_sub">All your past matches/conversations would be deleted. You would start from beginning.
+    </string>
     <string name="ok">Okay!</string>
     <string name="no">No, Take me back</string>
 
@@ -114,7 +115,9 @@
     <string name="privacy_policy">Privacy Policy</string>
     <string name="about_us">About Us</string>
     <string name="show_me_lowercase">Show Me</string>
-    <string name="pause_account_title1">Turning this on will hide your profile from the Discover section. You can still chat with your existing squads.</string>
+    <string name="pause_account_title1">Turning this on will hide your profile from the Discover section. You can still
+        chat with your existing squads.
+    </string>
     <string name="pause_account_title2">How long do you want to be invisible for?</string>
 
     <string name="pause_time_1">48 hours</string>
@@ -132,5 +135,8 @@
     <string name="delete_option_6">Other</string>
     <string name="input_report">Input report reason...</string>
     <string name="delete_my_account">Delete My Account</string>
+
+    <string name="empty_home_title">There’s no one new nearby!</string>
+    <string name="empty_home_sub">Please come back later to find more people.</string>
 
 </resources>

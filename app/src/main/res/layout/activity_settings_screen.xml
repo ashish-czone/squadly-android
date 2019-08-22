@@ -88,8 +88,16 @@
                           android:textSize="14sp"
                           android:textColor="@color/subheading"
                           android:layout_weight="1"
-                >
-                </TextView>
+                />
+                <Switch
+                        android:id="@+id/switch1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:switchMinWidth="50dp"
+                        android:checked="true"
+                        android:thumbTint="@color/colorAccent"
+                />
+
             </LinearLayout>
             <LinearLayout android:layout_width="match_parent"
                           android:layout_height="wrap_content"
@@ -107,8 +115,15 @@
                           android:textSize="14sp"
                           android:textColor="@color/subheading"
                           android:layout_weight="1"
-                >
-                </TextView>
+                />
+                <Switch
+                        android:id="@+id/switch2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:switchMinWidth="50dp"
+                        android:checked="false"
+                        android:thumbTint="@color/colorAccent"
+                />
             </LinearLayout>
         </LinearLayout>
         <LinearLayout android:layout_width="match_parent"

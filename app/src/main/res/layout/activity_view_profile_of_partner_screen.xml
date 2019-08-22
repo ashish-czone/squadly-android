@@ -45,9 +45,7 @@
                           android:textSize="20sp"
                           android:textColor="@color/subheading"/>
             </LinearLayout>
-
         </LinearLayout>
-
     </android.support.design.widget.AppBarLayout>
 
     <ScrollView
