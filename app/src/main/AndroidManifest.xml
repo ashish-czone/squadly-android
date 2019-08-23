@@ -11,14 +11,10 @@
             android:theme="@style/AppTheme">
         <activity android:name=".PrivateChatScreen"
                   android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-
-
         </activity>
         <activity
                 android:name=".ConversationScreen"
                 android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-
-
         </activity>
         <activity
                 android:name=".EmptyChatScreen"
@@ -76,12 +72,6 @@
                 android:name=".HomeActivity"
                 android:label="@string/title_activity_home"
                 android:theme="@style/AppTheme.NoActionBar">
-
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
-
-                <category android:name="android.intent.category.LAUNCHER"/>
-            </intent-filter>
         </activity>
         <activity
                 android:name=".OnboardingCompleteScreen"
@@ -110,7 +100,13 @@
                 android:theme="@style/Theme.AppCompat.Light.NoActionBar"/>
         <activity
                 android:name=".LoginActivity"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"/>
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN"/>
+
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent-filter>
+        </activity>
         <activity
                 android:name=".MainActivity"
                 android:theme="@style/Theme.AppCompat.Light.NoActionBar"/>
