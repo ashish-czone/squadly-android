@@ -16,8 +16,7 @@ import android.widget.EditText
 import android.widget.TextView
 import com.czone.squadly.utils.Utils
 import android.text.Editable
-
-
+import android.util.Log
 
 
 class EnterInviteCodeScreen : AppCompatActivity() {
@@ -60,7 +59,7 @@ class EnterInviteCodeScreen : AppCompatActivity() {
         pinTxts.add(code5)
         val code6:EditText = findViewById(R.id.editInviteCode6)
         code6.onChange {  }
-        pinTxts.add(code5)
+        pinTxts.add(code6)
 
 
     }
@@ -89,6 +88,9 @@ class EnterInviteCodeScreen : AppCompatActivity() {
 
 
                 }
+
+
+
             }
 
             override fun beforeTextChanged(
@@ -101,6 +103,15 @@ class EnterInviteCodeScreen : AppCompatActivity() {
 
             override fun afterTextChanged(s: Editable) {
                 // TODO Auto-generated method stub
+                Log.d("pin", getPinEntry())
+                invite_submit_btn.isEnabled = getPinEntry().length == 6
+                if(getPinEntry().length != 6){
+                    invite_submit_btn.setTextColor(Color.parseColor("#80A2A2E0"))
+
+                }else{
+                    invite_submit_btn.setTextColor(Color.parseColor("#5252C3"))
+                }
+
             }
 
         })
