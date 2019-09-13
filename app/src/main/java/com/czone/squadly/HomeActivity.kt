@@ -19,10 +19,12 @@ class HomeActivity : AppCompatActivity() {
         val sectionsPagerAdapter = SectionsPagerAdapter(this, supportFragmentManager)
         val viewPager: ViewPager = findViewById(R.id.view_pager)
         viewPager.adapter = sectionsPagerAdapter
+        viewPager.currentItem = 1
         val tabs: TabLayout = findViewById(R.id.tabs)
         tabs.setupWithViewPager(viewPager)
         tabs.getTabAt(0)?.setIcon(R.drawable.profile_tab_icon);
         tabs.getTabAt(1)?.setIcon(R.drawable.home_tab_icon);
         tabs.getTabAt(2)?.setIcon(R.drawable.chat_tab_icon);
+
     }
 }
