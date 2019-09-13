@@ -78,7 +78,7 @@
                           android:paddingTop="18dp"
                           android:paddingBottom="18dp"
                           android:paddingStart="18dp"
-                          android:paddingEnd="0dp"
+                          android:paddingEnd="18dp"
                           android:layout_marginBottom="1dp"
                           android:weightSum="1"
             >
@@ -96,6 +96,7 @@
                         android:switchMinWidth="50dp"
                         android:checked="true"
                         android:thumbTint="@color/colorAccent"
+                        android:trackTint="#805252C3"
                 />
 
             </LinearLayout>
@@ -106,7 +107,7 @@
                           android:paddingTop="18dp"
                           android:paddingBottom="18dp"
                           android:paddingStart="18dp"
-                          android:paddingEnd="0dp"
+                          android:paddingEnd="18dp"
                           android:weightSum="1"
             >
                 <TextView android:text="@string/messages"
@@ -123,6 +124,7 @@
                         android:switchMinWidth="50dp"
                         android:checked="false"
                         android:thumbTint="@color/colorAccent"
+                        android:trackTint="#805252C3"
                 />
             </LinearLayout>
         </LinearLayout>

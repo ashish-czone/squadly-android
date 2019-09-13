@@ -7,7 +7,8 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import android.support.design.widget.BottomSheetDialog
-
+import android.support.v4.app.NavUtils
+import android.widget.LinearLayout
 
 
 class EditYourProfileScreen : AppCompatActivity() {
@@ -43,5 +44,13 @@ class EditYourProfileScreen : AppCompatActivity() {
         imageSelector.setOnClickListener {
             bottomSheetDialog.show()
         }
+
+        val backBtn:LinearLayout = findViewById(R.id.EditProfileBackBtn)
+        backBtn.setOnClickListener {
+
+            NavUtils.navigateUpFromSameTask(this)
+        }
+
+
     }
 }

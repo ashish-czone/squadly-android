@@ -43,9 +43,14 @@
             <RadioButton
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:id="@+id/radioButton1"
+                    android:id="@+id/radioButtonReport1"
+                    android:buttonTint="@color/colorAccent"
             />
         </LinearLayout>
+        <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/divider" />
         <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -65,9 +70,14 @@
             <RadioButton
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:id="@+id/radioButton2"
+                    android:id="@+id/radioButtonReport2"
+                    android:buttonTint="@color/colorAccent"
             />
         </LinearLayout>
+        <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/divider" />
         <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -87,9 +97,14 @@
             <RadioButton
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:id="@+id/radioButton3"
+                    android:id="@+id/radioButtonReport3"
+                    android:buttonTint="@color/colorAccent"
             />
         </LinearLayout>
+        <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/divider" />
         <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -109,10 +124,14 @@
             <RadioButton
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:id="@+id/radioButton4"
+                    android:id="@+id/radioButtonReport4"
+                    android:buttonTint="@color/colorAccent"
             />
         </LinearLayout>
-
+        <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/divider" />
         <EditText
                 android:id="@+id/input_about"
                 android:layout_width="match_parent"
@@ -121,6 +140,7 @@
                 android:inputType="text|textMultiLine"
                 android:gravity="top"
                 android:hint="@string/input_report"
+                android:textSize="14sp"
                 android:paddingStart="14dp"
                 android:paddingTop="10dp"
                 android:paddingEnd="14dp"
@@ -139,6 +159,7 @@
         <Button android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/cancel"
+                android:textColor="@color/subheading"
                 android:id="@+id/report_cancel_btn"
                 android:background="@drawable/whitebg_blackborder"
                 android:layout_marginEnd="10dp"
@@ -146,6 +167,7 @@
         <Button android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/report_text"
+                android:textColor="@color/subheading"
                 android:id="@+id/report_submit_btn"
                 android:background="@drawable/whitebg_blackborder"
                 android:layout_marginStart="10dp"

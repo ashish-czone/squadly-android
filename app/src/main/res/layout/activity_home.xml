@@ -13,11 +13,12 @@
             >
 
         <android.support.design.widget.TabLayout
-                app:tabIndicatorFullWidth="false"
                 android:id="@+id/tabs"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/tabbar_bg">
+                android:background="@drawable/tabbar_bg"
+
+        >
 
         </android.support.design.widget.TabLayout>
     </android.support.design.widget.AppBarLayout>
