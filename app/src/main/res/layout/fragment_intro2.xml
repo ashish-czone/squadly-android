@@ -31,13 +31,21 @@
                     android:textColor="@color/colorAccent"
                     android:fontFamily="@font/notosans_bold"/>
 
-            <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/intro2_subtext1"
-                    android:layout_marginTop="16dp"
-                    android:textSize="14sp"
-            />
+            <LinearLayout android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:orientation="horizontal"
+                          android:weightSum="10">
+                <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="6"
+                        android:layout_height="wrap_content"
+                        android:text="@string/intro2_subtext1"
+                        android:layout_marginTop="16dp"
+                        android:textSize="14sp"
+                />
+            </LinearLayout>
+
+
         </LinearLayout>
 
     </LinearLayout>

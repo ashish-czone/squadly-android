@@ -24,15 +24,17 @@
                       android:layout_height="0dp"
                       android:orientation="vertical"
                       android:layout_weight="4"
-                      android:layout_margin="16dp">
+                      android:paddingStart="20dp"
+                      android:paddingEnd="20dp"
+                      >
             <Button
                     android:text="@string/fb_btn_text"
                     android:layout_marginTop="16dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:id="@+id/login_with_facebook"
-                    android:background="@drawable/shape"
-                    android:textColor="@color/colorAccent"
+                    android:background="@drawable/inverted_shape"
+                    android:textColor="@color/white"
                     android:textSize="16sp"
                     android:textAllCaps="false"/>
             <TextView
@@ -84,5 +86,7 @@
             android:textAlignment="center"
             android:layout_marginTop="16dp"
             android:layout_marginBottom="16dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
     />
 </android.support.constraint.ConstraintLayout>
