@@ -11,7 +11,7 @@
     <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Please enter the Invite Code"
+            android:text="@string/enter_invite_code"
             android:id="@+id/enter_invite_text"
             android:textAlignment="center"
             android:textSize="24sp"
@@ -44,7 +44,7 @@
                     android:ems="10"
                     android:textAlignment="center"
                     android:layout_weight="1"
-
+                    android:hint="@string/dot"
                     android:maxLength="1"
                     android:id="@+id/editInviteCode1"/>
             <EditText
@@ -53,6 +53,7 @@
                     android:inputType="number"
                     android:ems="10"
                     android:layout_weight="1"
+                    android:hint="@string/dot"
                     android:textAlignment="center"
                     android:maxLength="1"
                     android:id="@+id/editInviteCode2"/>
@@ -62,6 +63,7 @@
                     android:inputType="number"
                     android:ems="10"
                     android:layout_weight="1"
+                    android:hint="@string/dot"
                     android:textAlignment="center"
                     android:maxLength="1"
                     android:id="@+id/editInviteCode3"/>
@@ -71,6 +73,7 @@
                     android:inputType="number"
                     android:ems="10"
                     android:layout_weight="1"
+                    android:hint="@string/dot"
                     android:textAlignment="center"
                     android:maxLength="1"
                     android:id="@+id/editInviteCode4"/>
@@ -80,6 +83,7 @@
                     android:inputType="number"
                     android:ems="10"
                     android:layout_weight="1"
+                    android:hint="@string/dot"
                     android:textAlignment="center"
                     android:maxLength="1"
                     android:id="@+id/editInviteCode5"/>
@@ -89,6 +93,7 @@
                     android:inputType="number"
                     android:ems="10"
                     android:layout_weight="1"
+                    android:hint="@string/dot"
                     android:textAlignment="center"
                     android:maxLength="1"
                     android:id="@+id/editInviteCode6"/>

@@ -47,6 +47,9 @@
     <string name="unique_code_text">This is your Unique Invite Code</string>
     <string name="invite_partner_text">Invite your Friend/Partner &amp; ask them to use this code while signing up.
     </string>
+
+    <string name="enter_invite_code">Please enter the Invite Code</string>
+    <string name="dot">\u2022</string>
     <string name="code_of_friend">You entered the Invite Code of Britney</string>
     <string name="after_acceptance_text">After accepting, both of you would be searching for people nearby. Is it
         correct?
