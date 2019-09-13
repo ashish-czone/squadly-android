@@ -6,6 +6,19 @@
          android:layout_width="match_parent"
          android:layout_height="match_parent"
          tools:context=".MainActivity">
+
+    <com.itsronald.widget.ViewPagerIndicator
+            android:id="@+id/view_pager_indicator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:selectedDotColor="@color/colorAccent"
+            app:viewPagerId="@id/viewPager"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginStart="28dp"
+            android:layout_marginBottom="80dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+
+    />
     <Button
             android:text="@string/intro_next"
             android:textAllCaps="false"
@@ -29,14 +42,5 @@
             app:layout_constraintHorizontal_bias="0.0">
 
     </android.support.v4.view.ViewPager>
-    <com.itsronald.widget.ViewPagerIndicator
-            android:id="@+id/view_pager_indicator"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            app:selectedDotColor="@color/colorAccent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:viewPagerId="@id/viewPager"
-    />
 
 </android.support.constraint.ConstraintLayout>
