@@ -6,11 +6,18 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
+import android.support.design.widget.BottomSheetDialog
+
+
 
 class EditYourProfileScreen : AppCompatActivity() {
 
     private lateinit var partner_name: TextView;
     private lateinit var link: ImageView;
+
+    private lateinit var bottomSheetDialog: BottomSheetDialog
+
+    private lateinit var imageSelector:ImageView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -26,5 +33,15 @@ class EditYourProfileScreen : AppCompatActivity() {
             startActivity(Intent(this, UnpairScreen::class.java));
         }
 
+        // using BottomSheetDialog
+        val dialogView = layoutInflater.inflate(R.layout.photo_menu_bottomsheet, null)
+        bottomSheetDialog = BottomSheetDialog(this)
+        bottomSheetDialog.setContentView(dialogView)
+
+
+        imageSelector = findViewById(R.id.image_selector)
+        imageSelector.setOnClickListener {
+            bottomSheetDialog.show()
+        }
     }
 }
