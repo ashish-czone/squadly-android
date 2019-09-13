@@ -31,13 +31,17 @@
                         android:textAlignment="center"
                         android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
         </LinearLayout>
-        <Space android:id="@+id/spacer" android:layout_width="match_parent" android:layout_height="25dp" app:layout_constraintBottom_toBottomOf="parent"/>
-        <Button
+        <Space android:id="@+id/spacer"
+               android:layout_width="match_parent"
+               android:layout_height="25dp"
+               app:layout_constraintBottom_toBottomOf="parent"
+        />
+        <ImageButton
                 android:id="@+id/buttonOk"
                 android:layout_width="50dp"
                 android:layout_height="50dp"
                 android:layout_gravity="center"
-                android:text="X"
+                android:src="@drawable/cross_icon"
                 android:textColor="@color/colorPrimary"
                 android:background="@drawable/round_button"
                 app:layout_constraintStart_toStartOf="parent"

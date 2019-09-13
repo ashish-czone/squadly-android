@@ -12,6 +12,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.ImageButton
 import android.widget.TextView
 import com.czone.squadly.R
 
@@ -43,7 +44,7 @@ class Utils{
 
             alertDialog.show()
 
-            val okButton = dialogView.findViewById<Button>(R.id.buttonOk);
+            val okButton = dialogView.findViewById<ImageButton>(R.id.buttonOk);
             okButton.setOnClickListener {
                 alertDialog.dismiss()
             }
