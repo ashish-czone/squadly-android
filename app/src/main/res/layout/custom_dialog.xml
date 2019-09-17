@@ -3,7 +3,8 @@
 <android.support.constraint.ConstraintLayout
         xmlns:android="http://schemas.android.com/apk/res/android"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:layout_height="match_parent"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
 >
         <LinearLayout
               android:layout_width="match_parent"
@@ -18,28 +19,35 @@
                         android:background="@drawable/dialog_heading"
                         android:textAlignment="center"
                         android:textColor="@color/white"
+                        android:textStyle="bold"
+                        android:textSize="16sp"
+                        android:paddingTop="18dp"
+                        android:paddingBottom="18dp"
                         android:textAppearance="@style/TextAppearance.AppCompat.Headline" />
 
                 <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:paddingTop="20dp"
-                        android:paddingBottom="40dp"
-                        android:paddingStart="20dp"
-                        android:paddingEnd="20dp"
+                        android:paddingTop="30dp"
+                        android:paddingBottom="50dp"
+                        android:paddingStart="28dp"
+                        android:paddingEnd="28dp"
                         android:id="@+id/description"
                         android:textAlignment="center"
+                        android:textSize="16sp"
                         android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
+
+
         </LinearLayout>
         <Space android:id="@+id/spacer"
                android:layout_width="match_parent"
-               android:layout_height="25dp"
+               android:layout_height="30dp"
                app:layout_constraintBottom_toBottomOf="parent"
         />
         <ImageButton
                 android:id="@+id/buttonOk"
-                android:layout_width="50dp"
-                android:layout_height="50dp"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
                 android:layout_gravity="center"
                 android:src="@drawable/cross_icon"
                 android:textColor="@color/colorPrimary"

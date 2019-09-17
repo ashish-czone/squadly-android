@@ -41,13 +41,13 @@ class LoginActivity : AppCompatActivity() {
             noSpamTxtView,
             Pair("Why only FB Login?", View.OnClickListener {
                 Utils.showCustomDialog(this, "Why only Facebook Login?", "Using Facebook login, we ensure that all users in a squad are genuine. We also fetch photos," +
-                        " and basic details to create your profile. We will never write on your wall!");
+                        " and basic details to create your profile. \n\nWe will never write on your wall!");
             }))
 
         help_btn = findViewById<Button>(R.id.help_btn);
         help_btn.setOnClickListener {
             Utils.showCustomDialog(this, "What is Invite Code?", "Every person gets a unique invite code which can be used to add their partner in the profile. " +
-                    "If you don’t have a invite code, then Log in with facebook.");
+                    "\n\nIf you don’t have a invite code, then Log in with facebook.");
         }
 
         loginBtn = findViewById(R.id.login_with_facebook);
