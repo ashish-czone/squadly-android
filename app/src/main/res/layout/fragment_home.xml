@@ -215,6 +215,7 @@
                             android:textSize="14sp"
                             android:textColor="@color/subheading"
                             android:fontFamily="@font/notosans_regular"
+                            android:lineSpacingExtra="5dp"
                             android:text="Adore everything new, interesting, and exciting. Cannot imagine my life without entertainments and having fun. I believe that all happening to us is not by accident. Everything is interconnected in this world.\n\nPsychology, science, and art are what helps me to learn the outside world and myself.\n\nWould like to find a smart girl with a proactive attitude with non-banal views and beaten interests."/>
                 </LinearLayout>
             </LinearLayout>

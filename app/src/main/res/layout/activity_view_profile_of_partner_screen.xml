@@ -42,6 +42,7 @@
                           android:layout_height="wrap_content"
                           android:layout_width="wrap_content"
                           android:text="Britney"
+                          android:fontFamily="@font/notosans_medium"
                           android:textSize="20sp"
                           android:textColor="@color/subheading"/>
             </LinearLayout>
@@ -56,9 +57,12 @@
     >
         <LinearLayout android:layout_width="match_parent"
                       android:layout_height="wrap_content"
-                      android:orientation="vertical">
+                      android:orientation="vertical"
+                      >
             <LinearLayout android:layout_width="match_parent"
-                          android:layout_height="wrap_content">
+                          android:layout_height="wrap_content"
+                          android:layout_margin="8dp"
+            >
                 <ImageView android:layout_width="match_parent"
                            android:layout_height="wrap_content"
                            android:background="@drawable/girl_full">
@@ -90,6 +94,8 @@
                             android:id="@+id/profile1_subtext"
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
+                            android:layout_marginTop="7dp"
+                            android:textSize="12sp"
                             android:text="24, Female"
                             android:textColor="@color/subheading"/>
                 </LinearLayout>
@@ -128,6 +134,8 @@
                             android:id="@+id/profile2_subtext"
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
+                            android:layout_marginTop="7dp"
+                            android:textSize="12sp"
                             android:text="22, Male"
                             android:textColor="@color/light_shade"/>
                 </LinearLayout>
@@ -164,6 +172,8 @@
                         <TextView android:id="@+id/work_profile"
                                   android:layout_height="wrap_content"
                                   android:layout_width="wrap_content"
+                                  android:textSize="14sp"
+                                  android:textColor="@color/faded_black"
                                   android:text="Product Designer"/>
                     </LinearLayout>
                     <LinearLayout android:layout_width="match_parent"
@@ -182,6 +192,8 @@
                         <TextView android:id="@+id/education"
                                   android:layout_height="wrap_content"
                                   android:layout_width="wrap_content"
+                                  android:textSize="14sp"
+                                  android:textColor="@color/faded_black"
                                   android:text="Global Business School">
                         </TextView>
 
@@ -203,6 +215,8 @@
                         <TextView android:id="@+id/location"
                                   android:layout_height="wrap_content"
                                   android:layout_width="wrap_content"
+                                  android:textSize="14sp"
+                                  android:textColor="@color/faded_black"
                                   android:text="21 kms away">
                         </TextView>
                     </LinearLayout>
@@ -224,18 +238,10 @@
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
                             android:layout_marginBottom="16dp"
-                            android:text="Adore everything new, interesting, and exciting. Cannot imagine my life without entertainments and having fun. I believe that all happening to us is not by accident. Everything is interconnected in this world."/>
-                    <TextView
-                            android:id="@+id/profile1_description2"
-                            android:layout_height="wrap_content"
-                            android:layout_width="wrap_content"
-                            android:layout_marginBottom="16dp"
-                            android:text="Psychology, science, and art are what helps me to learn the outside world and myself."/>
-                    <TextView
-                            android:id="@+id/profile1_description3"
-                            android:layout_height="wrap_content"
-                            android:layout_width="wrap_content"
-                            android:text="Would like to find a smart girl with a proactive attitude with non-banal views and beaten interests."/>
+                            android:textColor="@color/subheading"
+                            android:textSize="14sp"
+                            android:lineSpacingExtra="5dp"
+                            android:text="Adore everything new, interesting, and exciting. Cannot imagine my life without entertainments and having fun. I believe that all happening to us is not by accident. Everything is interconnected in this world.\n\nPsychology, science, and art are what helps me to learn the outside world and myself.\n\nWould like to find a smart girl with a proactive attitude with non-banal views and beaten interests."/>
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>
