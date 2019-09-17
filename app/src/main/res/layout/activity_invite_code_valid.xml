@@ -38,6 +38,7 @@
                     android:textColor="@color/colorAccent"
                     android:layout_marginBottom="10dp"
                     android:textStyle="bold"
+                    android:lineSpacingExtra="5dp"
             />
             <LinearLayout android:layout_width="match_parent"
                           android:layout_height="wrap_content"
@@ -51,6 +52,7 @@
                         android:textSize="14sp"
                         android:textColor="@color/subheading"
                         android:layout_marginBottom="20dp"
+                        android:lineSpacingExtra="5dp"
                 />
             </LinearLayout>
         </LinearLayout>
@@ -68,6 +70,7 @@
             android:layout_marginEnd="16dp"
             android:background="@drawable/inverted_shape"
             android:textColor="@color/white"
+            android:fontFamily="@font/notosans_medium"
             android:textSize="16sp"/>
     <Button
             android:text="@string/no_wrong"
@@ -82,6 +85,7 @@
             android:layout_marginEnd="16dp"
             android:background="@drawable/shape"
             android:textColor="@color/colorAccent"
+            android:fontFamily="@font/notosans_medium"
             android:textSize="16sp"/>
 
 </android.support.constraint.ConstraintLayout>

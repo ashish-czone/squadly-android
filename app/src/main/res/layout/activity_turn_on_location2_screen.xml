@@ -35,6 +35,7 @@
                     android:textColor="@color/colorAccent"
                     android:layout_marginBottom="10dp"
                     android:textStyle="bold"
+                    android:lineSpacingExtra="5dp"
             />
             <LinearLayout android:layout_width="match_parent"
                           android:layout_height="wrap_content"
@@ -48,6 +49,7 @@
                         android:textSize="14sp"
                         android:textColor="@color/subheading"
                         android:layout_marginBottom="20dp"
+                        android:lineSpacingExtra="5dp"
                 />
             </LinearLayout>
         </LinearLayout>
@@ -64,6 +66,7 @@
             android:layout_marginStart="16dp"
             android:layout_marginEnd="16dp"
             android:background="@drawable/inverted_shape"
+            android:fontFamily="@font/notosans_medium"
             android:textColor="@color/white"
             android:textSize="16sp"/>
 
