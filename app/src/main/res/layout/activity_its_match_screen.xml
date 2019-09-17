@@ -24,6 +24,7 @@
                 android:layout_height="wrap_content"
                 android:textSize="24sp"
                 android:textColor="@color/white"
+                android:fontFamily="@font/pacifico_regular"
                 android:text="@string/woohoo"/>
     </LinearLayout>
 

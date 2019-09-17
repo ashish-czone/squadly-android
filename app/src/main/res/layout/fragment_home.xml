@@ -143,6 +143,9 @@
                         <TextView android:id="@+id/work_profile"
                                   android:layout_height="wrap_content"
                                   android:layout_width="wrap_content"
+                                  android:textSize="14sp"
+                                  android:textColor="#787878"
+                                  android:fontFamily="@font/notosans_regular"
                                   android:text="Product Designer"/>
                     </LinearLayout>
                     <LinearLayout android:layout_width="match_parent"
@@ -161,6 +164,9 @@
                         <TextView android:id="@+id/education"
                                   android:layout_height="wrap_content"
                                   android:layout_width="wrap_content"
+                                  android:textSize="14sp"
+                                  android:textColor="#787878"
+                                  android:fontFamily="@font/notosans_regular"
                                   android:text="Global Business School">
                         </TextView>
 
@@ -182,6 +188,9 @@
                         <TextView android:id="@+id/location"
                                   android:layout_height="wrap_content"
                                   android:layout_width="wrap_content"
+                                  android:textSize="14sp"
+                                  android:textColor="#787878"
+                                  android:fontFamily="@font/notosans_regular"
                                   android:text="21 kms away">
                         </TextView>
                     </LinearLayout>
@@ -203,6 +212,9 @@
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
                             android:layout_marginBottom="16dp"
+                            android:textSize="14sp"
+                            android:textColor="@color/subheading"
+                            android:fontFamily="@font/notosans_regular"
                             android:text="Adore everything new, interesting, and exciting. Cannot imagine my life without entertainments and having fun. I believe that all happening to us is not by accident. Everything is interconnected in this world.\n\nPsychology, science, and art are what helps me to learn the outside world and myself.\n\nWould like to find a smart girl with a proactive attitude with non-banal views and beaten interests."/>
                 </LinearLayout>
             </LinearLayout>
