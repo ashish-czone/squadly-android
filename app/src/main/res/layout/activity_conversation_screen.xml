@@ -14,7 +14,8 @@
                                            app:layout_constraintStart_toStartOf="parent"
                                            app:layout_constraintTop_toTopOf="parent"
                                            android:elevation="4dp"
-        android:background="@color/white">
+                                           android:background="@color/white"
+        >
             <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -41,6 +42,7 @@
                                   android:layout_width="0dp"
                                   android:gravity="center"
                                   android:text="Allan and Joanna"
+                                  android:fontFamily="@font/notosans_medium"
                                   android:textSize="18sp"
                                   android:layout_weight="1"
                                   android:textColor="@color/subheading"/>
@@ -114,8 +116,11 @@
                         android:text="June 14, 2019"
                         android:textColor="@color/subheading"
                         android:textSize="12sp"
-                        android:textStyle="bold"
-                        android:padding="10dp"
+                        android:fontFamily="@font/notosans_medium"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp"
+                        android:paddingStart="20dp"
+                        android:paddingEnd="20dp"
                         android:layout_gravity="center"
                         android:background="@drawable/whitebg_br25"
                 />
@@ -154,11 +159,11 @@
                             android:text="Allan"
                             android:textColor="@color/colorAccent"
                             android:textSize="12sp"
-                            android:textStyle="bold"
+                            android:fontFamily="@font/notosans_semibold"
                     />
                     <TextView
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
+                            android:layout_height="0dp"
                             android:text="Hey guys, How are you doing?"
                             android:textColor="@color/subheading"
                             android:textSize="14sp"
@@ -170,8 +175,8 @@
                             android:layout_height="wrap_content"
                             android:text="12:45 PM"
                             android:textColor="@color/light_grey"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/notosans_medium"
                             android:layout_gravity="end"
                             android:layout_marginTop="5dp"
                     />
@@ -214,7 +219,7 @@
                             android:text="Britney"
                             android:textColor="@color/dull_red"
                             android:textSize="12sp"
-                            android:textStyle="bold"
+                            android:fontFamily="@font/notosans_semibold"
                     />
                     <TextView
                             android:layout_width="wrap_content"
@@ -230,8 +235,8 @@
                             android:layout_height="wrap_content"
                             android:text="12:58 PM"
                             android:textColor="@color/light_grey"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/notosans_medium"
                             android:layout_gravity="end"
                             android:layout_marginTop="5dp"
                     />
@@ -274,7 +279,7 @@
                             android:text="Joanna"
                             android:textColor="@color/colorAccent"
                             android:textSize="12sp"
-                            android:textStyle="bold"
+                            android:fontFamily="@font/notosans_semibold"
                     />
                     <TextView
                             android:layout_width="wrap_content"
@@ -290,8 +295,8 @@
                             android:layout_height="wrap_content"
                             android:text="1:18 PM"
                             android:textColor="@color/light_grey"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/notosans_medium"
                             android:layout_gravity="end"
                             android:layout_marginTop="5dp"
                     />
@@ -334,8 +339,8 @@
                             android:layout_height="wrap_content"
                             android:text="1:38 PM"
                             android:textColor="@color/light_grey"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/notosans_medium"
                             android:layout_gravity="end"
                             android:layout_marginTop="5dp"
                     />
@@ -378,11 +383,11 @@
                             android:text="Allan"
                             android:textColor="@color/colorAccent"
                             android:textSize="12sp"
-                            android:textStyle="bold"
+                            android:fontFamily="@font/notosans_semibold"
                     />
                     <TextView
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
+                            android:layout_height="0dp"
                             android:text="Hey guys, How are you doing?"
                             android:textColor="@color/subheading"
                             android:textSize="14sp"
@@ -394,8 +399,8 @@
                             android:layout_height="wrap_content"
                             android:text="12:45 PM"
                             android:textColor="@color/light_grey"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/notosans_medium"
                             android:layout_gravity="end"
                             android:layout_marginTop="5dp"
                     />
@@ -438,7 +443,7 @@
                             android:text="Britney"
                             android:textColor="@color/dull_red"
                             android:textSize="12sp"
-                            android:textStyle="bold"
+                            android:fontFamily="@font/notosans_semibold"
                     />
                     <TextView
                             android:layout_width="wrap_content"
@@ -454,8 +459,8 @@
                             android:layout_height="wrap_content"
                             android:text="12:58 PM"
                             android:textColor="@color/light_grey"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/notosans_medium"
                             android:layout_gravity="end"
                             android:layout_marginTop="5dp"
                     />
@@ -498,7 +503,7 @@
                             android:text="Joanna"
                             android:textColor="@color/colorAccent"
                             android:textSize="12sp"
-                            android:textStyle="bold"
+                            android:fontFamily="@font/notosans_semibold"
                     />
                     <TextView
                             android:layout_width="wrap_content"
@@ -514,8 +519,8 @@
                             android:layout_height="wrap_content"
                             android:text="1:18 PM"
                             android:textColor="@color/light_grey"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/notosans_medium"
                             android:layout_gravity="end"
                             android:layout_marginTop="5dp"
                     />
@@ -558,8 +563,8 @@
                             android:layout_height="wrap_content"
                             android:text="1:38 PM"
                             android:textColor="@color/light_grey"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/notosans_medium"
                             android:layout_gravity="end"
                             android:layout_marginTop="5dp"
                     />
@@ -602,11 +607,11 @@
                             android:text="Allan"
                             android:textColor="@color/colorAccent"
                             android:textSize="12sp"
-                            android:textStyle="bold"
+                            android:fontFamily="@font/notosans_semibold"
                     />
                     <TextView
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
+                            android:layout_height="0dp"
                             android:text="Hey guys, How are you doing?"
                             android:textColor="@color/subheading"
                             android:textSize="14sp"
@@ -618,8 +623,8 @@
                             android:layout_height="wrap_content"
                             android:text="12:45 PM"
                             android:textColor="@color/light_grey"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/notosans_medium"
                             android:layout_gravity="end"
                             android:layout_marginTop="5dp"
                     />
@@ -662,7 +667,7 @@
                             android:text="Britney"
                             android:textColor="@color/dull_red"
                             android:textSize="12sp"
-                            android:textStyle="bold"
+                            android:fontFamily="@font/notosans_semibold"
                     />
                     <TextView
                             android:layout_width="wrap_content"
@@ -678,8 +683,8 @@
                             android:layout_height="wrap_content"
                             android:text="12:58 PM"
                             android:textColor="@color/light_grey"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/notosans_medium"
                             android:layout_gravity="end"
                             android:layout_marginTop="5dp"
                     />
@@ -722,7 +727,7 @@
                             android:text="Joanna"
                             android:textColor="@color/colorAccent"
                             android:textSize="12sp"
-                            android:textStyle="bold"
+                            android:fontFamily="@font/notosans_semibold"
                     />
                     <TextView
                             android:layout_width="wrap_content"
@@ -738,8 +743,8 @@
                             android:layout_height="wrap_content"
                             android:text="1:18 PM"
                             android:textColor="@color/light_grey"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/notosans_medium"
                             android:layout_gravity="end"
                             android:layout_marginTop="5dp"
                     />
@@ -782,8 +787,8 @@
                             android:layout_height="wrap_content"
                             android:text="1:38 PM"
                             android:textColor="@color/light_grey"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/notosans_medium"
                             android:layout_gravity="end"
                             android:layout_marginTop="5dp"
                     />
