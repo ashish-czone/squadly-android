@@ -15,11 +15,10 @@
         <LinearLayout android:layout_width="match_parent"
                       android:layout_height="0dp"
                       android:layout_weight="5"
-                      android:weightSum="1"
+                      android:gravity="center"
         >
-            <LinearLayout android:layout_width="0dp"
+            <LinearLayout android:layout_width="wrap_content"
                           android:layout_height="wrap_content"
-                          android:layout_weight="0.8"
                           android:background="@drawable/invite"
                           android:orientation="vertical"
                           android:gravity="center"
@@ -30,7 +29,7 @@
                 <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="122322"
+                        android:text="1 2 2 3 2 2"
                         android:textAlignment="center"
                         android:textSize="48sp"
                         android:textColor="@color/white"
@@ -68,7 +67,7 @@
             <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text=""
+                    android:text="@string/new_invite_title2"
                     android:textSize="24sp"
                     android:textColor="@color/colorAccent"
                     android:layout_marginBottom="10dp"
@@ -86,6 +85,7 @@
                         android:textSize="14sp"
                         android:textColor="@color/subheading"
                         android:layout_marginBottom="20dp"
+                        android:lineSpacingExtra="5dp"
                 />
             </LinearLayout>
         </LinearLayout>
@@ -103,6 +103,7 @@
             android:layout_marginEnd="16dp"
             android:background="@drawable/inverted_shape"
             android:textColor="@color/white"
+            android:fontFamily="@font/notosans_medium"
             android:textSize="16sp"/>
     <Button
             android:text="@string/already_have_code_text"
@@ -116,6 +117,7 @@
             android:layout_marginStart="16dp"
             android:layout_marginEnd="16dp"
             android:background="@drawable/shape"
+            android:fontFamily="@font/notosans_medium"
             android:textColor="@color/colorAccent"
             android:textSize="16sp"/>
 

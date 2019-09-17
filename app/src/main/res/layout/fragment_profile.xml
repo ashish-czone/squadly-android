@@ -164,6 +164,8 @@
                               android:layout_height="wrap_content"
                               android:layout_width="wrap_content"
                               android:text="@string/edit_your_profile_text"
+                              android:fontFamily="@font/notosans_regular"
+                              android:textColor="@color/subheading"
                               android:textSize="14sp"/>
                 </LinearLayout>
                 <LinearLayout android:layout_width="match_parent"
@@ -191,6 +193,8 @@
                               android:layout_height="wrap_content"
                               android:layout_width="wrap_content"
                               android:text="@string/preferences"
+                              android:fontFamily="@font/notosans_regular"
+                              android:textColor="@color/subheading"
                               android:textSize="14sp"/>
                 </LinearLayout>
                 <LinearLayout android:layout_width="match_parent"
@@ -218,6 +222,8 @@
                               android:layout_height="wrap_content"
                               android:layout_width="wrap_content"
                               android:text="@string/settings"
+                              android:fontFamily="@font/notosans_regular"
+                              android:textColor="@color/subheading"
                               android:textSize="14sp"/>
                 </LinearLayout>
                 <LinearLayout android:layout_width="match_parent"
@@ -245,6 +251,8 @@
                               android:layout_height="wrap_content"
                               android:layout_width="wrap_content"
                               android:text="@string/help_centre"
+                              android:fontFamily="@font/notosans_regular"
+                              android:textColor="@color/subheading"
                               android:textSize="14sp"/>
                 </LinearLayout>
             </LinearLayout>

@@ -46,6 +46,7 @@
                           android:layout_width="wrap_content"
                           android:text="@string/edit_profile_text"
                           android:textSize="20sp"
+                          android:fontFamily="@font/notosans_medium"
                           android:textColor="@color/subheading"/>
             </LinearLayout>
 
@@ -84,7 +85,7 @@
                                android:background="@drawable/add"
                                android:clickable="true"
                                android:focusable="true"
-                    android:id="@+id/image_selector"/>
+                               android:id="@+id/image_selector"/>
                 </LinearLayout>
                 <LinearLayout android:layout_width="0dp"
                               android:layout_height="wrap_content"
@@ -175,6 +176,9 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="center"
+                        android:textSize="12sp"
+                        android:textColor="@color/light_grey"
+                        android:fontFamily="@font/notosans_medium"
                         android:text="@string/drag" />
 
             </LinearLayout>
@@ -189,6 +193,7 @@
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:textSize="12sp"
+                          android:fontFamily="@font/notosans_semibold"
                           android:paddingStart="24dp"
                           android:paddingEnd="24dp"
                           android:textColor="@color/light_grey"
@@ -238,6 +243,7 @@
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:textSize="12sp"
+                          android:fontFamily="@font/notosans_semibold"
                           android:paddingStart="24dp"
                           android:paddingEnd="24dp"
                           android:textColor="@color/light_grey"
@@ -287,6 +293,7 @@
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:textSize="12sp"
+                          android:fontFamily="@font/notosans_semibold"
                           android:paddingStart="24dp"
                           android:paddingEnd="24dp"
                           android:textColor="@color/light_grey"
@@ -369,6 +376,7 @@
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:textSize="12sp"
+                          android:fontFamily="@font/notosans_semibold"
                           android:paddingStart="24dp"
                           android:paddingEnd="24dp"
                           android:textColor="@color/light_grey"
@@ -418,6 +426,7 @@
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:textSize="12sp"
+                          android:fontFamily="@font/notosans_semibold"
                           android:paddingStart="24dp"
                           android:paddingEnd="24dp"
                           android:textColor="@color/light_grey"
@@ -457,6 +466,7 @@
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:textSize="12sp"
+                          android:fontFamily="@font/notosans_semibold"
                           android:paddingStart="24dp"
                           android:paddingEnd="24dp"
                           android:textColor="@color/light_grey"

@@ -70,7 +70,7 @@
                             android:layout_height="wrap_content"
                             android:text="Alan and Joanna"
                             android:textSize="14sp"
-                            android:textStyle="bold"
+                            android:fontFamily="@font/notosans_semibold"
                             android:textColor="@color/subheading"
                     />
                     <TextView
@@ -78,7 +78,7 @@
                             android:layout_height="wrap_content"
                             android:text="Joanna: Hey Guys, How are you doing?"
                             android:textSize="12sp"
-                            android:textStyle="bold"
+                            android:fontFamily="@font/notosans_semibold"
                             android:textColor="@color/grey"
                             android:layout_marginTop="10dp"
                     />
@@ -92,8 +92,8 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="10:45 PM"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/notosans_medium"
                             android:textColor="@color/dull_red"
                     />
 
@@ -151,7 +151,7 @@
                             android:layout_height="wrap_content"
                             android:text="Alan and Joanna"
                             android:textSize="14sp"
-                            android:textStyle="bold"
+                            android:fontFamily="@font/notosans_semibold"
                             android:textColor="@color/subheading"
                     />
                     <TextView
@@ -159,7 +159,7 @@
                             android:layout_height="wrap_content"
                             android:text="Joanna: Hey Guys, How are you doing?"
                             android:textSize="12sp"
-                            android:textStyle="bold"
+                            android:fontFamily="@font/notosans_semibold"
                             android:textColor="@color/grey"
                             android:layout_marginTop="10dp"
                     />
@@ -173,8 +173,8 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="10:45 PM"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/notosans_medium"
                             android:textColor="@color/dull_red"
                     />
 
@@ -224,7 +224,7 @@
                             android:layout_height="wrap_content"
                             android:text="Alan and Joanna"
                             android:textSize="14sp"
-                            android:textStyle="bold"
+                            android:fontFamily="@font/notosans_semibold"
                             android:textColor="@color/subheading"
                     />
                     <TextView
@@ -232,7 +232,7 @@
                             android:layout_height="wrap_content"
                             android:text="Joanna: Hey Guys, How are you doing?"
                             android:textSize="12sp"
-                            android:textStyle="bold"
+                            android:fontFamily="@font/notosans_semibold"
                             android:textColor="@color/grey"
                             android:layout_marginTop="10dp"
                     />
@@ -246,8 +246,8 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="10:45 PM"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/notosans_medium"
                             android:textColor="@color/grey"
                     />
 
@@ -292,7 +292,7 @@
                             android:layout_height="wrap_content"
                             android:text="Alan and Joanna"
                             android:textSize="14sp"
-                            android:textStyle="bold"
+                            android:fontFamily="@font/notosans_semibold"
                             android:textColor="@color/subheading"
                     />
                     <TextView
@@ -300,7 +300,7 @@
                             android:layout_height="wrap_content"
                             android:text="Joanna: Hey Guys, How are you doing?"
                             android:textSize="12sp"
-                            android:textStyle="bold"
+                            android:fontFamily="@font/notosans_semibold"
                             android:textColor="@color/grey"
                             android:layout_marginTop="10dp"
                     />
@@ -314,8 +314,8 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="10:45 PM"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/notosans_medium"
                             android:textColor="@color/grey"
                     />
 
@@ -360,7 +360,7 @@
                             android:layout_height="wrap_content"
                             android:text="Alan and Joanna"
                             android:textSize="14sp"
-                            android:textStyle="bold"
+                            android:fontFamily="@font/notosans_semibold"
                             android:textColor="@color/subheading"
                     />
                     <TextView
@@ -368,7 +368,7 @@
                             android:layout_height="wrap_content"
                             android:text="Joanna: Hey Guys, How are you doing?"
                             android:textSize="12sp"
-                            android:textStyle="bold"
+                            android:fontFamily="@font/notosans_semibold"
                             android:textColor="@color/grey"
                             android:layout_marginTop="10dp"
                     />
@@ -382,8 +382,8 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="10:45 PM"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/notosans_medium"
                             android:textColor="@color/grey"
                     />
 
@@ -428,7 +428,7 @@
                             android:layout_height="wrap_content"
                             android:text="Alan and Joanna"
                             android:textSize="14sp"
-                            android:textStyle="bold"
+                            android:fontFamily="@font/notosans_semibold"
                             android:textColor="@color/subheading"
                     />
                     <TextView
@@ -436,7 +436,7 @@
                             android:layout_height="wrap_content"
                             android:text="Joanna: Hey Guys, How are you doing?"
                             android:textSize="12sp"
-                            android:textStyle="bold"
+                            android:fontFamily="@font/notosans_semibold"
                             android:textColor="@color/grey"
                             android:layout_marginTop="10dp"
                     />
@@ -450,8 +450,8 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="10:45 PM"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/notosans_medium"
                             android:textColor="@color/grey"
                     />
 
@@ -496,7 +496,7 @@
                             android:layout_height="wrap_content"
                             android:text="Alan and Joanna"
                             android:textSize="14sp"
-                            android:textStyle="bold"
+                            android:fontFamily="@font/notosans_semibold"
                             android:textColor="@color/subheading"
                     />
                     <TextView
@@ -504,7 +504,7 @@
                             android:layout_height="wrap_content"
                             android:text="Joanna: Hey Guys, How are you doing?"
                             android:textSize="12sp"
-                            android:textStyle="bold"
+                            android:fontFamily="@font/notosans_semibold"
                             android:textColor="@color/grey"
                             android:layout_marginTop="10dp"
                     />
@@ -518,8 +518,8 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="10:45 PM"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/notosans_medium"
                             android:textColor="@color/grey"
                     />
 
@@ -564,7 +564,7 @@
                             android:layout_height="wrap_content"
                             android:text="Alan and Joanna"
                             android:textSize="14sp"
-                            android:textStyle="bold"
+                            android:fontFamily="@font/notosans_semibold"
                             android:textColor="@color/subheading"
                     />
                     <TextView
@@ -572,7 +572,7 @@
                             android:layout_height="wrap_content"
                             android:text="Joanna: Hey Guys, How are you doing?"
                             android:textSize="12sp"
-                            android:textStyle="bold"
+                            android:fontFamily="@font/notosans_semibold"
                             android:textColor="@color/grey"
                             android:layout_marginTop="10dp"
                     />
@@ -586,144 +586,8 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="10:45 PM"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
-                            android:textColor="@color/grey"
-                    />
-
-                </LinearLayout>
-            </LinearLayout>
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:weightSum="1"
-                android:gravity="top"
-                android:paddingTop="16dp"
-                android:paddingBottom="16dp"
-                android:layout_marginBottom="1dp"
-                android:background="#fff"
-                android:paddingStart="20dp"
-                android:paddingEnd="20dp"
-        >
-            <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="10dp"
-            >
-
-                <de.hdodenhof.circleimageview.CircleImageView
-                        android:layout_width="60dp"
-                        android:layout_height="60dp"
-                        android:src="@drawable/boy"
-                        app:civ_border_width="0dp"
-                />
-
-            </LinearLayout>
-            <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:paddingTop="5dp"
-            >
-                <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Alan and Joanna"
-                        android:textSize="14sp"
-                        android:textStyle="bold"
-                        android:textColor="@color/subheading"
-                />
-                <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Joanna: Hey Guys, How are you doing?"
-                        android:textSize="12sp"
-                        android:textStyle="bold"
-                        android:textColor="@color/grey"
-                        android:layout_marginTop="10dp"
-                />
-
-            </LinearLayout>
-            <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:paddingTop="5dp">
-                <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="10:45 PM"
-                        android:textSize="14sp"
-                        android:textStyle="bold"
-                        android:textColor="@color/grey"
-                />
-
-            </LinearLayout>
-        </LinearLayout>
-            <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:weightSum="1"
-                    android:gravity="top"
-                    android:paddingTop="16dp"
-                    android:paddingBottom="16dp"
-                    android:layout_marginBottom="1dp"
-                    android:background="#fff"
-                    android:paddingStart="20dp"
-                    android:paddingEnd="20dp"
-            >
-                <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="10dp"
-                >
-
-                    <de.hdodenhof.circleimageview.CircleImageView
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:src="@drawable/boy"
-                            app:civ_border_width="0dp"
-                    />
-
-                </LinearLayout>
-                <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical"
-                        android:paddingTop="5dp"
-                >
-                    <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Alan and Joanna"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
-                            android:textColor="@color/subheading"
-                    />
-                    <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Joanna: Hey Guys, How are you doing?"
                             android:textSize="12sp"
-                            android:textStyle="bold"
-                            android:textColor="@color/grey"
-                            android:layout_marginTop="10dp"
-                    />
-
-                </LinearLayout>
-                <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:paddingTop="5dp">
-                    <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="10:45 PM"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
+                            android:fontFamily="@font/notosans_medium"
                             android:textColor="@color/grey"
                     />
 
@@ -768,7 +632,7 @@
                             android:layout_height="wrap_content"
                             android:text="Alan and Joanna"
                             android:textSize="14sp"
-                            android:textStyle="bold"
+                            android:fontFamily="@font/notosans_semibold"
                             android:textColor="@color/subheading"
                     />
                     <TextView
@@ -776,7 +640,7 @@
                             android:layout_height="wrap_content"
                             android:text="Joanna: Hey Guys, How are you doing?"
                             android:textSize="12sp"
-                            android:textStyle="bold"
+                            android:fontFamily="@font/notosans_semibold"
                             android:textColor="@color/grey"
                             android:layout_marginTop="10dp"
                     />
@@ -790,8 +654,8 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="10:45 PM"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/notosans_medium"
                             android:textColor="@color/grey"
                     />
 
@@ -836,7 +700,7 @@
                             android:layout_height="wrap_content"
                             android:text="Alan and Joanna"
                             android:textSize="14sp"
-                            android:textStyle="bold"
+                            android:fontFamily="@font/notosans_semibold"
                             android:textColor="@color/subheading"
                     />
                     <TextView
@@ -844,7 +708,7 @@
                             android:layout_height="wrap_content"
                             android:text="Joanna: Hey Guys, How are you doing?"
                             android:textSize="12sp"
-                            android:textStyle="bold"
+                            android:fontFamily="@font/notosans_semibold"
                             android:textColor="@color/grey"
                             android:layout_marginTop="10dp"
                     />
@@ -858,8 +722,144 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="10:45 PM"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/notosans_medium"
+                            android:textColor="@color/grey"
+                    />
+
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:weightSum="1"
+                    android:gravity="top"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="16dp"
+                    android:layout_marginBottom="1dp"
+                    android:background="#fff"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp"
+            >
+                <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="10dp"
+                >
+
+                    <de.hdodenhof.circleimageview.CircleImageView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:src="@drawable/boy"
+                            app:civ_border_width="0dp"
+                    />
+
+                </LinearLayout>
+                <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:paddingTop="5dp"
+                >
+                    <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Alan and Joanna"
                             android:textSize="14sp"
-                            android:textStyle="bold"
+                            android:fontFamily="@font/notosans_semibold"
+                            android:textColor="@color/subheading"
+                    />
+                    <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Joanna: Hey Guys, How are you doing?"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/notosans_semibold"
+                            android:textColor="@color/grey"
+                            android:layout_marginTop="10dp"
+                    />
+
+                </LinearLayout>
+                <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingTop="5dp">
+                    <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="10:45 PM"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/notosans_medium"
+                            android:textColor="@color/grey"
+                    />
+
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:weightSum="1"
+                    android:gravity="top"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="16dp"
+                    android:layout_marginBottom="1dp"
+                    android:background="#fff"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp"
+            >
+                <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="10dp"
+                >
+
+                    <de.hdodenhof.circleimageview.CircleImageView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:src="@drawable/boy"
+                            app:civ_border_width="0dp"
+                    />
+
+                </LinearLayout>
+                <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:paddingTop="5dp"
+                >
+                    <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Alan and Joanna"
+                            android:textSize="14sp"
+                            android:fontFamily="@font/notosans_semibold"
+                            android:textColor="@color/subheading"
+                    />
+                    <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Joanna: Hey Guys, How are you doing?"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/notosans_semibold"
+                            android:textColor="@color/grey"
+                            android:layout_marginTop="10dp"
+                    />
+
+                </LinearLayout>
+                <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingTop="5dp">
+                    <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="10:45 PM"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/notosans_medium"
                             android:textColor="@color/grey"
                     />
 
