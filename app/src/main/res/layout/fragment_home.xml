@@ -53,6 +53,7 @@
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
                             android:text="Allan"
+                            android:textSize="18sp"
                             android:textStyle="bold"
                             android:textColor="@color/subheading"/>
                     <TextView
@@ -60,6 +61,8 @@
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
                             android:text="24, Male"
+                            android:textSize="12sp"
+                            android:layout_marginTop="4dp"
                             android:textColor="@color/subheading"/>
                 </LinearLayout>
                 <LinearLayout
@@ -96,6 +99,7 @@
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
                             android:text="Joanna"
+                            android:textSize="18sp"
                             android:textStyle="bold"
                             android:textColor="@color/light_shade"/>
                     <TextView
@@ -103,6 +107,8 @@
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
                             android:text="22, Female"
+                            android:textSize="12sp"
+                            android:layout_marginTop="4dp"
                             android:textColor="@color/light_shade"/>
                 </LinearLayout>
 
@@ -197,26 +203,14 @@
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
                             android:layout_marginBottom="16dp"
-                            android:text="Adore everything new, interesting, and exciting. Cannot imagine my life without entertainments and having fun. I believe that all happening to us is not by accident. Everything is interconnected in this world."/>
-                    <TextView
-                            android:id="@+id/profile1_description2"
-                            android:layout_height="wrap_content"
-                            android:layout_width="wrap_content"
-                            android:layout_marginBottom="16dp"
-                            android:text="Psychology, science, and art are what helps me to learn the outside world and myself."/>
-                    <TextView
-                            android:id="@+id/profile1_description3"
-                            android:layout_height="wrap_content"
-                            android:layout_width="wrap_content"
-                            android:text="Would like to find a smart girl with a proactive attitude with non-banal views and beaten interests."/>
-
+                            android:text="Adore everything new, interesting, and exciting. Cannot imagine my life without entertainments and having fun. I believe that all happening to us is not by accident. Everything is interconnected in this world.\n\nPsychology, science, and art are what helps me to learn the outside world and myself.\n\nWould like to find a smart girl with a proactive attitude with non-banal views and beaten interests."/>
                 </LinearLayout>
             </LinearLayout>
             <LinearLayout android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:orientation="horizontal"
                           android:weightSum="2"
-                          android:layout_marginBottom="120dp"
+                          android:layout_marginBottom="80dp"
             >
                 <LinearLayout
                         android:layout_width="wrap_content"
@@ -242,7 +236,8 @@
                             android:layout_width="wrap_content"
                             android:text="@string/report_text"
                             android:textSize="14sp"
-                            android:textColor="@color/faded_black"/>
+                            android:textColor="@color/faded_black"
+                            android:fontFamily="@font/notosans_medium"/>
                 </LinearLayout>
                 <LinearLayout
                         android:layout_width="wrap_content"
@@ -264,6 +259,7 @@
                             android:layout_width="wrap_content"
                             android:textSize="14sp"
                             android:text="@string/share_text"
+                            android:fontFamily="@font/notosans_medium"
                             android:textColor="@color/faded_black"/>
                 </LinearLayout>
             </LinearLayout>

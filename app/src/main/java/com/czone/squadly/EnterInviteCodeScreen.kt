@@ -33,7 +33,7 @@ class EnterInviteCodeScreen : AppCompatActivity() {
 
         helpButton = findViewById<Button>(R.id.invite_help_btn);
         helpButton.setOnClickListener {
-            Utils.showCustomDialog(this, "Invite Code doesn't exist", "This invite code doesn’t exist. " +
+            Utils.showCustomDialog(this, "Invite Code doesn't exist", "This invite code doesn’t exist.\n\n " +
                     "Please verify the code or ask your partner to share it again.");
         }
 
