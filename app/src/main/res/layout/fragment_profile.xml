@@ -13,12 +13,14 @@
         <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical" android:id="@+id/linearLayout2">
+                android:orientation="vertical"
+                android:id="@+id/linearLayout2">
 
-            <android.support.constraint.ConstraintLayout android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-            android:layout_marginStart="32dp"
-            android:layout_marginEnd="32dp">
+            <android.support.constraint.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="32dp"
+                    android:layout_marginEnd="32dp">
                 <de.hdodenhof.circleimageview.CircleImageView
                         app:layout_constraintStart_toStartOf="parent"
                         android:layout_width="0dp"
@@ -45,6 +47,20 @@
                         android:id="@+id/self_account"
                 />
             </android.support.constraint.ConstraintLayout>
+            <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+            >
+                <TextView
+                        android:layout_height="wrap_content"
+                        android:layout_width="wrap_content"
+                        android:text="@string/tap_to_view"
+                        android:fontFamily="@font/notosans_medium"
+                        android:textSize="12sp"
+                        android:textColor="@color/light_grey"
+                />
+            </LinearLayout>
             <android.support.constraint.ConstraintLayout
                      android:layout_width="match_parent"
                      android:layout_height="wrap_content"
