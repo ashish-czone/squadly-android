@@ -43,6 +43,7 @@
                           android:layout_height="wrap_content"
                           android:layout_width="wrap_content"
                           android:text="@string/show_me_lowercase"
+                          android:fontFamily="@font/notosans_medium"
                           android:textSize="20sp"
                           android:textColor="@color/subheading"/>
             </LinearLayout>
@@ -64,6 +65,9 @@
                 android:orientation="vertical"
                 android:weightSum="4">
             <LinearLayout
+                    android:id="@+id/show_me_option_1"
+                    android:focusable="true"
+                    android:clickable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
@@ -86,8 +90,8 @@
                             android:text="@string/option1a"
                             android:layout_marginTop="8dp"
                             android:textSize="16sp"
-                            android:textStyle="bold"
-                            android:textColor="#333"/>
+                            android:fontFamily="@font/notosans_semibold"
+                            android:textColor="@color/subheading"/>
                     <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -97,9 +101,11 @@
                             android:textColor="#333"/>
                 </LinearLayout>
                 <ImageView
+                        android:id="@+id/show_me_option_1_img"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:background="@drawable/tick_icon"
+                        android:visibility="invisible"
                 />
             </LinearLayout>
             <ImageView
@@ -107,6 +113,9 @@
                     android:layout_height="match_parent"
                     android:src="@drawable/divider" />
             <LinearLayout
+                    android:id="@+id/show_me_option_2"
+                    android:focusable="true"
+                    android:clickable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
@@ -129,8 +138,8 @@
                             android:text="@string/option2a"
                             android:layout_marginTop="8dp"
                             android:textSize="16sp"
-                            android:textStyle="bold"
-                            android:textColor="#333"/>
+                            android:fontFamily="@font/notosans_semibold"
+                            android:textColor="@color/subheading"/>
                     <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -140,9 +149,11 @@
                             android:textColor="#333"/>
                 </LinearLayout>
                 <ImageView
+                        android:id="@+id/show_me_option_2_img"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:background="@drawable/tick_icon"
+                        android:visibility="invisible"
                 />
             </LinearLayout>
             <ImageView
@@ -150,6 +161,9 @@
                     android:layout_height="match_parent"
                     android:src="@drawable/divider" />
             <LinearLayout
+                    android:id="@+id/show_me_option_3"
+                    android:focusable="true"
+                    android:clickable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
@@ -172,8 +186,8 @@
                             android:text="@string/option3a"
                             android:layout_marginTop="8dp"
                             android:textSize="16sp"
-                            android:textStyle="bold"
-                            android:textColor="#333"/>
+                            android:fontFamily="@font/notosans_semibold"
+                            android:textColor="@color/subheading"/>
                     <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -183,6 +197,7 @@
                             android:textColor="#333"/>
                 </LinearLayout>
                 <ImageView
+                        android:id="@+id/show_me_option_3_img"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:background="@drawable/tick_icon"
@@ -193,6 +208,9 @@
                     android:layout_height="match_parent"
                     android:src="@drawable/divider" />
             <LinearLayout
+                    android:id="@+id/show_me_option_4"
+                    android:focusable="true"
+                    android:clickable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
@@ -215,8 +233,8 @@
                             android:text="@string/option4a"
                             android:layout_marginTop="8dp"
                             android:textSize="16sp"
-                            android:textStyle="bold"
-                            android:textColor="#333"/>
+                            android:fontFamily="@font/notosans_semibold"
+                            android:textColor="@color/subheading"/>
                     <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -226,9 +244,11 @@
                             android:textColor="#333"/>
                 </LinearLayout>
                 <ImageView
+                        android:id="@+id/show_me_option_4_img"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:background="@drawable/tick_icon"
+                        android:visibility="invisible"
                 />
             </LinearLayout>
             <ImageView
