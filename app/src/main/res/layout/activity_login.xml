@@ -38,7 +38,9 @@
                     android:background="@drawable/inverted_shape"
                     android:textColor="@color/white"
                     android:textSize="16sp"
-                    android:textAllCaps="false"/>
+                    android:textAllCaps="false"
+                    android:fontFamily="@font/notosans_medium"
+            />
             <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -47,6 +49,7 @@
                         android:textSize="12sp"
                         android:textAlignment="center"
                         android:textColor="@color/grey"
+                        android:fontFamily="@font/notosans_medium"
                         android:id="@+id/no_spam"/>
             <LinearLayout android:layout_width="match_parent"
                           android:layout_height="match_parent"
@@ -63,6 +66,7 @@
                         android:background="@drawable/shape"
                         android:textColor="@color/colorAccent"
                         android:textSize="16sp"
+                        android:fontFamily="@font/notosans_medium"
                         android:textAllCaps="false"/>
                 <Button
                         android:layout_marginStart="20dp"
@@ -73,6 +77,7 @@
                         android:layout_height="50dp"
                         android:background="@drawable/round_button"
                         android:textSize="16sp"
+                        android:fontFamily="@font/notosans_medium"
                         android:textColor="@color/colorAccent"
                 />
             </LinearLayout>
@@ -91,5 +96,6 @@
             android:layout_marginBottom="16dp"
             android:paddingStart="20dp"
             android:paddingEnd="20dp"
+            android:fontFamily="@font/notosans_medium"
     />
 </android.support.constraint.ConstraintLayout>
