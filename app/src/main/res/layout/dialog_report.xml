@@ -44,7 +44,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:id="@+id/radioButtonReport1"
-                    android:buttonTint="@color/colorAccent"
+                    android:buttonTint="@color/grey"
             />
         </LinearLayout>
         <ImageView
@@ -71,7 +71,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:id="@+id/radioButtonReport2"
-                    android:buttonTint="@color/colorAccent"
+                    android:buttonTint="@color/grey"
             />
         </LinearLayout>
         <ImageView
@@ -98,7 +98,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:id="@+id/radioButtonReport3"
-                    android:buttonTint="@color/colorAccent"
+                    android:buttonTint="@color/grey"
             />
         </LinearLayout>
         <ImageView
@@ -125,7 +125,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:id="@+id/radioButtonReport4"
-                    android:buttonTint="@color/colorAccent"
+                    android:buttonTint="@color/grey"
             />
         </LinearLayout>
         <ImageView

@@ -103,7 +103,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:id="@+id/radioButtonDelete1"
-                    android:buttonTint="@color/colorAccent"
+                    android:buttonTint="@color/grey"
             />
         </LinearLayout>
         <ImageView
@@ -130,7 +130,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:id="@+id/radioButtonDelete2"
-                    android:buttonTint="@color/colorAccent"
+                    android:buttonTint="@color/grey"
             />
         </LinearLayout>
         <ImageView
@@ -157,7 +157,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:id="@+id/radioButtonDelete3"
-                    android:buttonTint="@color/colorAccent"
+                    android:buttonTint="@color/grey"
             />
         </LinearLayout>
         <ImageView
@@ -184,7 +184,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:id="@+id/radioButtonDelete4"
-                    android:buttonTint="@color/colorAccent"
+                    android:buttonTint="@color/grey"
             />
         </LinearLayout>
         <ImageView
@@ -211,7 +211,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:id="@+id/radioButtonDelete5"
-                    android:buttonTint="@color/colorAccent"
+                    android:buttonTint="@color/grey"
             />
         </LinearLayout>
         <ImageView
@@ -238,7 +238,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:id="@+id/radioButtonDelete6"
-                    android:buttonTint="@color/colorAccent"
+                    android:buttonTint="@color/grey"
             />
         </LinearLayout>
         <ImageView
