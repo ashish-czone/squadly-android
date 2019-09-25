@@ -18,5 +18,10 @@ class PreferencesScreen : AppCompatActivity() {
         show_me.setOnClickListener {
             startActivity(Intent(this, ShowMeScreen::class.java));
         }
+
+        var backBtn: LinearLayout = findViewById(R.id.PreferencesBackBtn)
+        backBtn.setOnClickListener {
+            finish()
+        }
     }
 }

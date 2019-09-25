@@ -33,6 +33,10 @@ class ConversationScreen : AppCompatActivity() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         // Handle item selection
         return when (item.itemId) {
+            android.R.id.home -> {
+                finish()
+                true
+            }
             R.id.action_clear_chat -> {
                 //newGame()
                 ClearChatDialogFragment().show(supportFragmentManager, "Title")

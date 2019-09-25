@@ -26,5 +26,10 @@ class SettingsScreen : AppCompatActivity() {
             startActivity(Intent(this, DeleteAccountScreen::class.java));
         }
 
+        var backBtn:LinearLayout = findViewById(R.id.SettingsBackBtn)
+        backBtn.setOnClickListener {
+            finish()
+        }
+
     }
 }

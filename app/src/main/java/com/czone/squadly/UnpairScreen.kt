@@ -16,7 +16,7 @@ class UnpairScreen : AppCompatActivity() {
 
         take_me_back_btn = findViewById(R.id.take_me_back_btn);
         take_me_back_btn.setOnClickListener {
-            startActivity(Intent(this, EditYourProfileScreen::class.java));
+            finish()
         }
     }
 }
