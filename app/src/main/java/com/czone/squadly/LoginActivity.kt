@@ -9,11 +9,25 @@ import android.text.SpannableString
 import android.text.Spanned
 import android.text.method.LinkMovementMethod
 import android.text.style.ClickableSpan
+import android.util.Log
 import android.view.View
 import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
+import com.czone.squadly.Models.User
+import com.czone.squadly.api.ApiService
 import com.czone.squadly.utils.Utils
+import com.facebook.CallbackManager
+import com.facebook.FacebookCallback
+import com.facebook.FacebookException
+import com.facebook.GraphRequest
+import com.facebook.login.LoginManager
+import com.facebook.login.LoginResult
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.disposables.Disposable
+import io.reactivex.schedulers.Schedulers
+import org.json.JSONObject
+import java.util.*
 
 class LoginActivity : AppCompatActivity() {
 
@@ -21,6 +35,14 @@ class LoginActivity : AppCompatActivity() {
     private lateinit var help_btn: Button;
     private lateinit var loginBtn:Button;
     private lateinit var invite_code_btn:Button;
+
+    private var callbackManager: CallbackManager? = null
+    private val EMAIL = "email"
+
+    val ApiServe by lazy {
+        ApiService.create()
+    }
+    var disposable: Disposable? = null
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -52,13 +74,86 @@ class LoginActivity : AppCompatActivity() {
 
         loginBtn = findViewById(R.id.login_with_facebook);
         loginBtn.setOnClickListener {
-            startActivity(Intent(this, SearchingForScreen::class.java));
+
+            //startActivity(Intent(this, SearchingForScreen::class.java));
         }
         invite_code_btn = findViewById(R.id.invite_code_btn);
         invite_code_btn.setOnClickListener {
             startActivity(Intent(this, EnterInviteCodeScreen::class.java));
         }
+
+        //loginBtn.setReadPermissions(Arrays.asList(EMAIL));
+        callbackManager = CallbackManager.Factory.create();
+        //FB LOGIN
+        LoginManager.getInstance().registerCallback(callbackManager, object :
+            FacebookCallback<LoginResult> {
+            override fun onSuccess(loginResult: LoginResult) {
+                Log.d("FBLOGIN", loginResult.accessToken.token.toString())
+                Log.d("FBLOGIN", loginResult.recentlyDeniedPermissions.toString())
+                Log.d("FBLOGIN", loginResult.recentlyGrantedPermissions.toString())
+
+
+                val request = GraphRequest.newMeRequest(loginResult.accessToken) { `object`, response ->
+                    try {
+                        //here is the data that you want
+                        Log.d("FBLOGIN_JSON_RES", `object`.toString())
+
+                        if (`object`.has("id")) {
+                           // handleSignInResultFacebook(`object`)
+                            login(`object`)
+                        } else {
+                            Log.e("FBLOGIN_FAILD", `object`.toString())
+                        }
+
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                        //dismissDialogLogin()
+                    }
+                }
+
+                val parameters = Bundle()
+                parameters.putString("fields", "name,email,id,picture.type(large)")
+                request.parameters = parameters
+                request.executeAsync()
+
+            }
+
+            override fun onCancel() {
+                Log.e("FBLOGIN_FAILD", "Cancel")
+            }
+
+            override fun onError(error: FacebookException) {
+                Log.e("FBLOGIN_FAILD", "ERROR", error)
+            }
+        })
     }
 
+    private fun login(fbUser: JSONObject) {
+        disposable =
+            ApiServe.login(fbUser)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                    { result -> showResult(result) },
+                    { error -> showError(error.message) }
+                )
+    }
 
+    override fun onPause() {
+        super.onPause()
+        disposable?.dispose()
+    }
+
+    private fun showResult(user: User){
+        Log.d("info", user.toString())
+    }
+
+    private fun showError(error:String?){
+        Log.e("error", error)
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        callbackManager?.onActivityResult(requestCode, resultCode, data)
+        super.onActivityResult(requestCode, resultCode, data)
+    }
 }

@@ -158,5 +158,6 @@
     <string name="report_option_1">Sexual Content</string>
     <string name="report_option_2">Abusive Language</string>
     <string name="report_option_3">Harrasment</string>
-
+    <string name="facebook_app_id">379419242997333</string>
+    <string name="fb_login_protocol_scheme">fb379419242997333</string>
 </resources>
