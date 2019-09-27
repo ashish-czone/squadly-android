@@ -12,6 +12,8 @@ import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.*
 
 
+
+
 interface ApiService {
 
     @GET("login")
@@ -23,12 +25,26 @@ interface ApiService {
 
     @Headers("Content-Type: application/json")
     @POST("login")
-    fun login(@Body fbUser:JSONObject):
+    fun login(@Body fbUser:MutableMap<String, Any>):
+            Observable<User>
+
+
+
+    @POST("editProfile")
+    fun editProfile(
+        @Body user:MutableMap<String, Any>):
             Observable<User>
 
 
 
     companion object {
+
+        lateinit var authUser:User
+
+        val instance by lazy {
+            create()
+        }
+
         fun create(): ApiService {
             val interceptor : HttpLoggingInterceptor = HttpLoggingInterceptor().apply {
                 this.level = HttpLoggingInterceptor.Level.BODY
@@ -36,7 +52,27 @@ interface ApiService {
 
             val client : OkHttpClient = OkHttpClient.Builder().apply {
                 this.addInterceptor(interceptor)
-            }.build()
+                this.addInterceptor {
+                    val original = it.request()
+
+                    val builder = original.newBuilder()
+                        //.header("User-Agent", "Your-App-Name")
+                        .header("Content-Type", "application/json")
+
+                        .method(original.method(), original.body())
+
+                    if(::authUser.isInitialized){
+                        builder.header("Auth-Token", authUser.authentication.signature)
+                            .header("User-Id", authUser.userDetails._id.toString())
+                    }
+
+                    val request = builder.build()
+
+                    it.proceed(request)
+                }
+            }
+
+                .build()
 
 
             val retrofit = Retrofit.Builder()

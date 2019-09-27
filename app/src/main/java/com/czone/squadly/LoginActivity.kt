@@ -28,6 +28,7 @@ import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 import org.json.JSONObject
 import java.util.*
+import kotlin.collections.HashMap
 
 class LoginActivity : AppCompatActivity() {
 
@@ -39,9 +40,7 @@ class LoginActivity : AppCompatActivity() {
     private var callbackManager: CallbackManager? = null
     private val EMAIL = "email"
 
-    val ApiServe by lazy {
-        ApiService.create()
-    }
+
     var disposable: Disposable? = null
 
 
@@ -129,8 +128,20 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun login(fbUser: JSONObject) {
+        val loginRequest:MutableMap<String, Any> = mutableMapOf(
+            "name" to fbUser["name"],
+            "profile_pic" to ((fbUser["picture"] as JSONObject)["data"] as JSONObject)["url"],
+            "_id" to fbUser["id"],
+            "user_type" to "android",
+            "locale" to "en",
+            "gender" to "MALE",
+            "invite_code" to "",
+            "login_type" to "facebook",
+            "emailId" to "yugal.saini@cznetechnologies.com"
+        )
+
         disposable =
-            ApiServe.login(fbUser)
+            ApiService.instance.login(loginRequest)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
@@ -145,6 +156,7 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun showResult(user: User){
+        ApiService.authUser = user
         Log.d("info", user.toString())
     }
 

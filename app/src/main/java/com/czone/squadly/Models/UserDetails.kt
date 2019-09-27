@@ -15,7 +15,7 @@ For support, please feel free to contact me at https://www.linkedin.com/in/syeda
 
 data class UserDetails (
 
-    @SerializedName("_id") val _id : Int,
+    @SerializedName("_id") val _id : Long,
     @SerializedName("created_at") val created_at : String,
     @SerializedName("emailId") val emailId : String,
     @SerializedName("gender") val gender : String,
