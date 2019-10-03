@@ -89,9 +89,9 @@ class EditYourProfileScreen : AppCompatActivity() {
                 )
     }
 
-    private fun showResult(user: User){
-        ApiService.authUser = user
-        Log.d("info", user.toString())
+    private fun showResult(result: JSONObject){
+
+
     }
 
     private fun showError(error:String?){

@@ -157,6 +157,7 @@ class LoginActivity : AppCompatActivity() {
 
     private fun showResult(user: User){
         ApiService.authUser = user
+        startActivity(Intent(this, SearchingForScreen::class.java));
         Log.d("info", user.toString())
     }
 

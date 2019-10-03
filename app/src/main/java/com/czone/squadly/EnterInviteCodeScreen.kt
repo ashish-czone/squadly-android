@@ -17,12 +17,21 @@ import android.widget.TextView
 import com.czone.squadly.utils.Utils
 import android.text.Editable
 import android.util.Log
+import android.widget.Toast
+import com.czone.squadly.Models.User
+import com.czone.squadly.api.ApiService
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.schedulers.Schedulers
+import org.json.JSONObject
+import io.reactivex.disposables.Disposable
+
 
 
 class EnterInviteCodeScreen : AppCompatActivity() {
 
     private lateinit var helpButton: Button;
     private lateinit var invite_submit_btn: Button;
+    var disposable: Disposable? = null
 
     private var pinTxts: ArrayList<EditText> = ArrayList()
 
@@ -39,7 +48,8 @@ class EnterInviteCodeScreen : AppCompatActivity() {
 
         invite_submit_btn = findViewById(R.id.invite_submit_btn);
         invite_submit_btn.setOnClickListener {
-            startActivity(Intent(this, InviteCodeValid::class.java));
+            checkInviteCode();
+
         }
 
         val code1:EditText = findViewById(R.id.editInviteCode1)
@@ -117,6 +127,47 @@ class EnterInviteCodeScreen : AppCompatActivity() {
         })
     }
 
+    private fun checkInviteCode() {
+        val nameTxt:EditText = findViewById(R.id.input_name)
+        val checkInviteCodeRequest:MutableMap<String, Any> = mutableMapOf(
 
+            "_id" to ApiService.authUser.userDetails._id,
+            "invite_code" to getPinEntry()
+        )
 
+        disposable =
+            ApiService.instance.checkInviteCode(checkInviteCodeRequest)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                    { result -> showResult(result) },
+                    { error -> showError(error.message) }
+                )
+    }
+
+    private fun showResult(result: JSONObject){
+        if(result["success"] == true){
+            startActivity(Intent(this, InviteCodeValid::class.java));
+        }else if(result["success"] == false){
+            //Log.d("error", result['message']);
+            val text = "Searching toast!"
+            val duration = Toast.LENGTH_SHORT
+            Toast.makeText(applicationContext, text, duration).also(block = Toast::show)
+
+        }
+
+        //ApiService.authUser = user
+
+    }
+
+    private fun showError(error:String?){
+        Log.e("error", error)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        disposable?.dispose()
+    }
 }
+
+
