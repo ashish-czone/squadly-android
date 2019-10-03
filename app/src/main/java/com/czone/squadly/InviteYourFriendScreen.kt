@@ -1,7 +1,7 @@
 package com.czone.squadly
 
 import android.content.Intent
-import android.support.v7.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.widget.Button
 import com.czone.squadly.utils.AppState
@@ -19,7 +19,7 @@ class InviteYourFriendScreen : AppCompatActivity() {
         val login_reason = AppState.create(applicationContext).getState("login_reason");
         already_have_code_btn = findViewById(R.id.invite_friend_btn);
         already_have_code_btn.setOnClickListener {
-            AppState.create(applicationContext).saveState("login_reason", searchingFor.toString());
+            //AppState.create(applicationContext).saveState("login_reason", searchingFor.toString());
             startActivity(Intent(this, EnterInviteCodeScreen::class.java));
         }
     }

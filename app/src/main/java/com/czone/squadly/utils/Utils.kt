@@ -2,9 +2,9 @@ package com.czone.squadly.utils
 
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
-import android.support.v4.content.ContextCompat
-import android.support.v7.app.AlertDialog
-import android.support.v7.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
 import android.text.*
 import android.text.method.LinkMovementMethod
 import android.text.style.ClickableSpan

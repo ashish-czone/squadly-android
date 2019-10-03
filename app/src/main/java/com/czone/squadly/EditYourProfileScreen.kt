@@ -1,10 +1,10 @@
 package com.czone.squadly
 
 import android.content.Intent
-import android.support.v7.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.support.design.widget.BottomSheetDialog
-import android.support.v4.app.NavUtils
+import com.google.android.material.bottomsheet.BottomSheetDialog
+import androidx.core.app.NavUtils
 import android.util.Log
 import android.widget.*
 import com.czone.squadly.Models.User
