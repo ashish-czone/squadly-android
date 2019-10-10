@@ -19,9 +19,6 @@ import android.view.Display
 
 
 
-
-
-
 class HomeActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
