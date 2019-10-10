@@ -38,7 +38,6 @@ class MainActivity : AppCompatActivity() {
 
     }
 
-
 }
 
 // Since this is an object collection, use a FragmentStatePagerAdapter,
