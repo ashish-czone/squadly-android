@@ -11,7 +11,6 @@ class InviteCodeValid : AppCompatActivity() {
     private lateinit var incorrect_code_btn: Button;
 
 
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_invite_code_valid)
