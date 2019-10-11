@@ -19,6 +19,7 @@ import com.google.android.gms.location.LocationCallback
 import com.google.android.gms.location.LocationRequest
 import com.google.android.gms.location.LocationResult
 import android.location.Geocoder
+import com.czone.squadly.api.ApiService
 
 class TurnOnLocationScreen : AppCompatActivity() {
 
@@ -155,5 +156,7 @@ class TurnOnLocationScreen : AppCompatActivity() {
         val state = addresses[0].getAdminArea()
         val country = addresses[0].getCountryName()
         val postalCode = addresses[0].getPostalCode()
+        val user = AppState.create().getUser()
+        startActivity(Intent(this, InviteYourFriendScreen::class.java));
     }
 }

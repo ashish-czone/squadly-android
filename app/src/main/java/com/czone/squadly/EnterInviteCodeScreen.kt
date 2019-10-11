@@ -20,6 +20,8 @@ import android.util.Log
 import android.widget.Toast
 import com.czone.squadly.Models.User
 import com.czone.squadly.api.ApiService
+import com.czone.squadly.utils.AppState
+import com.google.gson.JsonObject
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
 import org.json.JSONObject
@@ -128,10 +130,10 @@ class EnterInviteCodeScreen : AppCompatActivity() {
     }
 
     private fun checkInviteCode() {
-        val nameTxt:EditText = findViewById(R.id.input_name)
-        val checkInviteCodeRequest:MutableMap<String, Any> = mutableMapOf(
+        val user = AppState.create().getUser();
+        val checkInviteCodeRequest:MutableMap<String, Any?> = mutableMapOf(
 
-            "_id" to ApiService.authUser.userDetails._id,
+            "_id" to user?.userDetails?._id,
             "invite_code" to getPinEntry()
         )
 
@@ -145,14 +147,16 @@ class EnterInviteCodeScreen : AppCompatActivity() {
                 )
     }
 
-    private fun showResult(result: JSONObject){
-        if(result["success"] == true){
-            startActivity(Intent(this, InviteCodeValid::class.java));
-        }else if(result["success"] == false){
-            //Log.d("error", result['message']);
-            val text = "Searching toast!"
+    private fun showResult(result: JsonObject){
+        if(result["success"].asBoolean == true){
+            val intent = Intent(this, InviteCodeValid::class.java)
+            intent.putExtra("inviteCodeUser", result["name"].asString)
+            startActivity(intent);
+        }else if(result["success"].asBoolean == false){
+
             val duration = Toast.LENGTH_SHORT
-            Toast.makeText(applicationContext, text, duration).also(block = Toast::show)
+            Toast.makeText(applicationContext, result["message"].toString(), duration)
+                .show()
 
         }
 

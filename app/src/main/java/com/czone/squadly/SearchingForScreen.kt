@@ -30,16 +30,16 @@ class SearchingForScreen : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_searching_for_screen)
 
-        val login_reason = AppState.create(applicationContext).getState("login_reason");
-        if(login_reason != ""){
-            searchingFor = login_reason.toInt();
+        var user = AppState.create().getUser();
+        if(user != null){
+            searchingFor = user.userDetails.login_reason;
         }
 
 
 
         searchingForBtn = findViewById<Button>(R.id.searching_for_submit);
         searchingForBtn.setOnClickListener {
-            AppState.create(applicationContext).saveState("login_reason", searchingFor.toString());
+            AppState.create().saveState("login_reason", searchingFor.toString());
             startActivity(Intent(this, TurnOnLocationScreen::class.java));
         }
 

@@ -12,6 +12,7 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
 import org.json.JSONObject
 import com.czone.squadly.api.ApiService
+import com.czone.squadly.utils.AppState
 import io.reactivex.disposables.Disposable
 
 
@@ -62,13 +63,14 @@ class EditYourProfileScreen : AppCompatActivity() {
 
     private fun editProfile() {
         val nameTxt:EditText = findViewById(R.id.input_name)
-        val editProfileRequest:MutableMap<String, Any> = mutableMapOf(
+        val user = AppState.create().getUser();
+        val editProfileRequest:MutableMap<String, Any?> = mutableMapOf(
             "name" to nameTxt.text,
             "images" to mutableListOf<String>(
                 "W",
                 "W"
             ),
-            "_id" to ApiService.authUser.userDetails._id,
+            "_id" to user?.userDetails?._id,
             "work" to mutableMapOf(
                 "job_profile" to "",
                 "company_name" to ""

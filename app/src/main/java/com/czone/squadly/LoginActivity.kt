@@ -16,6 +16,7 @@ import android.widget.TextView
 import android.widget.Toast
 import com.czone.squadly.Models.User
 import com.czone.squadly.api.ApiService
+import com.czone.squadly.utils.AppState
 import com.czone.squadly.utils.Utils
 import com.facebook.CallbackManager
 import com.facebook.FacebookCallback
@@ -156,7 +157,7 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun showResult(user: User){
-        ApiService.authUser = user
+        AppState.create().saveUser(user)
         startActivity(Intent(this, SearchingForScreen::class.java));
         Log.d("info", user.toString())
     }
