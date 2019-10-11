@@ -2,6 +2,8 @@ package com.czone.squadly.api
 
 import android.util.Log
 import com.czone.squadly.Models.User
+import com.czone.squadly.utils.AppState
+import com.google.gson.JsonObject
 import io.reactivex.Observable
 import io.reactivex.disposables.Disposable
 import okhttp3.OkHttpClient
@@ -35,22 +37,26 @@ interface ApiService {
         @Body user:MutableMap<String, Any>):
             Observable<JSONObject>
 
+    @POST("link_user")
+    fun linkUser(
+        @Body user:MutableMap<String, Any>):
+            Observable<JSONObject>
+
+
     @POST("editProfile")
     fun editProfile(
-        @Body user:MutableMap<String, Any>):
+        @Body user:MutableMap<String, Any?>):
             Observable<JSONObject>
 
     @Headers("Content-Type: application/json")
     @POST("checkInviteCode")
     fun checkInviteCode(
-        @Body user:MutableMap<String, Any>):
-            Observable<JSONObject>
+        @Body user:MutableMap<String, Any?>):
+            Observable<JsonObject>
 
 
 
     companion object {
-
-        lateinit var authUser:User
 
         val instance by lazy {
             create()
@@ -72,12 +78,13 @@ interface ApiService {
 
                         .method(original.method(), original.body())
 
-                    if(::authUser.isInitialized){
-                        builder.header("Auth-Token", authUser.authentication.signature)
-                            .header("User-Id", authUser.userDetails._id.toString())
+                    val user = AppState.create().getUser()
+                    if(user != null){
+                        builder.header("Auth-Token", user.authentication.signature)
+                            .header("User-Id", user.userDetails._id.toString())
 
-                        Log.e("Auth userID", authUser.userDetails._id.toString())
-                        Log.e("Auth sign", authUser.authentication.signature)
+                        Log.e("Auth userID", user.userDetails._id.toString())
+                        Log.e("Auth sign", user.authentication.signature)
                     }
 
                     val request = builder.build()

@@ -23,12 +23,15 @@ data class UserDetails (
     @SerializedName("is_leader") val is_leader : Boolean,
     @SerializedName("locale") val locale : String,
     @SerializedName("location1") val location1 : Location1,
-    @SerializedName("login_reason") val login_reason : Int,
+    @SerializedName("login_reason") var login_reason : Int,
     @SerializedName("login_type") val login_type : String,
     @SerializedName("match_user_id") val match_user_id : Int,
     @SerializedName("name") val name : String,
     @SerializedName("profile_pic") val profile_pic : String,
     @SerializedName("squad_id") val squad_id : String,
     @SerializedName("status") val status : String,
-    @SerializedName("user_type") val user_type : String
+    @SerializedName("user_type") val user_type : String,
+    @SerializedName("invite_code") val invite_code : String,
+    @SerializedName("Onboarded") val Onboarded : Boolean
+
 )

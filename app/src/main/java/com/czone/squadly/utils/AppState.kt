@@ -5,11 +5,16 @@ import org.json.JSONObject
 import android.content.Context.MODE_PRIVATE
 import android.R.id.edit
 import android.content.Context
+import com.czone.squadly.MainApplication
+import com.czone.squadly.Models.User
+import com.google.gson.Gson
 
 
 class AppState{
 
-    lateinit var user:JSONObject;
+
+
+    var gson = Gson()
 
     lateinit var sharedPrefs:SharedPreferences;
 
@@ -19,19 +24,30 @@ class AppState{
         editor.apply()
     }
 
-    fun getState(key: String): String{
+    fun getState(key: String): String?{
         return sharedPrefs.getString(key, "")
+    }
+
+    fun saveUser(user: User){
+        val jsonString = gson.toJson(user)
+        saveState("user", jsonString)
+    }
+
+    fun getUser():User?{
+        val json = getState("user")
+        if(json == null){
+            return null
+        }
+        return gson.fromJson(json, User::class.java)
+
     }
 
     companion object{
 
-        val instance by lazy {
-            //AppState.create()
-        }
 
-        fun create(context: Context): AppState{
+        fun create(): AppState{
             val inst = AppState()
-            inst.sharedPrefs = context.getSharedPreferences("com.squadly", 0);
+            inst.sharedPrefs = MainApplication.applicationContext().getSharedPreferences("com.squadly", 0);
             return inst
         }
     }
