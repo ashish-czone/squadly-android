@@ -35,18 +35,24 @@ interface ApiService {
     @POST("onboarding")
     fun onboarding(
         @Body user:MutableMap<String, Any>):
-            Observable<JSONObject>
+            Observable<JsonObject>
 
+    @Headers("Content-Type: application/json")
     @POST("link_user")
     fun linkUser(
-        @Body user:MutableMap<String, Any>):
-            Observable<JSONObject>
+        @Body user:MutableMap<String, Any?>):
+            Observable<JsonObject>
 
+
+    @POST("getProfile")
+    fun getProfile(
+        @Body user:MutableMap<String, Any?>):
+            Observable<JsonObject>
 
     @POST("editProfile")
     fun editProfile(
         @Body user:MutableMap<String, Any?>):
-            Observable<JSONObject>
+            Observable<JsonObject>
 
     @Headers("Content-Type: application/json")
     @POST("checkInviteCode")
