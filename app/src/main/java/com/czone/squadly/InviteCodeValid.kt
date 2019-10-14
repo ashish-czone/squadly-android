@@ -3,11 +3,20 @@ package com.czone.squadly
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.util.Log
 import android.widget.Button
+import android.widget.EditText
 import android.widget.TextView
 import com.czone.squadly.utils.AppState
 import androidx.core.content.ContextCompat.startActivity
-
+import com.czone.squadly.Models.User
+import com.czone.squadly.api.ApiService
+import com.google.gson.JsonObject
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.schedulers.Schedulers
+import org.json.JSONObject
+import io.reactivex.disposables.Disposable
+import kotlinx.android.synthetic.main.activity_invite_your_friend_screen.*
 
 
 class InviteCodeValid : AppCompatActivity() {
@@ -15,24 +24,25 @@ class InviteCodeValid : AppCompatActivity() {
     private lateinit var correct_code_btn: Button;
     private lateinit var incorrect_code_btn: Button;
     private lateinit var name: TextView;
+    var disposable: Disposable? = null
 
+    private lateinit var codeName:String
 
+    private var user: User? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_invite_code_valid)
 
-        var user = AppState.create().getUser();
+        user = AppState.create().getUser();
 
-        val codeName = intent.getStringExtra("inviteCodeUser")
+        codeName = intent.getStringExtra("inviteCodeUser")
         correct_code_btn = findViewById(R.id.correct_code_btn);
         correct_code_btn.setOnClickListener {
 
             if (user != null) {
-                val intent = Intent(this, OnboardingCompleteScreen::class.java)
+                linkUser()
 
-                intent.putExtra("inviteCodeUser", codeName)
-                startActivity(intent);
             } else {
                 val intent = Intent(this, LoginForInvite::class.java)
                 intent.putExtra("inviteCodeUser", codeName)
@@ -50,4 +60,50 @@ class InviteCodeValid : AppCompatActivity() {
         name.text = "You entered the Invite code of " + codeName ?: ""
 
     }
+
+    private fun linkUser() {
+
+        val linkUserRequest:MutableMap<String, Any?> = mutableMapOf(
+
+            "_id" to user?.userDetails?._id.toString(),
+            "invite_code" to intent.getStringExtra("inviteCode")
+        )
+
+        disposable =
+            ApiService.instance.linkUser(linkUserRequest)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                    { result -> showResult(result) },
+                    { error -> showError(error.message) }
+                )
+    }
+
+    private fun showResult(result: JsonObject){
+        if(result["success"].asBoolean == true){
+            val intent = Intent(this, OnboardingCompleteScreen::class.java)
+
+            intent.putExtra("inviteCodeUser", codeName)
+
+            startActivity(intent);
+            user!!.userDetails.match_user_id = (result["userDetails"].asJsonObject)["match_user_id"].asString
+        }else if(result["success"].asBoolean == false){
+            Log.d("error", result["message"].toString());
+
+
+        }
+//
+//        //ApiService.authUser = user
+//
+    }
+    private fun showError(error:String?){
+        Log.e("error", error)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        disposable?.dispose()
+    }
+
+
 }

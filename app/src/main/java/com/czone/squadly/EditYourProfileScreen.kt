@@ -24,6 +24,7 @@ import kotlinx.android.synthetic.main.fragment_profile.*
 class EditYourProfileScreen : AppCompatActivity() {
 
     private lateinit var partner_name: TextView;
+
     private lateinit var link: ImageView;
 
     private lateinit var bottomSheetDialog: BottomSheetDialog
@@ -40,9 +41,9 @@ class EditYourProfileScreen : AppCompatActivity() {
         user = AppState.create().getUser()
         input_name.setText(user!!.userDetails.name)
         input_dob.setText(user!!.userDetails.age)
-//        input_work.setText(user!!.userDetails.work)
-        input_company.setText(user!!.userDetails.company_name)
-        input_school.setText(user!!.userDetails.school_name)
+        input_work.setText(user!!.userDetails.work.job_profile)
+        input_company.setText(user!!.userDetails.work.company_name)
+        input_school.setText(user!!.userDetails.college.college_name)
         input_about.setText(user!!.userDetails.about_me)
 
         partner_name = findViewById(R.id.partner_name);
