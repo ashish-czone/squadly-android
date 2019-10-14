@@ -45,7 +45,7 @@ class LoginForInvite : AppCompatActivity() {
                     this,
                     "Why only Facebook Login?",
                     "Using Facebook login, we ensure that all users in a squad are genuine. We also fetch photos," +
-                            " and basic details to create your profile. We will never write on your wall!"
+                            "and basic details to create your profile. We will never write on your wall!"
                 );
             })
         )
