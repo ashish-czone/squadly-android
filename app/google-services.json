@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "558860247048",
+    "firebase_url": "https://squadly-android.firebaseio.com",
+    "project_id": "squadly-android",
+    "storage_bucket": "squadly-android.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:558860247048:android:832055f3dd1d91166771bd",
+        "android_client_info": {
+          "package_name": "com.czone.squadly"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "558860247048-67oes5ko1p3em79f9dvr8uupgg9voja0.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.czone.squadly",
+            "certificate_hash": "0a940a41d10b85e182929b77e93947ba4aa607db"
+          }
+        },
+        {
+          "client_id": "558860247048-d06blllj1hb2humnsai5ji3jkgk0lf7p.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCD3RUCaqbQSqR8FyVFHhJughtrilmPPIQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "558860247048-d06blllj1hb2humnsai5ji3jkgk0lf7p.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
