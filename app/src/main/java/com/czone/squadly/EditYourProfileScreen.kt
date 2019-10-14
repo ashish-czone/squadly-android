@@ -13,8 +13,12 @@ import io.reactivex.schedulers.Schedulers
 import org.json.JSONObject
 import com.czone.squadly.api.ApiService
 import com.czone.squadly.utils.AppState
+import com.google.gson.Gson
 import com.google.gson.JsonObject
+import com.squareup.picasso.Picasso
 import io.reactivex.disposables.Disposable
+import kotlinx.android.synthetic.main.activity_edit_your_profile_screen.*
+import kotlinx.android.synthetic.main.fragment_profile.*
 
 
 class EditYourProfileScreen : AppCompatActivity() {
@@ -28,9 +32,18 @@ class EditYourProfileScreen : AppCompatActivity() {
 
     var disposable: Disposable? = null
 
+    var user: User? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_edit_your_profile_screen)
+        user = AppState.create().getUser()
+        input_name.setText(user!!.userDetails.name)
+        input_dob.setText(user!!.userDetails.age)
+//        input_work.setText(user!!.userDetails.work)
+        input_company.setText(user!!.userDetails.company_name)
+        input_school.setText(user!!.userDetails.school_name)
+        input_about.setText(user!!.userDetails.about_me)
 
         partner_name = findViewById(R.id.partner_name);
         partner_name.setOnClickListener {
@@ -79,7 +92,7 @@ class EditYourProfileScreen : AppCompatActivity() {
             "college_name" to "",
             "about_me" to "",
             "height" to "",
-            "age" to ""
+            "age" to user?.partner?.userDetails?.age
         )
 
         disposable =

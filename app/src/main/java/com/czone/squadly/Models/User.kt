@@ -15,11 +15,11 @@ For support, please feel free to contact me at https://www.linkedin.com/in/syeda
 
 data class User (
 
-    @SerializedName("authentication") val authentication : Authentication,
-    @SerializedName("isNewUser") val isNewUser : Boolean,
-    @SerializedName("is_invite_code_linked") val is_invite_code_linked : Boolean,
-    @SerializedName("message") val message : String,
-    @SerializedName("success") val success : Boolean,
-    @SerializedName("userDetails") val userDetails : UserDetails,
-    @SerializedName("partner") val partner : User?
+    @SerializedName("authentication") var authentication : Authentication?,
+    @SerializedName("isNewUser") var isNewUser : Boolean?,
+    @SerializedName("is_invite_code_linked") var is_invite_code_linked : Boolean?,
+    @SerializedName("message") var message : String?,
+    @SerializedName("success") var success : Boolean?,
+    @SerializedName("userDetails") var userDetails : UserDetails,
+    @SerializedName("partner") var partner : User?
 )

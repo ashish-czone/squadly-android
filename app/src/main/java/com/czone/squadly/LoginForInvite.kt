@@ -98,7 +98,7 @@ class LoginForInvite : AppCompatActivity() {
         })
     }
     private fun login(fbUser: JSONObject) {
-        val loginRequest:MutableMap<String, Any> = mutableMapOf(
+        val loginRequest:MutableMap<String, Any?> = mutableMapOf(
             "name" to fbUser["name"],
             "profile_pic" to ((fbUser["picture"] as JSONObject)["data"] as JSONObject)["url"],
             "_id" to fbUser["id"],

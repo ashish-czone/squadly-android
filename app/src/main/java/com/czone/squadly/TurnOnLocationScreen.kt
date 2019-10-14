@@ -3,6 +3,7 @@ package com.czone.squadly
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Point
 import android.location.Address
 import android.location.Location
 import androidx.appcompat.app.AppCompatActivity
@@ -19,7 +20,16 @@ import com.google.android.gms.location.LocationCallback
 import com.google.android.gms.location.LocationRequest
 import com.google.android.gms.location.LocationResult
 import android.location.Geocoder
+import android.util.Log
+import com.czone.squadly.Models.User
 import com.czone.squadly.api.ApiService
+import com.google.gson.Gson
+import com.google.gson.JsonObject
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.disposables.Disposable
+import io.reactivex.schedulers.Schedulers
+import org.json.JSONObject
+import kotlin.collections.ArrayList
 
 class TurnOnLocationScreen : AppCompatActivity() {
 
@@ -32,6 +42,7 @@ class TurnOnLocationScreen : AppCompatActivity() {
 
     private val locationRequest: LocationRequest = LocationRequest.create()
     private var locationCallback: LocationCallback? = null
+    var disposable: Disposable? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
 
@@ -154,9 +165,62 @@ class TurnOnLocationScreen : AppCompatActivity() {
             addresses[0].getAddressLine(0) // If any additional address line present than only, check with max available address lines by getMaxAddressLineIndex()
         val city = addresses[0].getLocality()
         val state = addresses[0].getAdminArea()
-        val country = addresses[0].getCountryName()
-        val postalCode = addresses[0].getPostalCode()
+        val country = addresses[0].countryCode
+        val postalCode = addresses[0].postalCode.toInt()
         val user = AppState.create().getUser()
-        startActivity(Intent(this, InviteYourFriendScreen::class.java));
+
+        val request:MutableMap<String, Any?> = mutableMapOf(
+            "_id" to user!!.userDetails._id.toString(),
+            "login_reason" to user.userDetails.login_reason,
+            "age" to 25,
+            "location" to mutableMapOf(
+                "type" to "Point",
+                "coordinates" to mutableListOf<Double>(
+                    latitude,
+                    longitude
+                )
+            ),
+            "address" to address,
+            "city" to city,
+            "state" to state,
+            "country" to country,
+            "areaCode" to postalCode
+        )
+        onboarding(request)
     }
+
+    private fun onboarding(request: MutableMap<String, Any?>) {
+
+        disposable =
+            ApiService.instance.onboarding(request)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                    { result -> showResult(result) },
+                    { error -> showError(error.message) }
+                )
+    }
+
+
+    private fun showResult(json: JsonObject){
+        if(json["success"].asBoolean == true){
+            val user: User? = Gson().fromJson(json, User::class.java)
+            AppState.create().saveUser(user!!)
+            startActivity(Intent(this, InviteYourFriendScreen::class.java));
+            Log.d("info", user.toString())
+        }else{
+
+        }
+
+    }
+
+    private fun showError(error:String?){
+        Log.e("error", error)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        disposable?.dispose()
+    }
+
 }
