@@ -28,13 +28,13 @@ interface ApiService {
 
     @Headers("Content-Type: application/json")
     @POST("login")
-    fun login(@Body fbUser:MutableMap<String, Any>):
-            Observable<User>
+    fun login(@Body fbUser:MutableMap<String, Any?>):
+            Observable<JsonObject>
 
 
     @POST("onboarding")
     fun onboarding(
-        @Body user:MutableMap<String, Any>):
+        @Body user:MutableMap<String, Any?>):
             Observable<JsonObject>
 
     @Headers("Content-Type: application/json")
@@ -49,6 +49,7 @@ interface ApiService {
         @Body user:MutableMap<String, Any?>):
             Observable<JsonObject>
 
+    @Headers("Content-Type: application/json")
     @POST("editProfile")
     fun editProfile(
         @Body user:MutableMap<String, Any?>):
@@ -85,12 +86,12 @@ interface ApiService {
                         .method(original.method(), original.body())
 
                     val user = AppState.create().getUser()
-                    if(user != null){
-                        builder.header("Auth-Token", user.authentication.signature)
+                    if(user != null && user.authentication != null){
+                        builder.header("Auth-Token", user.authentication!!.signature)
                             .header("User-Id", user.userDetails._id.toString())
 
                         Log.e("Auth userID", user.userDetails._id.toString())
-                        Log.e("Auth sign", user.authentication.signature)
+                        Log.e("Auth sign", user.authentication!!.signature)
                     }
 
                     val request = builder.build()

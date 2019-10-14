@@ -24,6 +24,8 @@ import com.facebook.FacebookException
 import com.facebook.GraphRequest
 import com.facebook.login.LoginManager
 import com.facebook.login.LoginResult
+import com.google.gson.Gson
+import com.google.gson.JsonObject
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
@@ -129,10 +131,10 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun login(fbUser: JSONObject) {
-        val loginRequest:MutableMap<String, Any> = mutableMapOf(
+        val loginRequest:MutableMap<String, Any?> = mutableMapOf(
             "name" to fbUser["name"],
             "profile_pic" to ((fbUser["picture"] as JSONObject)["data"] as JSONObject)["url"],
-            "_id" to fbUser["id"],
+            "_id" to fbUser["id"],//is this FB userID or application's user ID
             "user_type" to "android",
             "locale" to "en",
             "gender" to "MALE",
@@ -156,10 +158,15 @@ class LoginActivity : AppCompatActivity() {
         disposable?.dispose()
     }
 
-    private fun showResult(user: User){
-        AppState.create().saveUser(user)
-        startActivity(Intent(this, SearchingForScreen::class.java));
-        Log.d("info", user.toString())
+    private fun showResult(json: JsonObject) {
+        if (json["success"].asBoolean == true) {
+            val user: User? = Gson().fromJson(json, User::class.java)
+            AppState.create().saveUser(user!!)
+            startActivity(Intent(this, SearchingForScreen::class.java));
+            Log.d("info", user.toString())
+        } else {
+
+        }
     }
 
     private fun showError(error:String?){
