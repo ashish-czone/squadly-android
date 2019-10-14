@@ -16,22 +16,22 @@ For support, please feel free to contact me at https://www.linkedin.com/in/syeda
 data class UserDetails (
 
     @SerializedName("_id") val _id : Long,
-    @SerializedName("created_at") val created_at : String,
-    @SerializedName("emailId") val emailId : String,
-    @SerializedName("gender") val gender : String,
+    @SerializedName("created_at") var created_at : String,
+    @SerializedName("emailId") var emailId : String,
+    @SerializedName("gender") var gender : String,
     @SerializedName("images") val images : List<String>,
-    @SerializedName("is_leader") val is_leader : Boolean,
-    @SerializedName("locale") val locale : String,
+    @SerializedName("is_leader") var is_leader : Boolean,
+    @SerializedName("locale") var locale : String,
     @SerializedName("location1") val location1 : Location1,
     @SerializedName("login_reason") var login_reason : Int,
-    @SerializedName("login_type") val login_type : String,
-    @SerializedName("match_user_id") val match_user_id : Int,
-    @SerializedName("name") val name : String,
-    @SerializedName("profile_pic") val profile_pic : String,
-    @SerializedName("squad_id") val squad_id : String,
-    @SerializedName("status") val status : String,
-    @SerializedName("user_type") val user_type : String,
-    @SerializedName("invite_code") val invite_code : String,
-    @SerializedName("Onboarded") val Onboarded : Boolean
+    @SerializedName("login_type") var login_type : String,
+    @SerializedName("match_user_id") var match_user_id : String,
+    @SerializedName("name") var name : String,
+    @SerializedName("profile_pic") var profile_pic : String,
+    @SerializedName("squad_id") var squad_id : String,
+    @SerializedName("status") var status : String,
+    @SerializedName("user_type") var user_type : String,
+    @SerializedName("invite_code") var invite_code : String,
+    @SerializedName("Onboarded") var Onboarded : Boolean
 
 )

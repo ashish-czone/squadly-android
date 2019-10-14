@@ -99,6 +99,12 @@ class EnterInviteCodeScreen : AppCompatActivity() {
                     }
 
 
+                }else{
+                    val prev = text.focusSearch(View.FOCUS_LEFT) // or FOCUS_FORWARD
+                    if(prev is EditText){
+                        prev.requestFocus()
+                        invite_submit_btn.isEnabled = getPinEntry().length == 6
+                    }
                 }
 
 
@@ -151,6 +157,7 @@ class EnterInviteCodeScreen : AppCompatActivity() {
         if(result["success"].asBoolean == true){
             val intent = Intent(this, InviteCodeValid::class.java)
             intent.putExtra("inviteCodeUser", result["name"].asString)
+            intent.putExtra("inviteCode", getPinEntry())
             startActivity(intent);
         }else if(result["success"].asBoolean == false){
 

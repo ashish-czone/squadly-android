@@ -20,5 +20,6 @@ data class User (
     @SerializedName("is_invite_code_linked") val is_invite_code_linked : Boolean,
     @SerializedName("message") val message : String,
     @SerializedName("success") val success : Boolean,
-    @SerializedName("userDetails") val userDetails : UserDetails
+    @SerializedName("userDetails") val userDetails : UserDetails,
+    @SerializedName("partner") val partner : User?
 )

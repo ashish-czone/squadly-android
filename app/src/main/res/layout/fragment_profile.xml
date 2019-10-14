@@ -31,7 +31,7 @@
                         android:layout_marginTop="8dp"
                         app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintWidth_percent="0.53"
-                        android:id="@+id/partner_account"
+                        android:id="@+id/self_avatar"
                         app:layout_constraintDimensionRatio="1:1"
                 />
 
@@ -46,7 +46,7 @@
                         app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintWidth_percent="0.53"
                         app:layout_constraintDimensionRatio="1:1"
-                        android:id="@+id/self_account"
+                        android:id="@+id/partner_avatar"
                 />
             </androidx.constraintlayout.widget.ConstraintLayout>
             <LinearLayout

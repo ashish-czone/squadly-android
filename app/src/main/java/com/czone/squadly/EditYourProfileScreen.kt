@@ -13,6 +13,7 @@ import io.reactivex.schedulers.Schedulers
 import org.json.JSONObject
 import com.czone.squadly.api.ApiService
 import com.czone.squadly.utils.AppState
+import com.google.gson.JsonObject
 import io.reactivex.disposables.Disposable
 
 
@@ -91,7 +92,7 @@ class EditYourProfileScreen : AppCompatActivity() {
                 )
     }
 
-    private fun showResult(result: JSONObject){
+    private fun showResult(result: JsonObject){
 
 
     }

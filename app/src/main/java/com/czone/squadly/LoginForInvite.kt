@@ -18,6 +18,7 @@ import com.facebook.FacebookException
 import com.facebook.GraphRequest
 import com.facebook.login.LoginManager
 import com.facebook.login.LoginResult
+import com.google.gson.JsonObject
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
@@ -31,6 +32,8 @@ class LoginForInvite : AppCompatActivity() {
     private val EMAIL = "email"
 
     var disposable: Disposable? = null
+    private var user: User? = null
+    private lateinit var codeNames:String
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -73,6 +76,7 @@ class LoginForInvite : AppCompatActivity() {
                         if (`object`.has("id")) {
                             // handleSignInResultFacebook(`object`)
                             login(`object`)
+                            linkUser()
                         } else {
                             Log.e("FBLOGIN_FAILD", `object`.toString())
                         }
@@ -120,10 +124,23 @@ class LoginForInvite : AppCompatActivity() {
                     { error -> showError(error.message) }
                 )
     }
+    private fun linkUser() {
 
-    override fun onPause() {
-        super.onPause()
-        disposable?.dispose()
+        val linkUserRequest:MutableMap<String, Any?> = mutableMapOf(
+
+            "_id" to user?.userDetails?._id.toString(),
+            "invite_code" to intent.getStringExtra("inviteCode")
+        )
+        disposable =
+            ApiService.instance.linkUser(linkUserRequest)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                    { result -> showResult(result) },
+                    { error -> showError(error.message) }
+                )
+
+
     }
 
     private fun showResult(user: User){
@@ -133,10 +150,37 @@ class LoginForInvite : AppCompatActivity() {
         intent.putExtra("inviteCodeUser", codeName)
         Log.d("info", user.toString())
         startActivity(intent);
+
     }
+
+    private fun showResult(result: JsonObject) {
+        if (result["success"].asBoolean == true) {
+            val intent = Intent(this, OnboardingCompleteScreen::class.java)
+
+            intent.putExtra("inviteCodeUser", codeNames)
+
+            startActivity(intent);
+            user!!.userDetails.match_user_id =
+                (result["userDetails"].asJsonObject)["match_user_id"].asString
+        } else if (result["success"].asBoolean == false) {
+            Log.d("error", result["message"].toString());
+
+
+        }
+    }
+
+
+
+
+
+
 
     private fun showError(error:String?){
         Log.e("error", error)
+    }
+    override fun onPause() {
+        super.onPause()
+        disposable?.dispose()
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

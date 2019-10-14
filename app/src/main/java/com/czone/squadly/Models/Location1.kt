@@ -15,6 +15,6 @@ For support, please feel free to contact me at https://www.linkedin.com/in/syeda
 
 data class Location1 (
 
-    @SerializedName("coordinates") val coordinates : List<Int>,
+    @SerializedName("coordinates") val coordinates : List<Double>,
     @SerializedName("type") val type : String
 )
