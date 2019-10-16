@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.constraint.ConstraintLayout
+<androidx.constraintlayout.widget.ConstraintLayout
         xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:tools="http://schemas.android.com/tools"
         xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -8,7 +8,7 @@
         tools:context=".ConversationScreen">
 
 
-        <android.support.v7.widget.Toolbar android:layout_width="match_parent"
+        <androidx.appcompat.widget.Toolbar android:layout_width="match_parent"
                                            android:layout_height="wrap_content"
                                            android:id="@+id/toolbar"
                                            app:layout_constraintStart_toStartOf="parent"
@@ -92,7 +92,7 @@
                 </LinearLayout>
 
             </LinearLayout>
-        </android.support.v7.widget.Toolbar>
+        </androidx.appcompat.widget.Toolbar>
 
     <ScrollView
             android:layout_width="match_parent"
@@ -811,6 +811,8 @@
             android:textColorHint="@color/light_grey"
             android:padding="18dp"
             android:background="@drawable/no_rounded_rect"
+            android:drawableStart="@drawable/emoji"
+            android:drawableEnd="@drawable/emoji"
     />
 
-</android.support.constraint.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

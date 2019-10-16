@@ -1,0 +1,120 @@
+package com.czone.squadly.api
+
+import android.util.Log
+import com.czone.squadly.Models.User
+import com.czone.squadly.utils.AppState
+import com.google.gson.JsonObject
+import io.reactivex.Observable
+import io.reactivex.disposables.Disposable
+import okhttp3.OkHttpClient
+import okhttp3.logging.HttpLoggingInterceptor
+import org.json.JSONObject
+import retrofit2.Retrofit
+import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
+import retrofit2.converter.gson.GsonConverterFactory
+import retrofit2.http.*
+
+
+
+
+interface ApiService {
+
+    @GET("login")
+    fun hitCountCheck(@Query("action") action: String,
+                      @Query("format") format: String,
+                      @Query("list") list: String,
+                      @Query("srsearch") srsearch: String):
+            Observable<User>
+
+    @Headers("Content-Type: application/json")
+    @POST("login")
+    fun login(@Body fbUser:MutableMap<String, Any?>):
+            Observable<JsonObject>
+
+
+    @POST("onboarding")
+    fun onboarding(
+        @Body user:MutableMap<String, Any?>):
+            Observable<JsonObject>
+
+    @Headers("Content-Type: application/json")
+    @POST("link_user")
+    fun linkUser(
+        @Body user:MutableMap<String, Any?>):
+            Observable<JsonObject>
+
+
+    @POST("getProfile")
+    fun getProfile(
+        @Body user:MutableMap<String, Any?>):
+            Observable<JsonObject>
+
+    @Headers("Content-Type: application/json")
+    @POST("editProfile")
+    fun editProfile(
+        @Body user:MutableMap<String, Any?>):
+            Observable<JsonObject>
+
+    @Headers("Content-Type: application/json")
+    @POST("checkInviteCode")
+    fun checkInviteCode(
+        @Body user:MutableMap<String, Any?>):
+            Observable<JsonObject>
+
+
+
+    companion object {
+
+        val instance by lazy {
+            create()
+        }
+
+        fun create(): ApiService {
+            val interceptor : HttpLoggingInterceptor = HttpLoggingInterceptor().apply {
+                this.level = HttpLoggingInterceptor.Level.BODY
+            }
+
+            val client : OkHttpClient = OkHttpClient.Builder().apply {
+                this.addInterceptor(interceptor)
+                this.addInterceptor {
+                    val original = it.request()
+
+                    val builder = original.newBuilder()
+                        //.header("User-Agent", "Your-App-Name")
+                        .header("Content-Type", "application/json")
+
+                        .method(original.method(), original.body())
+
+                    val user = AppState.create().getUser()
+                    if(user != null && user.authentication != null){
+                        builder.header("Auth-Token", user.authentication!!.signature)
+                            .header("User-Id", user.userDetails._id.toString())
+
+                        Log.e("Auth userID", user.userDetails._id.toString())
+                        Log.e("Auth sign", user.authentication!!.signature)
+                    }
+
+                    val request = builder.build()
+
+                    it.proceed(request)
+                }
+            }
+
+                .build()
+
+
+            val retrofit = Retrofit.Builder()
+                .addCallAdapterFactory(
+                    RxJava2CallAdapterFactory.create())
+                .addConverterFactory(
+                    GsonConverterFactory.create())
+                .baseUrl("http://squadly-test.us-west-2.elasticbeanstalk.com/")
+                .client(client)
+                .build()
+
+            return retrofit.create(ApiService::class.java)
+        }
+    }
+
+}
+

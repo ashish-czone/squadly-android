@@ -1,13 +1,16 @@
 package com.czone.squadly
 
 import android.content.Intent
-import android.support.v7.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.support.v4.app.Fragment
-import android.support.v4.app.FragmentManager
-import android.support.v4.app.FragmentPagerAdapter
-import android.support.v4.view.ViewPager
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
+import androidx.fragment.app.FragmentPagerAdapter
+import androidx.viewpager.widget.ViewPager
 import android.widget.Button
+import com.czone.squadly.Models.User
+import com.czone.squadly.utils.AppState
+
 
 class MainActivity : AppCompatActivity() {
 
@@ -18,26 +21,31 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
+        val user: User? = AppState.create().getUser()
+        if(user?.userDetails?.Onboarded == false){
+            startActivity(Intent(this, HomeActivity::class.java))
+        }else{
+            setContentView(R.layout.activity_main)
 
-        demoCollectionPagerAdapter = DemoCollectionPagerAdapter(supportFragmentManager)
-        viewPager = findViewById(R.id.viewPager)
-        viewPager.adapter = demoCollectionPagerAdapter
 
-        nextBtn = findViewById(R.id.next_button)
-        nextBtn.setOnClickListener {
 
-            if(viewPager.currentItem == 2){
-                startActivity(Intent(this, LoginActivity::class.java))
-            }else{
-                viewPager.currentItem++
+            demoCollectionPagerAdapter = DemoCollectionPagerAdapter(supportFragmentManager)
+            viewPager = findViewById(R.id.viewPager)
+            viewPager.adapter = demoCollectionPagerAdapter
+
+            nextBtn = findViewById(R.id.next_button)
+            nextBtn.setOnClickListener {
+
+                if(viewPager.currentItem == 2){
+                    startActivity(Intent(this, LoginActivity::class.java))
+                }else{
+                    viewPager.currentItem++
+                }
+
             }
-
         }
 
-
     }
-
 
 }
 

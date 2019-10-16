@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.constraint.ConstraintLayout
+<androidx.constraintlayout.widget.ConstraintLayout
         xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:tools="http://schemas.android.com/tools"
         xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -8,7 +8,7 @@
         tools:context=".EditYourProfileScreen"
 >
 
-    <android.support.design.widget.AppBarLayout
+    <com.google.android.material.appbar.AppBarLayout
             android:layout_height="wrap_content"
             android:layout_width="match_parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -54,468 +54,540 @@
 
         </LinearLayout>
 
-    </android.support.design.widget.AppBarLayout>
+    </com.google.android.material.appbar.AppBarLayout>
 
     <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
-        <LinearLayout android:layout_width="match_parent"
-                      android:layout_height="wrap_content"
-                      android:orientation="vertical">
-            <LinearLayout android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          android:orientation="horizontal"
-                          android:id="@+id/gallery"
-                          android:weightSum="2"
-                          android:layout_marginStart="8dp"
-                          android:layout_marginEnd="8dp"
-                          android:layout_marginTop="36dp"
-                          android:layout_marginBottom="30dp"
-            >
-                <LinearLayout android:layout_width="0dp"
-                              android:layout_height="200dp"
-                              android:layout_weight="1"
-                              android:background="@drawable/description_bg"
-                              android:layout_marginTop="50dp"
-                              android:gravity="center"
-                              android:layout_marginStart="2dp"
-                              android:layout_marginEnd="2dp"
-                >
-                    <ImageView android:layout_width="wrap_content"
-                               android:layout_height="wrap_content"
-                               android:layout_gravity="center"
-                               android:background="@drawable/add"
-                               android:clickable="true"
-                               android:focusable="true"
-                               android:id="@+id/image_selector"/>
+            android:layout_height="match_parent"
+            tools:layout_editor_absoluteX="-194dp"
+            tools:layout_editor_absoluteY="0dp">
+
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+            <LinearLayout
+                    android:id="@+id/gallery"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="36dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_marginBottom="30dp"
+                    android:orientation="horizontal"
+                    android:weightSum="2">
+
+                <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="200dp"
+                        android:layout_marginStart="2dp"
+                        android:layout_marginTop="50dp"
+                        android:layout_marginEnd="2dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/description_bg"
+                        android:gravity="center">
+
+                    <ImageView
+                            android:id="@+id/image_selector"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:background="@drawable/add"
+                            android:clickable="true"
+                            android:focusable="true" />
                 </LinearLayout>
-                <LinearLayout android:layout_width="0dp"
-                              android:layout_height="wrap_content"
-                              android:orientation="vertical"
-                              android:layout_weight="1"
-                              android:weightSum="2"
-                >
-                    <LinearLayout android:layout_width="match_parent"
-                                  android:layout_height="0dp"
-                                  android:orientation="horizontal"
-                                  android:layout_weight="1"
-                                  android:weightSum="2"
-                                  android:layout_marginTop="50dp"
-                                  android:layout_marginBottom="2dp"
-                    >
-                        <LinearLayout android:layout_width="0dp"
-                                      android:layout_height="100dp"
-                                      android:orientation="horizontal"
-                                      android:layout_weight="1"
-                                      android:background="@drawable/description_bg"
-                                      android:gravity="center"
-                                      android:layout_marginStart="2dp"
-                                      android:layout_marginEnd="2dp"
-                        >
-                            <ImageView android:layout_width="wrap_content"
-                                       android:layout_height="wrap_content"
-                                       android:layout_gravity="center"
-                                       android:background="@drawable/add"/>
+
+                <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:weightSum="2">
+
+                    <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_marginTop="50dp"
+                            android:layout_marginBottom="2dp"
+                            android:layout_weight="1"
+                            android:orientation="horizontal"
+                            android:weightSum="2">
+
+                        <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="100dp"
+                                android:layout_marginStart="2dp"
+                                android:layout_marginEnd="2dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/description_bg"
+                                android:gravity="center"
+                                android:orientation="horizontal">
+
+                            <ImageView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/add" />
                         </LinearLayout>
-                        <LinearLayout android:layout_width="0dp"
-                                      android:layout_height="100dp"
-                                      android:orientation="horizontal"
-                                      android:layout_weight="1"
-                                      android:background="@drawable/description_bg"
-                                      android:gravity="center"
-                                      android:layout_marginStart="2dp"
-                                      android:layout_marginEnd="2dp"
-                        >
-                            <ImageView android:layout_width="wrap_content"
-                                       android:layout_height="wrap_content"
-                                       android:layout_gravity="center"
-                                       android:background="@drawable/add"/>
+
+                        <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="100dp"
+                                android:layout_marginStart="2dp"
+                                android:layout_marginEnd="2dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/description_bg"
+                                android:gravity="center"
+                                android:orientation="horizontal">
+
+                            <ImageView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/add" />
                         </LinearLayout>
                     </LinearLayout>
-                    <LinearLayout android:layout_width="match_parent"
-                                  android:layout_height="0dp"
-                                  android:orientation="horizontal"
-                                  android:layout_weight="1"
-                                  android:weightSum="2"
-                                  android:layout_marginTop="2dp"
-                    >
-                        <LinearLayout android:layout_width="0dp"
-                                      android:layout_height="100dp"
-                                      android:layout_weight="1"
-                                      android:background="@drawable/description_bg"
-                                      android:gravity="center"
-                                      android:layout_marginStart="2dp"
-                                      android:layout_marginEnd="2dp">
-                            <ImageView android:layout_width="wrap_content"
-                                       android:layout_height="wrap_content"
-                                       android:layout_gravity="center"
-                                       android:background="@drawable/add"/>
+
+                    <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_marginTop="2dp"
+                            android:layout_weight="1"
+                            android:orientation="horizontal"
+                            android:weightSum="2">
+
+                        <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="100dp"
+                                android:layout_marginStart="2dp"
+                                android:layout_marginEnd="2dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/description_bg"
+                                android:gravity="center">
+
+                            <ImageView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/add" />
                         </LinearLayout>
-                        <LinearLayout android:layout_width="0dp"
-                                      android:layout_height="100dp"
-                                      android:layout_weight="1"
-                                      android:layout_marginStart="2dp"
-                                      android:layout_marginEnd="2dp"
-                                      android:background="@drawable/description_bg"
-                                      android:gravity="center">
-                            <ImageView android:layout_width="wrap_content"
-                                       android:layout_height="wrap_content"
-                                       android:layout_gravity="center"
-                                       android:background="@drawable/add"/>
+
+                        <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="100dp"
+                                android:layout_marginStart="2dp"
+                                android:layout_marginEnd="2dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/description_bg"
+                                android:gravity="center">
+
+                            <ImageView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/add" />
                         </LinearLayout>
                     </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
-            <LinearLayout android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          app:layout_constraintTop_toBottomOf="@+id/gallery"
-                          android:id="@+id/drag_text"
-                          android:layout_marginTop="30dp"
-                          android:layout_marginBottom="40dp"
-                          android:gravity="center"
-            >
+
+            <LinearLayout
+                    android:id="@+id/drag_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="30dp"
+                    android:layout_marginBottom="40dp"
+                    android:gravity="center"
+                    app:layout_constraintTop_toBottomOf="@+id/gallery">
+
                 <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="center"
-                        android:textSize="12sp"
-                        android:textColor="@color/light_grey"
                         android:fontFamily="@font/notosans_medium"
-                        android:text="@string/drag" />
+                        android:text="@string/drag"
+                        android:textColor="@color/light_grey"
+                        android:textSize="12sp" />
 
             </LinearLayout>
-            <LinearLayout android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          app:layout_constraintTop_toBottomOf="@+id/drag_text"
-                          android:id="@+id/input_name_wrapper"
-                          android:layout_marginTop="10dp"
-                          android:layout_marginBottom="5dp"
-                          android:orientation="vertical">
-                <TextView android:text="@string/name"
-                          android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          android:textSize="12sp"
-                          android:fontFamily="@font/notosans_semibold"
-                          android:paddingStart="24dp"
-                          android:paddingEnd="24dp"
-                          android:textColor="@color/light_grey"
-                          android:layout_marginBottom="10dp"
-                />
-                <LinearLayout android:layout_width="match_parent"
-                              android:layout_height="wrap_content"
-                              android:orientation="horizontal"
-                              android:background="@drawable/description_bg"
-                              android:paddingTop="18dp"
-                              android:paddingBottom="18dp"
-                              android:paddingStart="24dp"
-                              android:paddingEnd="0dp"
-                              android:gravity="center"
-                >
-                    <LinearLayout android:layout_width="40dp"
-                                  android:layout_height="wrap_content"
-                                  android:gravity="center"
-                                  android:orientation="horizontal">
-                        <ImageView android:layout_width="wrap_content"
-                                   android:layout_height="wrap_content"
-                                   android:src="@drawable/user_icon"
-                                   android:layout_marginEnd="8dp"
-                                   android:layout_gravity="center"
 
-                        />
+            <LinearLayout
+                    android:id="@+id/input_name_wrapper"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="5dp"
+                    android:orientation="vertical"
+                    app:layout_constraintTop_toBottomOf="@+id/drag_text">
+
+                <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:fontFamily="@font/notosans_semibold"
+                        android:paddingStart="24dp"
+                        android:paddingEnd="24dp"
+                        android:text="@string/name"
+                        android:textColor="@color/light_grey"
+                        android:textSize="12sp" />
+
+                <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/description_bg"
+                        android:gravity="center"
+                        android:orientation="horizontal"
+                        android:paddingStart="24dp"
+                        android:paddingTop="18dp"
+                        android:paddingEnd="0dp"
+                        android:paddingBottom="18dp">
+
+                    <LinearLayout
+                            android:layout_width="40dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="horizontal">
+
+                        <ImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_marginEnd="8dp"
+                                android:src="@drawable/user_icon"
+
+                                />
                     </LinearLayout>
+
                     <EditText
                             android:id="@+id/input_name"
-                            android:layout_height="wrap_content"
                             android:layout_width="match_parent"
-                            android:inputType="text"
+                            android:layout_height="wrap_content"
                             android:background="@android:color/transparent"
+                            android:inputType="text"
                             android:text="David"
-                            android:textColorHint="@color/subheading"
-                    />
+                            android:textColorHint="@color/subheading" />
                 </LinearLayout>
             </LinearLayout>
-            <LinearLayout android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          app:layout_constraintTop_toBottomOf="@+id/input_name_wrapper"
-                          android:id="@+id/input_dob_wrapper"
-                          android:layout_marginTop="10dp"
-                          android:layout_marginBottom="5dp"
-                          android:orientation="vertical">
-                <TextView android:text="@string/age"
-                          android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          android:textSize="12sp"
-                          android:fontFamily="@font/notosans_semibold"
-                          android:paddingStart="24dp"
-                          android:paddingEnd="24dp"
-                          android:textColor="@color/light_grey"
-                          android:layout_marginBottom="10dp"
-                />
-                <LinearLayout android:layout_width="match_parent"
-                              android:layout_height="wrap_content"
-                              android:orientation="horizontal"
-                              android:background="@drawable/description_bg"
-                              android:paddingTop="18dp"
-                              android:paddingBottom="18dp"
-                              android:paddingStart="24dp"
-                              android:paddingEnd="0dp"
-                              android:gravity="center"
-                >
-                    <LinearLayout android:layout_width="40dp"
-                                  android:layout_height="wrap_content"
-                                  android:gravity="center"
-                                  android:orientation="horizontal">
-                        <ImageView android:layout_width="wrap_content"
-                                   android:layout_height="wrap_content"
-                                   android:src="@drawable/calendar_icon"
-                                   android:layout_marginEnd="8dp"
-                                   android:layout_gravity="center"
 
-                        />
+            <LinearLayout
+                    android:id="@+id/input_dob_wrapper"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="5dp"
+                    android:orientation="vertical"
+                    app:layout_constraintTop_toBottomOf="@+id/input_name_wrapper">
+
+                <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:fontFamily="@font/notosans_semibold"
+                        android:paddingStart="24dp"
+                        android:paddingEnd="24dp"
+                        android:text="@string/age"
+                        android:textColor="@color/light_grey"
+                        android:textSize="12sp" />
+
+                <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="45dp"
+                        android:background="@drawable/description_bg"
+                        android:gravity="center"
+                        android:orientation="horizontal"
+                        android:paddingStart="24dp"
+                        android:paddingTop="18dp"
+                        android:paddingEnd="0dp"
+                        android:paddingBottom="18dp">
+
+                    <LinearLayout
+                            android:layout_width="40dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="horizontal">
+
+                        <ImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_marginEnd="8dp"
+                                android:src="@drawable/calendar_icon"
+
+                                />
                     </LinearLayout>
+
                     <EditText
                             android:id="@+id/input_dob"
-                            android:layout_height="wrap_content"
                             android:layout_width="match_parent"
-                            android:inputType="text"
+                            android:layout_height="wrap_content"
                             android:background="@android:color/transparent"
                             android:hint="Your Age"
-                            android:textColorHint="@color/light_grey"
-                    />
+                            android:inputType="text"
+                            android:textColorHint="@color/light_grey" />
                 </LinearLayout>
             </LinearLayout>
-            <LinearLayout android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          app:layout_constraintTop_toBottomOf="@+id/input_dob_wrapper"
-                          android:id="@+id/input_work_wrapper"
-                          android:layout_marginTop="10dp"
-                          android:layout_marginBottom="5dp"
-                          android:orientation="vertical">
-                <TextView android:text="@string/work"
-                          android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          android:textSize="12sp"
-                          android:fontFamily="@font/notosans_semibold"
-                          android:paddingStart="24dp"
-                          android:paddingEnd="24dp"
-                          android:textColor="@color/light_grey"
-                          android:layout_marginBottom="10dp"
-                />
-                <LinearLayout android:layout_width="match_parent"
-                              android:layout_height="wrap_content"
-                              android:orientation="horizontal"
-                              android:background="@drawable/description_bg"
-                              android:paddingTop="18dp"
-                              android:paddingBottom="18dp"
-                              android:paddingStart="24dp"
-                              android:paddingEnd="0dp"
-                              android:layout_marginBottom="1dp"
-                              android:gravity="center"
-                >
-                    <LinearLayout android:layout_width="40dp"
-                                  android:layout_height="wrap_content"
-                                  android:gravity="center"
-                                  android:orientation="horizontal">
-                        <ImageView android:layout_width="wrap_content"
-                                   android:layout_height="wrap_content"
-                                   android:src="@drawable/work_icon"
-                                   android:layout_marginEnd="8dp"
-                                   android:layout_gravity="center"
 
-                        />
+            <LinearLayout
+                    android:id="@+id/input_work_wrapper"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="5dp"
+                    android:orientation="vertical"
+                    app:layout_constraintTop_toBottomOf="@+id/input_dob_wrapper">
+
+                <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:fontFamily="@font/notosans_semibold"
+                        android:paddingStart="24dp"
+                        android:paddingEnd="24dp"
+                        android:text="@string/work"
+                        android:textColor="@color/light_grey"
+                        android:textSize="12sp" />
+
+                <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="1dp"
+                        android:background="@drawable/description_bg"
+                        android:gravity="center"
+                        android:orientation="horizontal"
+                        android:paddingStart="24dp"
+                        android:paddingTop="18dp"
+                        android:paddingEnd="0dp"
+                        android:paddingBottom="18dp">
+
+                    <LinearLayout
+                            android:layout_width="40dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="horizontal">
+
+                        <ImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_marginEnd="8dp"
+                                android:src="@drawable/work_icon"
+
+                                />
                     </LinearLayout>
+
                     <EditText
                             android:id="@+id/input_work"
-                            android:layout_height="wrap_content"
                             android:layout_width="match_parent"
-                            android:inputType="text"
+                            android:layout_height="wrap_content"
                             android:background="@android:color/transparent"
                             android:hint="Job Profile"
-                            android:textColorHint="@color/light_grey"
-                    />
+                            android:inputType="text"
+                            android:textColorHint="@color/light_grey" />
                 </LinearLayout>
-                <LinearLayout android:layout_width="match_parent"
-                              android:layout_height="wrap_content"
-                              android:orientation="horizontal"
-                              android:background="@drawable/description_bg"
-                              android:paddingTop="18dp"
-                              android:paddingBottom="18dp"
-                              android:paddingStart="24dp"
-                              android:paddingEnd="0dp"
-                              android:gravity="center"
-                >
-                    <LinearLayout android:layout_width="40dp"
-                                  android:layout_height="wrap_content"
-                                  android:gravity="center"
-                                  android:orientation="horizontal">
-                        <ImageView android:layout_width="wrap_content"
-                                   android:layout_height="wrap_content"
-                                   android:src="@drawable/company_icon"
-                                   android:layout_marginEnd="8dp"
-                                   android:layout_gravity="center"
 
-                        />
+                <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/description_bg"
+                        android:gravity="center"
+                        android:orientation="horizontal"
+                        android:paddingStart="24dp"
+                        android:paddingTop="18dp"
+                        android:paddingEnd="0dp"
+                        android:paddingBottom="18dp">
+
+                    <LinearLayout
+                            android:layout_width="40dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="horizontal">
+
+                        <ImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_marginEnd="8dp"
+                                android:src="@drawable/company_icon"
+
+                                />
                     </LinearLayout>
+
                     <EditText
                             android:id="@+id/input_company"
-                            android:layout_height="wrap_content"
                             android:layout_width="match_parent"
-                            android:inputType="text"
+                            android:layout_height="wrap_content"
                             android:background="@android:color/transparent"
                             android:hint="Company/Industry"
-                            android:textColorHint="@color/light_grey"
-                    />
+                            android:inputType="text"
+                            android:textColorHint="@color/light_grey" />
                 </LinearLayout>
             </LinearLayout>
-            <LinearLayout android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          app:layout_constraintTop_toBottomOf="@+id/input_work_wrapper"
-                          android:id="@+id/input_school_wrapper"
-                          android:layout_marginTop="10dp"
-                          android:layout_marginBottom="5dp"
-                          android:orientation="vertical">
-                <TextView android:text="@string/college"
-                          android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          android:textSize="12sp"
-                          android:fontFamily="@font/notosans_semibold"
-                          android:paddingStart="24dp"
-                          android:paddingEnd="24dp"
-                          android:textColor="@color/light_grey"
-                          android:layout_marginBottom="10dp"
-                />
-                <LinearLayout android:layout_width="match_parent"
-                              android:layout_height="wrap_content"
-                              android:orientation="horizontal"
-                              android:background="@drawable/description_bg"
-                              android:paddingTop="18dp"
-                              android:paddingBottom="18dp"
-                              android:paddingStart="24dp"
-                              android:paddingEnd="0dp"
-                              android:gravity="center"
-                >
-                    <LinearLayout android:layout_width="40dp"
-                                  android:layout_height="wrap_content"
-                                  android:gravity="center"
-                                  android:orientation="horizontal">
-                        <ImageView android:layout_width="wrap_content"
-                                   android:layout_height="wrap_content"
-                                   android:src="@drawable/school_icon"
-                                   android:layout_marginEnd="8dp"
-                                   android:layout_gravity="center"
 
-                        />
+            <LinearLayout
+                    android:id="@+id/input_school_wrapper"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="5dp"
+                    android:orientation="vertical"
+                    app:layout_constraintTop_toBottomOf="@+id/input_work_wrapper">
+
+                <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:fontFamily="@font/notosans_semibold"
+                        android:paddingStart="24dp"
+                        android:paddingEnd="24dp"
+                        android:text="@string/college"
+                        android:textColor="@color/light_grey"
+                        android:textSize="12sp" />
+
+                <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/description_bg"
+                        android:gravity="center"
+                        android:orientation="horizontal"
+                        android:paddingStart="24dp"
+                        android:paddingTop="18dp"
+                        android:paddingEnd="0dp"
+                        android:paddingBottom="18dp">
+
+                    <LinearLayout
+                            android:layout_width="40dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="horizontal">
+
+                        <ImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_marginEnd="8dp"
+                                android:src="@drawable/school_icon"
+
+                                />
                     </LinearLayout>
+
                     <EditText
                             android:id="@+id/input_school"
-                            android:layout_height="wrap_content"
                             android:layout_width="match_parent"
-                            android:inputType="text"
+                            android:layout_height="wrap_content"
                             android:background="@android:color/transparent"
                             android:hint="Your School/College"
-                            android:textColorHint="@color/light_grey"
-                    />
+                            android:inputType="text"
+                            android:textColorHint="@color/light_grey" />
                 </LinearLayout>
             </LinearLayout>
-            <LinearLayout android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          app:layout_constraintTop_toBottomOf="@+id/input_school_wrapper"
-                          android:id="@+id/input_about_wrapper"
-                          android:layout_marginTop="10dp"
-                          android:layout_marginBottom="5dp"
-                          android:orientation="vertical">
-                <TextView android:text="@string/about_me"
-                          android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          android:textSize="12sp"
-                          android:fontFamily="@font/notosans_semibold"
-                          android:paddingStart="24dp"
-                          android:paddingEnd="24dp"
-                          android:textColor="@color/light_grey"
-                          android:layout_marginBottom="10dp"
-                />
-                <LinearLayout android:layout_width="match_parent"
-                              android:layout_height="wrap_content"
-                              android:orientation="horizontal"
-                              android:background="@drawable/description_bg"
-                              android:paddingTop="18dp"
-                              android:paddingBottom="18dp"
-                              android:paddingStart="24dp"
-                              android:paddingEnd="0dp"
-                              android:gravity="top"
-                >
+
+            <LinearLayout
+                    android:id="@+id/input_about_wrapper"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="5dp"
+                    android:orientation="vertical"
+                    app:layout_constraintTop_toBottomOf="@+id/input_school_wrapper">
+
+                <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:fontFamily="@font/notosans_semibold"
+                        android:paddingStart="24dp"
+                        android:paddingEnd="24dp"
+                        android:text="@string/about_me"
+                        android:textColor="@color/light_grey"
+                        android:textSize="12sp" />
+
+                <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/description_bg"
+                        android:gravity="top"
+                        android:orientation="horizontal"
+                        android:paddingStart="24dp"
+                        android:paddingTop="18dp"
+                        android:paddingEnd="0dp"
+                        android:paddingBottom="18dp">
+
                     <EditText
                             android:id="@+id/input_about"
                             android:layout_width="match_parent"
-                            android:background="@android:color/transparent"
                             android:layout_height="150dp"
-                            android:inputType="text|textMultiLine"
+                            android:background="@android:color/transparent"
                             android:gravity="top"
                             android:hint="@string/brag"
-                            android:textColorHint="@color/light_grey"
-                    />
+                            android:inputType="text|textMultiLine"
+                            android:textColorHint="@color/light_grey" />
                 </LinearLayout>
 
             </LinearLayout>
-            <LinearLayout android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          app:layout_constraintTop_toBottomOf="@+id/input_about_wrapper"
-                          android:id="@+id/input_pair_wrapper"
-                          android:layout_marginTop="10dp"
-                          android:layout_marginBottom="5dp"
-                          android:orientation="vertical">
-                <TextView android:text="@string/my_pair"
-                          android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          android:textSize="12sp"
-                          android:fontFamily="@font/notosans_semibold"
-                          android:paddingStart="24dp"
-                          android:paddingEnd="24dp"
-                          android:textColor="@color/light_grey"
-                          android:layout_marginBottom="10dp"
-                />
-                <LinearLayout android:layout_width="match_parent"
-                              android:layout_height="wrap_content"
-                              android:orientation="horizontal"
-                              android:background="@drawable/description_bg"
-                              android:paddingTop="18dp"
-                              android:paddingBottom="18dp"
-                              android:paddingStart="24dp"
-                              android:paddingEnd="24dp"
-                              android:weightSum="1"
-                              android:gravity="center_vertical"
-                >
+
+            <LinearLayout
+                    android:id="@+id/input_pair_wrapper"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="5dp"
+                    android:orientation="vertical"
+                    app:layout_constraintTop_toBottomOf="@+id/input_about_wrapper">
+
+                <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:fontFamily="@font/notosans_semibold"
+                        android:paddingStart="24dp"
+                        android:paddingEnd="24dp"
+                        android:text="@string/my_pair"
+                        android:textColor="@color/light_grey"
+                        android:textSize="12sp" />
+
+                <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/description_bg"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="24dp"
+                        android:paddingTop="18dp"
+                        android:paddingEnd="24dp"
+                        android:paddingBottom="18dp"
+                        android:weightSum="1">
+
                     <de.hdodenhof.circleimageview.CircleImageView
-                            app:layout_constraintStart_toStartOf="parent"
                             android:layout_width="50dp"
                             android:layout_height="50dp"
                             android:src="@drawable/girl"
-                            app:civ_border_width="1dp"
                             app:civ_border_color="@color/white"
-                    />
+                            app:civ_border_width="1dp"
+                            app:layout_constraintStart_toStartOf="parent" />
+
                     <TextView
+                            android:id="@+id/partner_name"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:text="Britney"
-                            android:textSize="14sp"
-                            android:layout_weight="1"
                             android:layout_marginStart="16dp"
-                            android:id="@+id/partner_name"
+                            android:layout_weight="1"
                             android:clickable="true"
                             android:focusable="true"
-                    />
+                            android:text="Britney"
+                            android:textSize="14sp" />
 
-                    <ImageView android:layout_width="wrap_content"
-                               android:layout_height="wrap_content"
-                               android:src="@drawable/link_icon"
-                               android:id="@+id/link"
-                               android:clickable="true"
-                               android:focusable="true"
-                    />
+                    <ImageView
+                            android:id="@+id/link"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:src="@drawable/link_icon" />
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>
 
     </ScrollView>
 
-</android.support.constraint.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -4,9 +4,9 @@ import android.app.Activity
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
-import android.support.v7.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.support.v7.app.AlertDialog
+import androidx.appcompat.app.AlertDialog
 import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
@@ -17,12 +17,23 @@ import android.widget.TextView
 import com.czone.squadly.utils.Utils
 import android.text.Editable
 import android.util.Log
+import android.widget.Toast
+import com.czone.squadly.Models.User
+import com.czone.squadly.api.ApiService
+import com.czone.squadly.utils.AppState
+import com.google.gson.JsonObject
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.schedulers.Schedulers
+import org.json.JSONObject
+import io.reactivex.disposables.Disposable
+
 
 
 class EnterInviteCodeScreen : AppCompatActivity() {
 
     private lateinit var helpButton: Button;
     private lateinit var invite_submit_btn: Button;
+    var disposable: Disposable? = null
 
     private var pinTxts: ArrayList<EditText> = ArrayList()
 
@@ -39,7 +50,8 @@ class EnterInviteCodeScreen : AppCompatActivity() {
 
         invite_submit_btn = findViewById(R.id.invite_submit_btn);
         invite_submit_btn.setOnClickListener {
-            startActivity(Intent(this, InviteCodeValid::class.java));
+            checkInviteCode();
+
         }
 
         val code1:EditText = findViewById(R.id.editInviteCode1)
@@ -87,6 +99,12 @@ class EnterInviteCodeScreen : AppCompatActivity() {
                     }
 
 
+                }else{
+                    val prev = text.focusSearch(View.FOCUS_LEFT) // or FOCUS_FORWARD
+                    if(prev is EditText){
+                        prev.requestFocus()
+                        invite_submit_btn.isEnabled = getPinEntry().length == 6
+                    }
                 }
 
 
@@ -117,6 +135,50 @@ class EnterInviteCodeScreen : AppCompatActivity() {
         })
     }
 
+    private fun checkInviteCode() {
+        val user = AppState.create().getUser();
+        val checkInviteCodeRequest:MutableMap<String, Any?> = mutableMapOf(
 
+            "_id" to user?.userDetails?._id,
+            "invite_code" to getPinEntry()
+        )
 
+        disposable =
+            ApiService.instance.checkInviteCode(checkInviteCodeRequest)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                    { result -> showResult(result) },
+                    { error -> showError(error.message) }
+                )
+    }
+
+    private fun showResult(result: JsonObject){
+        if(result["success"].asBoolean == true){
+            val intent = Intent(this, InviteCodeValid::class.java)
+            intent.putExtra("inviteCodeUser", result["name"].asString)
+            intent.putExtra("inviteCode", getPinEntry())
+            startActivity(intent);
+        }else if(result["success"].asBoolean == false){
+
+            val duration = Toast.LENGTH_SHORT
+            Toast.makeText(applicationContext, result["message"].toString(), duration)
+                .show()
+
+        }
+
+        //ApiService.authUser = user
+
+    }
+
+    private fun showError(error:String?){
+        Log.e("error", error)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        disposable?.dispose()
+    }
 }
+
+

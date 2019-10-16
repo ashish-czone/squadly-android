@@ -4,10 +4,22 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.support.v4.app.Fragment
+import androidx.fragment.app.Fragment
 import android.content.Intent
+import android.util.Log
 import android.widget.LinearLayout
+import android.widget.Toast
 import com.czone.squadly.*
+import com.czone.squadly.Models.User
+import com.czone.squadly.api.ApiService
+import com.czone.squadly.utils.AppState
+import com.google.gson.Gson
+import com.google.gson.JsonObject
+import com.squareup.picasso.Picasso
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.disposables.Disposable
+import io.reactivex.schedulers.Schedulers
+import kotlinx.android.synthetic.main.fragment_profile.*
 
 /**
  * A placeholder fragment containing a simple view.
@@ -21,6 +33,9 @@ class ProfileFragment : Fragment() {
     private lateinit var partner_account: de.hdodenhof.circleimageview.CircleImageView;
     private lateinit var self_account: de.hdodenhof.circleimageview.CircleImageView;
 
+    var disposable: Disposable? = null
+    var user: User? = null
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -32,6 +47,9 @@ class ProfileFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        user = AppState.create().getUser()
+
         edit_your_profile = view.findViewById(R.id.edit_your_profile);
         edit_your_profile.setOnClickListener {
             startActivity(Intent(activity, EditYourProfileScreen::class.java));
@@ -52,16 +70,59 @@ class ProfileFragment : Fragment() {
             startActivity(Intent(activity, HelpCentreScreen::class.java));
         }
 
-        partner_account = view.findViewById(R.id.partner_account);
+
+        partner_account = view.findViewById(R.id.partner_avatar);
         partner_account.setOnClickListener {
             startActivity(Intent(activity, ViewProfileOfPartnerScreen::class.java));
         }
 
-        self_account = view.findViewById(R.id.self_account);
+        self_account = view.findViewById(R.id.self_avatar);
+        Picasso.get().load(user?.userDetails?.profile_pic).into(self_account);
         self_account.setOnClickListener {
             startActivity(Intent(activity, ViewProfileOfPartnerScreen::class.java));
         }
+
+        val request:MutableMap<String, Any?> = mutableMapOf(
+
+            "_id" to user?.userDetails?.match_user_id
+        )
+
+        disposable =
+            ApiService.instance.getProfile(request)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                    { result -> showResult(result) },
+                    { error -> showError(error.message) }
+                )
     }
 
+    private fun showResult(result: JsonObject){
+        if(result["success"].asBoolean == true){
+            user?.partner = Gson().fromJson(result, User::class.java)
+            AppState.create().saveUser(user!!)
+
+
+
+            Picasso.get().load("http://i.imgur.com/DvpvklR.png").into(partner_account);
+
+            profile2_text.text = user?.partner?.userDetails?.name
+            profile2_subtext.text = "${user?.partner?.userDetails?.age}, ${user?.partner?.userDetails?.gender}"
+
+        }else if(result["success"].asBoolean == false){
+
+            val duration = Toast.LENGTH_SHORT
+            Toast.makeText(context, result["message"].toString(), duration)
+                .show()
+
+        }
+
+        //ApiService.authUser = user
+
+    }
+
+    private fun showError(error:String?){
+        Log.e("error", error)
+    }
 
 }

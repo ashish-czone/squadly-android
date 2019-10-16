@@ -1,7 +1,7 @@
 package com.czone.squadly
 
 import android.content.Intent
-import android.support.v7.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.widget.Button
 
@@ -16,7 +16,7 @@ class UnpairScreen : AppCompatActivity() {
 
         take_me_back_btn = findViewById(R.id.take_me_back_btn);
         take_me_back_btn.setOnClickListener {
-            startActivity(Intent(this, EditYourProfileScreen::class.java));
+            finish()
         }
     }
 }
