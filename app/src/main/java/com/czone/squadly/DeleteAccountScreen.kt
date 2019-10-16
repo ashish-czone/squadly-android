@@ -5,7 +5,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.RadioButton
 
-class DeleteAccountScreen : AppCompatActivity() {
+class  DeleteAccountScreen : AppCompatActivity() {
 
     private lateinit var button1: RadioButton;
     private lateinit var button2: RadioButton;

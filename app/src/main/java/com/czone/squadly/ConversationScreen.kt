@@ -1,20 +1,26 @@
 package com.czone.squadly
 
+import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
 import android.view.Menu
 import android.view.MenuInflater
 import android.view.MenuItem
-import android.widget.Toast
-import android.widget.Toolbar
 import com.czone.squadly.ui.main.ClearChatDialogFragment
 import com.czone.squadly.ui.main.UnmatchDialogFragment
 import com.google.firebase.firestore.FirebaseFirestore
-
+import android.graphics.drawable.Drawable
+import androidx.core.app.ComponentActivity
+import androidx.core.app.ComponentActivity.ExtraData
+import androidx.core.content.ContextCompat.getSystemService
+import android.icu.lang.UCharacter.GraphemeClusterBreak.T
+import android.widget.*
 
 
 class ConversationScreen : AppCompatActivity() {
+
+    private lateinit var input_chat_btn: ImageView;
 
     companion object {
         const val COLLECTION_KEY = "Chat"
@@ -29,15 +35,21 @@ class ConversationScreen : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_conversation_screen)
 
+        setContentView(R.layout.activity_conversation_screen)
         setSupportActionBar(findViewById(R.id.toolbar))
+
+        input_chat_btn = findViewById(R.id.input_chat_btn);
+        input_chat_btn.setOnClickListener {
+            sendMessage()
+
+        }
 
         supportActionBar?.title = "Allan & Joanna"
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         //supportActionBar?.setDisplayOptions()
         realtimeUpdateListener()
-        sendMessage()
+
 
     }
 
@@ -68,16 +80,21 @@ class ConversationScreen : AppCompatActivity() {
         }
     }
 
+
+
     private fun sendMessage() {
         val newMessage = mapOf(
-            NAME_FIELD to "Shahid",
-            TEXT_FIELD to "Test Mesg"
+            NAME_FIELD to "aman",
+            TEXT_FIELD to "test"
         )
         firestoreChat.set(newMessage)
             .addOnSuccessListener( {
                 Toast.makeText(this, "Message Sent", Toast.LENGTH_SHORT).show()
             })
-            .addOnFailureListener { e -> Log.e("ERROR", e.message) }
+            .addOnFailureListener {
+                    e ->
+                Log.e("ERROR", e.message)
+            }
     }
 
     private fun realtimeUpdateListener() {
