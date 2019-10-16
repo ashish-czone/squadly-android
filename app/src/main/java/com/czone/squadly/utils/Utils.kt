@@ -19,6 +19,11 @@ import com.czone.squadly.R
 class Utils{
 
     companion object{
+
+        fun getImageUrl(key:String): String{
+            return "https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/"+key;
+        }
+
         fun showCustomDialog(context: AppCompatActivity, title: String, description: String) {
             //before inflating the custom alert dialog layout, we will get the current activity viewgroup
             val viewGroup = context.findViewById<ViewGroup>(android.R.id.content)

@@ -29,6 +29,11 @@ class AppState{
     }
 
     fun saveUser(user: User){
+        if(user.authentication == null){
+            val storedUser: User? = AppState.create().getUser()
+            user.authentication = storedUser?.authentication
+            user.partner = storedUser?.partner
+        }
         val jsonString = gson.toJson(user)
         saveState("user", jsonString)
     }

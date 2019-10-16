@@ -20,7 +20,7 @@ data class UserDetails (
     @SerializedName("emailId") var emailId : String,
     @SerializedName("age") var age : Int,
     @SerializedName("gender") var gender : String,
-    @SerializedName("images") var images : List<String>,
+    @SerializedName("images") var images : MutableList<String>,
     @SerializedName("is_leader") var is_leader : Boolean,
     @SerializedName("locale") var locale : String,
     @SerializedName("location1") var location1 : Location1,

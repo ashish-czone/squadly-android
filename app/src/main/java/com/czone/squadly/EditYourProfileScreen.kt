@@ -1,5 +1,7 @@
 package com.czone.squadly
 
+import android.Manifest
+import android.annotation.TargetApi
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
@@ -19,26 +21,74 @@ import com.squareup.picasso.Picasso
 import io.reactivex.disposables.Disposable
 import kotlinx.android.synthetic.main.activity_edit_your_profile_screen.*
 import kotlinx.android.synthetic.main.fragment_profile.*
+import android.graphics.BitmapFactory
+import android.provider.MediaStore
+import android.app.Activity
+import android.app.AlertDialog
+import android.content.DialogInterface
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
+import android.os.Environment
+import android.os.Environment.DIRECTORY_DCIM
+import android.os.Environment.getExternalStoragePublicDirectory
+import android.os.SystemClock
+import androidx.annotation.RequiresApi
+import androidx.core.content.FileProvider
+import com.czone.squadly.utils.Utils
+import okhttp3.MediaType
+import okhttp3.MultipartBody
+import okhttp3.RequestBody
+import java.io.File
+import java.io.IOException
+import java.text.SimpleDateFormat
+import java.util.*
+import kotlin.collections.ArrayList
+
+
 
 
 class EditYourProfileScreen : AppCompatActivity() {
 
+    private val CAMERA_PERMISSIONS_RESULT: Int = 101
+    private val GALLERY_PERMISSIONS_RESULT: Int = 102
+    private lateinit var imageView: ImageView
+    private val GALLERY_REQUEST_CODE: Int = 100
+    private val CAMERA_REQUEST_CODE: Int = 200
     private lateinit var partner_name: TextView;
 
     private lateinit var link: ImageView;
 
     private lateinit var bottomSheetDialog: BottomSheetDialog
+    private lateinit var partner_account: de.hdodenhof.circleimageview.CircleImageView;
 
     private lateinit var imageSelector:ImageView
+    private lateinit var imageSelector2:ImageView
+    private lateinit var imageSelector3:ImageView
+    private lateinit var imageSelector4:ImageView
+    private lateinit var imageSelector5:ImageView
 
     var disposable: Disposable? = null
 
     var user: User? = null
 
+    var images: MutableList<String> = mutableListOf()
+
+    private var cameraFilePath: String? = null
+
+    var permissions: ArrayList<String> = arrayListOf()
+    private lateinit var permissionsToRequest: ArrayList<String>
+    var permissionsRejected: ArrayList<String> = arrayListOf()
+
+    var selectedImageIndex: Int = 0
+    var imageUploadKey:String = "";
+
+    @RequiresApi(Build.VERSION_CODES.M)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_edit_your_profile_screen)
         user = AppState.create().getUser()
+
         input_name.setText(user!!.userDetails.name)
         input_dob.setText(user!!.userDetails.age.toString())
         input_work.setText(user!!.userDetails.work.job_profile)
@@ -47,7 +97,9 @@ class EditYourProfileScreen : AppCompatActivity() {
         input_about.setText(user!!.userDetails.about_me)
 
         partner_name = findViewById(R.id.partner_name);
+        partner_name.text = user?.partner?.userDetails?.name
         partner_name.setOnClickListener {
+
             startActivity(Intent(this, ViewProfileOfPartnerScreen::class.java));
         }
 
@@ -61,10 +113,76 @@ class EditYourProfileScreen : AppCompatActivity() {
         bottomSheetDialog = BottomSheetDialog(this)
         bottomSheetDialog.setContentView(dialogView)
 
+        bottomSheetDialog.findViewById<TextView>(R.id.open_camera_btn)!!.setOnClickListener {
+            permissions = arrayListOf()
+            permissions.add(Manifest.permission.CAMERA);
+            permissions.add(Manifest.permission.READ_EXTERNAL_STORAGE);
+            permissions.add(Manifest.permission.WRITE_EXTERNAL_STORAGE);
+            permissionsToRequest = findUnAskedPermissions(permissions);
+            if(permissionsToRequest.size > 0){
+                requestPermissions(permissionsToRequest.toTypedArray(), CAMERA_PERMISSIONS_RESULT)
+            }else{
+                captureFromCamera()
+            }
+
+        }
+
+        bottomSheetDialog.findViewById<TextView>(R.id.open_gallery_button)!!.setOnClickListener {
+            permissions = arrayListOf()
+            permissions.add(Manifest.permission.READ_EXTERNAL_STORAGE);
+            permissionsToRequest = findUnAskedPermissions(permissions);
+            if(permissionsToRequest.size > 0){
+                requestPermissions(permissionsToRequest.toTypedArray(), GALLERY_PERMISSIONS_RESULT)
+            }else{
+                pickFromGallery()
+            }
+        }
 
         imageSelector = findViewById(R.id.image_selector)
         imageSelector.setOnClickListener {
+            imageView = imageSelector
+            selectedImageIndex = 0
             bottomSheetDialog.show()
+
+        }
+        imageSelector2 = findViewById(R.id.image_selector2)
+        imageSelector2.setOnClickListener {
+            imageView = imageSelector2
+            selectedImageIndex = 1
+            bottomSheetDialog.show()
+        }
+        imageSelector3 = findViewById(R.id.image_selector3)
+        imageSelector3.setOnClickListener {
+            imageView = imageSelector3
+            selectedImageIndex = 2
+            bottomSheetDialog.show()
+        }
+        imageSelector4 = findViewById(R.id.image_selector4)
+        imageSelector4.setOnClickListener {
+            imageView = imageSelector4
+            selectedImageIndex = 3
+            bottomSheetDialog.show()
+        }
+        imageSelector5 = findViewById(R.id.image_selector5)
+        imageSelector5.setOnClickListener {
+            imageView = imageSelector5
+            selectedImageIndex = 4
+            bottomSheetDialog.show()
+        }
+
+        images = user!!.userDetails.images
+        for ((index, image) in images.withIndex()){
+            if(index == 0){
+                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector);
+            }else if(index == 1){
+                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector2);
+            }else if(index == 2){
+                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector3);
+            }else if(index == 3){
+                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector4);
+            }else if(index == 4){
+                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector5);
+            }
         }
 
         val backBtn:LinearLayout = findViewById(R.id.EditProfileBackBtn)
@@ -74,7 +192,213 @@ class EditYourProfileScreen : AppCompatActivity() {
             editProfile()
 
         }
+
+
 //        editProfile()
+    }
+
+    //
+    // Permissions
+    //
+
+    private fun findUnAskedPermissions(wanted: ArrayList<String> ): ArrayList<String> {
+        val result = ArrayList<String>();
+
+        for (perm:String in wanted) {
+            if (!hasPermission(perm)) {
+                result.add(perm);
+            }
+        }
+
+        return result;
+    }
+
+    private fun hasPermission(permission: String): Boolean {
+        if (canAskPermission()) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                return (checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED);
+            }
+        }
+        return true;
+    }
+
+    private fun canAskPermission(): Boolean {
+        return (Build.VERSION.SDK_INT > Build.VERSION_CODES.LOLLIPOP_MR1);
+    }
+
+    @TargetApi(Build.VERSION_CODES.M)
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<String>,
+        grantResults: IntArray
+    ) {
+        when (requestCode) {
+            CAMERA_PERMISSIONS_RESULT -> {
+                for (perms in permissionsToRequest) {
+                    if (!hasPermission(perms)) {
+                        permissionsRejected.add(perms)
+                    }
+                }
+
+                if (permissionsRejected.size > 0) {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                        if (shouldShowRequestPermissionRationale(permissionsRejected.get(0))) {
+                            val msg =
+                                "These permissions are mandatory for the application. Please allow access."
+                            showMessageOKCancel(msg,
+                                DialogInterface.OnClickListener { dialog, which ->
+                                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                                        requestPermissions(
+                                            permissionsRejected.toArray(
+                                                arrayOfNulls<String>(permissionsRejected.size)
+                                            ), CAMERA_PERMISSIONS_RESULT
+                                        )
+                                    }
+                                })
+                            return
+                        }
+                    }
+                } else {
+                    Toast.makeText(this, "Permissions garanted.", Toast.LENGTH_LONG).show()
+                    captureFromCamera()
+                }
+            }
+            GALLERY_PERMISSIONS_RESULT -> {
+                for (perms in permissionsToRequest) {
+                    if (!hasPermission(perms)) {
+                        permissionsRejected.add(perms)
+                    }
+                }
+
+                if (permissionsRejected.size > 0) {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                        if (shouldShowRequestPermissionRationale(permissionsRejected.get(0))) {
+                            val msg =
+                                "These permissions are mandatory for the application. Please allow access."
+                            showMessageOKCancel(msg,
+                                DialogInterface.OnClickListener { dialog, which ->
+                                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                                        requestPermissions(
+                                            permissionsRejected.toArray(
+                                                arrayOfNulls<String>(permissionsRejected.size)
+                                            ), GALLERY_PERMISSIONS_RESULT
+                                        )
+                                    }
+                                })
+                            return
+                        }
+                    }
+                } else {
+                    Toast.makeText(this, "Permissions garanted.", Toast.LENGTH_LONG).show()
+                    pickFromGallery()
+                }
+            }
+        }
+    }
+
+    private fun showMessageOKCancel(message: String, okListener: DialogInterface.OnClickListener) {
+        AlertDialog.Builder(this)
+            .setMessage(message)
+            .setPositiveButton("OK", okListener)
+            .setNegativeButton("Cancel", null)
+            .create()
+            .show()
+    }
+
+    private fun pickFromGallery() {
+        //Create an Intent with action as ACTION_PICK
+        val intent = Intent(Intent.ACTION_PICK)
+        // Sets the type as image/*. This ensures only components of type image are selected
+        intent.type = "image/*"
+        //We pass an extra array with the accepted mime types. This will ensure only components with these MIME types as targeted.
+        val mimeTypes = arrayOf("image/jpeg", "image/png")
+        intent.putExtra(Intent.EXTRA_MIME_TYPES, mimeTypes)
+        // Launching the Intent
+        startActivityForResult(intent, GALLERY_REQUEST_CODE)
+
+    }
+
+    @Throws(IOException::class)
+    private fun createImageFile(): File {
+        // Create an image file name
+        val timeStamp = SimpleDateFormat("yyyyMMdd_HHmmss").format(Date())
+        val imageFileName = "JPEG_" + timeStamp + "_"
+        //This is the directory in which the file will be created. This is the default location of Camera photos
+        val storageDir = File(
+            Environment.getExternalStoragePublicDirectory(
+                Environment.DIRECTORY_DCIM
+            ), "Camera"
+        )
+        val image = File.createTempFile(
+            imageFileName, /* prefix */
+            ".jpg", /* suffix */
+            storageDir      /* directory */
+        )
+        // Save a file: path for using again
+        cameraFilePath = "file://" + image.getAbsolutePath()
+        return image
+    }
+
+    private fun captureFromCamera() {
+       try {
+           val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+           intent.putExtra(MediaStore.EXTRA_OUTPUT,
+               FileProvider.getUriForFile(this,
+                   BuildConfig.APPLICATION_ID + ".provider",
+                   createImageFile()));
+           startActivityForResult(intent, CAMERA_REQUEST_CODE);
+       } catch (ex: IOException) {
+           ex.printStackTrace();
+       }
+   }
+
+
+    public override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+
+        // Result code is RESULT_OK only if the user selects an Image
+        if (resultCode == Activity.RESULT_OK)
+            when (requestCode) {
+                GALLERY_REQUEST_CODE -> {
+                    //data.getData return the content URI for the selected Image
+                    val selectedImage = data!!.data
+
+                    val filePathColumn = arrayOf(MediaStore.Images.Media.DATA)
+                    // Get the cursor
+                    val cursor =
+                        contentResolver.query(selectedImage!!, filePathColumn, null, null, null)
+                    // Move to first row
+                    cursor!!.moveToFirst()
+                    //Get the column index of MediaStore.Images.Media.DATA
+                    val columnIndex = cursor.getColumnIndex(filePathColumn[0])
+                    //Gets the String value in the column
+                    val imgDecodableString = cursor.getString(columnIndex)
+
+                    cursor.close()
+                    // Set the Image in ImageView after decoding the String
+                    imageView.setImageBitmap(BitmapFactory.decodeFile(imgDecodableString))
+                    fileUpload(selectedImage)
+                }
+                CAMERA_REQUEST_CODE -> {
+                    imageView.setImageURI(Uri.parse(cameraFilePath));
+                    fileUpload(Uri.parse(cameraFilePath!!))
+                }
+
+            }
+
+    }
+
+    private fun getRealPathFromURI(contentURI: Uri): String? {
+        val result: String?
+        val cursor = contentResolver.query(contentURI, null, null, null, null)
+        if (cursor == null) { // Source is Dropbox or other similar local file path
+            result = contentURI.path
+        } else {
+            cursor.moveToFirst()
+            val idx = cursor.getColumnIndex(MediaStore.Images.ImageColumns.DATA)
+            result = cursor.getString(idx)
+            cursor.close()
+        }
+        return result
     }
 
     private fun editProfile() {
@@ -82,10 +406,7 @@ class EditYourProfileScreen : AppCompatActivity() {
         val user = AppState.create().getUser();
         val editProfileRequest:MutableMap<String, Any?> = mutableMapOf(
             "name" to input_name.text.toString(),
-            "images" to mutableListOf<String>(
-                "W",
-                "W"
-            ),
+            "images" to images,
             "_id" to user?.userDetails?._id.toString(),
             "work" to mutableMapOf(
                 "job_profile" to input_work.text.toString(),
@@ -109,6 +430,47 @@ class EditYourProfileScreen : AppCompatActivity() {
                 )
     }
 
+    private fun fileUpload(imagePath: Uri) {
+
+        var realPath:String? = getRealPathFromURI(imagePath)
+        var file:File = File(realPath)// initialize file here
+
+        var filePart:MultipartBody.Part = MultipartBody.Part.createFormData("file", file.getName(), RequestBody.create(
+            MediaType.parse("*/*"), file)
+        );
+
+        val user = AppState.create().getUser();
+        val bucket:RequestBody = RequestBody.create(MultipartBody.FORM, "ng-image")
+        val key: RequestBody;
+
+        if(selectedImageIndex == 0){
+            imageUploadKey = "profile_"+user?.userDetails?._id
+            key = RequestBody.create(MultipartBody.FORM, "profile_"+user?.userDetails?._id)
+        }else{
+            imageUploadKey = "profile_"+user?.userDetails?._id+"_" +System.currentTimeMillis().toString()
+            key = RequestBody.create(MultipartBody.FORM, "profile_"+user?.userDetails?._id+"_"
+                    +System.currentTimeMillis().toString()
+            )
+        }
+
+        disposable =
+            ApiService.upload().fileUpload(filePart, bucket, key)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                    { result -> showUploadResult(result) },
+                    { error -> showError(error.message) }
+                )
+    }
+
+    private fun showUploadResult(json: JsonObject) {
+        if (json["success"].asBoolean == true) {
+            images[selectedImageIndex] = imageUploadKey
+        }else{
+
+        }
+    }
+
     private fun showResult(json: JsonObject) {
         if (json["success"].asBoolean == true) {
             val user: User? = Gson().fromJson(json, User::class.java)
@@ -121,6 +483,22 @@ class EditYourProfileScreen : AppCompatActivity() {
 
         }
     }
+
+//    private fun showResult(json: JsonObject) {
+//        if (result["success"].asBoolean == true) {
+//
+//            val user: User? = Gson().fromJson(json, User::class.java)
+//            AppState.create().saveUser(user!!)
+//            Log.d("info", user.toString())
+//            finish()
+//        } else if (result["success"].asBoolean == false) {
+//            Log.d("error", result["message"].toString());
+//
+//
+//        }
+//    }
+
+
 
 
     private fun showError(error:String?){
