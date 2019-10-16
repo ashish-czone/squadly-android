@@ -18,7 +18,7 @@ data class UserDetails (
     @SerializedName("_id") var _id : Long,
     @SerializedName("created_at") var created_at : String,
     @SerializedName("emailId") var emailId : String,
-    @SerializedName("age") var age : String,
+    @SerializedName("age") var age : Int,
     @SerializedName("gender") var gender : String,
     @SerializedName("images") var images : List<String>,
     @SerializedName("is_leader") var is_leader : Boolean,

@@ -40,7 +40,7 @@ class EditYourProfileScreen : AppCompatActivity() {
         setContentView(R.layout.activity_edit_your_profile_screen)
         user = AppState.create().getUser()
         input_name.setText(user!!.userDetails.name)
-        input_dob.setText(user!!.userDetails.age)
+        input_dob.setText(user!!.userDetails.age.toString())
         input_work.setText(user!!.userDetails.work.job_profile)
         input_company.setText(user!!.userDetails.work.company_name)
         input_school.setText(user!!.userDetails.college.college_name)
@@ -71,29 +71,32 @@ class EditYourProfileScreen : AppCompatActivity() {
         backBtn.setOnClickListener {
 
             //NavUtils.navigateUpFromSameTask(this)
-            finish()
+            editProfile()
+
         }
-        editProfile()
+//        editProfile()
     }
 
     private fun editProfile() {
         val nameTxt:EditText = findViewById(R.id.input_name)
         val user = AppState.create().getUser();
         val editProfileRequest:MutableMap<String, Any?> = mutableMapOf(
-            "name" to nameTxt.text,
+            "name" to input_name.text.toString(),
             "images" to mutableListOf<String>(
                 "W",
                 "W"
             ),
-            "_id" to user?.userDetails?._id,
+            "_id" to user?.userDetails?._id.toString(),
             "work" to mutableMapOf(
-                "job_profile" to "",
-                "company_name" to ""
+                "job_profile" to input_work.text.toString(),
+                "company_name" to input_company.text.toString()
             ),
-            "college_name" to "",
-            "about_me" to "",
+            "college" to mutableMapOf(
+            "college_name" to input_school.text.toString()
+        ),
+            "about_me" to input_about.text.toString(),
             "height" to "",
-            "age" to user?.partner?.userDetails?.age
+            "age" to input_dob.text.toString().toInt()
         )
 
         disposable =
@@ -106,10 +109,19 @@ class EditYourProfileScreen : AppCompatActivity() {
                 )
     }
 
-    private fun showResult(result: JsonObject){
+    private fun showResult(json: JsonObject) {
+        if (json["success"].asBoolean == true) {
+            val user: User? = Gson().fromJson(json, User::class.java)
+            AppState.create().saveUser(user!!)
+            Log.d("info", user.toString())
+            finish()
+        } else if(json["success"].asBoolean == false){
+            Log.d("error", json["message"].toString());
 
 
+        }
     }
+
 
     private fun showError(error:String?){
         Log.e("error", error)
