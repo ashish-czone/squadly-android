@@ -13,6 +13,12 @@ import retrofit2.Retrofit
 import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.*
+import okhttp3.MultipartBody
+import okhttp3.RequestBody
+import retrofit2.http.POST
+import retrofit2.http.Multipart
+
+
 
 
 
@@ -62,14 +68,22 @@ interface ApiService {
             Observable<JsonObject>
 
 
+    @Multipart
+    @POST("fileUpload")
+    fun fileUpload(@Part filePart: MultipartBody.Part, @Part("bucket") bucket:RequestBody, @Part("key") key:RequestBody): Observable<JsonObject>
+
 
     companion object {
 
         val instance by lazy {
-            create()
+            create("http://squadly-test.us-west-2.elasticbeanstalk.com/")
         }
 
-        fun create(): ApiService {
+        fun upload(): ApiService{
+            return create("https://face.neargroup.me/")
+        }
+
+        fun create(baseUrl: String): ApiService {
             val interceptor : HttpLoggingInterceptor = HttpLoggingInterceptor().apply {
                 this.level = HttpLoggingInterceptor.Level.BODY
             }
@@ -108,11 +122,15 @@ interface ApiService {
                     RxJava2CallAdapterFactory.create())
                 .addConverterFactory(
                     GsonConverterFactory.create())
-                .baseUrl("http://squadly-test.us-west-2.elasticbeanstalk.com/")
+                .baseUrl(baseUrl)
                 .client(client)
                 .build()
 
+
+
             return retrofit.create(ApiService::class.java)
+
+
         }
     }
 
