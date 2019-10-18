@@ -1,6 +1,5 @@
 package com.czone.squadly
 
-import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
@@ -16,16 +15,8 @@ import com.czone.squadly.data.ChatsAdapter
 import com.google.firebase.firestore.*
 import com.google.firebase.firestore.FirebaseFirestore
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.core.app.ComponentActivity
-import androidx.core.app.ComponentActivity.ExtraData
-import androidx.core.content.ContextCompat.getSystemService
-import android.icu.lang.UCharacter.GraphemeClusterBreak.T
-
-
-
-
-
-
+import com.czone.squadly.Models.User
+import com.czone.squadly.utils.AppState
 
 
 class ConversationScreen : AppCompatActivity() {
@@ -34,7 +25,7 @@ class ConversationScreen : AppCompatActivity() {
     private lateinit var db: FirebaseFirestore
 
     private var roomId:String = "1000"
-    private var userId:String = "1"
+    private lateinit var user: User
 
     private lateinit var input_chat_btn: ImageView;
 
@@ -44,13 +35,14 @@ class ConversationScreen : AppCompatActivity() {
     }
 
     private val firestoreChat by lazy {
-        FirebaseFirestore.getInstance().collection(COLLECTION_KEY).document(DOCUMENT_KEY)
+        FirebaseFirestore.getInstance().collection(COLLECTION_KEY).document()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         db = FirebaseFirestore.getInstance()
 
+        user = AppState.create().getUser()!!
         setContentView(R.layout.activity_conversation_screen)
         setSupportActionBar(findViewById(R.id.toolbar))
 
@@ -100,7 +92,7 @@ class ConversationScreen : AppCompatActivity() {
                     )
                 }
 
-                adapter = ChatsAdapter(messages, userId)
+                adapter = ChatsAdapter(messages, user.userDetails._id.toString())
                 chats.adapter = adapter
                 adapter.notifyDataSetChanged()
         })
@@ -136,15 +128,17 @@ class ConversationScreen : AppCompatActivity() {
     }
 
 
+
+
     private fun sendMessage() {
 
         val chat = mutableMapOf<String, Any>()
         chat.put("chat_room_id", roomId)
-        chat.put("sender_id", userId)
+        chat.put("sender_id", user.userDetails._id.toString())
         chat.put("message", input_chat.text.toString())
         chat.put("sent", System.currentTimeMillis())
         input_chat.setText("")
-        firestoreChat.set(chat)
+        FirebaseFirestore.getInstance().collection(COLLECTION_KEY).document().set(chat)
             .addOnSuccessListener{
                 Toast.makeText(this, "Message Sent", Toast.LENGTH_SHORT).show()
             }

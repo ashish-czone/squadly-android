@@ -45,7 +45,7 @@ class ChatsAdapter(private var chats: List<ChatMessage>, private var userId: Str
     }
 
     override fun getItemCount(): Int {
-        return chats.size
+            return chats.size
     }
 
     class ChatViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -61,7 +61,7 @@ class ChatsAdapter(private var chats: List<ChatMessage>, private var userId: Str
     }
 
     companion object {
-        private val SENT = 0
+        private val SENT =  0
         private val RECEIVED = 1
     }
 }
