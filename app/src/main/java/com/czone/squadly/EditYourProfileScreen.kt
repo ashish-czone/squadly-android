@@ -36,6 +36,7 @@ import android.os.SystemClock
 import androidx.annotation.RequiresApi
 import androidx.core.content.FileProvider
 import com.czone.squadly.utils.Utils
+import kotlinx.android.synthetic.main.activity_view_profile_of_partner_screen.*
 import okhttp3.MediaType
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
@@ -97,10 +98,12 @@ class EditYourProfileScreen : AppCompatActivity() {
         input_about.setText(user!!.userDetails.about_me)
 
         partner_name = findViewById(R.id.partner_name);
+        Picasso.get().load("http://i.imgur.com/DvpvklR.png").into(partner_image)
         partner_name.text = user?.partner?.userDetails?.name
         partner_name.setOnClickListener {
-
-            startActivity(Intent(this, ViewProfileOfPartnerScreen::class.java));
+            var intent = Intent(this, ViewProfileOfPartnerScreen::class.java)
+            intent.putExtra("selectedUserType", "partner")
+            startActivity(intent);
         }
 
         link = findViewById(R.id.link);

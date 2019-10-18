@@ -2,8 +2,20 @@ package com.czone.squadly
 
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.util.Log
 import android.view.View
+import android.widget.Button
 import android.widget.RadioButton
+import android.widget.Toast
+import com.czone.squadly.Models.User
+import com.czone.squadly.api.ApiService
+import com.czone.squadly.utils.AppState
+import com.google.gson.Gson
+import com.google.gson.JsonObject
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.disposables.Disposable
+import io.reactivex.schedulers.Schedulers
+import kotlinx.android.synthetic.main.activity_delete_account_screen.*
 
 class  DeleteAccountScreen : AppCompatActivity() {
 
@@ -13,7 +25,11 @@ class  DeleteAccountScreen : AppCompatActivity() {
     private lateinit var button4: RadioButton;
     private lateinit var button5: RadioButton;
     private lateinit var button6: RadioButton;
+    private lateinit var submitForBtn: Button;
+    var disposable: Disposable? = null
+    var user: User? = null
 
+    var reason:String = "";
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -26,25 +42,37 @@ class  DeleteAccountScreen : AppCompatActivity() {
         button5 = findViewById(R.id.radioButtonDelete5);
         button6 = findViewById(R.id.radioButtonDelete6);
         button1.setOnClickListener {
-            selectRadio(it)
+            selectRadio(it, "I dont know how to use Squadly")
         }
         button2.setOnClickListener {
-            selectRadio(it)
+            selectRadio(it, "I can’t match my preference")
         }
         button3.setOnClickListener {
-            selectRadio(it)
+            selectRadio(it, "This is temporary, I’ll be back")
         }
         button4.setOnClickListener {
-            selectRadio(it)
+            selectRadio(it, "I get a lot of abusive messages")
         }
         button5.setOnClickListener {
-            selectRadio(it)
+            selectRadio(it ,"I received too many notifications")
         }
         button6.setOnClickListener {
-            selectRadio(it)
+            if(input_reason.text.toString() == ""){
+                Toast.makeText(this, "Please enter a reason", Toast.LENGTH_LONG)
+                    .show()
+            }else{
+                selectRadio(it, input_reason.text.toString())
+            }
+
+        }
+
+        submitForBtn = findViewById<Button>(R.id.delete_account_btn);
+        submitForBtn.setOnClickListener {
+            //            AppState.create().saveState("login_reason", searchingFor.toString());
+            deleteAccount()
         }
     }
-    fun selectRadio(btn: View){
+    fun selectRadio(btn: View, reason:String){
         button1.isChecked = false
         button2.isChecked = false
         button3.isChecked = false
@@ -52,5 +80,46 @@ class  DeleteAccountScreen : AppCompatActivity() {
         button5.isChecked = false
         button6.isChecked = false
         (btn as RadioButton).isChecked = true
+        this.reason = reason
+    }
+
+
+    private fun deleteAccount() {
+//        val nameTxt: EditText = findViewById(R.id.input_name)
+        val user = AppState.create().getUser();
+        val deleteAccountRequest:MutableMap<String, Any?> = mutableMapOf(
+            "_id" to user?.userDetails?._id.toString(),
+            "reason" to reason
+        )
+
+        disposable =
+            ApiService.instance.deleteAccount(deleteAccountRequest)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                    { result -> showResult(result) },
+                    { error -> showError(error.message) }
+                )
+    }
+    private fun showResult(json: JsonObject) {
+        if (json["success"].asBoolean == true) {
+            val user: User? = Gson().fromJson(json, User::class.java)
+            AppState.create().saveUser(user!!)
+            Log.d("info", user.toString())
+            finish()
+        } else if(json["success"].asBoolean == false){
+            Log.d("error", json["message"].toString());
+
+
+        }
+    }
+
+    private fun showError(error:String?){
+        Log.e("error", error)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        disposable?.dispose()
     }
 }

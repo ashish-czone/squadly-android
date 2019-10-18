@@ -1,5 +1,6 @@
 package com.czone.squadly.Models
 import com.google.gson.annotations.SerializedName
+import java.sql.Timestamp
 
 /*
 Copyright (c) 2019 Kotlin Data Classes Generated from JSON powered by http://www.json2kotlin.com
