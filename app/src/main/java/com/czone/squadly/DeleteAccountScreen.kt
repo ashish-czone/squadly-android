@@ -17,7 +17,7 @@ import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 import kotlinx.android.synthetic.main.activity_delete_account_screen.*
 
-class DeleteAccountScreen : AppCompatActivity() {
+class  DeleteAccountScreen : AppCompatActivity() {
 
     private lateinit var button1: RadioButton;
     private lateinit var button2: RadioButton;
