@@ -49,6 +49,11 @@ interface ApiService {
         @Body user:MutableMap<String, Any?>):
             Observable<JsonObject>
 
+    @Headers("Content-Type: application/json")
+    @POST("get_squad")
+    fun getSquad(
+        @Body user:MutableMap<String, Any?>):
+            Observable<JsonObject>
 
     @POST("getProfile")
     fun getProfile(
@@ -66,7 +71,23 @@ interface ApiService {
     fun checkInviteCode(
         @Body user:MutableMap<String, Any?>):
             Observable<JsonObject>
+    @Headers("Content-Type: application/json")
+    @POST("pause_account")
+    fun pauseAccount(
+        @Body user:MutableMap<String, Any?>):
+            Observable<JsonObject>
 
+    @Headers("Content-Type: application/json")
+    @POST("delete_account")
+    fun deleteAccount(
+        @Body user:MutableMap<String, Any?>):
+            Observable<JsonObject>
+    @Headers("Content-Type: application/json")
+
+    @POST("unLinkUser")
+    fun unLinkUser(
+        @Body user:MutableMap<String, Any?>):
+            Observable<JsonObject>
 
     @Multipart
     @POST("fileUpload")

@@ -73,13 +73,19 @@ class ProfileFragment : Fragment() {
 
         partner_account = view.findViewById(R.id.partner_avatar);
         partner_account.setOnClickListener {
-            startActivity(Intent(activity, ViewProfileOfPartnerScreen::class.java));
+            var intent = Intent(activity, ViewProfileOfPartnerScreen::class.java)
+            intent.putExtra("selectedUserType", "partner")
+            startActivity(intent);
         }
 
         self_account = view.findViewById(R.id.self_avatar);
         Picasso.get().load(user?.userDetails?.profile_pic).into(self_account);
+        profile1_text.text = user?.userDetails?.name
+        profile1_subtext.text = "${user?.userDetails?.age}, ${user?.userDetails?.gender}"
         self_account.setOnClickListener {
-            startActivity(Intent(activity, ViewProfileOfPartnerScreen::class.java));
+            var intent = Intent(activity, ViewProfileOfPartnerScreen::class.java)
+            intent.putExtra("selectedUserType", "self")
+            startActivity(intent);
         }
 
         val request:MutableMap<String, Any?> = mutableMapOf(

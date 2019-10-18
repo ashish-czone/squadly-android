@@ -83,6 +83,7 @@
 
     </LinearLayout>
     <LinearLayout
+            android:id="@+id/pause_account_option_1"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:layout_constraintTop_toBottomOf="@+id/pause_text_desc"
@@ -118,6 +119,7 @@
                 android:layout_height="match_parent"
                 android:src="@drawable/divider" />
         <LinearLayout
+                android:id="@+id/pause_account_option_2"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -145,6 +147,7 @@
                 android:layout_height="match_parent"
                 android:src="@drawable/divider" />
         <LinearLayout
+                android:id="@+id/pause_account_option_3"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -172,6 +175,7 @@
                 android:layout_height="match_parent"
                 android:src="@drawable/divider" />
         <LinearLayout
+                android:id="@+id/pause_account_option_4"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"

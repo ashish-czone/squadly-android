@@ -1,49 +1,69 @@
 package com.czone.squadly
 
+import android.content.Intent
+import android.graphics.Color
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.util.Log
 import android.view.View
-import android.widget.ImageView
-import android.widget.LinearLayout
+import android.widget.*
+import com.czone.squadly.Models.User
+import com.czone.squadly.api.ApiService
+import com.czone.squadly.utils.AppState
+import com.google.gson.Gson
+import com.google.gson.JsonObject
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.disposables.Disposable
+import io.reactivex.schedulers.Schedulers
+import kotlinx.android.synthetic.main.activity_edit_your_profile_screen.*
 
 class ShowMeScreen : AppCompatActivity() {
+    private lateinit var searchingForBtn: LinearLayout;
+
+    private var options: ArrayList<LinearLayout> = ArrayList();
+    var searchingFor:Int = 1;
+    var disposable: Disposable? = null
+
+    var user: User? = null
+    var images: MutableList<String> = mutableListOf()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_show_me_screen)
+        var user = AppState.create().getUser();
+        if(user != null){
+            searchingFor = user.userDetails.login_reason;
+        }
+
+        searchingForBtn = findViewById<LinearLayout>(R.id.searching_submit);
+        searchingForBtn.setOnClickListener {
+            editProfile()
+
+        }
+
 
         val option1:LinearLayout = findViewById(R.id.show_me_option_1)
-        option1.setOnClickListener {
-            hideViews()
 
-            val img:ImageView = findViewById(R.id.show_me_option_1_img)
-            img.visibility = View.VISIBLE
-
-        }
         val option2:LinearLayout = findViewById(R.id.show_me_option_2)
-        option2.setOnClickListener {
-            hideViews()
 
-            val img:ImageView = findViewById(R.id.show_me_option_2_img)
-            img.visibility = View.VISIBLE
-
-        }
         val option3:LinearLayout = findViewById(R.id.show_me_option_3)
-        option3.setOnClickListener {
-            hideViews()
 
-            val img:ImageView = findViewById(R.id.show_me_option_3_img)
-            img.visibility = View.VISIBLE
-
-        }
         val option4:LinearLayout = findViewById(R.id.show_me_option_4)
-        option4.setOnClickListener {
-            hideViews()
 
-            val img:ImageView = findViewById(R.id.show_me_option_4_img)
-            img.visibility = View.VISIBLE
+        options.add(option1)
+        options.add(option2)
+        options.add(option3)
+        options.add(option4)
 
+        options.forEachIndexed { index, linearLayout ->
+            if (index+1 == searchingFor){
+                showImage(searchingFor)
+            }
+            linearLayout.setOnClickListener {
+                onOptionClicked(it, index+1)
+            }
         }
+
     }
 
     fun hideViews(){
@@ -55,5 +75,73 @@ class ShowMeScreen : AppCompatActivity() {
         img3.visibility = View.INVISIBLE
         val img4:ImageView = findViewById(R.id.show_me_option_4_img)
         img4.visibility = View.INVISIBLE
+    }
+
+    fun showImage(index: Int){
+        hideViews()
+        when(index){
+            1 -> {
+                val img1:ImageView = findViewById(R.id.show_me_option_1_img)
+                img1.visibility = View.VISIBLE
+            }
+            2 -> {
+                val img1:ImageView = findViewById(R.id.show_me_option_2_img)
+                img1.visibility = View.VISIBLE
+            }
+            3 -> {
+                val img1:ImageView = findViewById(R.id.show_me_option_3_img)
+                img1.visibility = View.VISIBLE
+            }
+            4 -> {
+                val img1:ImageView = findViewById(R.id.show_me_option_4_img)
+                img1.visibility = View.VISIBLE
+            }
+        }
+
+    }
+
+    fun onOptionClicked(view: View, value: Int){
+        showImage(value)
+        searchingFor = value
+    }
+
+
+    private fun editProfile() {
+//        val nameTxt: EditText = findViewById(R.id.input_name)
+        val user = AppState.create().getUser();
+        val editProfileRequest:MutableMap<String, Any?> = mutableMapOf(
+            "_id" to user?.userDetails?._id.toString(),
+            "login_reason" to searchingFor
+        )
+
+        disposable =
+            ApiService.instance.editProfile(editProfileRequest)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                    { result -> showResult(result) },
+                    { error -> showError(error.message) }
+                )
+    }
+    private fun showResult(json: JsonObject) {
+        if (json["success"].asBoolean == true) {
+            val user: User? = Gson().fromJson(json, User::class.java)
+            AppState.create().saveUser(user!!)
+            Log.d("info", user.toString())
+            finish()
+        } else if(json["success"].asBoolean == false){
+            Log.d("error", json["message"].toString());
+
+
+        }
+    }
+
+    private fun showError(error:String?){
+        Log.e("error", error)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        disposable?.dispose()
     }
 }
