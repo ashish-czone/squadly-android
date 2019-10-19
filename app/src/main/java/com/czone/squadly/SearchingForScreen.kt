@@ -39,7 +39,8 @@ class SearchingForScreen : AppCompatActivity() {
 
         searchingForBtn = findViewById<Button>(R.id.searching_for_submit);
         searchingForBtn.setOnClickListener {
-            AppState.create().saveState("login_reason", searchingFor.toString());
+            user!!.userDetails.login_reason = searchingFor
+            AppState.create().saveUser(user!!);
             startActivity(Intent(this, TurnOnLocationScreen::class.java));
         }
 

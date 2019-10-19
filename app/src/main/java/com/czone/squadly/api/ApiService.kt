@@ -71,6 +71,7 @@ interface ApiService {
     fun checkInviteCode(
         @Body user:MutableMap<String, Any?>):
             Observable<JsonObject>
+
     @Headers("Content-Type: application/json")
     @POST("pause_account")
     fun pauseAccount(
@@ -82,10 +83,16 @@ interface ApiService {
     fun deleteAccount(
         @Body user:MutableMap<String, Any?>):
             Observable<JsonObject>
-    @Headers("Content-Type: application/json")
 
+    @Headers("Content-Type: application/json")
     @POST("unLinkUser")
     fun unLinkUser(
+        @Body user:MutableMap<String, Any?>):
+            Observable<JsonObject>
+
+    @Headers("Content-Type: application/json")
+    @POST("reportSquad")
+    fun reportSquad(
         @Body user:MutableMap<String, Any?>):
             Observable<JsonObject>
 
