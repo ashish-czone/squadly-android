@@ -62,11 +62,11 @@ class HomeFragment : Fragment() {
         user = AppState.create().getUser()
 
         likeBtn.setOnClickListener {
-            showSquad()
+            seenSquad()
         }
 
         unlikeBtn.setOnClickListener {
-            showSquad()
+            uneenSquad()
         }
 
         blockMale.setOnClickListener {
@@ -151,6 +151,87 @@ class HomeFragment : Fragment() {
 
     private fun showError(error:String?){
         Log.e("error", error)
+    }
+
+    private fun seenSquad() {
+//        val nameTxt: EditText = findViewById(R.id.input_name)
+        val user = AppState.create().getUser();
+        val seenSquadRequest:MutableMap<String, Any?> = mutableMapOf(
+            "_id" to user?.userDetails?._id.toString(),
+            "self_squad_id" to user?.userDetails?.squad_id.toString(),
+            "squad_id" to user?.partner?.userDetails?.squad_id.toString(),
+            "action" to "LIKE"
+        )
+
+        disposable =
+            ApiService.instance.seenSquad(seenSquadRequest)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                    { result -> seenResult(result) },
+                    { error -> seenError(error.message) }
+                )
+    }
+    private fun seenResult(json: JsonObject) {
+        if (json["success"].asBoolean == true) {
+            val user: User? = Gson().fromJson(json, User::class.java)
+            AppState.create().saveUser(user!!)
+            Log.d("info", user.toString())
+
+        } else if(json["success"].asBoolean == false){
+            Log.d("error", json["message"].toString());
+            val duration = Toast.LENGTH_SHORT
+            Toast.makeText(context, json["message"].toString(), duration)
+                .show()
+
+
+
+        }
+    }
+    private fun seenError(error:String?){
+        Log.e("error", error)
+    }
+
+    private fun uneenSquad() {
+//        val nameTxt: EditText = findViewById(R.id.input_name)
+        val user = AppState.create().getUser();
+        val unseenSquadRequest:MutableMap<String, Any?> = mutableMapOf(
+            "_id" to user?.userDetails?._id.toString(),
+            "self_squad_id" to user?.userDetails?.squad_id.toString(),
+            "squad_id" to user?.partner?.userDetails?.squad_id.toString(),
+            "action" to "PASS"
+        )
+
+        disposable =
+            ApiService.instance.unseenSquad(unseenSquadRequest)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                    { result -> unseenResult(result) },
+                    { error -> unseenError(error.message) }
+                )
+    }
+
+    private fun unseenResult(json: JsonObject) {
+        if (json["success"].asBoolean == true) {
+            val user: User? = Gson().fromJson(json, User::class.java)
+            AppState.create().saveUser(user!!)
+            Log.d("info", user.toString())
+
+        } else if(json["success"].asBoolean == false){
+            Log.d("error", json["message"].toString());
+            val duration = Toast.LENGTH_SHORT
+            Toast.makeText(context, json["message"].toString(), duration)
+                .show()
+        }
+    }
+    private fun unseenError(error:String?){
+        Log.e("error", error)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        disposable?.dispose()
     }
 
 }

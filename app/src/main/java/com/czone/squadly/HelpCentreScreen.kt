@@ -1,5 +1,6 @@
 package com.czone.squadly
 
+import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.widget.LinearLayout
@@ -13,6 +14,11 @@ class HelpCentreScreen : AppCompatActivity() {
         var backBtn:LinearLayout = findViewById(R.id.HelpBackBtn)
         backBtn.setOnClickListener {
             finish()
+        }
+        var tutorialBtn:LinearLayout = findViewById(R.id.tutorial)
+        tutorialBtn.setOnClickListener {
+            val intent = Intent(this, MainActivity::class.java)
+            startActivity(intent)
         }
     }
 }
