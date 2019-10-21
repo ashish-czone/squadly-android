@@ -14,6 +14,7 @@ import android.util.Log
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.Toast
+import androidx.fragment.app.FragmentTransaction
 import com.czone.squadly.EditYourProfileScreen
 import com.czone.squadly.Models.Squad
 import com.czone.squadly.Models.User
@@ -27,23 +28,36 @@ import com.squareup.picasso.Picasso
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
+import kotlinx.android.synthetic.main.activity_view_profile_of_partner_screen.*
+import kotlinx.android.synthetic.main.custom_dialog.*
 import kotlinx.android.synthetic.main.fragment_home.*
 import kotlinx.android.synthetic.main.fragment_home.profile2_subtext
 import kotlinx.android.synthetic.main.fragment_home.profile2_text
 import kotlinx.android.synthetic.main.fragment_profile.*
+import kotlinx.android.synthetic.main.fragment_profile.profile1_subtext
+import kotlinx.android.synthetic.main.fragment_profile.profile1_text
+import kotlinx.android.synthetic.main.fragment_home.education as education1
+import kotlinx.android.synthetic.main.fragment_home.profile1_text as profile1_text1
+import kotlinx.android.synthetic.main.fragment_home.profile1_subtext as profile1_subtext1
+import kotlinx.android.synthetic.main.fragment_home.work_profile as work_profile1
 
 /**
  * A placeholder fragment containing a simple view.
  */
-class HomeFragment : Fragment() {
+class HomeFragment() : Fragment() {
+
     private lateinit var partner_account: de.hdodenhof.circleimageview.CircleImageView;
     private lateinit var self_account: de.hdodenhof.circleimageview.CircleImageView;
     var disposable: Disposable? = null
     var user: User? = null
 
-    var squads: List<Squad> = mutableListOf()
+    //var squads: List<Squad> = mutableListOf()
 
-    var currentIndex = 0
+    companion object{
+        private var squads: List<Squad> = mutableListOf()
+        var currentIndex: Int = 0
+    }
+
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -56,9 +70,6 @@ class HomeFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val blockMale:LinearLayout = view.findViewById(R.id.block_male);
-        val blockFemale:LinearLayout = view.findViewById(R.id.block_female);
-        val workProfile: TextView = view.findViewById(R.id.work_profile)
         user = AppState.create().getUser()
 
         likeBtn.setOnClickListener {
@@ -69,35 +80,41 @@ class HomeFragment : Fragment() {
             uneenSquad()
         }
 
-        blockMale.setOnClickListener {
-            val txt1 = blockMale.getChildAt(0 ) as TextView;
+        block_user1.setOnClickListener {
+            val txt1 = block_user1.getChildAt(0 ) as TextView;
             txt1.setTextColor(Color.parseColor("#333333"));
-            val txt2 = blockMale.getChildAt(1 ) as TextView;
+            val txt2 = block_user1.getChildAt(1 ) as TextView;
             txt2.setTextColor(Color.parseColor("#333333"));
-            val txt3 = blockFemale.getChildAt(0) as TextView
+            val txt3 = block_user2.getChildAt(0) as TextView
             txt3.setTextColor(Color.parseColor("#C8CDD2"))
-            val txt4 = blockFemale.getChildAt(1) as TextView
+            val txt4 = block_user2.getChildAt(1) as TextView
             txt4.setTextColor(Color.parseColor("#C8CDD2"))
-            workProfile.setText("Product Designer")
+            showUser(squads[currentIndex].user1)
         }
-        blockFemale.setOnClickListener {
-            val txt1 = blockMale.getChildAt(0 ) as TextView;
+        block_user2.setOnClickListener {
+            val txt1 = block_user1.getChildAt(0 ) as TextView;
             txt1.setTextColor(Color.parseColor("#C8CDD2"));
-            val txt2 = blockMale.getChildAt(1 ) as TextView;
+            val txt2 = block_user1.getChildAt(1 ) as TextView;
             txt2.setTextColor(Color.parseColor("#C8CDD2"));
-            val txt3 = blockFemale.getChildAt(0) as TextView
+            val txt3 = block_user2.getChildAt(0) as TextView
             txt3.setTextColor(Color.parseColor("#333333"))
-            val txt4 = blockFemale.getChildAt(1) as TextView
+            val txt4 = block_user2.getChildAt(1) as TextView
             txt4.setTextColor(Color.parseColor("#333333"))
-            workProfile.setText("Interior Designer")
+            showUser(squads[currentIndex].user2)
         }
 
         val reportButton:LinearLayout = view.findViewById(R.id.reportButton)
         reportButton.setOnClickListener {
-            ReportDialogFragment().show(fragmentManager, "Title")
+            val reportFragment = ReportDialogFragment()
+            val bundle = Bundle()
+            bundle.putString("squad_id", squads[currentIndex]._id.oid)
+            reportFragment.arguments = bundle
+            reportFragment.show(fragmentManager, "Title")
         }
 
+
         getNextSquads()
+        Log.i("HomeFragment", currentIndex.toString())
 
 
     }
@@ -121,34 +138,50 @@ class HomeFragment : Fragment() {
 
 
     private fun getNextSquads(){
-        val request:MutableMap<String, Any?> = mutableMapOf(
+        if(squads.isEmpty() || currentIndex >= squads.size){
+            currentIndex = 0
 
-            "_id" to user?.userDetails?._id.toString()
-        )
-        disposable =
-            ApiService.instance.getSquad(request)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(
-                    { result -> showResult(result) },
-                    { error -> showError(error.message) }
-                )
+            val request:MutableMap<String, Any?> = mutableMapOf(
+
+                "_id" to user?.userDetails?._id.toString()
+            )
+            disposable =
+                ApiService.instance.getSquad(request)
+                    .subscribeOn(Schedulers.io())
+                    .observeOn(AndroidSchedulers.mainThread())
+                    .subscribe(
+                        { result -> showResult(result) },
+                        { error -> showError(error.message) }
+                    )
+        }else{
+            showSquad()
+        }
+
     }
 
     private fun showSquad(){
-        if(currentIndex == 2){
-            currentIndex = 0
-            getNextSquads()
-            return
-        }
-        currentIndex++
-        val squad = squads[currentIndex]
-        Picasso.get().load(squad.user2!!.userDetails.profile_pic).into(profile1_pic);
 
+        val squad = squads[currentIndex]
+        Picasso.get().load("http://i.imgur.com/DvpvklR.png").into(profile1_pic);
+//        Picasso.get().load(squad.user1!!.userDetails.profile_pic).into(profile1_pic);
+        profile1_text.text = squad.user1.userDetails.name
+        profile1_subtext.text = "${squad.user1.userDetails.age}, ${squad.user1.userDetails.gender}"
+        Picasso.get().load("http://i.imgur.com/DvpvklR.png").into(profile2_pic);
+//        Picasso.get().load(squad.user2!!.userDetails.profile_pic).into(profile2_pic);
         profile2_text.text = squad.user2.userDetails.name
         profile2_subtext.text = "${squad.user2.userDetails.age}, ${squad.user2.userDetails.gender}"
+        showUser(squad.user1)
+
+
     }
 
+    private fun showUser(user: User){
+        work_profile.text = user.userDetails.work?.job_profile
+        education.text = user.userDetails.college?.college_name
+        //location.text = user.userDetails.location1.coordinates.toString()
+        profile_description.text = user.userDetails.about_me
+    }
+    
     private fun showError(error:String?){
         Log.e("error", error)
     }
@@ -159,7 +192,7 @@ class HomeFragment : Fragment() {
         val seenSquadRequest:MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
             "self_squad_id" to user?.userDetails?.squad_id.toString(),
-            "squad_id" to user?.partner?.userDetails?.squad_id.toString(),
+            "squad_id" to squads[currentIndex]._id.oid,
             "action" to "LIKE"
         )
 
@@ -174,8 +207,7 @@ class HomeFragment : Fragment() {
     }
     private fun seenResult(json: JsonObject) {
         if (json["success"].asBoolean == true) {
-            val user: User? = Gson().fromJson(json, User::class.java)
-            AppState.create().saveUser(user!!)
+            replaceFragment()
             Log.d("info", user.toString())
 
         } else if(json["success"].asBoolean == false){
@@ -198,7 +230,7 @@ class HomeFragment : Fragment() {
         val unseenSquadRequest:MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
             "self_squad_id" to user?.userDetails?.squad_id.toString(),
-            "squad_id" to user?.partner?.userDetails?.squad_id.toString(),
+            "squad_id" to squads[currentIndex]._id.oid,
             "action" to "PASS"
         )
 
@@ -214,8 +246,7 @@ class HomeFragment : Fragment() {
 
     private fun unseenResult(json: JsonObject) {
         if (json["success"].asBoolean == true) {
-            val user: User? = Gson().fromJson(json, User::class.java)
-            AppState.create().saveUser(user!!)
+            replaceFragment()
             Log.d("info", user.toString())
 
         } else if(json["success"].asBoolean == false){
@@ -234,4 +265,13 @@ class HomeFragment : Fragment() {
         disposable?.dispose()
     }
 
+    private fun replaceFragment(){
+        val transaction = fragmentManager?.beginTransaction()
+
+        val fragment = HomeFragment()
+        transaction?.replace(R.id.fragment_container, fragment)
+        //transaction?.addToBackStack(null)
+        currentIndex++
+        transaction?.commit()
+    }
 }

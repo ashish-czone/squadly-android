@@ -16,7 +16,7 @@ For support, please feel free to contact me at https://www.linkedin.com/in/syeda
 
 data class UserDetails (
 
-    @SerializedName("_id") var _id : Long,
+    @SerializedName("_id") var _id : String,
     @SerializedName("created_at") var created_at : String,
     @SerializedName("emailId") var emailId : String,
     @SerializedName("age") var age : Int,
@@ -41,6 +41,6 @@ data class UserDetails (
     @SerializedName("state") var state : String,
     @SerializedName("country") var country : String,
     @SerializedName("areaCode") var areaCode : Int,
-    @SerializedName("work") var work : Work,
-    @SerializedName("college") var college : College
+    @SerializedName("work") var work : Work?,
+    @SerializedName("college") var college : College?
 )

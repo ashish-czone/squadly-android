@@ -29,10 +29,11 @@ class ReportDialogFragment: DialogFragment(){
     var disposable: Disposable? = null
     var user: User? = null
     var reason:String = "";
+    lateinit var squad_id:String
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
 
-
+        squad_id = arguments?.getString("squad_id")!!
         return activity?.let {
             val builder = AlertDialog.Builder(it)
             // Get the layout inflater
@@ -86,10 +87,11 @@ class ReportDialogFragment: DialogFragment(){
     private fun reportSquad() {
 //        val nameTxt: EditText = findViewById(R.id.input_name)
         val user = AppState.create().getUser();
+        val user_data1= AppState.create().getUser();
         val reportSquadRequest:MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
             "self_squad_id" to user?.userDetails?.squad_id.toString(),
-            "reported_squad_id" to user?.partner?.userDetails?.squad_id.toString(),
+            "reported_squad_id" to squad_id,
             "report_reason" to reason
         )
 
