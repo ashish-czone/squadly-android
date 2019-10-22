@@ -25,12 +25,6 @@ import retrofit2.http.Multipart
 
 interface ApiService {
 
-    @GET("login")
-    fun hitCountCheck(@Query("action") action: String,
-                      @Query("format") format: String,
-                      @Query("list") list: String,
-                      @Query("srsearch") srsearch: String):
-            Observable<User>
 
     @Headers("Content-Type: application/json")
     @POST("login")

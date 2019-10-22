@@ -240,15 +240,16 @@
                               android:layout_height="wrap_content"
                               android:orientation="vertical"
                               android:paddingBottom="24dp">
+
                     <TextView
                             android:id="@+id/profile1_description1"
+                            android:layout_width="345dp"
                             android:layout_height="wrap_content"
-                            android:layout_width="wrap_content"
                             android:layout_marginBottom="16dp"
-                            android:textColor="@color/subheading"
-                            android:textSize="14sp"
                             android:lineSpacingExtra="5dp"
-                            android:text="Adore everything new, interesting, and exciting. Cannot imagine my life without entertainments and having fun. I believe that all happening to us is not by accident. Everything is interconnected in this world.\n\nPsychology, science, and art are what helps me to learn the outside world and myself.\n\nWould like to find a smart girl with a proactive attitude with non-banal views and beaten interests."/>
+                            android:text="Adore everything new, interesting, and exciting. Cannot imagine my life without entertainments and having fun. I believe that all happening to us is not by accident. Everything is interconnected in this world.\n\nPsychology, science, and art are what helps me to learn the outside world and myself.\n\nWould like to find a smart girl with a proactive attitude with non-banal views and beaten interests."
+                            android:textColor="@color/subheading"
+                            android:textSize="14sp" />
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>

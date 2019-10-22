@@ -18,6 +18,7 @@ import com.facebook.FacebookException
 import com.facebook.GraphRequest
 import com.facebook.login.LoginManager
 import com.facebook.login.LoginResult
+import com.google.gson.Gson
 import com.google.gson.JsonObject
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
@@ -143,27 +144,31 @@ class LoginForInvite : AppCompatActivity() {
 
     }
 
-    private fun showResult(user: User){
-        AppState.create().saveUser(user)
-        val codeName = intent.getStringExtra("inviteCodeUser")
-        val intent = Intent(this, TurnOnLocation2Screen::class.java)
-        intent.putExtra("inviteCodeUser", codeName)
-        Log.d("info", user.toString())
-        startActivity(intent);
+//    private fun showResult(user: User){
+//        AppState.create().saveUser(user)
+//        val codeName = intent.getStringExtra("inviteCodeUser")
+//        val intent = Intent(this, TurnOnLocation2Screen::class.java)
+//        intent.putExtra("inviteCodeUser", codeName)
+//        Log.d("info", user.toString())
+//        startActivity(intent);
+//
+//    }
 
-    }
+    private fun showResult(json: JsonObject) {
+        if (json["success"].asBoolean == true) {
+            //Decode result to user and save in state
+            val user: User? = Gson().fromJson(json, User::class.java)
+            AppState.create().saveUser(user!!)
+            val codeName = intent.getStringExtra("inviteCodeUser")
+            val intent = Intent(this, TurnOnLocation2Screen::class.java)
 
-    private fun showResult(result: JsonObject) {
-        if (result["success"].asBoolean == true) {
-            val intent = Intent(this, OnboardingCompleteScreen::class.java)
-
-            intent.putExtra("inviteCodeUser", codeNames)
+            intent.putExtra("inviteCodeUser", codeName)
 
             startActivity(intent);
             user!!.userDetails.match_user_id =
-                (result["userDetails"].asJsonObject)["match_user_id"].asString
-        } else if (result["success"].asBoolean == false) {
-            Log.d("error", result["message"].toString());
+                (json["userDetails"].asJsonObject)["match_user_id"].asString
+        } else if (json["success"].asBoolean == false) {
+            Log.d("error", json["message"].toString());
 
 
         }
