@@ -91,6 +91,18 @@ interface ApiService {
             Observable<JsonObject>
 
     @Headers("Content-Type: application/json")
+    @POST("seen_squad")
+    fun seenSquad(
+        @Body user:MutableMap<String, Any?>):
+            Observable<JsonObject>
+
+    @Headers("Content-Type: application/json")
+    @POST("seen_squad")
+    fun unseenSquad(
+        @Body user:MutableMap<String, Any?>):
+            Observable<JsonObject>
+
+    @Headers("Content-Type: application/json")
     @POST("reportSquad")
     fun reportSquad(
         @Body user:MutableMap<String, Any?>):

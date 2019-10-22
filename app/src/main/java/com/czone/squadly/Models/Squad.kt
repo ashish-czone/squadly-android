@@ -16,7 +16,7 @@ For support, please feel free to contact me at https://www.linkedin.com/in/syeda
 
 data class Squad (
 
-    @SerializedName("_id") var _id : Oid?,
-    @SerializedName("user_data1") val user1 : User?,
-    @SerializedName("user_data2") val user2 : User?
+    @SerializedName("_id") var _id : Oid,
+    @SerializedName("user_data1") val user1 : User,
+    @SerializedName("user_data2") val user2 : User
 )

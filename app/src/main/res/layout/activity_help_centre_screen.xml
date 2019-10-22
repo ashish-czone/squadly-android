@@ -72,6 +72,7 @@
                           android:paddingStart="18dp"
                           android:paddingEnd="0dp"
                           android:layout_marginBottom="20dp"
+                            android:id="@+id/tutorial"
             >
                 <TextView android:text="@string/tutorial"
                           android:layout_width="match_parent"
