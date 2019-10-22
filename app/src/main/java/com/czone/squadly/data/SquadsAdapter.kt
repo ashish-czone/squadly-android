@@ -14,10 +14,10 @@ import com.czone.squadly.R
 
 
 class SquadsAdapter(private var squads: List<SquadMessage>, private var userId: String) :
-    RecyclerView.Adapter<SquadsAdapter.ChatViewHolder>() {
+    RecyclerView.Adapter<SquadsAdapter.SquadViewHolder>() {
 
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ChatViewHolder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SquadViewHolder {
         val view: View
         if (viewType == SENT) {
             view = LayoutInflater.from(parent.context).inflate(
@@ -32,10 +32,10 @@ class SquadsAdapter(private var squads: List<SquadMessage>, private var userId: 
                 false
             )
         }
-        return ChatViewHolder(view)
+        return SquadViewHolder(view)
     }
 
-    override fun onBindViewHolder(holder: ChatViewHolder, position: Int) {
+    override fun onBindViewHolder(holder: SquadViewHolder, position: Int) {
         holder.bind(squads[position])
     }
 
@@ -52,17 +52,25 @@ class SquadsAdapter(private var squads: List<SquadMessage>, private var userId: 
             return squads.size
     }
 
-    class ChatViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+    class SquadViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         var message: TextView
+        var name :TextView
+        var sent: TextView
 
         init {
             message = itemView.findViewById(R.id.chat_message)
+            name = itemView.findViewById(R.id.squad_name)
+            sent = itemView.findViewById(R.id.latest_message_time)
         }
 
-        fun bind(chat: SquadMessage) {
-            message.setText(chat.message)
+        fun bind(squad: SquadMessage) {
+            message.setText(squad.message)
+            name.setText("${squad.user1_name} and ${squad.user2_name}")
+            sent.setText(squad.sent.toString())
             itemView.setOnClickListener {
-                startActivity(itemView.context, Intent(itemView.context, ConversationScreen::class.java), null)
+                val intent = Intent(itemView.context, ConversationScreen::class.java)
+                intent.putExtra("roomId", squad.id)
+                startActivity(itemView.context, intent, null)
             }
         }
     }

@@ -37,7 +37,7 @@ class ChatsAdapter(private var chats: List<ChatMessage>, private var userId: Str
     }
 
     override fun getItemViewType(position: Int): Int {
-        return if (chats[position].senderId!!.contentEquals(userId)) {
+        return if (chats[position].senderId != null && chats[position].senderId!!.contentEquals(userId)) {
             SENT
         } else {
             RECEIVED

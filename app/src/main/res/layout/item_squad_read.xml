@@ -36,9 +36,9 @@
             android:paddingTop="5dp"
             >
         <TextView
+                android:id="@+id/squad_name"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Alan and Joanna"
                 android:textSize="14sp"
                 android:fontFamily="@font/notosans_semibold"
                 android:textColor="@color/subheading"
@@ -61,7 +61,7 @@
         <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="10:45 PM"
+                android:id="@+id/latest_message_time"
                 android:textSize="12sp"
                 android:fontFamily="@font/notosans_medium"
                 android:textColor="@color/grey"

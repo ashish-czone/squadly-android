@@ -8,5 +8,5 @@ class ChatMessage(
     var chatRoomId: String?,
     var senderId: String?,
     var message: String?,
-    var sent: Long?
+    var sent: Date?
 )
