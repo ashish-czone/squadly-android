@@ -22,8 +22,10 @@ import com.czone.squadly.data.ChatsAdapter
 import com.czone.squadly.data.SquadsAdapter
 import com.czone.squadly.utils.AppState
 import com.google.firebase.firestore.*
+import com.google.firebase.firestore.EventListener
 import kotlinx.android.synthetic.main.activity_conversation_screen.*
 import kotlinx.android.synthetic.main.fragment_chat.*
+import java.util.*
 
 /**
  * A placeholder fragment containing a simple view.
@@ -66,6 +68,14 @@ class ChatFragment : Fragment() {
             .addSnapshotListener(listener)
     }
 
+    fun getChats(roomId: String, listener: EventListener<QuerySnapshot>) {
+        db!!.collection(ConversationScreen.COLLECTION_KEY)
+            .whereEqualTo("chat_room_id", roomId)
+            .orderBy("sent", Query.Direction.DESCENDING)
+            .limit(1)
+            .addSnapshotListener(listener)
+    }
+
     private fun showSquads() {
         getSquads(user!!.userDetails._id.toString(), EventListener<QuerySnapshot>() { snapshots: QuerySnapshot?, e: FirebaseFirestoreException? ->
 
@@ -78,21 +88,58 @@ class ChatFragment : Fragment() {
             }
             val messages = mutableListOf<SquadMessage>()
             for (doc in snapshots) {
-                messages.add(
-                    SquadMessage(
-                        doc.id,
-                        doc.getLong("user_id")!!,
-                        doc.getString("user1_pic"),
-                        doc.getString("user2_pic"),
-                        doc.getString("message"),
-                        doc.getLong("sent")
-                    )
-                )
+                getChats(doc.id, EventListener<QuerySnapshot>() { snapshots1: QuerySnapshot?, e: FirebaseFirestoreException? ->
+
+                    if (e != null) {
+                        Log.e("ChatRoomActivity", "Listen failed.", e)
+
+                    }
+                    if(snapshots1 == null){
+                        return@EventListener
+                    }
+                    if(snapshots1.size() == 0){
+                        messages.add(
+                            SquadMessage(
+                                doc.id,
+                                doc.getString("user_id")!!,
+                                doc.getString("user1_name"),
+                                doc.getString("user1_pic"),
+                                doc.getString("user2_name"),
+                                doc.getString("user2_pic"),
+                                "",
+                                null
+                            )
+                        )
+                    }else{
+                        for (doc1 in snapshots1) {
+                            messages.add(
+                                SquadMessage(
+                                    doc.id,
+                                    doc.getString("user_id")!!,
+                                    doc.getString("user1_name"),
+                                    doc.getString("user1_pic"),
+                                    doc.getString("user2_name"),
+                                    doc.getString("user2_pic"),
+                                    doc1.getString("message"),
+                                    doc1.getDate("sent")
+                                )
+                            )
+                        }
+                    }
+                    messages.sortByDescending {
+                        it.sent
+                    }
+
+                    adapter = SquadsAdapter(messages, user.userDetails._id.toString())
+                    squads.adapter = adapter
+                    adapter.notifyDataSetChanged()
+
+
+                })
+
+
             }
 
-            adapter = SquadsAdapter(messages, user.userDetails._id.toString())
-            squads.adapter = adapter
-            adapter.notifyDataSetChanged()
         })
     }
 

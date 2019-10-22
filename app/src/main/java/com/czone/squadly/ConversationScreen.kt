@@ -24,14 +24,13 @@ class ConversationScreen : AppCompatActivity() {
     private lateinit var adapter: ChatsAdapter
     private lateinit var db: FirebaseFirestore
 
-    private var roomId:String = "1000"
+    private lateinit var roomId:String
     private lateinit var user: User
 
     private lateinit var input_chat_btn: ImageView;
 
     companion object {
         const val COLLECTION_KEY = "chats"
-        const val DOCUMENT_KEY = "Message"
     }
 
     private val firestoreChat by lazy {
@@ -41,6 +40,7 @@ class ConversationScreen : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         db = FirebaseFirestore.getInstance()
+        roomId = intent.getStringExtra("roomId")
 
         user = AppState.create().getUser()!!
         setContentView(R.layout.activity_conversation_screen)
@@ -87,7 +87,7 @@ class ConversationScreen : AppCompatActivity() {
                             doc.getString("chat_room_id"),
                             doc.getString("sender_id"),
                             doc.getString("message"),
-                            doc.getLong("sent")
+                            doc.getDate("sent")
                         )
                     )
                 }
