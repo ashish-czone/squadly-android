@@ -121,7 +121,7 @@ class ChatFragment : Fragment() {
                                     doc.getString("user2_name"),
                                     doc.getString("user2_pic"),
                                     doc1.getString("message"),
-                                    doc1.getDate("sent")
+                                    doc1.getLong("sent")
                                 )
                             )
                         }

@@ -1,7 +1,10 @@
 package com.czone.squadly
 
+import android.graphics.Color
+import android.os.Build
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.provider.FontRequest
 import android.util.Log
 import android.view.Menu
 import android.view.MenuInflater
@@ -9,6 +12,9 @@ import android.view.MenuItem
 import com.czone.squadly.ui.main.ClearChatDialogFragment
 import com.czone.squadly.ui.main.UnmatchDialogFragment
 import android.widget.*
+import androidx.annotation.RequiresApi
+import androidx.emoji.text.EmojiCompat
+import androidx.emoji.text.FontRequestEmojiCompatConfig
 import com.czone.squadly.Models.ChatMessage
 import kotlinx.android.synthetic.main.activity_conversation_screen.*
 import com.czone.squadly.data.ChatsAdapter
@@ -17,7 +23,6 @@ import com.google.firebase.firestore.FirebaseFirestore
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.czone.squadly.Models.User
 import com.czone.squadly.utils.AppState
-
 
 class ConversationScreen : AppCompatActivity() {
 
@@ -30,6 +35,14 @@ class ConversationScreen : AppCompatActivity() {
     private lateinit var input_chat_btn: ImageView;
 
     companion object {
+        // [U+1F469] (WOMAN) + [U+200D] (ZERO WIDTH JOINER) + [U+1F4BB] (PERSONAL COMPUTER)
+        private val WOMAN_TECHNOLOGIST = "\uD83D\uDC69\u200D\uD83D\uDCBB"
+
+        // [U+1F469] (WOMAN) + [U+200D] (ZERO WIDTH JOINER) + [U+1F3A4] (MICROPHONE)
+        private val WOMAN_SINGER = "\uD83D\uDC69\u200D\uD83C\uDFA4"
+
+        @JvmField
+        val EMOJI = WOMAN_TECHNOLOGIST + " " + WOMAN_SINGER
         const val COLLECTION_KEY = "chats"
     }
 
@@ -37,8 +50,10 @@ class ConversationScreen : AppCompatActivity() {
         FirebaseFirestore.getInstance().collection(COLLECTION_KEY).document()
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         db = FirebaseFirestore.getInstance()
         roomId = intent.getStringExtra("roomId")
 
@@ -52,6 +67,8 @@ class ConversationScreen : AppCompatActivity() {
 
         }
 
+
+
         supportActionBar?.title = "Allan & Joanna"
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         //supportActionBar?.setDisplayOptions()
@@ -60,6 +77,8 @@ class ConversationScreen : AppCompatActivity() {
         manager.reverseLayout = true
         chats.layoutManager = manager
         showChatMessages()
+
+        input_chat.setText(EMOJI)
     }
 
     fun getChats(roomId: String, listener: EventListener<QuerySnapshot>) {
@@ -87,7 +106,7 @@ class ConversationScreen : AppCompatActivity() {
                             doc.getString("chat_room_id"),
                             doc.getString("sender_id"),
                             doc.getString("message"),
-                            doc.getDate("sent")
+                            doc.getLong("sent")
                         )
                     )
                 }
@@ -97,6 +116,7 @@ class ConversationScreen : AppCompatActivity() {
                 adapter.notifyDataSetChanged()
         })
     }
+
 
 
 
@@ -147,6 +167,8 @@ class ConversationScreen : AppCompatActivity() {
                 Log.e("ERROR", e.message)
             }
     }
+
+
 
 
 }

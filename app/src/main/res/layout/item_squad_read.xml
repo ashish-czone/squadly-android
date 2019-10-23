@@ -35,14 +35,14 @@
             android:orientation="vertical"
             android:paddingTop="5dp"
             >
+
         <TextView
                 android:id="@+id/squad_name"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textSize="14sp"
                 android:fontFamily="@font/notosans_semibold"
                 android:textColor="@color/subheading"
-                />
+                android:textSize="14sp" />
         <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -58,7 +58,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:paddingTop="5dp">
-        <TextView
+        <androidx.emoji.widget.EmojiAppCompatTextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:id="@+id/latest_message_time"

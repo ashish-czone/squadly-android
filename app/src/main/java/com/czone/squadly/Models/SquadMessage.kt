@@ -15,6 +15,6 @@ class SquadMessage(
 
     //last message sent in this group
     var message: String?,
-    var sent: Date?
+    var sent: Long?
 
 )

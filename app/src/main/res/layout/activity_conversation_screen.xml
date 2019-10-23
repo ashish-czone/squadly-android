@@ -159,14 +159,19 @@
                 android:layout_marginBottom="12dp"
                 >
             <ImageView
+                    android:id="@+id/input_emoji"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:src="@drawable/emoji"
                     android:layout_marginStart="12dp"
                     android:layout_gravity="bottom"
                     />
+
+
+
+
         </LinearLayout>
-            <EditText
+            <androidx.emoji.widget.EmojiAppCompatEditText
                 android:id="@+id/input_chat"
                 android:layout_height="wrap_content"
                 android:layout_width="0dp"
