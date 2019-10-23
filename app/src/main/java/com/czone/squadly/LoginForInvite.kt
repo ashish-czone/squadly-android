@@ -35,6 +35,7 @@ class LoginForInvite : AppCompatActivity() {
     var disposable: Disposable? = null
     private var user: User? = null
     private lateinit var codeNames:String
+    private lateinit var inviteCodeNames:String
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -77,7 +78,7 @@ class LoginForInvite : AppCompatActivity() {
                         if (`object`.has("id")) {
                             // handleSignInResultFacebook(`object`)
                             login(`object`)
-                            linkUser()
+                         //   linkUser()
                         } else {
                             Log.e("FBLOGIN_FAILD", `object`.toString())
                         }
@@ -121,16 +122,33 @@ class LoginForInvite : AppCompatActivity() {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
-                    { result -> showResult(result) },
-                    { error -> showError(error.message) }
+                    { result -> loginResult(result) },
+                    { error -> loginError(error.message) }
                 )
     }
+
+    private fun loginResult(json: JsonObject) {
+        if (json["success"].asBoolean == true) {
+            val user: User? = Gson().fromJson(json, User::class.java)
+            AppState.create().saveUser(user!!)
+            linkUser()
+//            startActivity(Intent(this, SearchingForScreen::class.java));
+            Log.d("info", user.toString())
+        } else {
+
+        }
+    }
+    private fun loginError(error:String?){
+        Log.e("error", error)
+    }
     private fun linkUser() {
-
+        val inviteCodeNames = intent.getStringExtra("inviteCode")
+        intent.putExtra("inviteCode", inviteCodeNames)
+        val user = AppState.create().getUser();
+//        val inviteCode = intent.getStringExtra("inviteCode")
         val linkUserRequest:MutableMap<String, Any?> = mutableMapOf(
-
             "_id" to user?.userDetails?._id.toString(),
-            "invite_code" to intent.getStringExtra("inviteCode")
+            "invite_code" to inviteCodeNames
         )
         disposable =
             ApiService.instance.linkUser(linkUserRequest)
@@ -169,6 +187,10 @@ class LoginForInvite : AppCompatActivity() {
                 (json["userDetails"].asJsonObject)["match_user_id"].asString
         } else if (json["success"].asBoolean == false) {
             Log.d("error", json["message"].toString());
+            val duration = Toast.LENGTH_SHORT
+            Toast.makeText(applicationContext, json["message"].toString(), duration)
+                .show()
+
 
 
         }

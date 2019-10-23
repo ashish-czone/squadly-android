@@ -7,6 +7,7 @@ import android.util.Log
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
+import android.widget.Toast
 import com.czone.squadly.utils.AppState
 import androidx.core.content.ContextCompat.startActivity
 import com.czone.squadly.Models.User
@@ -27,7 +28,7 @@ class InviteCodeValid : AppCompatActivity() {
     var disposable: Disposable? = null
 
     private lateinit var codeName:String
-
+    private lateinit var inviteCodeName:String
     private var user: User? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -37,6 +38,7 @@ class InviteCodeValid : AppCompatActivity() {
         user = AppState.create().getUser();
 
         codeName = intent.getStringExtra("inviteCodeUser")
+        inviteCodeName = intent.getStringExtra("inviteCode")
         correct_code_btn = findViewById(R.id.correct_code_btn);
         correct_code_btn.setOnClickListener {
 
@@ -46,6 +48,8 @@ class InviteCodeValid : AppCompatActivity() {
             } else {
                 val intent = Intent(this, LoginForInvite::class.java)
                 intent.putExtra("inviteCodeUser", codeName)
+                intent.putExtra("inviteCode", inviteCodeName)
+//               intent.putExtra("inviteCode", intent.getStringExtra("inviteCode"))
                 startActivity(intent);
             }
 
@@ -89,6 +93,10 @@ class InviteCodeValid : AppCompatActivity() {
             user!!.userDetails.match_user_id = (result["userDetails"].asJsonObject)["match_user_id"].asString
         }else if(result["success"].asBoolean == false){
             Log.d("error", result["message"].toString());
+            val duration = Toast.LENGTH_SHORT
+            Toast.makeText(applicationContext, result["message"].toString(), duration)
+                .show()
+
 
 
         }
