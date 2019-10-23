@@ -109,31 +109,35 @@
                       android:textColor="@color/light_grey"
                       android:layout_marginBottom="10dp"
             />
-            <LinearLayout android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          android:orientation="horizontal"
-                          android:background="@drawable/description_bg"
-                          android:paddingTop="18dp"
-                          android:paddingBottom="18dp"
-                          android:paddingStart="18dp"
-                          android:paddingEnd="0dp"
-                          android:weightSum="1"
-            >
-                <TextView android:text="Current Location (Toronto, Canada)"
-                          android:layout_width="0dp"
-                          android:layout_height="wrap_content"
-                          android:textSize="14sp"
-                          android:textColor="@color/subheading"
-                          android:layout_weight="1"
-                >
-                </TextView>
-                <ImageView android:layout_width="wrap_content"
-                           android:layout_height="wrap_content"
-                           android:src="@drawable/gps_icon"
-                           android:paddingStart="18dp"
-                           android:paddingEnd="18dp"
 
-                />
+            <LinearLayout
+                    android:id="@+id/location_selector"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/description_bg"
+                    android:orientation="horizontal"
+                    android:paddingStart="18dp"
+                    android:paddingTop="18dp"
+                    android:paddingEnd="0dp"
+                    android:paddingBottom="18dp"
+                    android:weightSum="1">
+
+                <TextView
+                        android:id="@+id/myLocationText"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textColor="@color/subheading"
+                        android:textSize="14sp"></TextView>
+
+                <ImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingStart="18dp"
+                        android:paddingEnd="18dp"
+                        android:src="@drawable/gps_icon"
+
+                        />
             </LinearLayout>
         </LinearLayout>
 

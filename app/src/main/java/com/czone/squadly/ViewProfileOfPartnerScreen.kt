@@ -93,6 +93,13 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
 
 
         }
+//        val editBtn: LinearLayout = findViewById(R.id.fab_edit)
+//        editBtn.setOnClickListener {
+//                       // startActivity(Intent(this, EditYourProfileScreen::class.java))
+//            //  NavUtils.navigateUpFromSameTask(this)
+//
+//
+//        }
 
 //        self_account = findViewById(R.id.self_avatar);
 //        Picasso.get().load(user?.userDetails?.profile_pic).into(self_account);

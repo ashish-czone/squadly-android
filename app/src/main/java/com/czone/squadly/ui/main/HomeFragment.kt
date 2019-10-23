@@ -162,7 +162,7 @@ class HomeFragment() : Fragment() {
     private fun showSquad(){
 
         val squad = squads[currentIndex]
-        Picasso.get().load("http://i.imgur.com/DvpvklR.png").into(profile1_pic);
+        Picasso.get().load("https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/profile_2130699300289688").into(profile1_pic);
 //        Picasso.get().load(squad.user1!!.userDetails.profile_pic).into(profile1_pic);
         profile1_text.text = squad.user1.userDetails.name
         profile1_subtext.text = "${squad.user1.userDetails.age}, ${squad.user1.userDetails.gender}"
