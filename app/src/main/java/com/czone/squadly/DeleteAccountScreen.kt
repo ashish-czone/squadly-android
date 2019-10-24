@@ -109,6 +109,9 @@ class  DeleteAccountScreen : AppCompatActivity() {
             finish()
         } else if(json["success"].asBoolean == false){
             Log.d("error", json["message"].toString());
+            val duration = Toast.LENGTH_SHORT
+            Toast.makeText(applicationContext, json["message"].toString(), duration)
+                .show()
 
 
         }

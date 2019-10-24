@@ -31,6 +31,12 @@ interface ApiService {
     fun login(@Body fbUser:MutableMap<String, Any?>):
             Observable<JsonObject>
 
+    @Headers("Content-Type: application/json")
+    @POST("get_updated_userdetails")
+    fun getUpdatedUserDetails(
+        @Body user:MutableMap<String, Any?>):
+            Observable<JsonObject>
+
 
     @POST("onboarding")
     fun onboarding(
@@ -100,6 +106,12 @@ interface ApiService {
     @Headers("Content-Type: application/json")
     @POST("reportSquad")
     fun reportSquad(
+        @Body user:MutableMap<String, Any?>):
+            Observable<JsonObject>
+
+    @Headers("Content-Type: application/json")
+    @POST("saveFcmAccessToken")
+    fun saveFcmAccessToken(
         @Body user:MutableMap<String, Any?>):
             Observable<JsonObject>
 

@@ -11,6 +11,7 @@ import com.czone.squadly.utils.AppState
 import android.view.View
 import android.widget.*
 import com.czone.squadly.Models.User
+import kotlinx.android.synthetic.main.activity_its_match_screen.*
 
 class InviteYourFriendScreen : AppCompatActivity() {
 
@@ -45,6 +46,17 @@ class InviteYourFriendScreen : AppCompatActivity() {
                 .show()
         }
 
+        invite_friend_btn.setOnClickListener {
+            val sendIntent: Intent = Intent().apply {
+                action = Intent.ACTION_SEND
+                putExtra(Intent.EXTRA_TEXT, "Be my partner on Squadly and let's find interesting people to hang out with, download the app here: <link>\n" +
+                        "Sign up using my invite code: $inviteCode and let's get started!")
+                type = "text/plain"
+            }
+
+            val shareIntent = Intent.createChooser(sendIntent, null)
+            startActivity(shareIntent)
+        }
 
 //        val invite_code = AppState.create().getState("invite_code")
 //        a1lready_have_code_btn = findViewById(R.id.invite_friend_btn);

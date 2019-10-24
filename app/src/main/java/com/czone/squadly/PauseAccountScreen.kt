@@ -8,6 +8,7 @@ import android.view.View
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.RadioButton
+import android.widget.Toast
 import com.czone.squadly.Models.User
 import com.czone.squadly.api.ApiService
 import com.czone.squadly.utils.AppState
@@ -110,6 +111,9 @@ class PauseAccountScreen : AppCompatActivity() {
             finish()
         } else if(json["success"].asBoolean == false){
             Log.d("error", json["message"].toString());
+            val duration = Toast.LENGTH_SHORT
+            Toast.makeText(applicationContext, json["message"].toString(), duration)
+                .show()
 
 
         }
