@@ -12,6 +12,7 @@ import com.czone.squadly.utils.AppState
 import androidx.core.content.ContextCompat.startActivity
 import com.czone.squadly.Models.User
 import com.czone.squadly.api.ApiService
+import com.google.gson.Gson
 import com.google.gson.JsonObject
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
@@ -83,18 +84,20 @@ class InviteCodeValid : AppCompatActivity() {
                 )
     }
 
-    private fun showResult(result: JsonObject){
-        if(result["success"].asBoolean == true){
+    private fun showResult(json: JsonObject){
+        if(json["success"].asBoolean == true){
+            val user: User? = Gson().fromJson(json, User::class.java)
+            AppState.create().saveUser(user!!)
             val intent = Intent(this, OnboardingCompleteScreen::class.java)
 
             intent.putExtra("inviteCodeUser", codeName)
 
             startActivity(intent);
-            user!!.userDetails.match_user_id = (result["userDetails"].asJsonObject)["match_user_id"].asString
-        }else if(result["success"].asBoolean == false){
-            Log.d("error", result["message"].toString());
+            user!!.userDetails.match_user_id = (json["userDetails"].asJsonObject)["match_user_id"].asString
+        }else if(json["success"].asBoolean == false){
+            Log.d("error", json["message"].toString());
             val duration = Toast.LENGTH_SHORT
-            Toast.makeText(applicationContext, result["message"].toString(), duration)
+            Toast.makeText(applicationContext, json["message"].toString(), duration)
                 .show()
 
 
