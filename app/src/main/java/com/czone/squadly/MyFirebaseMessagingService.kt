@@ -15,10 +15,9 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
     override fun onMessageReceived(remoteMessage: RemoteMessage) {
         Log.d(TAG, "From: ${remoteMessage?.from}")
-        Log.d(TAG, remoteMessage.data.getValue("type"))
 
         //If this is a message of type 'matches'
-        if(AppState.prefs.getBoolean("matches", false)){
+        if(AppState.prefs.getBoolean("matches", true)){
             // Check if message contains a notification payload.
             remoteMessage?.notification?.let {
                 Log.d(TAG, "Message Notification Body: ${it.body}")
