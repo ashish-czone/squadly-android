@@ -34,6 +34,9 @@ class ConversationScreen : AppCompatActivity() {
 
     private lateinit var input_chat_btn: ImageView;
 
+    private lateinit var input_emoji_btn: ImageView;
+
+
     companion object {
         // [U+1F469] (WOMAN) + [U+200D] (ZERO WIDTH JOINER) + [U+1F4BB] (PERSONAL COMPUTER)
         private val WOMAN_TECHNOLOGIST = "\uD83D\uDC69\u200D\uD83D\uDCBB"
@@ -64,6 +67,11 @@ class ConversationScreen : AppCompatActivity() {
         input_chat_btn = findViewById(R.id.input_chat_btn);
         input_chat_btn.setOnClickListener {
             sendMessage()
+
+        }
+
+        input_emoji_btn = findViewById(R.id.input_emoji_btn);
+        input_emoji_btn.setOnClickListener {
 
         }
 
