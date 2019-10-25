@@ -24,7 +24,7 @@ data class UserDetails (
     @SerializedName("images") var images : MutableList<String>,
     @SerializedName("is_leader") var is_leader : Boolean,
     @SerializedName("locale") var locale : String,
-    @SerializedName("location1") var location1 : Location1,
+    @SerializedName("location") var location1 : Location1,
     @SerializedName("login_reason") var login_reason : Int,
     @SerializedName("login_type") var login_type : String,
     @SerializedName("match_user_id") var match_user_id : String,

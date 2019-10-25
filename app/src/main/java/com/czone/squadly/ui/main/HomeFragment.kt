@@ -21,6 +21,7 @@ import com.czone.squadly.Models.User
 import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
 import com.czone.squadly.utils.AppState
+import com.czone.squadly.utils.Utils
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.google.gson.reflect.TypeToken
@@ -36,7 +37,9 @@ import kotlinx.android.synthetic.main.fragment_home.profile2_text
 import kotlinx.android.synthetic.main.fragment_profile.*
 import kotlinx.android.synthetic.main.fragment_profile.profile1_subtext
 import kotlinx.android.synthetic.main.fragment_profile.profile1_text
+import java.lang.Math.*
 import kotlinx.android.synthetic.main.fragment_home.education as education1
+import kotlinx.android.synthetic.main.fragment_home.location as location1
 import kotlinx.android.synthetic.main.fragment_home.profile1_text as profile1_text1
 import kotlinx.android.synthetic.main.fragment_home.profile1_subtext as profile1_subtext1
 import kotlinx.android.synthetic.main.fragment_home.work_profile as work_profile1
@@ -189,11 +192,16 @@ class HomeFragment() : Fragment() {
 
     }
 
-    private fun showUser(user: User){
-        work_profile.text = user.userDetails.work?.job_profile
-        education.text = user.userDetails.college?.college_name
-        //location.text = user.userDetails.location1.coordinates.toString()
-        profile_description.text = user.userDetails.about_me
+    private fun showUser(squadUser: User){
+        work_profile.text = squadUser.userDetails.work?.job_profile
+        education.text = squadUser.userDetails.college?.college_name
+        location.text = Utils.calculateDistance(
+            squadUser.userDetails.location1.coordinates[0], 
+            squadUser.userDetails.location1.coordinates[1],
+            user!!.userDetails.location1.coordinates[0],
+            user!!.userDetails.location1.coordinates[1]
+        ).toString() + " Kms away"
+        profile_description.text = squadUser.userDetails.about_me
     }
     
     private fun showError(error:String?){
@@ -288,6 +296,8 @@ class HomeFragment() : Fragment() {
         currentIndex++
         transaction?.commit()
     }
+
+
 
 
 }

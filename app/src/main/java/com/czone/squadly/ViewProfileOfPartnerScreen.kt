@@ -18,6 +18,7 @@ import com.czone.squadly.utils.AppState
 import com.czone.squadly.*
 import com.czone.squadly.Models.User
 import com.czone.squadly.api.ApiService
+import com.czone.squadly.utils.Utils
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.squareup.picasso.Picasso
@@ -35,6 +36,7 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
     var disposable: Disposable? = null
     var user: User? = null
     private lateinit var self_account: de.hdodenhof.circleimageview.CircleImageView;
+    private lateinit var partner_account: de.hdodenhof.circleimageview.CircleImageView;
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -59,16 +61,19 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
 
         var selectedUserType = intent.getStringExtra("selectedUserType")
         if(selectedUserType == "self"){
-            viewUser(user!!, "self")
-        }else{
-            viewUser(user!!, "partner")
-        }
+            viewUser(user!!)
 
+        }else{
+            viewUser(user!!.partner!!)
+        }
+        toggleHighlighted(selectedUserType)
         blockSelf.setOnClickListener {
-            viewUser(user!!, "self")
+            viewUser(user!!)
+            toggleHighlighted("self")
         }
         blockPartner.setOnClickListener {
-            viewUser(user!!.partner!!, "partner")
+            viewUser(user!!.partner!!)
+            toggleHighlighted("partner")
         }
 
 
@@ -110,22 +115,33 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
 //        }
     }
 
-    private fun viewUser(user: User, type: String){
-        Picasso.get().load("http://i.imgur.com/DvpvklR.png").into(profilepic);
-        work_profile.text ="${user?.partner?.userDetails?.work?.job_profile}"
-        education.text = "${user?.partner?.userDetails?.college?.college_name}"
-        profile1_description1.text = "${user?.partner?.userDetails?.about_me}"
-        edit_your_profile_text1.text = user?.partner?.userDetails?.name
+    private fun toggleHighlighted(type: String){
         if(type == "self"){
-//            self_account = findViewById(R.id.profilepic);
-//            Picasso.get().load(user?.userDetails?.profile_pic).into(profilepic);
-            work_profile.text ="${user?.userDetails?.work?.job_profile}"
-            education.text = "${user?.userDetails?.college?.college_name}"
-            profile1_description1.text = "${user?.userDetails?.about_me}"
-            edit_your_profile_text1.text = user?.userDetails?.name
+            profile1_text.setTextColor(Color.parseColor("#333333"))
+            profile1_subtext.setTextColor(Color.parseColor("#333333"))
+            profile2_text.setTextColor(Color.parseColor("#C8CDD2"))
+            profile2_subtext.setTextColor(Color.parseColor("#C8CDD2"))
         }else{
+            profile1_text.setTextColor(Color.parseColor("#C8CDD2"))
+            profile1_subtext.setTextColor(Color.parseColor("#C8CDD2"))
+            profile2_text.setTextColor(Color.parseColor("#333333"))
+            profile2_subtext.setTextColor(Color.parseColor("#333333"))
 
         }
+    }
+
+    private fun viewUser(displayUser: User){
+        Picasso.get().load(displayUser?.userDetails?.profile_pic).into(profilepic);
+        work_profile.text ="${displayUser?.userDetails?.work?.job_profile}"
+        education.text = "${displayUser?.userDetails?.college?.college_name}"
+        profile1_description1.text = "${displayUser?.userDetails?.about_me}"
+        edit_your_profile_text1.text = displayUser?.userDetails?.name
+        location.text = Utils.calculateDistance(
+            displayUser.userDetails.location1.coordinates[0],
+            displayUser.userDetails.location1.coordinates[1],
+            user!!.userDetails.location1.coordinates[0],
+            user!!.userDetails.location1.coordinates[1]
+        ).toString() + " Kms away"
     }
 
     @SuppressLint("SetTextI18n")

@@ -89,7 +89,7 @@
                         app:layout_constraintWidth_percent="0.5"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
-                        android:id="@+id/block_partner">
+                        android:id="@+id/block_self">
                     <TextView
                             android:id="@+id/profile1_text"
                             android:layout_height="wrap_content"
@@ -128,7 +128,7 @@
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintWidth_percent="0.5"
-                        android:id="@+id/block_self"
+                        android:id="@+id/block_partner"
                 >
                     <TextView
                             android:id="@+id/profile2_text"
