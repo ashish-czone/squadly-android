@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 import android.text.*
 import android.text.method.LinkMovementMethod
 import android.text.style.ClickableSpan
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -15,6 +16,13 @@ import android.widget.Button
 import android.widget.ImageButton
 import android.widget.TextView
 import com.czone.squadly.R
+import com.czone.squadly.api.ApiService
+import com.google.android.gms.tasks.OnCompleteListener
+import com.google.firebase.iid.FirebaseInstanceId
+import com.google.gson.JsonObject
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.disposables.Disposable
+import io.reactivex.schedulers.Schedulers
 
 class Utils{
 
@@ -78,6 +86,37 @@ class Utils{
             }
             txtView.movementMethod = LinkMovementMethod.getInstance() // without LinkMovementMethod, link can not click
             txtView.setText(spannableString, TextView.BufferType.SPANNABLE)
+        }
+
+
+
+        public fun sendFCMTokenToServer(token: String){
+            val user = AppState.create().getUser()
+            if(user == null){
+                return
+            }
+            val tokenRequest:MutableMap<String, Any?> = mutableMapOf(
+                "_id" to user?.userDetails._id,//is this FB userID or application's user ID
+                "user_type" to "android",
+                "access_token" to token
+            )
+            var disposable: Disposable? = null
+            disposable =
+                ApiService.instance.saveFcmAccessToken(tokenRequest)
+                    .subscribeOn(Schedulers.io())
+                    .observeOn(AndroidSchedulers.mainThread())
+                    .subscribe(
+                        { result -> showResult(result) },
+                        { error -> showError(error.message) }
+                    )
+        }
+
+        private fun showResult(result: JsonObject?) {
+           // Log.i("success")
+        }
+
+        private fun showError(error: String?) {
+            Log.e("error", error)
         }
     }
 }

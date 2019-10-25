@@ -4,6 +4,7 @@ import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.widget.LinearLayout
+import kotlinx.android.synthetic.main.activity_help_centre_screen.*
 
 class HelpCentreScreen : AppCompatActivity() {
 
@@ -18,6 +19,13 @@ class HelpCentreScreen : AppCompatActivity() {
         var tutorialBtn:LinearLayout = findViewById(R.id.tutorial)
         tutorialBtn.setOnClickListener {
             val intent = Intent(this, MainActivity::class.java)
+            intent.putExtra("via", "helpScreen")
+            startActivity(intent)
+        }
+
+        about_us.setOnClickListener {
+            val intent = Intent(this, MyWebView::class.java)
+            intent.putExtra("url", "http://google.com")
             startActivity(intent)
         }
     }

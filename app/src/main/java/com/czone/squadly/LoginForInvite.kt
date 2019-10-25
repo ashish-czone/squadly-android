@@ -18,6 +18,8 @@ import com.facebook.FacebookException
 import com.facebook.GraphRequest
 import com.facebook.login.LoginManager
 import com.facebook.login.LoginResult
+import com.google.android.gms.tasks.OnCompleteListener
+import com.google.firebase.iid.FirebaseInstanceId
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import io.reactivex.android.schedulers.AndroidSchedulers
@@ -177,6 +179,23 @@ class LoginForInvite : AppCompatActivity() {
             //Decode result to user and save in state
             val user: User? = Gson().fromJson(json, User::class.java)
             AppState.create().saveUser(user!!)
+
+            FirebaseInstanceId.getInstance().instanceId
+                .addOnCompleteListener(OnCompleteListener { task ->
+                    if (!task.isSuccessful) {
+                        Log.w("LoginActivity", "getInstanceId failed", task.exception)
+                        return@OnCompleteListener
+                    }
+
+                    // Get new Instance ID token
+                    val token = task.result?.token
+                    if (token != null) {
+                        Utils.sendFCMTokenToServer(token)
+                    }
+
+
+                })
+
             val codeName = intent.getStringExtra("inviteCodeUser")
             val intent = Intent(this, TurnOnLocation2Screen::class.java)
 

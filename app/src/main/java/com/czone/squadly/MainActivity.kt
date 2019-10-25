@@ -19,10 +19,15 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var nextBtn:Button
 
+    private var via:String = ""
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        via = intent.getStringExtra("via")
+
         val user: User? = AppState.create().getUser()
-        if(user?.userDetails?.Onboarded == false){
+        if(user?.userDetails?.Onboarded == false && via != "helpScreen"){
             startActivity(Intent(this, HomeActivity::class.java))
         }else{
             setContentView(R.layout.activity_main)
@@ -37,7 +42,11 @@ class MainActivity : AppCompatActivity() {
             nextBtn.setOnClickListener {
 
                 if(viewPager.currentItem == 2){
-                    startActivity(Intent(this, LoginActivity::class.java))
+                    if(via == "helpScreen"){
+                        startActivity(Intent(this, HelpCentreScreen::class.java))
+                    }else{
+                        startActivity(Intent(this, LoginActivity::class.java))
+                    }
                 }else{
                     viewPager.currentItem++
                 }

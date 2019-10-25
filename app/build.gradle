@@ -52,6 +52,7 @@ dependencies {
     implementation 'androidx.emoji:emoji:1.0.0'
     implementation 'androidx.emoji:emoji-appcompat:1.0.0'
     implementation 'androidx.emoji:emoji-bundled:1.0.0'
+    implementation 'com.google.firebase:firebase-messaging:20.0.0'
 
 
 

@@ -4,12 +4,27 @@ import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.os.Handler
+import android.util.Log
+import android.widget.Toast
 import java.lang.Thread.sleep
 import androidx.core.os.HandlerCompat.postDelayed
-
+import com.czone.squadly.Models.User
+import com.czone.squadly.api.ApiService
+import com.czone.squadly.ui.main.HomeFragment
+import com.czone.squadly.utils.AppState
+import com.google.gson.Gson
+import com.google.gson.JsonObject
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.disposables.Disposable
+import io.reactivex.schedulers.Schedulers
 
 
 class SplashActivity : AppCompatActivity() {
+
+
+    var disposable: Disposable? = null
+    private var user: User? = null
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -17,11 +32,61 @@ class SplashActivity : AppCompatActivity() {
 
         val handler = Handler()
 
+        val user: User? = AppState.create().getUser()
+        if(user?.userDetails?._id != null){
+            getUpdatedUserDetails()
+        }
         handler.postDelayed({
-            val intent = Intent(this, MainActivity::class.java)
-            startActivity(intent)
-            finish()
+                val intent = Intent(this, MainActivity::class.java)
+                startActivity(intent)
+                finish()
+
         }, 3000)
 
+    }
+
+
+    private fun getUpdatedUserDetails() {
+        val user = AppState.create().getUser();
+        val getUpdatedUserDetailsRequest:MutableMap<String, Any?> = mutableMapOf(
+
+            "_id" to user?.userDetails?._id
+
+        )
+
+        disposable =
+            ApiService.instance.getUpdatedUserDetails(getUpdatedUserDetailsRequest)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                    { result -> showResult(result) },
+                    { error -> showError(error.message) }
+                )
+    }
+    private fun showResult(json: JsonObject) {
+        if (json["success"].asBoolean == true) {
+            //Decode result to user and save in state
+            val user: User? = Gson().fromJson(json, User::class.java)
+            AppState.create().saveUser(user!!)
+
+
+        } else if (json["success"].asBoolean == false) {
+            Log.d("error", json["message"].toString());
+            val duration = Toast.LENGTH_SHORT
+            Toast.makeText(applicationContext, json["message"].toString(), duration)
+                .show()
+        }
+
+        //ApiService.authUser = user
+
+    }
+
+    private fun showError(error:String?){
+        Log.e("error", error)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        disposable?.dispose()
     }
 }
