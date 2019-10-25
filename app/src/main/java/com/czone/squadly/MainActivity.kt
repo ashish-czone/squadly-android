@@ -19,7 +19,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var nextBtn:Button
 
-    private var via:String = ""
+    private  var via:String? = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

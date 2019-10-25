@@ -86,6 +86,11 @@ interface ApiService {
             Observable<JsonObject>
 
     @Headers("Content-Type: application/json")
+    @GET("app_constants")
+    fun appConstants():
+            Observable<JsonObject>
+
+    @Headers("Content-Type: application/json")
     @POST("unLinkUser")
     fun unLinkUser(
         @Body user:MutableMap<String, Any?>):

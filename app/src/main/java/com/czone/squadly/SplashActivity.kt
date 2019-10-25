@@ -35,6 +35,7 @@ class SplashActivity : AppCompatActivity() {
         val user: User? = AppState.create().getUser()
         if(user?.userDetails?._id != null){
             getUpdatedUserDetails()
+            appConstants()
         }
         handler.postDelayed({
                 val intent = Intent(this, MainActivity::class.java)
@@ -63,6 +64,41 @@ class SplashActivity : AppCompatActivity() {
                     { error -> showError(error.message) }
                 )
     }
+
+    private fun appConstants() {
+
+        disposable =
+            ApiService.instance.appConstants()
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                    { result -> contentResult(result) },
+                    { error -> contentError(error.message) }
+                )
+    }
+
+    private fun contentResult(json: JsonObject) {
+        if (json["success"].asBoolean == true) {
+            //Decode result to user and save in state
+            val user: User? = Gson().fromJson(json, User::class.java)
+            AppState.create().saveUser(user!!)
+
+
+        } else if (json["success"].asBoolean == false) {
+            Log.d("error", json["message"].toString());
+            val duration = Toast.LENGTH_SHORT
+            Toast.makeText(applicationContext, json["message"].toString(), duration)
+                .show()
+        }
+
+        //ApiService.authUser = user
+
+    }
+    private fun contentError(error:String?){
+        Log.e("error", error)
+    }
+
+
     private fun showResult(json: JsonObject) {
         if (json["success"].asBoolean == true) {
             //Decode result to user and save in state

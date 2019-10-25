@@ -1,10 +1,13 @@
 package com.czone.squadly
 
 import android.content.Intent
+import android.content.SharedPreferences
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.widget.LinearLayout
 import android.widget.TextView
+import com.czone.squadly.utils.AppState
+import kotlinx.android.synthetic.main.activity_settings_screen.*
 
 class SettingsScreen : AppCompatActivity() {
 
@@ -29,6 +32,23 @@ class SettingsScreen : AppCompatActivity() {
         var backBtn:LinearLayout = findViewById(R.id.SettingsBackBtn)
         backBtn.setOnClickListener {
             finish()
+        }
+
+        matches_switch.isChecked = AppState.prefs.getBoolean("matches", true)
+        messages_switch.isChecked = AppState.prefs.getBoolean("messages", true)
+
+        matches_switch.setOnCheckedChangeListener { compoundButton, isChecked ->
+            var sharedPrefs: SharedPreferences = AppState.prefs
+            val editor = sharedPrefs.edit()
+            editor.putBoolean("matches", isChecked)
+            editor.apply()
+        }
+
+        messages_switch.setOnCheckedChangeListener { compoundButton, isChecked ->
+            var sharedPrefs: SharedPreferences = AppState.prefs
+            val editor = sharedPrefs.edit()
+            editor.putBoolean("messages", isChecked)
+            editor.apply()
         }
 
     }
