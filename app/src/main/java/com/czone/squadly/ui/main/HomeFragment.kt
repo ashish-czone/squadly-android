@@ -113,6 +113,20 @@ class HomeFragment() : Fragment() {
         }
 
 
+
+        shareButton.setOnClickListener {
+            val sendIntent: Intent = Intent().apply {
+                action = Intent.ACTION_SEND
+                putExtra(Intent.EXTRA_TEXT, "Find <Name 1> & <Name 2> or other nice people to hang out with on Squadly.\n" +
+                        "Download here: <link>")
+                type = "text/plain"
+            }
+
+            val shareIntent = Intent.createChooser(sendIntent, null)
+            startActivity(shareIntent)
+        }
+
+
         getNextSquads()
         Log.i("HomeFragment", currentIndex.toString())
 
@@ -274,4 +288,6 @@ class HomeFragment() : Fragment() {
         currentIndex++
         transaction?.commit()
     }
+
+
 }

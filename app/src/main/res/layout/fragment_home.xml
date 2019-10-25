@@ -254,6 +254,7 @@
                         android:background="@drawable/button_white"
                         android:orientation="horizontal"
                         android:gravity="center"
+                        android:id="@+id/shareButton"
                         android:layout_weight="1">
                     <ImageView
                             android:id="@+id/share"

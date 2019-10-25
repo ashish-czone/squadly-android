@@ -23,10 +23,23 @@ class HelpCentreScreen : AppCompatActivity() {
             startActivity(intent)
         }
 
+        terms.setOnClickListener {
+            val intent = Intent(this, MyWebView::class.java)
+            intent.putExtra("url", "http://google.com")
+            startActivity(intent)
+        }
+        privacy_policy.setOnClickListener {
+            val intent = Intent(this, MyWebView::class.java)
+            intent.putExtra("url", "http://google.com")
+            startActivity(intent)
+        }
+
         about_us.setOnClickListener {
             val intent = Intent(this, MyWebView::class.java)
             intent.putExtra("url", "http://google.com")
             startActivity(intent)
         }
+
+
     }
 }

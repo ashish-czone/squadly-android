@@ -18,6 +18,7 @@ class AppState{
 
     lateinit var sharedPrefs:SharedPreferences;
 
+
     fun saveState(key:String, value: String){
         val editor = sharedPrefs.edit()
         editor.putString(key, value)
@@ -49,6 +50,9 @@ class AppState{
 
     companion object{
 
+        val prefs: SharedPreferences by lazy {
+            AppState.create().sharedPrefs
+        }
 
         fun create(): AppState{
             val inst = AppState()
