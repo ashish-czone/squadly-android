@@ -140,16 +140,7 @@ class ConversationScreen : AppCompatActivity() {
     }
 
 
-    private fun getEmoji(){
-        EmojiCompat.get().registerInitCallback(object : EmojiCompat.InitCallback() {
-            override fun onInitialized() {
-                val compat = EmojiCompat.get()
-//                regularTextView.text =  compat.process(getString(
-//                    R.string.regular_text_view, EMOJI))
-            }
-        })
 
-    }
 
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -180,6 +171,16 @@ class ConversationScreen : AppCompatActivity() {
     }
 
 
+    private fun getEmoji(){
+        EmojiCompat.get().registerInitCallback(object : EmojiCompat.InitCallback() {
+            override fun onInitialized() {
+                val compat = EmojiCompat.get()
+//                regularTextView.text =  compat.process(getString(
+//                    R.string.regular_text_view, EMOJI))
+            }
+        })
+
+    }
 
     private fun sendMessage() {
 
