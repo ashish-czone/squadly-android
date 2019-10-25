@@ -18,7 +18,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         Log.d(TAG, remoteMessage.data.getValue("type"))
 
         //If this is a message of type 'matches'
-        if(AppState.prefs.getBoolean("matches", true)){
+        if(AppState.prefs.getBoolean("matches", false)){
             // Check if message contains a notification payload.
             remoteMessage?.notification?.let {
                 Log.d(TAG, "Message Notification Body: ${it.body}")
@@ -34,7 +34,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             }
         }
 
-        if(AppState.prefs.getBoolean("messages", true)){
+        if(AppState.prefs.getBoolean("messages", false)){
             // Check if message contains a notification payload.
             remoteMessage?.notification?.let {
                 Log.d(TAG, "Message Notification Body: ${it.body}")
