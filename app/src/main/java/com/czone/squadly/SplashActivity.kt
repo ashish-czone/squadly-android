@@ -1,10 +1,13 @@
 package com.czone.squadly
-
+import android.content.pm.PackageManager
+import android.util.Base64
+import android.util.Log
+import java.security.MessageDigest
+import java.security.NoSuchAlgorithmException
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.os.Handler
-import android.util.Log
 import android.widget.Toast
 import java.lang.Thread.sleep
 import androidx.core.os.HandlerCompat.postDelayed
@@ -31,6 +34,14 @@ class SplashActivity : AppCompatActivity() {
         setContentView(R.layout.activity_splash_screen)
 
         val handler = Handler()
+        val info = packageManager.getPackageInfo(
+            "com.czone.squadly",
+            PackageManager.GET_SIGNATURES)
+        for (signature in info.signatures) {
+            val md = MessageDigest.getInstance("SHA")
+            md.update(signature.toByteArray())
+            Log.e("KeyHash:", Base64.encodeToString(md.digest(), Base64.DEFAULT))
+        }
 
         val user: User? = AppState.create().getUser()
         if(user?.userDetails?._id != null){
