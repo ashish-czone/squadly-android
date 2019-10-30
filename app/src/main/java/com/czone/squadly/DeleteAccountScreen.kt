@@ -71,6 +71,11 @@ class  DeleteAccountScreen : AppCompatActivity() {
             //            AppState.create().saveState("login_reason", searchingFor.toString());
             deleteAccount()
         }
+
+        deleteAccountBackButton.setOnClickListener {
+            finish()
+        }
+
     }
     fun selectRadio(btn: View, reason:String){
         button1.isChecked = false

@@ -28,15 +28,19 @@
                           android:paddingStart="24dp"
                           android:paddingEnd="0dp"
             >
-                <LinearLayout android:layout_width="40dp"
-                              android:layout_height="wrap_content"
-                              android:gravity="center">
-                    <ImageView android:layout_width="wrap_content"
-                               android:layout_height="wrap_content"
-                               android:src="@drawable/back_icon"
-                               android:layout_marginEnd="8dp"
-                               android:layout_gravity="center"
-                    />
+
+                <LinearLayout
+                        android:id="@+id/pauseAccountBackButton"
+                        android:layout_width="40dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="center">
+
+                    <ImageView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginEnd="8dp"
+                            android:src="@drawable/back_icon" />
                 </LinearLayout>
                 <TextView android:id="@+id/edit_your_profile_text"
                           android:layout_height="wrap_content"
