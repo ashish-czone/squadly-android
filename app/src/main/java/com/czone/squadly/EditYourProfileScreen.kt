@@ -182,7 +182,7 @@ class EditYourProfileScreen : AppCompatActivity() {
         stringArrayList.add("Item 3");
         stringArrayList.add("Item 4");
 
-        mAdapter = RecyclerViewAdapter(stringArrayList);
+        mAdapter = RecyclerViewAdapter(this, stringArrayList);
 
         var callback: ItemTouchHelper.Callback = ItemMoveCallback(mAdapter);
         var touchHelper = ItemTouchHelper(callback);
@@ -217,6 +217,12 @@ class EditYourProfileScreen : AppCompatActivity() {
 
 
 //        editProfile()
+    }
+
+    fun openImageSelection(imgView: ImageView, index: Int){
+        imageView = imgView
+        selectedImageIndex = index
+        bottomSheetDialog.show()
     }
 
     //
