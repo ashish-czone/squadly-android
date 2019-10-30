@@ -253,13 +253,16 @@ class TurnOnLocationScreen : AppCompatActivity() {
             startActivity(Intent(this, InviteYourFriendScreen::class.java));
             Log.d("info", user.toString())
         }else{
-
+            Toast.makeText(applicationContext, json["message"].toString(), Toast.LENGTH_SHORT)
+                .show()
         }
 
     }
 
     private fun showError(error:String?){
         Log.e("error", error)
+        Toast.makeText(applicationContext, error, Toast.LENGTH_SHORT)
+            .show()
     }
 
     override fun onPause() {

@@ -245,17 +245,22 @@ class TurnOnLocation2Screen : AppCompatActivity() {
             val codeName = intent.getStringExtra("inviteCodeUser")
 //            startActivity(Intent(this, OnboardingCompleteScreen::class.java));
             val intent = Intent(this, OnboardingCompleteScreen::class.java)
+            // set the new task and clear flags
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             intent.putExtra("inviteCodeUser", codeName)
             startActivity(intent);
             Log.d("info", user.toString())
         }else{
-
+            Toast.makeText(applicationContext, json["message"].toString(), Toast.LENGTH_SHORT)
+                .show()
         }
 
     }
 
     private fun showError(error:String?){
         Log.e("error", error)
+        Toast.makeText(applicationContext, error, Toast.LENGTH_SHORT)
+            .show()
     }
 
     override fun onPause() {

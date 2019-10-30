@@ -89,7 +89,8 @@ class InviteCodeValid : AppCompatActivity() {
             val user: User? = Gson().fromJson(json, User::class.java)
             AppState.create().saveUser(user!!)
             val intent = Intent(this, OnboardingCompleteScreen::class.java)
-
+            // set the new task and clear flags
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             intent.putExtra("inviteCodeUser", codeName)
 
             startActivity(intent);
