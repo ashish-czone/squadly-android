@@ -79,6 +79,8 @@ class LoginActivity : AppCompatActivity() {
         loginBtn = findViewById(R.id.login_with_facebook);
         loginBtn.setOnClickListener {
 
+
+            LoginManager.getInstance().logInWithReadPermissions(this, Arrays.asList("public_profile", "email"));
             //startActivity(Intent(this, SearchingForScreen::class.java));
         }
         invite_code_btn = findViewById(R.id.invite_code_btn);
