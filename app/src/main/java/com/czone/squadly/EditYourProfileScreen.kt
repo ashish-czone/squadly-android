@@ -35,6 +35,7 @@ import android.os.Environment.getExternalStoragePublicDirectory
 import android.os.SystemClock
 import androidx.annotation.RequiresApi
 import androidx.core.content.FileProvider
+import com.czone.squadly.data.RecyclerListAdapter
 import com.czone.squadly.utils.Utils
 import kotlinx.android.synthetic.main.activity_view_profile_of_partner_screen.*
 import okhttp3.MediaType
@@ -148,30 +149,32 @@ class EditYourProfileScreen : AppCompatActivity() {
             bottomSheetDialog.show()
 
         }
-        imageSelector2 = findViewById(R.id.image_selector2)
-        imageSelector2.setOnClickListener {
-            imageView = imageSelector2
-            selectedImageIndex = 1
-            bottomSheetDialog.show()
-        }
-        imageSelector3 = findViewById(R.id.image_selector3)
-        imageSelector3.setOnClickListener {
-            imageView = imageSelector3
-            selectedImageIndex = 2
-            bottomSheetDialog.show()
-        }
-        imageSelector4 = findViewById(R.id.image_selector4)
-        imageSelector4.setOnClickListener {
-            imageView = imageSelector4
-            selectedImageIndex = 3
-            bottomSheetDialog.show()
-        }
-        imageSelector5 = findViewById(R.id.image_selector5)
-        imageSelector5.setOnClickListener {
-            imageView = imageSelector5
-            selectedImageIndex = 4
-            bottomSheetDialog.show()
-        }
+//        imageSelector2 = findViewById(R.id.image_selector2)
+//        imageSelector2.setOnClickListener {
+//            imageView = imageSelector2
+//            selectedImageIndex = 1
+//            bottomSheetDialog.show()
+//        }
+//        imageSelector3 = findViewById(R.id.image_selector3)
+//        imageSelector3.setOnClickListener {
+//            imageView = imageSelector3
+//            selectedImageIndex = 2
+//            bottomSheetDialog.show()
+//        }
+//        imageSelector4 = findViewById(R.id.image_selector4)
+//        imageSelector4.setOnClickListener {
+//            imageView = imageSelector4
+//            selectedImageIndex = 3
+//            bottomSheetDialog.show()
+//        }
+//        imageSelector5 = findViewById(R.id.image_selector5)
+//        imageSelector5.setOnClickListener {
+//            imageView = imageSelector5
+//            selectedImageIndex = 4
+//            bottomSheetDialog.show()
+//        }
+
+        //image_recycler_view.adapter = RecyclerListAdapter(this)
 
         images = user!!.userDetails.images
         for ((index, image) in images.withIndex()){

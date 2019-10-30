@@ -160,4 +160,17 @@
     <string name="report_option_3">Harrasment</string>
     <string name="facebook_app_id">379419242997333</string>
     <string name="fb_login_protocol_scheme">fb379419242997333</string>
+
+    <array name="dummy_items">
+        <item>One</item>
+        <item>Two</item>
+        <item>Three</item>
+        <item>Four</item>
+        <item>Five</item>
+        <item>Six</item>
+        <item>Seven</item>
+        <item>Eight</item>
+        <item>Nine</item>
+        <item>Ten</item>
+    </array>
 </resources>
