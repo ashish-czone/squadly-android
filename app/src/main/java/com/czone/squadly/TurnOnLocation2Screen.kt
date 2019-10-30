@@ -1,6 +1,7 @@
 package com.czone.squadly
 
 import android.Manifest
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.location.Address
@@ -19,8 +20,12 @@ import com.google.android.gms.location.LocationCallback
 import com.google.android.gms.location.LocationRequest
 import com.google.android.gms.location.LocationResult
 import android.location.Geocoder
+import android.location.LocationManager
+import android.os.Looper
+import android.provider.Settings
 import android.util.Log
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import com.czone.squadly.Models.User
 import com.czone.squadly.api.ApiService
 import com.google.gson.Gson
@@ -29,6 +34,7 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 import kotlinx.android.synthetic.main.activity_invite_code_valid.*
+import java.lang.Exception
 
 class TurnOnLocation2Screen : AppCompatActivity() {
 
@@ -54,6 +60,7 @@ class TurnOnLocation2Screen : AppCompatActivity() {
         locationCallback = object : LocationCallback() {
             override fun onLocationResult(locationResult: LocationResult?) {
                 if (locationResult == null) {
+                    Toast.makeText(applicationContext,"We could not fetch your location at this time, please try later!",Toast.LENGTH_SHORT).show()
                     return
                 }
                 for (location in locationResult.locations) {
@@ -103,10 +110,44 @@ class TurnOnLocation2Screen : AppCompatActivity() {
                             wayLongitude
                         ), Toast.LENGTH_SHORT).show()
                         onLocationResult(wayLatitude, wayLongitude)
+                    }else{
+                        checkProviderEnabled()
                     }
                 }
             }
 
+        }
+    }
+
+    fun checkProviderEnabled(){
+        var lm: LocationManager = getSystemService(Context.LOCATION_SERVICE) as LocationManager;
+        var gps_enabled = false;
+        var network_enabled = false;
+
+        try {
+            gps_enabled = lm.isProviderEnabled(LocationManager.GPS_PROVIDER);
+        } catch(ex: Exception) {}
+
+        try {
+            network_enabled = lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER);
+        } catch(ex: Exception) {}
+
+        if(!gps_enabled && !network_enabled) {
+            // notify user
+            AlertDialog.Builder(this)
+                .setMessage("Your GPS is off, Please enable it so that we can fetch your location")
+                .setPositiveButton("Enable GPS"){ dialog, which ->
+
+
+                    startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS));
+
+                }
+                .setNegativeButton("Cancel"){ dialog,which ->
+                    Toast.makeText(applicationContext,"We could not access your location!",Toast.LENGTH_SHORT).show()
+                }
+                .show();
+        }else{
+            mFusedLocationClient.requestLocationUpdates(locationRequest, locationCallback, Looper.getMainLooper())
         }
     }
 

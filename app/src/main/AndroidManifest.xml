@@ -75,11 +75,7 @@
                 android:name=".EditYourProfileScreen"
                 android:parentActivityName=".HomeActivity"
                 android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
 
-                <category android:name="android.intent.category.LAUNCHER"/>
-            </intent-filter>
         </activity>
         <activity
                 android:name=".HomeActivity"
@@ -93,7 +89,13 @@
         </activity>
         <activity
                 android:name=".TurnOnLocation2Screen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"/>
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
         <activity
                 android:name=".LoginForInvite"
                 android:theme="@style/Theme.AppCompat.Light.NoActionBar"/>
@@ -110,7 +112,9 @@
         </activity>
         <activity
                 android:name=".TurnOnLocationScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"/>
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+
+        </activity>
         <activity
                 android:name=".SearchingForScreen"
                 android:theme="@style/Theme.AppCompat.Light.NoActionBar"/>
