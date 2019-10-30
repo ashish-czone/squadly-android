@@ -15,6 +15,7 @@ import com.czone.squadly.Models.User
 import com.czone.squadly.api.ApiService
 import com.czone.squadly.ui.main.HomeFragment
 import com.czone.squadly.utils.AppState
+import com.czone.squadly.utils.Utils
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import io.reactivex.android.schedulers.AndroidSchedulers
@@ -49,8 +50,13 @@ class SplashActivity : AppCompatActivity() {
             appConstants()
         }
         handler.postDelayed({
+            if(user?.userDetails?._id == null){
                 val intent = Intent(this, MainActivity::class.java)
                 startActivity(intent)
+            }else{
+                Utils.redirectAfterLogin(user, this)
+            }
+
                 finish()
 
         }, 3000)

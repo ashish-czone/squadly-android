@@ -31,7 +31,7 @@ data class UserDetails (
     @SerializedName("name") var name : String,
     @SerializedName("about_me") var about_me : String,
     @SerializedName("profile_pic") var profile_pic : String,
-    @SerializedName("squad_id") var squad_id : String,
+    @SerializedName("squad_id") var squad_id : String?,
     @SerializedName("status") var status : String,
     @SerializedName("user_type") var user_type : String,
     @SerializedName("invite_code") var invite_code : String,

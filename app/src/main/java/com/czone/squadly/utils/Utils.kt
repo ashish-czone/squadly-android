@@ -1,5 +1,7 @@
 package com.czone.squadly.utils
 
+import android.content.Context
+import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import androidx.core.content.ContextCompat
@@ -15,7 +17,8 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.ImageButton
 import android.widget.TextView
-import com.czone.squadly.R
+import com.czone.squadly.*
+import com.czone.squadly.Models.User
 import com.czone.squadly.api.ApiService
 import com.google.android.gms.tasks.OnCompleteListener
 import com.google.firebase.iid.FirebaseInstanceId
@@ -139,6 +142,25 @@ class Utils{
 
         private fun rad2deg(rad: Double): Double {
             return (rad * 180.0 / Math.PI)
+        }
+
+        fun redirectAfterLogin(user: User, context: Context) {
+            if(user?.userDetails?.Onboarded == true){
+                if(user?.userDetails?.squad_id == null){
+                    //This screen requires the name of the match_user_id to be displayed, will need to fetch
+                    context.startActivity(Intent(context, OnboardingCompleteScreen::class.java))
+                }else{
+                    context.startActivity(Intent(context, HomeActivity::class.java))
+                }
+            }else{
+                if(user?.userDetails?.squad_id == null){
+                    context.startActivity(Intent(context, SearchingForScreen::class.java));
+                }else{
+                    //This screen requires the name of the match_user_id to be displayed, will need to fetch
+                    context.startActivity(Intent(context, TurnOnLocation2Screen::class.java));
+                }
+
+            }
         }
     }
 }

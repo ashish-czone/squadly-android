@@ -144,7 +144,7 @@ class LoginActivity : AppCompatActivity() {
             "gender" to "MALE",
             "invite_code" to "",
             "login_type" to "facebook",
-            "emailId" to "yugal.saini@cznetechnologies.com"
+            "emailId" to ""
         )
 
         disposable =
@@ -181,15 +181,20 @@ class LoginActivity : AppCompatActivity() {
 
 
                 })
-            startActivity(Intent(this, SearchingForScreen::class.java));
+
+                Utils.redirectAfterLogin(user, this)
+
             Log.d("info", user.toString())
         } else {
-
+            Toast.makeText(applicationContext, json["message"].toString(), Toast.LENGTH_SHORT)
+                .show()
         }
     }
 
     private fun showError(error:String?){
         Log.e("error", error)
+        Toast.makeText(applicationContext, error, Toast.LENGTH_SHORT)
+            .show()
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

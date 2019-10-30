@@ -118,7 +118,7 @@ class LoginForInvite : AppCompatActivity() {
             "gender" to "MALE",
             "invite_code" to "",
             "login_type" to "facebook",
-            "emailId" to "yugal.saini@cznetechnologies.com"
+            "emailId" to ""
         )
 
         disposable =
@@ -225,6 +225,8 @@ class LoginForInvite : AppCompatActivity() {
 
     private fun showError(error:String?){
         Log.e("error", error)
+        Toast.makeText(applicationContext, error, Toast.LENGTH_SHORT)
+            .show()
     }
     override fun onPause() {
         super.onPause()
