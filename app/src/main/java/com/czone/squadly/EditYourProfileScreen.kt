@@ -35,7 +35,10 @@ import android.os.Environment.getExternalStoragePublicDirectory
 import android.os.SystemClock
 import androidx.annotation.RequiresApi
 import androidx.core.content.FileProvider
-import com.czone.squadly.data.RecyclerListAdapter
+import androidx.recyclerview.widget.ItemTouchHelper
+import androidx.recyclerview.widget.RecyclerView
+import com.czone.squadly.data.ItemMoveCallback
+import com.czone.squadly.data.RecyclerViewAdapter
 import com.czone.squadly.utils.Utils
 import kotlinx.android.synthetic.main.activity_view_profile_of_partner_screen.*
 import okhttp3.MediaType
@@ -65,10 +68,6 @@ class EditYourProfileScreen : AppCompatActivity() {
     private lateinit var partner_account: de.hdodenhof.circleimageview.CircleImageView;
 
     private lateinit var imageSelector:ImageView
-    private lateinit var imageSelector2:ImageView
-    private lateinit var imageSelector3:ImageView
-    private lateinit var imageSelector4:ImageView
-    private lateinit var imageSelector5:ImageView
 
     var disposable: Disposable? = null
 
@@ -84,6 +83,9 @@ class EditYourProfileScreen : AppCompatActivity() {
 
     var selectedImageIndex: Int = 0
     var imageUploadKey:String = "";
+
+
+    lateinit var mAdapter: RecyclerViewAdapter;
 
     @RequiresApi(Build.VERSION_CODES.M)
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -174,21 +176,35 @@ class EditYourProfileScreen : AppCompatActivity() {
 //            bottomSheetDialog.show()
 //        }
 
-        //image_recycler_view.adapter = RecyclerListAdapter(this)
+        var stringArrayList =  ArrayList<String>();
+        stringArrayList.add("Item 1");
+        stringArrayList.add("Item 2");
+        stringArrayList.add("Item 3");
+        stringArrayList.add("Item 4");
+
+        mAdapter = RecyclerViewAdapter(stringArrayList);
+
+        var callback: ItemTouchHelper.Callback = ItemMoveCallback(mAdapter);
+        var touchHelper = ItemTouchHelper(callback);
+        touchHelper.attachToRecyclerView(image_recycler_view);
+
+
+        image_recycler_view.adapter = mAdapter
 
         images = user!!.userDetails.images
         for ((index, image) in images.withIndex()){
             if(index == 0){
                 Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector);
-            }else if(index == 1){
-                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector2);
-            }else if(index == 2){
-                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector3);
-            }else if(index == 3){
-                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector4);
-            }else if(index == 4){
-                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector5);
             }
+//            else if(index == 1){
+//                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector2);
+//            }else if(index == 2){
+//                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector3);
+//            }else if(index == 3){
+//                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector4);
+//            }else if(index == 4){
+//                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector5);
+//            }
         }
 
         val backBtn:LinearLayout = findViewById(R.id.EditProfileBackBtn)
