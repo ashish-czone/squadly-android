@@ -250,7 +250,10 @@ class TurnOnLocationScreen : AppCompatActivity() {
         if(json["success"].asBoolean == true){
             val user: User? = Gson().fromJson(json, User::class.java)
             AppState.create().saveUser(user!!)
-            startActivity(Intent(this, InviteYourFriendScreen::class.java));
+            val intent = Intent(this, InviteYourFriendScreen::class.java)
+            // set the new task and clear flags
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            startActivity(intent);
             Log.d("info", user.toString())
         }else{
             Toast.makeText(applicationContext, json["message"].toString(), Toast.LENGTH_SHORT)
