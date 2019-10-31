@@ -135,16 +135,20 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun login(fbUser: JSONObject) {
+        var gender: String? = null;
+        if(fbUser["gender"] != null){
+            gender = fbUser["gender"].toString().toUpperCase()
+        }
         val loginRequest:MutableMap<String, Any?> = mutableMapOf(
             "name" to fbUser["name"],
             "profile_pic" to ((fbUser["picture"] as JSONObject)["data"] as JSONObject)["url"],
             "_id" to fbUser["id"],//is this FB userID or application's user ID
             "user_type" to "android",
             "locale" to "en",
-            "gender" to "MALE",
+            "gender" to gender,
             "invite_code" to "",
             "login_type" to "facebook",
-            "emailId" to ""
+            "emailId" to fbUser["email"]
         )
 
         disposable =
