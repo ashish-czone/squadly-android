@@ -118,7 +118,7 @@ class LoginActivity : AppCompatActivity() {
                 }
 
                 val parameters = Bundle()
-                parameters.putString("fields", "name,email,id,picture.type(large)")
+                parameters.putString("fields", "name,email,id,picture.type(large),gender,age_range")
                 request.parameters = parameters
                 request.executeAsync()
 
@@ -135,21 +135,22 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun login(fbUser: JSONObject) {
-        var gender: String? = null;
-        if(fbUser["gender"] != null){
-            gender = fbUser["gender"].toString().toUpperCase()
-        }
         val loginRequest:MutableMap<String, Any?> = mutableMapOf(
             "name" to fbUser["name"],
             "profile_pic" to ((fbUser["picture"] as JSONObject)["data"] as JSONObject)["url"],
-            "_id" to fbUser["id"],//is this FB userID or application's user ID
+            "_id" to fbUser["id"],
             "user_type" to "android",
             "locale" to "en",
-            "gender" to gender,
             "invite_code" to "",
-            "login_type" to "facebook",
-            "emailId" to fbUser["email"]
+            "login_type" to "facebook"
         )
+
+        if(fbUser["gender"] != null){
+            loginRequest["gender"] = fbUser["gender"].toString().toUpperCase()
+        }
+        if(fbUser["email"] != null){
+            loginRequest["email"] = fbUser["email"]
+        }
 
         disposable =
             ApiService.instance.login(loginRequest)
