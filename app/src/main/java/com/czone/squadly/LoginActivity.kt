@@ -52,7 +52,7 @@ class LoginActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
-        my_text_view = findViewById(R.id.my_text_view)
+        my_text_view = findViewById<TextView>(R.id.my_text_view)
         Utils.makeLinks(
             my_text_view,
             Pair("Terms of Service", View.OnClickListener {
@@ -145,11 +145,11 @@ class LoginActivity : AppCompatActivity() {
             "login_type" to "facebook"
         )
 
-        if(fbUser["gender"] != null){
-            loginRequest["gender"] = fbUser["gender"].toString().toUpperCase()
+        if(fbUser.optString("gender") != null && fbUser.optString("gender") != ""){
+            loginRequest["gender"] = fbUser.optString("gender").toUpperCase()
         }
-        if(fbUser["email"] != null){
-            loginRequest["email"] = fbUser["email"]
+        if(fbUser.optString("email") != null && fbUser.optString("email") != ""){
+            loginRequest["email"] = fbUser.optString("email")
         }
 
         disposable =
