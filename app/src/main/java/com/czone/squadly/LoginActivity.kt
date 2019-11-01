@@ -149,7 +149,7 @@ class LoginActivity : AppCompatActivity() {
             loginRequest["gender"] = fbUser.optString("gender").toUpperCase()
         }
         if(fbUser.optString("email") != null && fbUser.optString("email") != ""){
-            loginRequest["email"] = fbUser.optString("email")
+            loginRequest["emailId"] = fbUser.optString("email")
         }
 
         disposable =
