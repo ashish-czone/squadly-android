@@ -30,6 +30,7 @@ class PreferencesScreen : AppCompatActivity() {
 
     private lateinit var show_me: LinearLayout;
     var disposable: Disposable? = null
+    private var options: ArrayList<String> = ArrayList();
 
     var user: User? = null
     private lateinit var mFusedLocationClient: FusedLocationProviderClient;
@@ -47,6 +48,7 @@ class PreferencesScreen : AppCompatActivity() {
 
         val user = AppState.create().getUser()
         myLocationText.text = "Current Location (${user!!.userDetails.city}, ${user!!.userDetails.country})"
+        searching_for.text = " (${user!!.userDetails.login_reason}"
 
         show_me = findViewById(R.id.show_me);
         show_me.setOnClickListener {
@@ -83,6 +85,14 @@ class PreferencesScreen : AppCompatActivity() {
                 }
             }
         }
+
+        options.add("Double Date (Along with my friend) ")
+        options.add("Platonic Friends (Along with my friend) ")
+        options.add("Couple Friends (Along with my Spouse/Partner)")
+        options.add("Couple Friends with Kids (Along with my Spouse/Partner)")
+
+        searching_for.text = options[user.userDetails.login_reason-1]
+
 
         turnOnLocationBtn = findViewById<LinearLayout>(R.id.location_selector);
 
@@ -138,6 +148,7 @@ class PreferencesScreen : AppCompatActivity() {
         val city = addresses[0].getLocality()
         val state = addresses[0].getAdminArea()
         val country = addresses[0].countryCode
+        val login_reason = addresses[0].countryCode
         val postalCode = addresses[0].postalCode.toInt()
         val user = AppState.create().getUser()
 
@@ -157,6 +168,7 @@ class PreferencesScreen : AppCompatActivity() {
             "areaCode" to postalCode
         )
         myLocationText.text = "Current Location (${city}, ${country})"
+        searching_for.text = "( ${login_reason})"
         editProfile(request)
     }
 
@@ -181,14 +193,22 @@ class PreferencesScreen : AppCompatActivity() {
             val user: User? = Gson().fromJson(json, User::class.java)
             AppState.create().saveUser(user!!)
             Log.d("info", user.toString())
+            val duration = Toast.LENGTH_SHORT
+            Toast.makeText(applicationContext, json["message"].toString(), duration)
+                .show()
         } else if(json["success"].asBoolean == false){
             Log.d("error", json["message"].toString());
+            val duration = Toast.LENGTH_SHORT
+            Toast.makeText(applicationContext, json["message"].toString(), duration)
+                .show()
 
 
         }
     }
     private fun showError(error:String?){
         Log.e("error", error)
+        Toast.makeText(applicationContext, error, Toast.LENGTH_SHORT)
+            .show()
     }
 
     override fun onPause() {
