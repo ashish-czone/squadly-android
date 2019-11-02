@@ -20,19 +20,19 @@
                           android:orientation="horizontal"
                           android:weightSum="2"
                           android:layout_marginTop="10dp">
-                <ImageView android:id="@+id/profile1_pic"
+                <ImageView android:id="@+id/self_pic"
                             android:layout_width="0dp"
                            android:layout_height="wrap_content"
                            android:layout_weight="1"
-                            android:background="@drawable/boy"
+                            android:src="@drawable/boy"
                            android:layout_marginStart="8dp"
                            android:layout_marginEnd="2dp"
                 />
-                <ImageView android:id="@+id/profile2_pic"
+                <ImageView android:id="@+id/partner_pic"
                         android:layout_width="0dp"
                            android:layout_height="wrap_content"
                            android:layout_weight="1"
-                            android:background="@drawable/girl"
+                            android:src="@drawable/girl"
                            android:layout_marginStart="2dp"
                            android:layout_marginEnd="8dp" />
             </LinearLayout>

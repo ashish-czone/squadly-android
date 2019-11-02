@@ -26,10 +26,14 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 import kotlinx.android.synthetic.main.activity_view_profile_of_partner_screen.*
+import kotlinx.android.synthetic.main.activity_view_profile_of_partner_screen.education
+import kotlinx.android.synthetic.main.activity_view_profile_of_partner_screen.location
 import kotlinx.android.synthetic.main.activity_view_profile_of_partner_screen.profile1_subtext
 import kotlinx.android.synthetic.main.activity_view_profile_of_partner_screen.profile1_text
 import kotlinx.android.synthetic.main.activity_view_profile_of_partner_screen.profile2_subtext
 import kotlinx.android.synthetic.main.activity_view_profile_of_partner_screen.profile2_text
+import kotlinx.android.synthetic.main.activity_view_profile_of_partner_screen.work_profile
+import kotlinx.android.synthetic.main.fragment_home.*
 import kotlinx.android.synthetic.main.fragment_profile.*
 
 class ViewProfileOfPartnerScreen : AppCompatActivity() {
@@ -73,6 +77,7 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
         }
         blockPartner.setOnClickListener {
             viewUser(user!!.partner!!)
+            Utils.showProfilePic(profilepic, user?.partner?.userDetails?.profile_pic, user?.partner?.userDetails?.gender)
             toggleHighlighted("partner")
         }
 
@@ -93,18 +98,15 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
 
         val backBtn: LinearLayout = findViewById(R.id.EditProfileBackBtn)
         backBtn.setOnClickListener {
-//            startActivity(Intent(this, EditYourProfileScreen::class.java))
-          //  NavUtils.navigateUpFromSameTask(this)
+            finish()
+        }
+
+
+        fab_edit.setOnClickListener {
+            startActivity(Intent(this, EditYourProfileScreen::class.java))
 
 
         }
-//        val editBtn: LinearLayout = findViewById(R.id.fab_edit)
-//        editBtn.setOnClickListener {
-//                       // startActivity(Intent(this, EditYourProfileScreen::class.java))
-//            //  NavUtils.navigateUpFromSameTask(this)
-//
-//
-//        }
 
 //        self_account = findViewById(R.id.self_avatar);
 //        Picasso.get().load(user?.userDetails?.profile_pic).into(self_account);
@@ -121,17 +123,19 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
             profile1_subtext.setTextColor(Color.parseColor("#333333"))
             profile2_text.setTextColor(Color.parseColor("#C8CDD2"))
             profile2_subtext.setTextColor(Color.parseColor("#C8CDD2"))
+            fab_edit.show()
         }else{
             profile1_text.setTextColor(Color.parseColor("#C8CDD2"))
             profile1_subtext.setTextColor(Color.parseColor("#C8CDD2"))
             profile2_text.setTextColor(Color.parseColor("#333333"))
             profile2_subtext.setTextColor(Color.parseColor("#333333"))
-
+            fab_edit.hide()
         }
     }
 
     private fun viewUser(displayUser: User){
-        Picasso.get().load(displayUser?.userDetails?.profile_pic).into(profilepic);
+//        Picasso.get().load(displayUser?.userDetails?.profile_pic).into(profilepic);
+        Utils.showProfilePic(profilepic, displayUser?.userDetails?.profile_pic, displayUser?.userDetails?.profile_pic)
         work_profile.text ="${displayUser?.userDetails?.work?.job_profile}"
         education.text = "${displayUser?.userDetails?.college?.college_name}"
         profile1_description1.text = "${displayUser?.userDetails?.about_me}"

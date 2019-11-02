@@ -49,8 +49,7 @@ import kotlinx.android.synthetic.main.fragment_home.work_profile as work_profile
  */
 class HomeFragment() : Fragment() {
 
-    private lateinit var partner_account: de.hdodenhof.circleimageview.CircleImageView;
-    private lateinit var self_account: de.hdodenhof.circleimageview.CircleImageView;
+
     var disposable: Disposable? = null
     var user: User? = null
 
@@ -179,12 +178,14 @@ class HomeFragment() : Fragment() {
     private fun showSquad(){
 
         val squad = squads[currentIndex]
-        Picasso.get().load("https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/profile_2130699300289688").into(profile1_pic);
-//        Picasso.get().load(squad.user1!!.userDetails.profile_pic).into(profile1_pic);
+//        Picasso.get().load("https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/profile_2130699300289688").into(profile1_pic);
+        //Picasso.get().load(squad.user1!!.userDetails.profile_pic).into(profile1_pic);
+        Utils.showProfilePic(self_pic, squad.user1!!.userDetails.profile_pic, squad.user1!!.userDetails.gender)
         profile1_text.text = squad.user1.userDetails.name
         profile1_subtext.text = "${squad.user1.userDetails.age}, ${squad.user1.userDetails.gender}"
-        Picasso.get().load("http://i.imgur.com/DvpvklR.png").into(profile2_pic);
-//        Picasso.get().load(squad.user2!!.userDetails.profile_pic).into(profile2_pic);
+//        Picasso.get().load("http://i.imgur.com/DvpvklR.png").into(profile2_pic);
+        //Picasso.get().load(squad.user2!!.userDetails.profile_pic).into(profile2_pic);
+        Utils.showProfilePic(partner_pic, squad.user2!!.userDetails.profile_pic, squad.user2!!.userDetails.gender)
         profile2_text.text = squad.user2.userDetails.name
         profile2_subtext.text = "${squad.user2.userDetails.age}, ${squad.user2.userDetails.gender}"
         showUser(squad.user1)
@@ -196,7 +197,7 @@ class HomeFragment() : Fragment() {
         work_profile.text = squadUser.userDetails.work?.job_profile
         education.text = squadUser.userDetails.college?.college_name
         location.text = Utils.calculateDistance(
-            squadUser.userDetails.location1.coordinates[0], 
+            squadUser.userDetails.location1.coordinates[0],
             squadUser.userDetails.location1.coordinates[1],
             user!!.userDetails.location1.coordinates[0],
             user!!.userDetails.location1.coordinates[1]
@@ -291,6 +292,7 @@ class HomeFragment() : Fragment() {
         val transaction = fragmentManager?.beginTransaction()
 
         val fragment = HomeFragment()
+        transaction?.setCustomAnimations(android.R.anim.slide_in_left, android.R.anim.slide_out_right)
         transaction?.replace(R.id.fragment_container, fragment)
         //transaction?.addToBackStack(null)
         currentIndex++

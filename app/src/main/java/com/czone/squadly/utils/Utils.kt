@@ -16,6 +16,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.TextView
 import com.czone.squadly.*
 import com.czone.squadly.Models.User
@@ -23,6 +24,7 @@ import com.czone.squadly.api.ApiService
 import com.google.android.gms.tasks.OnCompleteListener
 import com.google.firebase.iid.FirebaseInstanceId
 import com.google.gson.JsonObject
+import com.squareup.picasso.Picasso
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
@@ -163,6 +165,31 @@ class Utils{
                     context.startActivity(Intent(context, TurnOnLocation2Screen::class.java));
                 }
 
+            }
+        }
+
+        fun showProfilePic(imageView: ImageView, url: String?, gender: String?){
+            if(url == null){
+                if(gender == "MALE"){
+                    imageView.setImageResource(R.drawable.boy)
+                }else{
+                    imageView.setImageResource(R.drawable.girl)
+                }
+
+            }else{
+                var placeholder:Int
+                if(gender == "MALE"){
+                    placeholder = R.drawable.boy
+                }else{
+                    placeholder = R.drawable.girl
+                }
+
+                Picasso
+                    .get()
+                    .load(url)
+                    .placeholder(placeholder)
+                    .error(placeholder)
+                    .into(imageView);
             }
         }
     }

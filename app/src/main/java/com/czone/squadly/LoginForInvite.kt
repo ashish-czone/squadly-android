@@ -124,7 +124,7 @@ class LoginForInvite : AppCompatActivity() {
             loginRequest["gender"] = fbUser["gender"].toString().toUpperCase()
         }
         if(fbUser["email"] != null){
-            loginRequest["email"] = fbUser["email"]
+            loginRequest["emailId"] = fbUser["email"]
         }
 
         disposable =
