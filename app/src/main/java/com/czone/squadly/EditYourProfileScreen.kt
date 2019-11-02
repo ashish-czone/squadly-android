@@ -220,6 +220,10 @@ class EditYourProfileScreen : AppCompatActivity() {
 //        editProfile()
     }
 
+    override fun onBackPressed() {
+        editProfile()
+    }
+
     fun openImageSelection(imgView: ImageView, index: Int){
         imageView = imgView
         selectedImageIndex = index

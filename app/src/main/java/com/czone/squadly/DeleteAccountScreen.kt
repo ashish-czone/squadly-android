@@ -77,6 +77,9 @@ class  DeleteAccountScreen : AppCompatActivity() {
         }
 
     }
+    override fun onBackPressed() {
+        finish()
+    }
     fun selectRadio(btn: View, reason:String){
         button1.isChecked = false
         button2.isChecked = false

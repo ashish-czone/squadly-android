@@ -79,6 +79,9 @@ class PauseAccountScreen : AppCompatActivity() {
             finish()
         }
     }
+    override fun onBackPressed() {
+        finish()
+    }
 
     fun selectRadio(btn: View, time: Long){
         option1.isChecked = false
