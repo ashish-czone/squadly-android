@@ -116,6 +116,9 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
 //
 //        }
     }
+    override fun onBackPressed() {
+        finish()
+    }
 
     private fun toggleHighlighted(type: String){
         if(type == "self"){

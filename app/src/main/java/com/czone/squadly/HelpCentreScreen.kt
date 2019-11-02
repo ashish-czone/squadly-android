@@ -4,6 +4,7 @@ import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.widget.LinearLayout
+import com.czone.squadly.ui.main.ProfileFragment
 import kotlinx.android.synthetic.main.activity_help_centre_screen.*
 
 class HelpCentreScreen : AppCompatActivity() {
@@ -14,7 +15,7 @@ class HelpCentreScreen : AppCompatActivity() {
 
         var backBtn:LinearLayout = findViewById(R.id.HelpBackBtn)
         backBtn.setOnClickListener {
-            finish()
+            startActivity(Intent(this, HomeActivity::class.java))
         }
         var tutorialBtn:LinearLayout = findViewById(R.id.tutorial)
         tutorialBtn.setOnClickListener {
@@ -42,4 +43,8 @@ class HelpCentreScreen : AppCompatActivity() {
 
 
     }
+    override fun onBackPressed() {
+        startActivity(Intent(this, HomeActivity::class.java))
+    }
 }
+

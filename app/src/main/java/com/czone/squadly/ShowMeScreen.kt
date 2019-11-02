@@ -65,6 +65,9 @@ class ShowMeScreen : AppCompatActivity() {
         }
 
     }
+    override fun onBackPressed() {
+        editProfile()
+    }
 
     fun hideViews(){
         val img1:ImageView = findViewById(R.id.show_me_option_1_img)
