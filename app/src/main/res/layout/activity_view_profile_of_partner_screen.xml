@@ -166,6 +166,7 @@
                     <LinearLayout android:layout_width="match_parent"
                                   android:layout_height="wrap_content"
                                   android:orientation="horizontal"
+                            android:id="@+id/work_profile_wrapper"
                                   android:layout_marginBottom="10dp">
                         <LinearLayout android:layout_width="40dp"
                                       android:layout_height="wrap_content"
@@ -186,6 +187,7 @@
                     <LinearLayout android:layout_width="match_parent"
                                   android:layout_height="wrap_content"
                                   android:orientation="horizontal"
+                            android:id="@+id/education_wrapper"
                                   android:layout_marginBottom="10dp">
                         <LinearLayout android:layout_width="40dp"
                                       android:layout_height="wrap_content"
@@ -207,7 +209,8 @@
                     </LinearLayout>
                     <LinearLayout android:layout_width="match_parent"
                                   android:layout_height="wrap_content"
-                                  android:orientation="horizontal">
+                                  android:orientation="horizontal"
+                            android:id="@+id/location_wrapper">
                         <LinearLayout android:layout_width="40dp"
                                       android:layout_height="wrap_content"
                                       android:gravity="center"

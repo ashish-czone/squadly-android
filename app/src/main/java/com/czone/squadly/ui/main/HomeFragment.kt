@@ -141,6 +141,8 @@ class HomeFragment() : Fragment() {
             val reportFragment = ReportDialogFragment()
             val bundle = Bundle()
             bundle.putString("squad_id", squads[currentIndex]._id.oid)
+            bundle.putString("squad_user1", squads[currentIndex].user1.userDetails.name)
+            bundle.putString("squad_user2", squads[currentIndex].user2.userDetails.name)
             reportFragment.arguments = bundle
             reportFragment.show(fragmentManager!!, "Title")
         }
@@ -230,12 +232,17 @@ class HomeFragment() : Fragment() {
     private fun showUser(squadUser: User){
         work_profile.text = squadUser.userDetails.work?.job_profile
         education.text = squadUser.userDetails.college?.college_name
-        location.text = Utils.calculateDistance(
-            squadUser.userDetails.location1.coordinates[0],
-            squadUser.userDetails.location1.coordinates[1],
-            user!!.userDetails.location1.coordinates[0],
-            user!!.userDetails.location1.coordinates[1]
-        ).toString() + " Kms away"
+        if(squadUser.userDetails.location1 != null && user!!.userDetails.location1 != null){
+            location.text = Utils.calculateDistance(
+                squadUser.userDetails.location1.coordinates[0],
+                squadUser.userDetails.location1.coordinates[1],
+                user!!.userDetails.location1.coordinates[0],
+                user!!.userDetails.location1.coordinates[1]
+            ).toString() + " Kms away"
+        }else{
+            location.text = "0 Kms away"
+        }
+
         profile_description.text = squadUser.userDetails.about_me
     }
     
