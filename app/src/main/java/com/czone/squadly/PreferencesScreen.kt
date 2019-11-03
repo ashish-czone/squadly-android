@@ -131,6 +131,9 @@ class PreferencesScreen : AppCompatActivity() {
 
         }
     }
+    override fun onBackPressed() {
+        finish()
+    }
 
     fun onLocationResult(latitude: Double, longitude: Double){
         val geocoder: Geocoder

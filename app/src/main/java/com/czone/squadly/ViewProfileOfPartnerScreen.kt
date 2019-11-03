@@ -116,6 +116,9 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
 //
 //        }
     }
+    override fun onBackPressed() {
+        finish()
+    }
 
     private fun toggleHighlighted(type: String){
         if(type == "self"){
@@ -133,12 +136,26 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
         }
     }
 
+
+
     private fun viewUser(displayUser: User){
 //        Picasso.get().load(displayUser?.userDetails?.profile_pic).into(profilepic);
         Utils.showProfilePic(profilepic, displayUser?.userDetails?.profile_pic, displayUser?.userDetails?.profile_pic)
+
+        if(displayUser?.userDetails?.work?.job_profile == null){
+            work_profile_wrapper.visibility = View.GONE
+        }else{
+            work_profile_wrapper.visibility = View.VISIBLE
+        }
+        if(displayUser?.userDetails?.college?.college_name == null){
+            education_wrapper.visibility = View.GONE
+        }else{
+            education_wrapper.visibility = View.VISIBLE
+        }
+
         work_profile.text ="${displayUser?.userDetails?.work?.job_profile}"
         education.text = "${displayUser?.userDetails?.college?.college_name}"
-        profile1_description1.text = "${displayUser?.userDetails?.about_me}"
+
         edit_your_profile_text1.text = displayUser?.userDetails?.name
         location.text = Utils.calculateDistance(
             displayUser.userDetails.location1.coordinates[0],
@@ -146,6 +163,13 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
             user!!.userDetails.location1.coordinates[0],
             user!!.userDetails.location1.coordinates[1]
         ).toString() + " Kms away"
+
+        if(displayUser?.userDetails?.about_me == null){
+            profile1_description1.text = ""
+        }else{
+            profile1_description1.text = "${displayUser?.userDetails?.about_me}"
+        }
+
     }
 
     @SuppressLint("SetTextI18n")
