@@ -2,6 +2,7 @@ package com.czone.squadly.ui.main
 
 import android.app.Dialog
 import android.content.DialogInterface
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import androidx.fragment.app.DialogFragment
@@ -9,9 +10,13 @@ import androidx.appcompat.app.AlertDialog
 import android.view.View
 import android.widget.Button
 import android.widget.RadioButton
+import android.widget.TextView
 import android.widget.Toast
+import com.czone.squadly.HomeActivity
+import com.czone.squadly.LoginActivity
 import com.czone.squadly.Models.User
 import com.czone.squadly.R
+import com.czone.squadly.ViewProfileOfPartnerScreen
 import com.czone.squadly.api.ApiService
 import com.czone.squadly.utils.AppState
 import com.google.gson.Gson
@@ -19,6 +24,7 @@ import com.google.gson.JsonObject
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
+import kotlinx.android.synthetic.main.dialog_report.*
 
 class ReportDialogFragment: DialogFragment(){
 
@@ -26,6 +32,7 @@ class ReportDialogFragment: DialogFragment(){
     private lateinit var button2: RadioButton;
     private lateinit var button3: RadioButton;
     private lateinit var button4: RadioButton;
+    private lateinit var reportsquadly:TextView
     var disposable: Disposable? = null
     var user: User? = null
     var reason:String = "";
@@ -34,6 +41,9 @@ class ReportDialogFragment: DialogFragment(){
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
 
         squad_id = arguments?.getString("squad_id")!!
+        var squad_user1 = arguments?.getString("squad_user1")!!
+        var squad_user2 = arguments?.getString("squad_user2")!!
+
         return activity?.let {
             val builder = AlertDialog.Builder(it)
             // Get the layout inflater
@@ -41,6 +51,8 @@ class ReportDialogFragment: DialogFragment(){
             // Inflate and set the layout for the dialog
             // Pass null as the parent view because its going in the dialog layout
             val promptView = inflater.inflate(R.layout.dialog_report, null)
+            reportsquadly = promptView.findViewById(R.id.reportsquadly)
+            reportsquadly.text = "Are you sure you want to report $squad_user1 & $squad_user2?"
 
             button1 = promptView.findViewById(R.id.radioButtonReport1)
             button2 = promptView.findViewById(R.id.radioButtonReport2)
@@ -109,6 +121,11 @@ class ReportDialogFragment: DialogFragment(){
             val user: User? = Gson().fromJson(json, User::class.java)
             AppState.create().saveUser(user!!)
             Log.d("info", user.toString())
+            val duration = Toast.LENGTH_SHORT
+            Toast.makeText(context, json["message"].toString(), duration)
+                .show()
+            var intent = Intent(activity, HomeActivity::class.java)
+            startActivity(intent);
 
         } else if(json["success"].asBoolean == false){
             Log.d("error", json["message"].toString());
