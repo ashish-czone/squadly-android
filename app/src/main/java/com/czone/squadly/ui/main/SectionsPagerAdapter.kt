@@ -24,7 +24,7 @@ class SectionsPagerAdapter(private val context: Context, fm: FragmentManager) : 
         if(position == 0){
             return ProfileFragment()
         }else if(position == 1){
-            return HomeFragment()
+            return HomeHostFragment()
         }else if(position == 2){
             return ChatFragment()
         }else{

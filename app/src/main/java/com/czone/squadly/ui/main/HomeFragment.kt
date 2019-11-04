@@ -230,7 +230,17 @@ class HomeFragment() : Fragment() {
     }
 
     private fun showUser(squadUser: User){
+        if(squadUser.userDetails.work?.job_profile == null){
+            home_work_profile_wrapper.visibility = View.GONE
+        }else{
+            home_work_profile_wrapper.visibility = View.VISIBLE
+        }
         work_profile.text = squadUser.userDetails.work?.job_profile
+        if(squadUser.userDetails.college?.college_name == null){
+            home_education_wrapper.visibility = View.GONE
+        }else{
+            home_education_wrapper.visibility = View.VISIBLE
+        }
         education.text = squadUser.userDetails.college?.college_name
         if(squadUser.userDetails.location1 != null && user!!.userDetails.location1 != null){
             location.text = Utils.calculateDistance(
@@ -330,14 +340,11 @@ class HomeFragment() : Fragment() {
     }
 
     private fun replaceFragment(){
-        val transaction = fragmentManager?.beginTransaction()
 
-        val fragment = HomeFragment()
-        transaction?.setCustomAnimations(android.R.anim.slide_in_left, android.R.anim.slide_out_right)
-        transaction?.replace(R.id.fragment_container, fragment)
         //transaction?.addToBackStack(null)
         currentIndex++
-        transaction?.commit()
+        val host = parentFragment as HomeHostFragment
+        host.replaceFragment(HomeFragment())
     }
 
 
