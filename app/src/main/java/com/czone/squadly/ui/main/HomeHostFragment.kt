@@ -1,0 +1,45 @@
+package com.czone.squadly.ui.main
+
+
+import android.os.Bundle
+import androidx.fragment.app.Fragment
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+
+import com.czone.squadly.R
+
+
+
+/**
+ * A simple [Fragment] subclass.
+ */
+class HomeHostFragment : Fragment() {
+
+    private val fragment: Fragment? = null
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        // Inflate the layout for this fragment
+        val view = inflater.inflate(R.layout.fragment_home_host, container, false)
+        if (fragment == null) {
+            replaceFragment(HomeFragment());
+        }
+        return view
+    }
+
+    public fun replaceFragment(fragment: Fragment){
+        val transaction = childFragmentManager?.beginTransaction()
+
+        //val fragment = HomeFragment()
+        transaction?.setCustomAnimations(android.R.anim.slide_in_left, android.R.anim.slide_out_right)
+
+        transaction?.replace(R.id.hosted_fragment, fragment)
+        //transaction?.addToBackStack(null)
+        transaction?.commit()
+
+
+    }
+}

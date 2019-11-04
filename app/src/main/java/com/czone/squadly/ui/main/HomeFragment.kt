@@ -340,14 +340,11 @@ class HomeFragment() : Fragment() {
     }
 
     private fun replaceFragment(){
-        val transaction = fragmentManager?.beginTransaction()
 
-        val fragment = HomeFragment()
-        transaction?.setCustomAnimations(android.R.anim.slide_in_left, android.R.anim.slide_out_right)
-        transaction?.replace(R.id.fragment_container, fragment)
         //transaction?.addToBackStack(null)
         currentIndex++
-        transaction?.commit()
+        val host = parentFragment as HomeHostFragment
+        host.replaceFragment(HomeFragment())
     }
 
 
