@@ -3,9 +3,20 @@ package com.czone.squadly
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.util.Log
 import android.widget.Button
 import android.widget.TextView
+import android.widget.Toast
+import com.czone.squadly.Models.User
+import com.czone.squadly.api.ApiService
 import com.czone.squadly.utils.AppState
+import com.google.gson.Gson
+import com.google.gson.JsonObject
+import com.squareup.picasso.Picasso
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.disposables.Disposable
+import io.reactivex.schedulers.Schedulers
+import kotlinx.android.synthetic.main.fragment_profile.*
 
 class OnboardingCompleteScreen : AppCompatActivity() {
     private lateinit var submitBtn: Button;
@@ -27,6 +38,47 @@ class OnboardingCompleteScreen : AppCompatActivity() {
             startActivity(Intent(this, HomeActivity::class.java))
         }
         name = findViewById(R.id.name)
-        name.text = "BOOM! You and " + intent.getStringExtra("inviteCodeUser") + " are all set"?: ""
+        val inviteCodeUser = intent.getStringExtra("inviteCodeUser")
+        if(inviteCodeUser != null){
+            name.text = "BOOM! You and " + inviteCodeUser + " are all set"?: ""
+        }else{
+            val request:MutableMap<String, Any?> = mutableMapOf(
+
+                "_id" to user?.userDetails?.match_user_id
+            )
+
+            var disposable: Disposable =
+                ApiService.instance.getProfile(request)
+                    .subscribeOn(Schedulers.io())
+                    .observeOn(AndroidSchedulers.mainThread())
+                    .subscribe(
+                        { result -> showResult(result) },
+                        { error -> showError(error.message) }
+                    )
+        }
+
+    }
+
+    private fun showResult(result: JsonObject){
+        if(result["success"].asBoolean == true){
+            val partner = Gson().fromJson(result, User::class.java)
+            name.text = "BOOM! You and " + partner.userDetails.name + " are all set"?: ""
+
+        }else if(result["success"].asBoolean == false){
+
+            val duration = Toast.LENGTH_SHORT
+            Toast.makeText(applicationContext, result["message"].toString(), duration)
+                .show()
+
+        }
+
+        //ApiService.authUser = user
+
+    }
+
+    private fun showError(error:String?){
+        Log.e("error", error)
+        Toast.makeText(applicationContext, error, Toast.LENGTH_SHORT)
+            .show()
     }
 }

@@ -28,6 +28,9 @@
                           android:gravity="center_vertical"
                           android:paddingStart="24dp"
                           android:paddingEnd="0dp"
+                          android:id="@+id/searching_submit"
+                    android:clickable="true"
+                    android:focusable="true"
             >
                 <LinearLayout android:layout_width="40dp"
                               android:layout_height="wrap_content"

@@ -1,5 +1,6 @@
 package com.czone.squadly.Models
 import com.google.gson.annotations.SerializedName
+import java.sql.Timestamp
 
 /*
 Copyright (c) 2019 Kotlin Data Classes Generated from JSON powered by http://www.json2kotlin.com
@@ -15,22 +16,22 @@ For support, please feel free to contact me at https://www.linkedin.com/in/syeda
 
 data class UserDetails (
 
-    @SerializedName("_id") var _id : Long,
+    @SerializedName("_id") var _id : String,
     @SerializedName("created_at") var created_at : String,
-    @SerializedName("emailId") var emailId : String,
+    @SerializedName("emailId") var emailId : String?,
     @SerializedName("age") var age : Int,
-    @SerializedName("gender") var gender : String,
-    @SerializedName("images") var images : List<String>,
+    @SerializedName("gender") var gender : String?,
+    @SerializedName("images") var images : MutableList<String>,
     @SerializedName("is_leader") var is_leader : Boolean,
     @SerializedName("locale") var locale : String,
-    @SerializedName("location1") var location1 : Location1,
+    @SerializedName("location") var location1 : Location1,
     @SerializedName("login_reason") var login_reason : Int,
     @SerializedName("login_type") var login_type : String,
     @SerializedName("match_user_id") var match_user_id : String,
     @SerializedName("name") var name : String,
     @SerializedName("about_me") var about_me : String,
     @SerializedName("profile_pic") var profile_pic : String,
-    @SerializedName("squad_id") var squad_id : String,
+    @SerializedName("squad_id") var squad_id : String?,
     @SerializedName("status") var status : String,
     @SerializedName("user_type") var user_type : String,
     @SerializedName("invite_code") var invite_code : String,
@@ -40,6 +41,6 @@ data class UserDetails (
     @SerializedName("state") var state : String,
     @SerializedName("country") var country : String,
     @SerializedName("areaCode") var areaCode : Int,
-    @SerializedName("work") var work : Work,
-    @SerializedName("college") var college : College
+    @SerializedName("work") var work : Work?,
+    @SerializedName("college") var college : College?
 )

@@ -72,6 +72,7 @@
                           android:paddingStart="18dp"
                           android:paddingEnd="0dp"
                           android:layout_marginBottom="20dp"
+                            android:id="@+id/tutorial"
             >
                 <TextView android:text="@string/tutorial"
                           android:layout_width="match_parent"
@@ -89,6 +90,7 @@
                           android:paddingBottom="18dp"
                           android:paddingStart="18dp"
                           android:paddingEnd="0dp"
+                    android:id="@+id/terms"
                           android:layout_marginBottom="1dp"
             >
                 <TextView android:text="@string/terms"
@@ -107,6 +109,7 @@
                           android:paddingBottom="18dp"
                           android:paddingStart="18dp"
                           android:paddingEnd="0dp"
+                    android:id="@+id/privacy_policy"
                           android:layout_marginBottom="1dp"
             >
                 <TextView android:text="@string/privacy_policy"
@@ -125,6 +128,9 @@
                           android:paddingBottom="18dp"
                           android:paddingStart="18dp"
                           android:paddingEnd="0dp"
+                    android:id="@+id/about_us"
+                    android:clickable="true"
+                    android:focusable="true"
             >
                 <TextView android:text="@string/about_us"
                           android:layout_width="match_parent"

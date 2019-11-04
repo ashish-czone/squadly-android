@@ -13,22 +13,28 @@ import retrofit2.Retrofit
 import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.*
+import okhttp3.MultipartBody
+import okhttp3.RequestBody
+import retrofit2.http.POST
+import retrofit2.http.Multipart
+
+
 
 
 
 
 interface ApiService {
 
-    @GET("login")
-    fun hitCountCheck(@Query("action") action: String,
-                      @Query("format") format: String,
-                      @Query("list") list: String,
-                      @Query("srsearch") srsearch: String):
-            Observable<User>
 
     @Headers("Content-Type: application/json")
     @POST("login")
     fun login(@Body fbUser:MutableMap<String, Any?>):
+            Observable<JsonObject>
+
+    @Headers("Content-Type: application/json")
+    @POST("get_updated_userdetails")
+    fun getUpdatedUserDetails(
+        @Body user:MutableMap<String, Any?>):
             Observable<JsonObject>
 
 
@@ -40,6 +46,12 @@ interface ApiService {
     @Headers("Content-Type: application/json")
     @POST("link_user")
     fun linkUser(
+        @Body user:MutableMap<String, Any?>):
+            Observable<JsonObject>
+
+    @Headers("Content-Type: application/json")
+    @POST("get_squad")
+    fun getSquad(
         @Body user:MutableMap<String, Any?>):
             Observable<JsonObject>
 
@@ -61,15 +73,69 @@ interface ApiService {
         @Body user:MutableMap<String, Any?>):
             Observable<JsonObject>
 
+    @Headers("Content-Type: application/json")
+    @POST("pause_account")
+    fun pauseAccount(
+        @Body user:MutableMap<String, Any?>):
+            Observable<JsonObject>
+
+    @Headers("Content-Type: application/json")
+    @POST("delete_account")
+    fun deleteAccount(
+        @Body user:MutableMap<String, Any?>):
+            Observable<JsonObject>
+
+    @Headers("Content-Type: application/json")
+    @GET("app_constants")
+    fun appConstants():
+            Observable<JsonObject>
+
+    @Headers("Content-Type: application/json")
+    @POST("unLinkUser")
+    fun unLinkUser(
+        @Body user:MutableMap<String, Any?>):
+            Observable<JsonObject>
+
+    @Headers("Content-Type: application/json")
+    @POST("seen_squad")
+    fun seenSquad(
+        @Body user:MutableMap<String, Any?>):
+            Observable<JsonObject>
+
+    @Headers("Content-Type: application/json")
+    @POST("seen_squad")
+    fun unseenSquad(
+        @Body user:MutableMap<String, Any?>):
+            Observable<JsonObject>
+
+    @Headers("Content-Type: application/json")
+    @POST("reportSquad")
+    fun reportSquad(
+        @Body user:MutableMap<String, Any?>):
+            Observable<JsonObject>
+
+    @Headers("Content-Type: application/json")
+    @POST("saveFcmAccessToken")
+    fun saveFcmAccessToken(
+        @Body user:MutableMap<String, Any?>):
+            Observable<JsonObject>
+
+    @Multipart
+    @POST("fileUpload")
+    fun fileUpload(@Part filePart: MultipartBody.Part, @Part("bucket") bucket:RequestBody, @Part("key") key:RequestBody): Observable<JsonObject>
 
 
     companion object {
 
         val instance by lazy {
-            create()
+            create("http://squadly-test.us-west-2.elasticbeanstalk.com/")
         }
 
-        fun create(): ApiService {
+        fun upload(): ApiService{
+            return create("https://face.neargroup.me/")
+        }
+
+        fun create(baseUrl: String): ApiService {
             val interceptor : HttpLoggingInterceptor = HttpLoggingInterceptor().apply {
                 this.level = HttpLoggingInterceptor.Level.BODY
             }
@@ -108,11 +174,15 @@ interface ApiService {
                     RxJava2CallAdapterFactory.create())
                 .addConverterFactory(
                     GsonConverterFactory.create())
-                .baseUrl("http://squadly-test.us-west-2.elasticbeanstalk.com/")
+                .baseUrl(baseUrl)
                 .client(client)
                 .build()
 
+
+
             return retrofit.create(ApiService::class.java)
+
+
         }
     }
 

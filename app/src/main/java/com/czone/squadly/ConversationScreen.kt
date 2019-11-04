@@ -1,45 +1,124 @@
 package com.czone.squadly
 
+import android.graphics.Color
+import android.os.Build
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.provider.FontRequest
 import android.util.Log
 import android.view.Menu
 import android.view.MenuInflater
 import android.view.MenuItem
-import android.widget.Toast
-import android.widget.Toolbar
 import com.czone.squadly.ui.main.ClearChatDialogFragment
 import com.czone.squadly.ui.main.UnmatchDialogFragment
+import android.widget.*
+import androidx.annotation.RequiresApi
+import androidx.emoji.text.EmojiCompat
+import androidx.emoji.text.FontRequestEmojiCompatConfig
+import com.czone.squadly.Models.ChatMessage
+import kotlinx.android.synthetic.main.activity_conversation_screen.*
+import com.czone.squadly.data.ChatsAdapter
+import com.google.firebase.firestore.*
 import com.google.firebase.firestore.FirebaseFirestore
-
-
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.czone.squadly.Models.User
+import com.czone.squadly.utils.AppState
 
 class ConversationScreen : AppCompatActivity() {
 
+    private lateinit var adapter: ChatsAdapter
+    private lateinit var db: FirebaseFirestore
+
+    private lateinit var roomId:String
+    private lateinit var user: User
+
+    private lateinit var input_chat_btn: ImageView;
+
     companion object {
-        const val COLLECTION_KEY = "Chat"
-        const val DOCUMENT_KEY = "Message"
-        const val NAME_FIELD = "Name"
-        const val TEXT_FIELD = "Text"
+        // [U+1F469] (WOMAN) + [U+200D] (ZERO WIDTH JOINER) + [U+1F4BB] (PERSONAL COMPUTER)
+        private val WOMAN_TECHNOLOGIST = "\uD83D\uDC69\u200D\uD83D\uDCBB"
+
+        // [U+1F469] (WOMAN) + [U+200D] (ZERO WIDTH JOINER) + [U+1F3A4] (MICROPHONE)
+        private val WOMAN_SINGER = "\uD83D\uDC69\u200D\uD83C\uDFA4"
+
+        @JvmField
+        val EMOJI = WOMAN_TECHNOLOGIST + " " + WOMAN_SINGER
+        const val COLLECTION_KEY = "chats"
     }
 
     private val firestoreChat by lazy {
-        FirebaseFirestore.getInstance().collection(COLLECTION_KEY).document(DOCUMENT_KEY)
+        FirebaseFirestore.getInstance().collection(COLLECTION_KEY).document()
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_conversation_screen)
 
+        db = FirebaseFirestore.getInstance()
+        roomId = intent.getStringExtra("roomId")
+
+        user = AppState.create().getUser()!!
+        setContentView(R.layout.activity_conversation_screen)
         setSupportActionBar(findViewById(R.id.toolbar))
+
+        input_chat_btn = findViewById(R.id.input_chat_btn);
+        input_chat_btn.setOnClickListener {
+            sendMessage()
+
+        }
+
+
 
         supportActionBar?.title = "Allan & Joanna"
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         //supportActionBar?.setDisplayOptions()
-        realtimeUpdateListener()
-        sendMessage()
+        // set a LinearLayoutManager with default orientation
+        val manager = LinearLayoutManager(this)
+        manager.reverseLayout = true
+        chats.layoutManager = manager
+        showChatMessages()
 
+        input_chat.setText(EMOJI)
     }
+
+    fun getChats(roomId: String, listener: EventListener<QuerySnapshot>) {
+        db!!.collection(COLLECTION_KEY)
+            .whereEqualTo("chat_room_id", roomId)
+            .orderBy("sent", Query.Direction.DESCENDING)
+            .addSnapshotListener(listener)
+    }
+
+    private fun showChatMessages() {
+        getChats(roomId, EventListener<QuerySnapshot>() { snapshots: QuerySnapshot?, e: FirebaseFirestoreException? ->
+
+                if (e != null) {
+                    Log.e("ChatRoomActivity", "Listen failed.", e)
+
+                }
+                if(snapshots == null){
+                    return@EventListener
+                }
+                val messages = mutableListOf<ChatMessage>()
+                for (doc in snapshots) {
+                    messages.add(
+                        ChatMessage(
+                            doc.id,
+                            doc.getString("chat_room_id"),
+                            doc.getString("sender_id"),
+                            doc.getString("message"),
+                            doc.getLong("sent")
+                        )
+                    )
+                }
+
+                adapter = ChatsAdapter(messages, user.userDetails._id.toString())
+                chats.adapter = adapter
+                adapter.notifyDataSetChanged()
+        })
+    }
+
+
+
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         val inflater: MenuInflater = menuInflater
@@ -68,29 +147,29 @@ class ConversationScreen : AppCompatActivity() {
         }
     }
 
+
+
+
     private fun sendMessage() {
-        val newMessage = mapOf(
-            NAME_FIELD to "Shahid",
-            TEXT_FIELD to "Test Mesg"
-        )
-        firestoreChat.set(newMessage)
-            .addOnSuccessListener( {
+
+        val chat = mutableMapOf<String, Any>()
+        chat.put("chat_room_id", roomId)
+        chat.put("sender_id", user.userDetails._id.toString())
+        chat.put("message", input_chat.text.toString())
+        chat.put("sent", System.currentTimeMillis())
+        input_chat.setText("")
+        FirebaseFirestore.getInstance().collection(COLLECTION_KEY).document().set(chat)
+            .addOnSuccessListener{
                 Toast.makeText(this, "Message Sent", Toast.LENGTH_SHORT).show()
-            })
-            .addOnFailureListener { e -> Log.e("ERROR", e.message) }
+            }
+            .addOnFailureListener {
+                    e ->
+                Log.e("ERROR", e.message)
+            }
     }
 
-    private fun realtimeUpdateListener() {
-        firestoreChat.addSnapshotListener { documentSnapshot, e ->
-            when {
-                e != null -> Log.e("ERROR", e.message)
-                documentSnapshot != null && documentSnapshot.exists() -> {
-                    with(documentSnapshot) {
-                        //textDisplay.text = "${data[NAME_FIELD]}:${data[TEXT_FIELD]}"
-                    }
-                }
-            }
-        }
-    }
+
+
+
 }
 

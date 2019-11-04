@@ -39,8 +39,9 @@ class SearchingForScreen : AppCompatActivity() {
 
         searchingForBtn = findViewById<Button>(R.id.searching_for_submit);
         searchingForBtn.setOnClickListener {
-            AppState.create().saveState("login_reason", searchingFor.toString());
-            startActivity(Intent(this, TurnOnLocationScreen::class.java));
+            user!!.userDetails.login_reason = searchingFor
+            AppState.create().saveUser(user!!);
+            startActivity(Intent(this, AgeActivity::class.java));
         }
 
         val option1:LinearLayout = findViewById(R.id.option_date)

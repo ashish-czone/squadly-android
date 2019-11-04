@@ -1,48 +1,139 @@
 package com.czone.squadly
 
+import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.Button
+import android.widget.LinearLayout
 import android.widget.RadioButton
+import android.widget.Toast
+import com.czone.squadly.Models.User
+import com.czone.squadly.api.ApiService
+import com.czone.squadly.utils.AppState
+import com.google.gson.Gson
+import com.google.gson.JsonObject
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.disposables.Disposable
+import io.reactivex.schedulers.Schedulers
+import kotlinx.android.synthetic.main.activity_pause_account_screen.*
 
 class PauseAccountScreen : AppCompatActivity() {
 
-    private lateinit var button1:RadioButton;
-    private lateinit var button2:RadioButton;
-    private lateinit var button3:RadioButton;
-    private lateinit var button4:RadioButton;
+    private lateinit var option1:RadioButton;
+    private lateinit var option2:RadioButton;
+    private lateinit var option3:RadioButton;
+    private lateinit var option4:RadioButton;
+    private lateinit var submitForBtn: Button;
+    private var options: ArrayList<RadioButton> = ArrayList();
+    var disposable: Disposable? = null
+    var timeSec: Long = 0;
+
+    var user: User? = null
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pause_account_screen)
 
-        button1 = findViewById(R.id.radioButton1);
-        button2 = findViewById(R.id.radioButton2);
-        button3 = findViewById(R.id.radioButton3);
-        button4 = findViewById(R.id.radioButton4);
-        button1.setOnClickListener {
-            selectRadio(it)
+
+        option1 = findViewById(R.id.radioButton1);
+        option2 = findViewById(R.id.radioButton2);
+        option3 = findViewById(R.id.radioButton3);
+        option4 = findViewById(R.id.radioButton4)
+        options.add(option1)
+        options.add(option2)
+        options.add(option3)
+        options.add(option4)
+
+//        options.forEachIndexed { index, linearLayout ->
+//            if (index+1 == searchingFor){
+//                showImage(searchingFor)
+//            }
+//            linearLayout.setOnClickListener {
+//                onOptionClicked(it, index+1)
+//            }
+//        }
+
+        option1.setOnClickListener {
+            selectRadio(it, 2*24*60*60)
         }
-        button2.setOnClickListener {
-            selectRadio(it)
+        option2.setOnClickListener {
+            selectRadio(it, 7*24*60*60)
         }
-        button3.setOnClickListener {
-            selectRadio(it)
+        option3.setOnClickListener {
+            selectRadio(it, 30*24*60*60)
         }
-        button4.setOnClickListener {
-            selectRadio(it)
+        option4.setOnClickListener {
+            selectRadio(it, 50000*24*60*60)
+        }
+
+        submitForBtn = findViewById<Button>(R.id.pause_account_btn);
+        submitForBtn.setOnClickListener {
+//            AppState.create().saveState("login_reason", searchingFor.toString());
+            pauseAccount()
+        }
+
+        pauseAccountBackButton.setOnClickListener {
+            finish()
         }
     }
+    override fun onBackPressed() {
+        finish()
+    }
 
-    fun selectRadio(btn: View){
-        button1.isChecked = false
-        button2.isChecked = false
-        button3.isChecked = false
-        button4.isChecked = false
+    fun selectRadio(btn: View, time: Long){
+        option1.isChecked = false
+        option2.isChecked = false
+        option3.isChecked = false
+        option4.isChecked = false
         (btn as RadioButton).isChecked = true
+        timeSec = time
     }
 
+
+
+    private fun pauseAccount() {
+//        val nameTxt: EditText = findViewById(R.id.input_name)
+        val user = AppState.create().getUser();
+        val pauseAccountRequest:MutableMap<String, Any?> = mutableMapOf(
+            "_id" to user?.userDetails?._id.toString(),
+            "time_sec" to timeSec.toString()
+        )
+
+        disposable =
+            ApiService.instance.pauseAccount(pauseAccountRequest)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                    { result -> showResult(result) },
+                    { error -> showError(error.message) }
+                )
+    }
+    private fun showResult(json: JsonObject) {
+        if (json["success"].asBoolean == true) {
+            val user: User? = Gson().fromJson(json, User::class.java)
+            AppState.create().saveUser(user!!)
+            Log.d("info", user.toString())
+            finish()
+        } else if(json["success"].asBoolean == false){
+            Log.d("error", json["message"].toString());
+            val duration = Toast.LENGTH_SHORT
+            Toast.makeText(applicationContext, json["message"].toString(), duration)
+                .show()
+
+
+        }
+    }
+
+    private fun showError(error:String?){
+        Log.e("error", error)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        disposable?.dispose()
+    }
 
 }

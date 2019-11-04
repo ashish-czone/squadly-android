@@ -6,10 +6,16 @@
              android:orientation="vertical">
         <TextView android:layout_width="match_parent"
                   android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="true"
                   android:text="Camera"
+                android:id="@+id/open_camera_btn"
         />
         <TextView android:layout_width="match_parent"
                   android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="true"
                   android:text="Gallery"
+                android:id="@+id/open_gallery_button"
         />
 </LinearLayout>

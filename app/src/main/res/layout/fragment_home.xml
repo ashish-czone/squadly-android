@@ -2,7 +2,7 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
                                              xmlns:app="http://schemas.android.com/apk/res-auto"
                                              xmlns:tools="http://schemas.android.com/tools"
-                                             android:id="@+id/constraintLayout"
+                                             android:id="@+id/fragment_container"
                                              android:layout_width="match_parent"
                                              android:layout_height="match_parent"
                                              tools:context=".ui.main.HomeFragment">
@@ -20,19 +20,28 @@
                           android:orientation="horizontal"
                           android:weightSum="2"
                           android:layout_marginTop="10dp">
-                <ImageView android:layout_width="0dp"
-                           android:layout_height="wrap_content"
-                           android:layout_weight="1"
-                           android:background="@drawable/boy"
-                           android:layout_marginStart="8dp"
-                           android:layout_marginEnd="2dp"
-                />
-                <ImageView android:layout_width="0dp"
-                           android:layout_height="wrap_content"
-                           android:layout_weight="1"
-                           android:background="@drawable/girl"
-                           android:layout_marginStart="2dp"
-                           android:layout_marginEnd="8dp" />
+
+
+                <androidx.viewpager2.widget.ViewPager2
+                        android:id="@+id/user1_slider"
+                        android:layout_width="0dp"
+                        android:layout_height="300dp"
+android:orientation="vertical"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="2dp"
+                        android:layout_weight="1"
+                   />
+
+                <androidx.viewpager2.widget.ViewPager2
+                        android:id="@+id/user2_slider"
+                        android:layout_width="0dp"
+                        android:layout_height="300dp"
+                        android:orientation="vertical"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="2dp"
+                        android:layout_weight="1"
+                        />
+
             </LinearLayout>
             <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
                                                          android:layout_height="wrap_content"
@@ -47,12 +56,11 @@
                         app:layout_constraintWidth_percent="0.5"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
-                        android:id="@+id/block_male">
+                        android:id="@+id/block_user1">
                     <TextView
                             android:id="@+id/profile1_text"
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
-                            android:text="Allan"
                             android:textSize="18sp"
                             android:textStyle="bold"
                             android:textColor="@color/subheading"/>
@@ -60,7 +68,6 @@
                             android:id="@+id/profile1_subtext"
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
-                            android:text="24, Male"
                             android:textSize="12sp"
                             android:layout_marginTop="4dp"
                             android:textColor="@color/subheading"/>
@@ -88,7 +95,7 @@
                         android:orientation="vertical"
                         android:gravity="center"
                         android:layout_weight="1"
-                        android:id="@+id/block_female"
+                        android:id="@+id/block_user2"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintWidth_percent="0.5"
@@ -98,7 +105,6 @@
                             android:id="@+id/profile2_text"
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
-                            android:text="Joanna"
                             android:textSize="18sp"
                             android:textStyle="bold"
                             android:textColor="@color/light_shade"/>
@@ -106,7 +112,6 @@
                             android:id="@+id/profile2_subtext"
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
-                            android:text="22, Female"
                             android:textSize="12sp"
                             android:layout_marginTop="4dp"
                             android:textColor="@color/light_shade"/>
@@ -130,7 +135,8 @@
                     <LinearLayout android:layout_width="match_parent"
                                   android:layout_height="wrap_content"
                                   android:orientation="horizontal"
-                                  android:layout_marginBottom="10dp">
+                                  android:layout_marginBottom="10dp"
+                            android:id="@+id/home_work_profile_wrapper">
                         <LinearLayout android:layout_width="40dp"
                                       android:layout_height="wrap_content"
                                       android:gravity="center">
@@ -145,13 +151,13 @@
                                   android:layout_width="wrap_content"
                                   android:textSize="14sp"
                                   android:textColor="#787878"
-                                  android:fontFamily="@font/notosans_regular"
-                                  android:text="Product Designer"/>
+                                  android:fontFamily="@font/notosans_regular"/>
                     </LinearLayout>
                     <LinearLayout android:layout_width="match_parent"
                                   android:layout_height="wrap_content"
                                   android:orientation="horizontal"
-                                  android:layout_marginBottom="10dp">
+                                  android:layout_marginBottom="10dp"
+                            android:id="@+id/home_education_wrapper">
                         <LinearLayout android:layout_width="40dp"
                                       android:layout_height="wrap_content"
                                       android:gravity="center">
@@ -166,8 +172,7 @@
                                   android:layout_width="wrap_content"
                                   android:textSize="14sp"
                                   android:textColor="#787878"
-                                  android:fontFamily="@font/notosans_regular"
-                                  android:text="Global Business School">
+                                  android:fontFamily="@font/notosans_regular">
                         </TextView>
 
                     </LinearLayout>
@@ -190,8 +195,7 @@
                                   android:layout_width="wrap_content"
                                   android:textSize="14sp"
                                   android:textColor="#787878"
-                                  android:fontFamily="@font/notosans_regular"
-                                  android:text="21 kms away">
+                                  android:fontFamily="@font/notosans_regular">
                         </TextView>
                     </LinearLayout>
                 </LinearLayout>
@@ -208,7 +212,7 @@
                               android:orientation="vertical"
                             android:paddingBottom="24dp">
                     <TextView
-                            android:id="@+id/profile1_description1"
+                            android:id="@+id/profile_description"
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
                             android:layout_marginBottom="16dp"
@@ -216,7 +220,7 @@
                             android:textColor="@color/subheading"
                             android:fontFamily="@font/notosans_regular"
                             android:lineSpacingExtra="5dp"
-                            android:text="Adore everything new, interesting, and exciting. Cannot imagine my life without entertainments and having fun. I believe that all happening to us is not by accident. Everything is interconnected in this world.\n\nPsychology, science, and art are what helps me to learn the outside world and myself.\n\nWould like to find a smart girl with a proactive attitude with non-banal views and beaten interests."/>
+                           />
                 </LinearLayout>
             </LinearLayout>
             <LinearLayout android:layout_width="match_parent"
@@ -259,6 +263,7 @@
                         android:background="@drawable/button_white"
                         android:orientation="horizontal"
                         android:gravity="center"
+                        android:id="@+id/shareButton"
                         android:layout_weight="1">
                     <ImageView
                             android:id="@+id/share"
@@ -289,11 +294,11 @@
             android:layout_margin="16dp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
-            android:id="@+id/floatingActionButton"
+            android:id="@+id/unlikeBtn"
             app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintEnd_toStartOf="@+id/fab"/>
+            app:layout_constraintEnd_toStartOf="@+id/likeBtn"/>
     <com.google.android.material.floatingactionbutton.FloatingActionButton
-            android:id="@+id/fab"
+            android:id="@+id/likeBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="end|bottom"
@@ -304,7 +309,7 @@
             android:layout_margin="16dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toEndOf="@+id/floatingActionButton"
+            app:layout_constraintStart_toEndOf="@+id/unlikeBtn"
             app:layout_constraintHorizontal_bias="0.5"
             app:maxImageSize="36dp"/>
 

@@ -1,5 +1,7 @@
 package com.czone.squadly.utils
 
+import android.content.Context
+import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import androidx.core.content.ContextCompat
@@ -8,17 +10,34 @@ import androidx.appcompat.app.AppCompatActivity
 import android.text.*
 import android.text.method.LinkMovementMethod
 import android.text.style.ClickableSpan
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.TextView
-import com.czone.squadly.R
+import com.czone.squadly.*
+import com.czone.squadly.Models.User
+import com.czone.squadly.api.ApiService
+import com.google.android.gms.tasks.OnCompleteListener
+import com.google.firebase.iid.FirebaseInstanceId
+import com.google.gson.JsonObject
+import com.squareup.picasso.Picasso
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.disposables.Disposable
+import io.reactivex.schedulers.Schedulers
+import kotlin.math.round
 
 class Utils{
 
     companion object{
+
+        fun getImageUrl(key:String): String{
+            return "https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/"+key;
+        }
+
         fun showCustomDialog(context: AppCompatActivity, title: String, description: String) {
             //before inflating the custom alert dialog layout, we will get the current activity viewgroup
             val viewGroup = context.findViewById<ViewGroup>(android.R.id.content)
@@ -73,6 +92,105 @@ class Utils{
             }
             txtView.movementMethod = LinkMovementMethod.getInstance() // without LinkMovementMethod, link can not click
             txtView.setText(spannableString, TextView.BufferType.SPANNABLE)
+        }
+
+
+
+        public fun sendFCMTokenToServer(token: String){
+            val user = AppState.create().getUser()
+            if(user == null){
+                return
+            }
+            val tokenRequest:MutableMap<String, Any?> = mutableMapOf(
+                "_id" to user?.userDetails._id,//is this FB userID or application's user ID
+                "user_type" to "android",
+                "access_token" to token
+            )
+            var disposable: Disposable? = null
+            disposable =
+                ApiService.instance.saveFcmAccessToken(tokenRequest)
+                    .subscribeOn(Schedulers.io())
+                    .observeOn(AndroidSchedulers.mainThread())
+                    .subscribe(
+                        { result -> showResult(result) },
+                        { error -> showError(error.message) }
+                    )
+        }
+
+        private fun showResult(result: JsonObject?) {
+           // Log.i("success")
+        }
+
+        private fun showError(error: String?) {
+            Log.e("error", error)
+        }
+
+        fun calculateDistance(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
+            val theta = lon1 - lon2
+            var dist = Math.sin(deg2rad(lat1)) *
+                    Math.sin(deg2rad(lat2)) +
+                    Math.cos(deg2rad(lat1)) *
+                    Math.cos(deg2rad(lat2)) *
+                    Math.cos(deg2rad(theta))
+            dist = Math.acos(dist)
+            dist = rad2deg(dist)
+            dist *= 60 * 1.1515
+            return round(dist)
+        }
+
+        private fun deg2rad(deg: Double): Double {
+            return (deg * Math.PI / 180.0)
+        }
+
+        private fun rad2deg(rad: Double): Double {
+            return (rad * 180.0 / Math.PI)
+        }
+
+        fun redirectAfterLogin(user: User, context: Context) {
+            if(user?.userDetails?.Onboarded == true){
+                if(user?.userDetails?.squad_id == null){
+                    //This screen requires the name of the match_user_id to be displayed, will need to fetch
+                    val intent = Intent(context, InviteYourFriendScreen::class.java)
+                    // set the new task and clear flags
+                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                    context.startActivity(intent);
+                }else{
+                    context.startActivity(Intent(context, HomeActivity::class.java))
+                }
+            }else{
+                if(user?.userDetails?.squad_id == null){
+                    context.startActivity(Intent(context, SearchingForScreen::class.java));
+                }else{
+                    //This screen requires the name of the match_user_id to be displayed, will need to fetch
+                    context.startActivity(Intent(context, TurnOnLocation2Screen::class.java));
+                }
+
+            }
+        }
+
+        fun showProfilePic(imageView: ImageView, url: String?, gender: String?){
+            if(url == null){
+                if(gender == "MALE"){
+                    imageView.setImageResource(R.drawable.boy)
+                }else{
+                    imageView.setImageResource(R.drawable.girl)
+                }
+
+            }else{
+                var placeholder:Int
+                if(gender == "MALE"){
+                    placeholder = R.drawable.boy
+                }else{
+                    placeholder = R.drawable.girl
+                }
+
+                Picasso
+                    .get()
+                    .load(url)
+                    .placeholder(placeholder)
+                    .error(placeholder)
+                    .into(imageView);
+            }
         }
     }
 }

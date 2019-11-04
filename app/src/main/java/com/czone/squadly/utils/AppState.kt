@@ -18,6 +18,7 @@ class AppState{
 
     lateinit var sharedPrefs:SharedPreferences;
 
+
     fun saveState(key:String, value: String){
         val editor = sharedPrefs.edit()
         editor.putString(key, value)
@@ -29,6 +30,11 @@ class AppState{
     }
 
     fun saveUser(user: User){
+        if(user.authentication == null){
+            val storedUser: User? = AppState.create().getUser()
+            user.authentication = storedUser?.authentication
+            user.partner = storedUser?.partner
+        }
         val jsonString = gson.toJson(user)
         saveState("user", jsonString)
     }
@@ -44,6 +50,9 @@ class AppState{
 
     companion object{
 
+        val prefs: SharedPreferences by lazy {
+            AppState.create().sharedPrefs
+        }
 
         fun create(): AppState{
             val inst = AppState()

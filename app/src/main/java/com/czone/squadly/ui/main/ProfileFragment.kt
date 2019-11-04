@@ -13,6 +13,7 @@ import com.czone.squadly.*
 import com.czone.squadly.Models.User
 import com.czone.squadly.api.ApiService
 import com.czone.squadly.utils.AppState
+import com.czone.squadly.utils.Utils
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.squareup.picasso.Picasso
@@ -72,14 +73,25 @@ class ProfileFragment : Fragment() {
 
 
         partner_account = view.findViewById(R.id.partner_avatar);
+        //Picasso.get().load(user?.partner?.userDetails?.profile_pic).into(partner_account);
+        Utils.showProfilePic(partner_account, user?.partner?.userDetails?.profile_pic, user?.partner?.userDetails?.gender)
+        profile2_text.text = user?.partner?.userDetails?.name
+        profile2_subtext.text = "${user?.partner?.userDetails?.age}, ${user?.partner?.userDetails?.gender}"
         partner_account.setOnClickListener {
-            startActivity(Intent(activity, ViewProfileOfPartnerScreen::class.java));
+            var intent = Intent(activity, ViewProfileOfPartnerScreen::class.java)
+            intent.putExtra("selectedUserType", "partner")
+            startActivity(intent);
         }
 
         self_account = view.findViewById(R.id.self_avatar);
-        Picasso.get().load(user?.userDetails?.profile_pic).into(self_account);
+//        Picasso.get().load(user?.userDetails?.profile_pic).into(self_account);
+        Utils.showProfilePic(self_account, user?.userDetails?.profile_pic, user?.userDetails?.gender)
+        profile1_text.text = user?.userDetails?.name
+        profile1_subtext.text = "${user?.userDetails?.age}, ${user?.userDetails?.gender}"
         self_account.setOnClickListener {
-            startActivity(Intent(activity, ViewProfileOfPartnerScreen::class.java));
+            var intent = Intent(activity, ViewProfileOfPartnerScreen::class.java)
+            intent.putExtra("selectedUserType", "self")
+            startActivity(intent);
         }
 
         val request:MutableMap<String, Any?> = mutableMapOf(
@@ -104,10 +116,8 @@ class ProfileFragment : Fragment() {
 
 
 
-            Picasso.get().load("http://i.imgur.com/DvpvklR.png").into(partner_account);
+//            Picasso.get().load("http://i.imgur.com/DvpvklR.png").into(partner_account);
 
-            profile2_text.text = user?.partner?.userDetails?.name
-            profile2_subtext.text = "${user?.partner?.userDetails?.age}, ${user?.partner?.userDetails?.gender}"
 
         }else if(result["success"].asBoolean == false){
 

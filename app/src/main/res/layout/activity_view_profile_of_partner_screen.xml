@@ -30,7 +30,12 @@
             >
                 <LinearLayout android:layout_width="40dp"
                               android:layout_height="wrap_content"
-                              android:gravity="center">
+                              android:gravity="center"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:id="@+id/EditProfileBackBtn"
+                        >
+
                     <ImageView android:layout_width="wrap_content"
                                android:layout_height="wrap_content"
                                android:src="@drawable/back_icon"
@@ -38,7 +43,7 @@
                                android:layout_gravity="center"
                     />
                 </LinearLayout>
-                <TextView android:id="@+id/edit_your_profile_text"
+                <TextView android:id="@+id/edit_your_profile_text1"
                           android:layout_height="wrap_content"
                           android:layout_width="wrap_content"
                           android:text="Britney"
@@ -63,7 +68,9 @@
                           android:layout_height="wrap_content"
                           android:layout_margin="8dp"
             >
-                <ImageView android:layout_width="match_parent"
+                <ImageView
+                        android:id="@+id/profilepic"
+                        android:layout_width="match_parent"
                            android:layout_height="wrap_content"
                            android:background="@drawable/girl_full">
                 </ImageView>
@@ -82,7 +89,7 @@
                         app:layout_constraintWidth_percent="0.5"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
-                        android:id="@+id/block_male">
+                        android:id="@+id/block_self">
                     <TextView
                             android:id="@+id/profile1_text"
                             android:layout_height="wrap_content"
@@ -118,10 +125,10 @@
                         android:orientation="vertical"
                         android:gravity="center"
                         android:layout_weight="1"
-                        android:id="@+id/linearLayout"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintWidth_percent="0.5"
+                        android:id="@+id/block_partner"
                 >
                     <TextView
                             android:id="@+id/profile2_text"
@@ -159,6 +166,7 @@
                     <LinearLayout android:layout_width="match_parent"
                                   android:layout_height="wrap_content"
                                   android:orientation="horizontal"
+                            android:id="@+id/work_profile_wrapper"
                                   android:layout_marginBottom="10dp">
                         <LinearLayout android:layout_width="40dp"
                                       android:layout_height="wrap_content"
@@ -179,6 +187,7 @@
                     <LinearLayout android:layout_width="match_parent"
                                   android:layout_height="wrap_content"
                                   android:orientation="horizontal"
+                            android:id="@+id/education_wrapper"
                                   android:layout_marginBottom="10dp">
                         <LinearLayout android:layout_width="40dp"
                                       android:layout_height="wrap_content"
@@ -200,7 +209,8 @@
                     </LinearLayout>
                     <LinearLayout android:layout_width="match_parent"
                                   android:layout_height="wrap_content"
-                                  android:orientation="horizontal">
+                                  android:orientation="horizontal"
+                            android:id="@+id/location_wrapper">
                         <LinearLayout android:layout_width="40dp"
                                       android:layout_height="wrap_content"
                                       android:gravity="center"
@@ -233,15 +243,16 @@
                               android:layout_height="wrap_content"
                               android:orientation="vertical"
                               android:paddingBottom="24dp">
+
                     <TextView
                             android:id="@+id/profile1_description1"
+                            android:layout_width="345dp"
                             android:layout_height="wrap_content"
-                            android:layout_width="wrap_content"
                             android:layout_marginBottom="16dp"
-                            android:textColor="@color/subheading"
-                            android:textSize="14sp"
                             android:lineSpacingExtra="5dp"
-                            android:text="Adore everything new, interesting, and exciting. Cannot imagine my life without entertainments and having fun. I believe that all happening to us is not by accident. Everything is interconnected in this world.\n\nPsychology, science, and art are what helps me to learn the outside world and myself.\n\nWould like to find a smart girl with a proactive attitude with non-banal views and beaten interests."/>
+                            android:text="Adore everything new, interesting, and exciting. Cannot imagine my life without entertainments and having fun. I believe that all happening to us is not by accident. Everything is interconnected in this world.\n\nPsychology, science, and art are what helps me to learn the outside world and myself.\n\nWould like to find a smart girl with a proactive attitude with non-banal views and beaten interests."
+                            android:textColor="@color/subheading"
+                            android:textSize="14sp" />
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>
