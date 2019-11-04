@@ -73,6 +73,7 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
         toggleHighlighted(selectedUserType)
         blockSelf.setOnClickListener {
             viewUser(user!!)
+            Utils.showProfilePic(profilepic, user?.userDetails?.profile_pic, user?.userDetails?.gender)
             toggleHighlighted("self")
         }
         blockPartner.setOnClickListener {
@@ -140,7 +141,7 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
 
     private fun viewUser(displayUser: User){
 //        Picasso.get().load(displayUser?.userDetails?.profile_pic).into(profilepic);
-        Utils.showProfilePic(profilepic, displayUser?.userDetails?.profile_pic, displayUser?.userDetails?.profile_pic)
+        Utils.showProfilePic(profilepic, displayUser?.userDetails?.profile_pic, displayUser?.userDetails?.gender)
 
         if(displayUser?.userDetails?.work?.job_profile == null){
             work_profile_wrapper.visibility = View.GONE
