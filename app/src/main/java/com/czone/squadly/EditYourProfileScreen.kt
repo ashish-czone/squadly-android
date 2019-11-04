@@ -511,7 +511,7 @@ class EditYourProfileScreen : AppCompatActivity() {
             finish()
         } else if(json["success"].asBoolean == false){
             Log.d("error", json["message"].toString());
-
+            Toast.makeText(this, json["error"].toString(), Toast.LENGTH_LONG).show()
 
         }
     }
