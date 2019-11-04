@@ -230,7 +230,17 @@ class HomeFragment() : Fragment() {
     }
 
     private fun showUser(squadUser: User){
+        if(squadUser.userDetails.work?.job_profile == null){
+            home_work_profile_wrapper.visibility = View.GONE
+        }else{
+            home_work_profile_wrapper.visibility = View.VISIBLE
+        }
         work_profile.text = squadUser.userDetails.work?.job_profile
+        if(squadUser.userDetails.college?.college_name == null){
+            home_education_wrapper.visibility = View.GONE
+        }else{
+            home_education_wrapper.visibility = View.VISIBLE
+        }
         education.text = squadUser.userDetails.college?.college_name
         if(squadUser.userDetails.location1 != null && user!!.userDetails.location1 != null){
             location.text = Utils.calculateDistance(
