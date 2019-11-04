@@ -210,7 +210,6 @@ class EditYourProfileScreen : AppCompatActivity() {
 
         val backBtn:LinearLayout = findViewById(R.id.EditProfileBackBtn)
         backBtn.setOnClickListener {
-
             //NavUtils.navigateUpFromSameTask(this)
             editProfile()
 
