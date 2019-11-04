@@ -56,12 +56,16 @@ android:orientation="vertical"
                         app:layout_constraintWidth_percent="0.5"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
-                        android:id="@+id/block_user1">
+                        android:id="@+id/block_user1"
+                        android:paddingStart="20dp"
+                        android:paddingEnd="30dp">
                     <TextView
                             android:id="@+id/profile1_text"
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
                             android:textSize="18sp"
+                            android:maxLines="1"
+                            android:ellipsize="end"
                             android:textStyle="bold"
                             android:textColor="@color/subheading"/>
                     <TextView
@@ -96,6 +100,8 @@ android:orientation="vertical"
                         android:gravity="center"
                         android:layout_weight="1"
                         android:id="@+id/block_user2"
+                        android:paddingStart="30dp"
+                        android:paddingEnd="20dp"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintWidth_percent="0.5"
@@ -106,6 +112,8 @@ android:orientation="vertical"
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
                             android:textSize="18sp"
+                            android:maxLines="1"
+                            android:ellipsize="end"
                             android:textStyle="bold"
                             android:textColor="@color/light_shade"/>
                     <TextView
