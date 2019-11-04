@@ -437,12 +437,18 @@ class EditYourProfileScreen : AppCompatActivity() {
     private fun editProfile() {
         val nameTxt:EditText = findViewById(R.id.input_name)
         val user = AppState.create().getUser();
+        var work_job_profile: String?
+        if(input_work.text.toString() == ""){
+            work_job_profile = null
+        }else{
+            work_job_profile = input_work.text.toString()
+        }
         val editProfileRequest:MutableMap<String, Any?> = mutableMapOf(
             "name" to input_name.text.toString(),
             "images" to images,
             "_id" to user?.userDetails?._id.toString(),
-            "work" to mutableMapOf(
-                "job_profile" to input_work.text.toString(),
+            "work" to mutableMapOf<String, Any?>(
+                "job_profile" to work_job_profile,
                 "company_name" to input_company.text.toString()
             ),
             "college" to mutableMapOf(
