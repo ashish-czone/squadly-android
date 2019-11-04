@@ -97,15 +97,11 @@ class SplashActivity : AppCompatActivity() {
     private fun contentResult(json: JsonObject) {
         if (json["success"].asBoolean == true) {
             //Decode result to user and save in state
-            val user: User? = Gson().fromJson(json, User::class.java)
-            AppState.create().saveUser(user!!)
 
 
         } else if (json["success"].asBoolean == false) {
             Log.d("error", json["message"].toString());
-            val duration = Toast.LENGTH_SHORT
-            Toast.makeText(applicationContext, json["message"].toString(), duration)
-                .show()
+
         }
 
         //ApiService.authUser = user
@@ -125,9 +121,7 @@ class SplashActivity : AppCompatActivity() {
 
         } else if (json["success"].asBoolean == false) {
             Log.d("error", json["message"].toString());
-            val duration = Toast.LENGTH_SHORT
-            Toast.makeText(applicationContext, json["message"].toString(), duration)
-                .show()
+
         }
 
         //ApiService.authUser = user
