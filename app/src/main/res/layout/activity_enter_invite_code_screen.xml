@@ -110,6 +110,21 @@
     </LinearLayout>
 
     <Button
+            android:text="@string/back_btn_text"
+            android:id="@+id/invite_back_btn"
+            android:layout_width="100dp"
+            android:layout_height="40dp"
+            android:layout_marginBottom="24dp"
+            android:layout_marginStart="16dp"
+            android:background="@drawable/shape"
+            android:textSize="12sp"
+            android:textColor="@color/colorAccent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:enabled="false"
+            android:stateListAnimator="@null"
+            />
+    <Button
             android:text="@string/help_btn"
             android:id="@+id/invite_help_btn"
             android:layout_width="50dp"
@@ -122,7 +137,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"/>
     <Button
-
             android:text="@string/submit_btn_text"
             android:id="@+id/invite_submit_btn"
             android:layout_width="100dp"
