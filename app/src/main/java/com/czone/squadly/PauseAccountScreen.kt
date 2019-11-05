@@ -36,7 +36,7 @@ class PauseAccountScreen : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pause_account_screen)
-
+        user = AppState.create().getUser();
 
         option1 = findViewById(R.id.radioButton1);
         option2 = findViewById(R.id.radioButton2);
@@ -56,24 +56,38 @@ class PauseAccountScreen : AppCompatActivity() {
 //            }
 //        }
 
-        option1.setOnClickListener {
-            selectRadio(it, 2*24*60*60)
-        }
-        option2.setOnClickListener {
-            selectRadio(it, 7*24*60*60)
-        }
-        option3.setOnClickListener {
-            selectRadio(it, 30*24*60*60)
-        }
-        option4.setOnClickListener {
-            selectRadio(it, 50000*24*60*60)
-        }
+
+
 
         submitForBtn = findViewById<Button>(R.id.pause_account_btn);
-        submitForBtn.setOnClickListener {
-//            AppState.create().saveState("login_reason", searchingFor.toString());
-            pauseAccount()
+        if(user!!.userDetails.is_leader){
+            option1.setOnClickListener {
+                selectRadio(it, 2*24*60*60)
+            }
+            option2.setOnClickListener {
+                selectRadio(it, 7*24*60*60)
+            }
+            option3.setOnClickListener {
+                selectRadio(it, 30*24*60*60)
+            }
+            option4.setOnClickListener {
+                selectRadio(it, 50000*24*60*60)
+            }
+            submitForBtn.setOnClickListener {
+                //            AppState.create().saveState("login_reason", searchingFor.toString());
+                pauseAccount()
+            }
+        }else{
+            submitForBtn.alpha = 0.5f
+            pause_account_options_wrapper.alpha = 0.5f
+            pause_message_txt.alpha = 0.5f
+            options.forEach {
+                it.isEnabled = false
+            }
+            Toast.makeText(applicationContext, "Only the inviting person can pause the account", Toast.LENGTH_SHORT)
+                .show()
         }
+
 
         pauseAccountBackButton.setOnClickListener {
             finish()
@@ -96,7 +110,7 @@ class PauseAccountScreen : AppCompatActivity() {
 
     private fun pauseAccount() {
 //        val nameTxt: EditText = findViewById(R.id.input_name)
-        val user = AppState.create().getUser();
+        user = AppState.create().getUser();
         val pauseAccountRequest:MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
             "time_sec" to timeSec.toString()
@@ -116,6 +130,9 @@ class PauseAccountScreen : AppCompatActivity() {
             val user: User? = Gson().fromJson(json, User::class.java)
             AppState.create().saveUser(user!!)
             Log.d("info", user.toString())
+            val duration = Toast.LENGTH_SHORT
+            Toast.makeText(applicationContext, json["message"].toString(), duration)
+                .show()
             finish()
         } else if(json["success"].asBoolean == false){
             Log.d("error", json["message"].toString());

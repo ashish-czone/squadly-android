@@ -152,7 +152,7 @@ class HomeFragment() : Fragment() {
         shareButton.setOnClickListener {
             val sendIntent: Intent = Intent().apply {
                 action = Intent.ACTION_SEND
-                putExtra(Intent.EXTRA_TEXT, "Find <Name 1> & <Name 2> or other nice people to hang out with on Squadly.\n" +
+                putExtra(Intent.EXTRA_TEXT, "Find ${squads[currentIndex].user1.userDetails.name} & ${squads[currentIndex].user2.userDetails.name} or other nice people to hang out with on Squadly.\n" +
                         "Download here: <link>")
                 type = "text/plain"
             }
@@ -172,7 +172,9 @@ class HomeFragment() : Fragment() {
         if(result["success"].asBoolean == true){
             val listType = object : TypeToken<List<Squad>>() { }.type
             squads = Gson().fromJson(result["data"], listType)
+
             showSquad()
+
         }else if(result["success"].asBoolean == false){
 
             val duration = Toast.LENGTH_SHORT
@@ -209,6 +211,19 @@ class HomeFragment() : Fragment() {
     }
 
     private fun showSquad(){
+
+        if(squads.count() == 0){
+            squads_container.visibility = View.GONE
+            likeBtn.hide()
+            unlikeBtn.hide()
+            empty_home.visibility = View.VISIBLE
+            return
+        }else{
+            squads_container.visibility = View.VISIBLE
+            likeBtn.show()
+            unlikeBtn.show()
+
+        }
 
         val squad = squads[currentIndex]
 //        Picasso.get().load("https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/profile_2130699300289688").into(profile1_pic);
