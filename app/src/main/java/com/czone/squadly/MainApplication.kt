@@ -7,6 +7,10 @@ import androidx.core.provider.FontRequest
 import androidx.emoji.bundled.BundledEmojiCompatConfig
 import androidx.emoji.text.EmojiCompat
 import androidx.emoji.text.FontRequestEmojiCompatConfig
+import androidx.core.content.ContextCompat.getSystemService
+import android.icu.lang.UCharacter.GraphemeClusterBreak.T
+
+
 
 // Not object class. AndroidManifest.xml error happen.
 class MainApplication : Application() {
@@ -60,4 +64,6 @@ class MainApplication : Application() {
         }
         EmojiCompat.init(config)
     }
+
+
 }

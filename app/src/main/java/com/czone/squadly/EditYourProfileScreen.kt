@@ -438,23 +438,52 @@ class EditYourProfileScreen : AppCompatActivity() {
         val nameTxt:EditText = findViewById(R.id.input_name)
         val user = AppState.create().getUser();
         var work_job_profile: String?
+        var work_company_name: String?
+        var college_name: String?
+        var about_me: String?
+//        var age_dob: Int?
         if(input_work.text.toString() == ""){
             work_job_profile = null
         }else{
             work_job_profile = input_work.text.toString()
         }
+
+        if(input_company.text.toString() == ""){
+            work_company_name = null
+        }else{
+            work_company_name = input_company.text.toString()
+        }
+
+        if(input_school.text.toString() == ""){
+            college_name = null
+        }else{
+            college_name = input_school.text.toString()
+        }
+
+        if(input_about.text.toString() == ""){
+            about_me = null
+        }else{
+            about_me = input_about.text.toString()
+        }
+
+//        if(input_dob.text.toString().toInt() == ""){
+//            age_dob = null
+//        }else{
+//            age_dob = input_dob.text.toString().toInt()
+//        }
+
         val editProfileRequest:MutableMap<String, Any?> = mutableMapOf(
             "name" to input_name.text.toString(),
             "images" to images,
             "_id" to user?.userDetails?._id.toString(),
             "work" to mutableMapOf<String, Any?>(
                 "job_profile" to work_job_profile,
-                "company_name" to input_company.text.toString()
+                "company_name" to work_company_name
             ),
             "college" to mutableMapOf(
-            "college_name" to input_school.text.toString()
+                "college_name" to college_name
         ),
-            "about_me" to input_about.text.toString(),
+            "about_me" to about_me,
             "height" to "",
             "age" to input_dob.text.toString().toInt()
         )

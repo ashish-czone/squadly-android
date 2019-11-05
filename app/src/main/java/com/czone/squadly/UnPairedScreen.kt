@@ -18,21 +18,22 @@ import io.reactivex.schedulers.Schedulers
 class UnPairedScreen : AppCompatActivity() {
 
 
-    private lateinit var take_me_back_btn: Button;
-    private lateinit var correct_code_btn: Button;
+    private lateinit var have_invite_btn: Button;
+    private lateinit var fb_login_btn: Button;
     var user: User? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_unpaired)
-        correct_code_btn = findViewById(R.id.correct_code_btn);
-        correct_code_btn.setOnClickListener {
+        fb_login_btn = findViewById(R.id.fb_login_btn);
+        fb_login_btn.setOnClickListener {
+            startActivity(Intent(this, LoginActivity::class.java))
 
         }
 
-        take_me_back_btn = findViewById(R.id.take_me_back_btn);
-        take_me_back_btn.setOnClickListener {
-            finish()
+        have_invite_btn = findViewById(R.id.have_invite_btn);
+        have_invite_btn.setOnClickListener {
+            startActivity(Intent(this, EnterInviteCodeScreen::class.java))
         }
     }
 
