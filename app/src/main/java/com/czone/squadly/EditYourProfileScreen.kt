@@ -102,7 +102,7 @@ class EditYourProfileScreen : AppCompatActivity() {
 
         partner_name = findViewById(R.id.partner_name);
 //        Picasso.get().load("http://i.imgur.com/DvpvklR.png").into(partner_image)
-        Utils.showProfilePic(partner_image, user?.userDetails?.profile_pic, user?.userDetails?.gender)
+        Utils.showProfilePic(partner_image, user?.partner?.userDetails?.profile_pic, user?.userDetails?.gender)
         partner_name.text = user?.partner?.userDetails?.name
         partner_name.setOnClickListener {
             var intent = Intent(this, ViewProfileOfPartnerScreen::class.java)
