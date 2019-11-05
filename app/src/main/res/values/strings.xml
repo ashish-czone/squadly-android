@@ -101,6 +101,12 @@
     <string name="ok">Okay!</string>
     <string name="no">No, Take me back</string>
 
+    <string name="unpaired_title">Your last pair broke :( please Log In again</string>
+    <string name="unpaired_sub">Your Friend/Partner unpaired you, log in again to create a new pair or enter the invite code of a friend
+    </string>
+    <string name="facebook_login">Log In with Facebook</string>
+    <string name="have_invite_code">I have a Invite Code </string>
+
     <string name="tap_to_copy">Tap to copy</string>
     <string name="new_invite_title1">Your last squad broke :(</string>
     <string name="new_invite_title2">Invite a new friend</string>

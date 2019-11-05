@@ -53,6 +53,10 @@
                 android:theme="@style/Theme.AppCompat.Light.NoActionBar">
         </activity>
         <activity
+                android:name=".UnPairedScreen"
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+        </activity>
+        <activity
                 android:name=".DeleteAccountScreen"
                 android:theme="@style/Theme.AppCompat.Light.NoActionBar">
         </activity>
