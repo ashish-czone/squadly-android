@@ -435,6 +435,15 @@ class EditYourProfileScreen : AppCompatActivity() {
     }
 
     private fun editProfile() {
+        if(input_name.text.toString() == ""){
+            Toast.makeText(this, "Name cannot be empty!", Toast.LENGTH_LONG).show()
+            return
+        }
+        if(input_dob.text.toString() == ""){
+            Toast.makeText(this, "Age cannot be empty!", Toast.LENGTH_LONG).show()
+            return
+        }
+
         val nameTxt:EditText = findViewById(R.id.input_name)
         val user = AppState.create().getUser();
         var work_job_profile: String?
@@ -466,11 +475,7 @@ class EditYourProfileScreen : AppCompatActivity() {
             about_me = input_about.text.toString()
         }
 
-//        if(input_dob.text.toString().toInt() == ""){
-//            age_dob = null
-//        }else{
-//            age_dob = input_dob.text.toString().toInt()
-//        }
+
 
         val editProfileRequest:MutableMap<String, Any?> = mutableMapOf(
             "name" to input_name.text.toString(),
