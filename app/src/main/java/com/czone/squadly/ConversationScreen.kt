@@ -1,5 +1,6 @@
 package com.czone.squadly
 
+import android.content.Intent
 import android.graphics.Color
 import android.os.Build
 import androidx.appcompat.app.AppCompatActivity
@@ -23,6 +24,12 @@ import com.google.firebase.firestore.FirebaseFirestore
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.czone.squadly.Models.User
 import com.czone.squadly.utils.AppState
+import androidx.core.app.ComponentActivity
+import androidx.core.app.ComponentActivity.ExtraData
+import androidx.core.content.ContextCompat.getSystemService
+import android.icu.lang.UCharacter.GraphemeClusterBreak.T
+
+
 
 class ConversationScreen : AppCompatActivity() {
 
@@ -34,15 +41,20 @@ class ConversationScreen : AppCompatActivity() {
 
     private lateinit var input_chat_btn: ImageView;
 
+    private lateinit var input_emoji_btn: ImageView;
+
+
     companion object {
         // [U+1F469] (WOMAN) + [U+200D] (ZERO WIDTH JOINER) + [U+1F4BB] (PERSONAL COMPUTER)
         private val WOMAN_TECHNOLOGIST = "\uD83D\uDC69\u200D\uD83D\uDCBB"
+       private val WOMAN_DANCER = EmojiCompat.get().process("neutral face \uD83D\uDE10")
+
 
         // [U+1F469] (WOMAN) + [U+200D] (ZERO WIDTH JOINER) + [U+1F3A4] (MICROPHONE)
         private val WOMAN_SINGER = "\uD83D\uDC69\u200D\uD83C\uDFA4"
 
         @JvmField
-        val EMOJI = WOMAN_TECHNOLOGIST + " " + WOMAN_SINGER
+        val EMOJI = WOMAN_TECHNOLOGIST + " " + WOMAN_SINGER + " " + WOMAN_DANCER
         const val COLLECTION_KEY = "chats"
     }
 
@@ -53,6 +65,8 @@ class ConversationScreen : AppCompatActivity() {
     @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+
 
         db = FirebaseFirestore.getInstance()
         roomId = intent.getStringExtra("roomId")
@@ -66,6 +80,14 @@ class ConversationScreen : AppCompatActivity() {
             sendMessage()
 
         }
+
+        input_emoji_btn = findViewById(R.id.input_emoji_btn);
+        input_emoji_btn.setOnClickListener {
+            getEmoji()
+
+        }
+
+
 
 
 
@@ -120,6 +142,7 @@ class ConversationScreen : AppCompatActivity() {
 
 
 
+
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         val inflater: MenuInflater = menuInflater
         inflater.inflate(R.menu.conversation_menu, menu)
@@ -148,7 +171,16 @@ class ConversationScreen : AppCompatActivity() {
     }
 
 
+    private fun getEmoji(){
+        EmojiCompat.get().registerInitCallback(object : EmojiCompat.InitCallback() {
+            override fun onInitialized() {
+                val compat = EmojiCompat.get()
+//                regularTextView.text =  compat.process(getString(
+//                    R.string.regular_text_view, EMOJI))
+            }
+        })
 
+    }
 
     private fun sendMessage() {
 
@@ -167,6 +199,9 @@ class ConversationScreen : AppCompatActivity() {
                 Log.e("ERROR", e.message)
             }
     }
+
+
+
 
 
 

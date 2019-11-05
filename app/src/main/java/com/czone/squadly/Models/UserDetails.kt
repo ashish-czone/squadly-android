@@ -25,7 +25,7 @@ data class UserDetails (
     @SerializedName("is_leader") var is_leader : Boolean,
     @SerializedName("locale") var locale : String,
     @SerializedName("location") var location1 : Location1,
-    @SerializedName("login_reason") var login_reason : Int,
+    @SerializedName("login_reason") var login_reason : Int?,
     @SerializedName("login_type") var login_type : String,
     @SerializedName("match_user_id") var match_user_id : String,
     @SerializedName("name") var name : String,

@@ -256,7 +256,7 @@ class TurnOnLocationScreen : AppCompatActivity() {
             startActivity(intent);
             Log.d("info", user.toString())
         }else{
-            Toast.makeText(applicationContext, json["message"].toString(), Toast.LENGTH_SHORT)
+            Toast.makeText(applicationContext, json["error"].toString(), Toast.LENGTH_SHORT)
                 .show()
         }
 

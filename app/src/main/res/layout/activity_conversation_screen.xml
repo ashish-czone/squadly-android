@@ -8,13 +8,14 @@
         tools:context=".ConversationScreen">
 
 
-        <androidx.appcompat.widget.Toolbar android:layout_width="match_parent"
-                                           android:layout_height="wrap_content"
-                                           android:id="@+id/toolbar"
-                                           app:layout_constraintStart_toStartOf="parent"
-                                           app:layout_constraintTop_toTopOf="parent"
-                                           android:elevation="4dp"
-                                           android:background="@color/white"
+        <androidx.appcompat.widget.Toolbar
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/toolbar"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                android:elevation="4dp"
+                android:background="@color/white"
         >
             <LinearLayout
                     android:layout_width="match_parent"
@@ -140,7 +141,9 @@
 
 
 
-
+<TextView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"></TextView>
 
         </LinearLayout>
     </ScrollView>
@@ -159,7 +162,7 @@
                 android:layout_marginBottom="12dp"
                 >
             <ImageView
-                    android:id="@+id/input_emoji"
+                    android:id="@+id/input_emoji_btn"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:src="@drawable/emoji"
