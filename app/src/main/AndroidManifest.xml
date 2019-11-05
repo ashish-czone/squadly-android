@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-          xmlns:tools="http://schemas.android.com/tools"
-          package="com.czone.squadly">
+        xmlns:tools="http://schemas.android.com/tools"
+        package="com.czone.squadly">
 
-    <uses-permission android:name="android.permission.INTERNET"/>
-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
-    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.CAMERA" />
 
     <application
             android:name=".MainApplication"
@@ -19,157 +19,136 @@
             android:supportsRtl="true"
             android:theme="@style/AppTheme"
             android:usesCleartextTraffic="true">
-        <activity android:name=".AgeActivity"
-                  android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+        <activity android:name=".SelectGenderScreen"
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
 
-
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
         </activity>
+        <activity
+                android:name=".AgeActivity"
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar"></activity>
         <activity
                 android:name=".PrivateChatScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-        </activity>
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar"></activity>
         <activity
                 android:name=".ConversationScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-        </activity>
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar"></activity>
         <activity
                 android:name=".EmptyChatScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-        </activity>
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar"></activity>
         <activity
                 android:name=".EmptyHomeScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-        </activity>
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar"></activity>
         <activity
                 android:name=".ItsMatchScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-        </activity>
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar"></activity>
         <activity
                 android:name=".NewInviteCodeScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-        </activity>
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar"></activity>
         <activity
                 android:name=".UnpairScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-        </activity>
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar"></activity>
         <activity
                 android:name=".UnPairedScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-        </activity>
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar"></activity>
         <activity
                 android:name=".DeleteAccountScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-        </activity>
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar"></activity>
         <activity
                 android:name=".PauseAccountScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-        </activity>
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar"></activity>
         <activity
                 android:name=".ShowMeScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-        </activity>
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar"></activity>
         <activity
                 android:name=".HelpCentreScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-        </activity>
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar"></activity>
         <activity
                 android:name=".SettingsScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-        </activity>
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar"></activity>
         <activity
                 android:name=".PreferencesScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-        </activity>
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar"></activity>
         <activity
                 android:name=".ViewProfileOfPartnerScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-        </activity>
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar"></activity>
         <activity
                 android:name=".EditYourProfileScreen"
                 android:parentActivityName=".HomeActivity"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-        </activity>
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar"></activity>
         <activity
                 android:name=".HomeActivity"
                 android:label="@string/title_activity_home"
-                android:theme="@style/AppTheme.NoActionBar">
-        </activity>
+                android:theme="@style/AppTheme.NoActionBar"></activity>
         <activity
                 android:name=".OnboardingCompleteScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-        </activity>
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar"></activity>
         <activity
                 android:name=".TurnOnLocation2Screen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-        </activity>
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar"></activity>
         <activity
                 android:name=".LoginForInvite"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"/>
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
         <activity
                 android:name=".InviteCodeValid"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"/>
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
         <activity
                 android:name=".EnterInviteCodeScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"/>
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
         <activity
                 android:name=".InviteYourFriendScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-        </activity>
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar"></activity>
         <activity
                 android:name=".TurnOnLocationScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-        </activity>
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar"></activity>
         <activity
                 android:name=".SearchingForScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"/>
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
         <activity
                 android:name=".LoginActivity"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-        </activity>
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar"></activity>
         <activity
                 android:name=".MainActivity"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"/>
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
         <activity
                 android:name=".SplashActivity"
                 android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
-
-                <category android:name="android.intent.category.LAUNCHER"/>
-            </intent-filter>
 
         </activity>
 
         <meta-data
                 android:name="com.facebook.sdk.ApplicationId"
-                android:value="@string/facebook_app_id"/>
+                android:value="@string/facebook_app_id" />
         <meta-data
                 android:name="preloaded_fonts"
-                android:resource="@array/preloaded_fonts"/>
+                android:resource="@array/preloaded_fonts" />
 
         <activity
                 android:name="com.facebook.FacebookActivity"
                 android:configChanges="keyboard|keyboardHidden|screenLayout|screenSize|orientation"
-                android:label="@string/app_name"/>
+                android:label="@string/app_name" />
         <activity
                 android:name="com.facebook.CustomTabActivity"
                 android:exported="true">
             <intent-filter>
-                <action android:name="android.intent.action.VIEW"/>
+                <action android:name="android.intent.action.VIEW" />
 
-                <category android:name="android.intent.category.DEFAULT"/>
-                <category android:name="android.intent.category.BROWSABLE"/>
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
 
-                <data android:scheme="@string/fb_login_protocol_scheme"/>
+                <data android:scheme="@string/fb_login_protocol_scheme" />
             </intent-filter>
         </activity>
-        <activity android:name=".MyWebView"/>
+        <activity android:name=".MyWebView" />
 
         <service
                 android:name=".MyFirebaseMessagingService"
                 android:exported="false">
             <intent-filter>
-                <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
         </service>
 
@@ -180,8 +159,7 @@
                 android:grantUriPermissions="true">
             <meta-data
                     android:name="android.support.FILE_PROVIDER_PATHS"
-                    android:resource="@xml/file_paths">
-            </meta-data>
+                    android:resource="@xml/file_paths"></meta-data>
         </provider>
     </application>
 
