@@ -35,7 +35,10 @@ class OnboardingCompleteScreen : AppCompatActivity() {
         submitBtn = findViewById(R.id.got_it_btn)
         submitBtn.setOnClickListener {
             AppState.create().saveState("Onboarded", submitFor.toString());
-            startActivity(Intent(this, HomeActivity::class.java))
+            val intent = Intent(this, HomeActivity::class.java)
+            // set the new task and clear flags
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            startActivity(intent);
         }
         name = findViewById(R.id.name)
         val inviteCodeUser = intent.getStringExtra("inviteCodeUser")

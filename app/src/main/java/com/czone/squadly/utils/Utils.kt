@@ -155,14 +155,23 @@ class Utils{
                     intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                     context.startActivity(intent);
                 }else{
-                    context.startActivity(Intent(context, HomeActivity::class.java))
+                    val intent = Intent(context, HomeActivity::class.java)
+                    // set the new task and clear flags
+                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                    context.startActivity(intent);
                 }
             }else{
                 if(user?.userDetails?.squad_id == null){
-                    context.startActivity(Intent(context, SearchingForScreen::class.java));
+                    val intent = Intent(context, SearchingForScreen::class.java)
+                    // set the new task and clear flags
+                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                    context.startActivity(intent);
                 }else{
                     //This screen requires the name of the match_user_id to be displayed, will need to fetch
-                    context.startActivity(Intent(context, TurnOnLocation2Screen::class.java));
+                    val intent = Intent(context, TurnOnLocation2Screen::class.java)
+                    // set the new task and clear flags
+                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                    context.startActivity(intent);
                 }
 
             }
