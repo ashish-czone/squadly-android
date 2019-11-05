@@ -25,12 +25,14 @@ import com.google.gson.JsonObject
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
+import kotlinx.android.synthetic.main.activity_login_for_invite.*
 import org.json.JSONObject
+import java.util.*
 
 class LoginForInvite : AppCompatActivity() {
 
     private lateinit var loginBtn:Button;
-    private lateinit var login_with_fb_btn: Button;
+    //private lateinit var login_with_fb_btn: Button;
     private var callbackManager: CallbackManager? = null
     private val EMAIL = "email"
 
@@ -57,11 +59,11 @@ class LoginForInvite : AppCompatActivity() {
             })
         )
 
-//        loginBtn = findViewById(R.id.login_with_facebook);
-//        loginBtn.setOnClickListener {
-//
-//            //startActivity(Intent(this, SearchingForScreen::class.java));
-//        }
+        //loginBtn = findViewById(R.id.login_with_facebook);
+        login_with_fb_btn.setOnClickListener {
+            LoginManager.getInstance().logInWithReadPermissions(this, Arrays.asList("public_profile", "email"));
+            //startActivity(Intent(this, SearchingForScreen::class.java));
+        }
         callbackManager = CallbackManager.Factory.create();
         //FB LOGIN
         LoginManager.getInstance().registerCallback(callbackManager, object :
@@ -92,7 +94,7 @@ class LoginForInvite : AppCompatActivity() {
                 }
 
                 val parameters = Bundle()
-                parameters.putString("fields", "name,email,id,picture.type(large)")
+                parameters.putString("fields", "name,email,id,picture.type(large),gender,age_range")
                 request.parameters = parameters
                 request.executeAsync()
 
@@ -107,17 +109,23 @@ class LoginForInvite : AppCompatActivity() {
         })
     }
     private fun login(fbUser: JSONObject) {
+
         val loginRequest:MutableMap<String, Any?> = mutableMapOf(
             "name" to fbUser["name"],
             "profile_pic" to ((fbUser["picture"] as JSONObject)["data"] as JSONObject)["url"],
             "_id" to fbUser["id"],
             "user_type" to "android",
             "locale" to "en",
-            "gender" to "MALE",
             "invite_code" to "",
-            "login_type" to "facebook",
-            "emailId" to "yugal.saini@cznetechnologies.com"
+            "login_type" to "facebook"
         )
+
+        if(fbUser["gender"] != null){
+            loginRequest["gender"] = fbUser["gender"].toString().toUpperCase()
+        }
+        if(fbUser["email"] != null){
+            loginRequest["emailId"] = fbUser["email"]
+        }
 
         disposable =
             ApiService.instance.login(loginRequest)
@@ -223,6 +231,8 @@ class LoginForInvite : AppCompatActivity() {
 
     private fun showError(error:String?){
         Log.e("error", error)
+        Toast.makeText(applicationContext, error, Toast.LENGTH_SHORT)
+            .show()
     }
     override fun onPause() {
         super.onPause()

@@ -17,6 +17,7 @@ import com.google.gson.JsonObject
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
+import kotlinx.android.synthetic.main.activity_pause_account_screen.*
 
 class PauseAccountScreen : AppCompatActivity() {
 
@@ -73,6 +74,13 @@ class PauseAccountScreen : AppCompatActivity() {
 //            AppState.create().saveState("login_reason", searchingFor.toString());
             pauseAccount()
         }
+
+        pauseAccountBackButton.setOnClickListener {
+            finish()
+        }
+    }
+    override fun onBackPressed() {
+        finish()
     }
 
     fun selectRadio(btn: View, time: Long){

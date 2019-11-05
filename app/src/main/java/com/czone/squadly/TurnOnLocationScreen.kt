@@ -1,6 +1,8 @@
 package com.czone.squadly
 
 import android.Manifest
+import android.content.Context
+import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Point
@@ -20,7 +22,11 @@ import com.google.android.gms.location.LocationCallback
 import com.google.android.gms.location.LocationRequest
 import com.google.android.gms.location.LocationResult
 import android.location.Geocoder
+import android.location.LocationManager
+import android.os.Looper
+import android.provider.Settings
 import android.util.Log
+import androidx.appcompat.app.AlertDialog
 import com.czone.squadly.Models.User
 import com.czone.squadly.api.ApiService
 import com.google.gson.Gson
@@ -29,6 +35,7 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 import org.json.JSONObject
+import java.lang.Exception
 import kotlin.collections.ArrayList
 
 class TurnOnLocationScreen : AppCompatActivity() {
@@ -52,11 +59,13 @@ class TurnOnLocationScreen : AppCompatActivity() {
         mFusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
 
 
+
         locationRequest.priority = LocationRequest.PRIORITY_HIGH_ACCURACY
         locationRequest.interval = 20 * 1000
         locationCallback = object : LocationCallback() {
             override fun onLocationResult(locationResult: LocationResult?) {
                 if (locationResult == null) {
+                    Toast.makeText(applicationContext,"We could not fetch your location at this time, please try later!",Toast.LENGTH_SHORT).show()
                     return
                 }
                 for (location in locationResult.locations) {
@@ -106,17 +115,52 @@ class TurnOnLocationScreen : AppCompatActivity() {
                             wayLongitude
                         ), Toast.LENGTH_SHORT).show()
                         onLocationResult(wayLatitude, wayLongitude)
+                    }else{
+                        checkProviderEnabled()
                     }
                 }
             }
 
         }
 
+
 //        turnOnLocationBtn = findViewById(R.id.turn_on_location_btn);
 //        turnOnLocationBtn.setOnClickListener {
 //            startActivity(Intent(this, InviteYourFriendScreen::class.java));
 //        }
 
+    }
+
+    fun checkProviderEnabled(){
+        var lm:LocationManager = getSystemService(Context.LOCATION_SERVICE) as LocationManager;
+        var gps_enabled = false;
+        var network_enabled = false;
+
+        try {
+            gps_enabled = lm.isProviderEnabled(LocationManager.GPS_PROVIDER);
+        } catch(ex: Exception) {}
+
+        try {
+            network_enabled = lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER);
+        } catch(ex: Exception) {}
+
+        if(!gps_enabled && !network_enabled) {
+            // notify user
+            AlertDialog.Builder(this)
+                .setMessage("Your GPS is off, Please enable it so that we can fetch your location")
+                .setPositiveButton("Enable GPS"){ dialog, which ->
+
+
+                    startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS));
+
+                }
+                .setNegativeButton("Cancel"){ dialog,which ->
+                    Toast.makeText(applicationContext,"We could not access your location!",Toast.LENGTH_SHORT).show()
+                }
+                .show();
+        }else{
+            mFusedLocationClient.requestLocationUpdates(locationRequest, locationCallback, Looper.getMainLooper())
+        }
     }
 
     override fun onRequestPermissionsResult(
@@ -206,16 +250,22 @@ class TurnOnLocationScreen : AppCompatActivity() {
         if(json["success"].asBoolean == true){
             val user: User? = Gson().fromJson(json, User::class.java)
             AppState.create().saveUser(user!!)
-            startActivity(Intent(this, InviteYourFriendScreen::class.java));
+            val intent = Intent(this, InviteYourFriendScreen::class.java)
+            // set the new task and clear flags
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            startActivity(intent);
             Log.d("info", user.toString())
         }else{
-
+            Toast.makeText(applicationContext, json["message"].toString(), Toast.LENGTH_SHORT)
+                .show()
         }
 
     }
 
     private fun showError(error:String?){
         Log.e("error", error)
+        Toast.makeText(applicationContext, error, Toast.LENGTH_SHORT)
+            .show()
     }
 
     override fun onPause() {

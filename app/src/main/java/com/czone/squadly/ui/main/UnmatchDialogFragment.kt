@@ -31,7 +31,7 @@ class UnmatchDialogFragment: DialogFragment(){
             }
             btnAdd2.setOnClickListener {
                 dismiss()
-                ReportDialogFragment().show(fragmentManager, "Title")
+                ReportDialogFragment().show(fragmentManager!!, "Title")
             }
 
 

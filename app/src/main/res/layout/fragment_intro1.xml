@@ -6,56 +6,49 @@
              tools:context=".Intro1Fragment">
 
     <!-- TODO: Update blank fragment layout -->
-    <LinearLayout
-            android:layout_width="396dp"
-            android:layout_height="720dp"
-            android:orientation="vertical"
-            android:weightSum="10">
-
-        <LinearLayout
-                android:layout_width="match_parent"
+    <LinearLayout android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:weightSum="10"
+            android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent"
                 android:layout_height="0dp"
-                android:layout_weight="6"
-                android:background="@color/colorAccent">
-
-            <ImageView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                android:background="@color/colorAccent"
+                android:layout_weight="6">
+            <ImageView android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:src="@drawable/intro1" />
+                    android:src="@drawable/intro1"
+                    />
 
         </LinearLayout>
-
-        <LinearLayout
-                android:layout_width="match_parent"
+        <LinearLayout android:layout_width="match_parent"
                 android:layout_height="0dp"
-                android:layout_margin="16dp"
+                android:orientation="vertical"
                 android:layout_weight="4"
-                android:orientation="vertical">
-
+                android:layout_margin="16dp">
             <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/notosans_bold"
                     android:text="@string/intro1_text1"
+                    android:textSize="24sp"
                     android:textColor="@color/colorAccent"
-                    android:textSize="24sp" />
+                    android:fontFamily="@font/notosans_bold"/>
 
-            <LinearLayout
-                    android:layout_width="match_parent"
+            <LinearLayout android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:weightSum="10">
-
                 <TextView
                         android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
                         android:layout_weight="6"
-                        android:lineSpacingExtra="5dp"
+                        android:layout_height="wrap_content"
                         android:text="@string/intro1_subtext1"
-                        android:textSize="14sp" />
+                        android:layout_marginTop="16dp"
+                        android:textSize="14sp"
+                        android:lineSpacingExtra="5dp"
+                        />
             </LinearLayout>
+
+
         </LinearLayout>
 
     </LinearLayout>

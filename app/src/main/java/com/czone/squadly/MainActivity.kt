@@ -27,9 +27,7 @@ class MainActivity : AppCompatActivity() {
         via = intent.getStringExtra("via")
 
         val user: User? = AppState.create().getUser()
-        if(user?.userDetails?.Onboarded == false && via != "helpScreen"){
-            startActivity(Intent(this, HomeActivity::class.java))
-        }else{
+
             setContentView(R.layout.activity_main)
 
 
@@ -52,7 +50,7 @@ class MainActivity : AppCompatActivity() {
                 }
 
             }
-        }
+
 
     }
 

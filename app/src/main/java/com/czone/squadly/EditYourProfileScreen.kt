@@ -35,6 +35,10 @@ import android.os.Environment.getExternalStoragePublicDirectory
 import android.os.SystemClock
 import androidx.annotation.RequiresApi
 import androidx.core.content.FileProvider
+import androidx.recyclerview.widget.ItemTouchHelper
+import androidx.recyclerview.widget.RecyclerView
+import com.czone.squadly.data.ItemMoveCallback
+import com.czone.squadly.data.RecyclerViewAdapter
 import com.czone.squadly.utils.Utils
 import kotlinx.android.synthetic.main.activity_view_profile_of_partner_screen.*
 import okhttp3.MediaType
@@ -64,10 +68,6 @@ class EditYourProfileScreen : AppCompatActivity() {
     private lateinit var partner_account: de.hdodenhof.circleimageview.CircleImageView;
 
     private lateinit var imageSelector:ImageView
-    private lateinit var imageSelector2:ImageView
-    private lateinit var imageSelector3:ImageView
-    private lateinit var imageSelector4:ImageView
-    private lateinit var imageSelector5:ImageView
 
     var disposable: Disposable? = null
 
@@ -84,6 +84,9 @@ class EditYourProfileScreen : AppCompatActivity() {
     var selectedImageIndex: Int = 0
     var imageUploadKey:String = "";
 
+
+    lateinit var mAdapter: RecyclerViewAdapter;
+
     @RequiresApi(Build.VERSION_CODES.M)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -98,7 +101,8 @@ class EditYourProfileScreen : AppCompatActivity() {
         input_about.setText(user!!.userDetails.about_me)
 
         partner_name = findViewById(R.id.partner_name);
-        Picasso.get().load("http://i.imgur.com/DvpvklR.png").into(partner_image)
+//        Picasso.get().load("http://i.imgur.com/DvpvklR.png").into(partner_image)
+        Utils.showProfilePic(partner_image, user?.userDetails?.profile_pic, user?.userDetails?.gender)
         partner_name.text = user?.partner?.userDetails?.name
         partner_name.setOnClickListener {
             var intent = Intent(this, ViewProfileOfPartnerScreen::class.java)
@@ -148,44 +152,60 @@ class EditYourProfileScreen : AppCompatActivity() {
             bottomSheetDialog.show()
 
         }
-        imageSelector2 = findViewById(R.id.image_selector2)
-        imageSelector2.setOnClickListener {
-            imageView = imageSelector2
-            selectedImageIndex = 1
-            bottomSheetDialog.show()
-        }
-        imageSelector3 = findViewById(R.id.image_selector3)
-        imageSelector3.setOnClickListener {
-            imageView = imageSelector3
-            selectedImageIndex = 2
-            bottomSheetDialog.show()
-        }
-        imageSelector4 = findViewById(R.id.image_selector4)
-        imageSelector4.setOnClickListener {
-            imageView = imageSelector4
-            selectedImageIndex = 3
-            bottomSheetDialog.show()
-        }
-        imageSelector5 = findViewById(R.id.image_selector5)
-        imageSelector5.setOnClickListener {
-            imageView = imageSelector5
-            selectedImageIndex = 4
-            bottomSheetDialog.show()
-        }
+//        imageSelector2 = findViewById(R.id.image_selector2)
+//        imageSelector2.setOnClickListener {
+//            imageView = imageSelector2
+//            selectedImageIndex = 1
+//            bottomSheetDialog.show()
+//        }
+//        imageSelector3 = findViewById(R.id.image_selector3)
+//        imageSelector3.setOnClickListener {
+//            imageView = imageSelector3
+//            selectedImageIndex = 2
+//            bottomSheetDialog.show()
+//        }
+//        imageSelector4 = findViewById(R.id.image_selector4)
+//        imageSelector4.setOnClickListener {
+//            imageView = imageSelector4
+//            selectedImageIndex = 3
+//            bottomSheetDialog.show()
+//        }
+//        imageSelector5 = findViewById(R.id.image_selector5)
+//        imageSelector5.setOnClickListener {
+//            imageView = imageSelector5
+//            selectedImageIndex = 4
+//            bottomSheetDialog.show()
+//        }
+
+        var stringArrayList =  ArrayList<String>();
+        stringArrayList.add("Item 1");
+        stringArrayList.add("Item 2");
+        stringArrayList.add("Item 3");
+        stringArrayList.add("Item 4");
+
+        mAdapter = RecyclerViewAdapter(this, stringArrayList);
+
+        var callback: ItemTouchHelper.Callback = ItemMoveCallback(mAdapter);
+        var touchHelper = ItemTouchHelper(callback);
+        touchHelper.attachToRecyclerView(image_recycler_view);
+
+
+        image_recycler_view.adapter = mAdapter
 
         images = user!!.userDetails.images
         for ((index, image) in images.withIndex()){
             if(index == 0){
                 Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector);
-            }else if(index == 1){
-                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector2);
-            }else if(index == 2){
-                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector3);
-            }else if(index == 3){
-                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector4);
-            }else if(index == 4){
-                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector5);
             }
+//            else if(index == 1){
+//                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector2);
+//            }else if(index == 2){
+//                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector3);
+//            }else if(index == 3){
+//                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector4);
+//            }else if(index == 4){
+//                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector5);
+//            }
         }
 
         val backBtn:LinearLayout = findViewById(R.id.EditProfileBackBtn)
@@ -198,6 +218,16 @@ class EditYourProfileScreen : AppCompatActivity() {
 
 
 //        editProfile()
+    }
+
+    override fun onBackPressed() {
+        editProfile()
+    }
+
+    fun openImageSelection(imgView: ImageView, index: Int){
+        imageView = imgView
+        selectedImageIndex = index
+        bottomSheetDialog.show()
     }
 
     //
@@ -407,12 +437,18 @@ class EditYourProfileScreen : AppCompatActivity() {
     private fun editProfile() {
         val nameTxt:EditText = findViewById(R.id.input_name)
         val user = AppState.create().getUser();
+        var work_job_profile: String?
+        if(input_work.text.toString() == ""){
+            work_job_profile = null
+        }else{
+            work_job_profile = input_work.text.toString()
+        }
         val editProfileRequest:MutableMap<String, Any?> = mutableMapOf(
             "name" to input_name.text.toString(),
             "images" to images,
             "_id" to user?.userDetails?._id.toString(),
-            "work" to mutableMapOf(
-                "job_profile" to input_work.text.toString(),
+            "work" to mutableMapOf<String, Any?>(
+                "job_profile" to work_job_profile,
                 "company_name" to input_company.text.toString()
             ),
             "college" to mutableMapOf(
@@ -482,7 +518,7 @@ class EditYourProfileScreen : AppCompatActivity() {
             finish()
         } else if(json["success"].asBoolean == false){
             Log.d("error", json["message"].toString());
-
+            Toast.makeText(this, json["error"].toString(), Toast.LENGTH_LONG).show()
 
         }
     }

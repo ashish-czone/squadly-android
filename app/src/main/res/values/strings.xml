@@ -28,6 +28,7 @@
 
     <string name="searching_for_heading">What are you searching for?</string>
     <string name="submit_btn_text">Submit</string>
+    <string name="back_btn_text">Back</string>
 
     <string name="option1a">Double Date</string>
     <string name="option1b">Along with my friend</string>
@@ -45,8 +46,7 @@
     <string name="invite_friend_text">Invite Friend/Partner</string>
     <string name="already_have_code_text">I already have a Invite Code</string>
     <string name="unique_code_text">This is your Unique Invite Code</string>
-    <string name="invite_partner_text">Invite your Friend/Partner &amp; ask them to use this code while signing up.
-    </string>
+    <string name="invite_partner_text">Invite your Friend/Partner &amp; ask them to use this code while signing up. You can enter the app only after your partner signs up.</string>
 
     <string name="enter_invite_code">Please enter the Invite Code</string>
     <string name="dot">\u2022</string>
@@ -160,4 +160,20 @@
     <string name="report_option_3">Harrasment</string>
     <string name="facebook_app_id">379419242997333</string>
     <string name="fb_login_protocol_scheme">fb379419242997333</string>
+
+    <array name="dummy_items">
+        <item>One</item>
+        <item>Two</item>
+        <item>Three</item>
+        <item>Four</item>
+        <item>Five</item>
+        <item>Six</item>
+        <item>Seven</item>
+        <item>Eight</item>
+        <item>Nine</item>
+        <item>Ten</item>
+    </array>
+
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

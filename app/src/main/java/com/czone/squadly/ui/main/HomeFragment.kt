@@ -15,12 +15,16 @@ import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.fragment.app.FragmentTransaction
+import androidx.viewpager.widget.PagerAdapter
+import androidx.viewpager.widget.ViewPager
+import androidx.viewpager2.widget.ViewPager2
 import com.czone.squadly.EditYourProfileScreen
 import com.czone.squadly.Models.Squad
 import com.czone.squadly.Models.User
 import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
 import com.czone.squadly.utils.AppState
+import com.czone.squadly.utils.Utils
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.google.gson.reflect.TypeToken
@@ -36,7 +40,17 @@ import kotlinx.android.synthetic.main.fragment_home.profile2_text
 import kotlinx.android.synthetic.main.fragment_profile.*
 import kotlinx.android.synthetic.main.fragment_profile.profile1_subtext
 import kotlinx.android.synthetic.main.fragment_profile.profile1_text
+import com.czone.squadly.data.SliderAdapterExample
+import com.czone.squadly.data.SquadsAdapter
+import com.czone.squadly.utils.VerticalViewPager
+import com.google.android.material.tabs.TabLayout
+import com.smarteist.autoimageslider.IndicatorAnimations
+import com.smarteist.autoimageslider.SliderAnimations
+import com.smarteist.autoimageslider.SliderView
+import kotlinx.android.synthetic.main.activity_main.view.*
+import java.lang.Math.*
 import kotlinx.android.synthetic.main.fragment_home.education as education1
+import kotlinx.android.synthetic.main.fragment_home.location as location1
 import kotlinx.android.synthetic.main.fragment_home.profile1_text as profile1_text1
 import kotlinx.android.synthetic.main.fragment_home.profile1_subtext as profile1_subtext1
 import kotlinx.android.synthetic.main.fragment_home.work_profile as work_profile1
@@ -46,10 +60,11 @@ import kotlinx.android.synthetic.main.fragment_home.work_profile as work_profile
  */
 class HomeFragment() : Fragment() {
 
-    private lateinit var partner_account: de.hdodenhof.circleimageview.CircleImageView;
-    private lateinit var self_account: de.hdodenhof.circleimageview.CircleImageView;
+
     var disposable: Disposable? = null
     var user: User? = null
+    private lateinit var adapter: SliderAdapterExample
+
 
     //var squads: List<Squad> = mutableListOf()
 
@@ -71,6 +86,24 @@ class HomeFragment() : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         user = AppState.create().getUser()
+
+
+
+
+
+//        var sliderView: SliderView = view.findViewById(R.id.imageSlider);
+//
+//            var adapter:SliderAdapterExample = SliderAdapterExample(context);
+//
+//            sliderView.setSliderAdapter(adapter);
+//
+//            sliderView.setIndicatorAnimation(IndicatorAnimations.WORM); //set indicator animation by using SliderLayout.IndicatorAnimations. :WORM or THIN_WORM or COLOR or DROP or FILL or NONE or SCALE or SCALE_DOWN or SLIDE and SWAP!!
+//            sliderView.setSliderTransformAnimation(SliderAnimations.SIMPLETRANSFORMATION);
+//            sliderView.setAutoCycleDirection(SliderView.AUTO_CYCLE_DIRECTION_BACK_AND_FORTH);
+//            sliderView.setIndicatorSelectedColor(Color.WHITE);
+//            sliderView.setIndicatorUnselectedColor(Color.GRAY);
+//            sliderView.setScrollTimeInSec(4); //set scroll delay in seconds :
+//            sliderView.startAutoCycle();
 
         likeBtn.setOnClickListener {
             seenSquad()
@@ -108,8 +141,10 @@ class HomeFragment() : Fragment() {
             val reportFragment = ReportDialogFragment()
             val bundle = Bundle()
             bundle.putString("squad_id", squads[currentIndex]._id.oid)
+            bundle.putString("squad_user1", squads[currentIndex].user1.userDetails.name)
+            bundle.putString("squad_user2", squads[currentIndex].user2.userDetails.name)
             reportFragment.arguments = bundle
-            reportFragment.show(fragmentManager, "Title")
+            reportFragment.show(fragmentManager!!, "Title")
         }
 
 
@@ -176,24 +211,49 @@ class HomeFragment() : Fragment() {
     private fun showSquad(){
 
         val squad = squads[currentIndex]
-        Picasso.get().load("https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/profile_2130699300289688").into(profile1_pic);
-//        Picasso.get().load(squad.user1!!.userDetails.profile_pic).into(profile1_pic);
+//        Picasso.get().load("https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/profile_2130699300289688").into(profile1_pic);
+        //Picasso.get().load(squad.user1!!.userDetails.profile_pic).into(profile1_pic);
+        //Utils.showProfilePic(self_pic, squad.user1!!.userDetails.profile_pic, squad.user1!!.userDetails.gender)
+        var adapter:SliderAdapterExample = SliderAdapterExample(context, squad.user1!!.userDetails.images);
+        user1_slider.adapter = adapter
         profile1_text.text = squad.user1.userDetails.name
         profile1_subtext.text = "${squad.user1.userDetails.age}, ${squad.user1.userDetails.gender}"
-        Picasso.get().load("http://i.imgur.com/DvpvklR.png").into(profile2_pic);
-//        Picasso.get().load(squad.user2!!.userDetails.profile_pic).into(profile2_pic);
+//        Picasso.get().load("http://i.imgur.com/DvpvklR.png").into(profile2_pic);
+        //Picasso.get().load(squad.user2!!.userDetails.profile_pic).into(profile2_pic);
+        //Utils.showProfilePic(partner_pic, squad.user2!!.userDetails.profile_pic, squad.user2!!.userDetails.gender)
         profile2_text.text = squad.user2.userDetails.name
         profile2_subtext.text = "${squad.user2.userDetails.age}, ${squad.user2.userDetails.gender}"
+        var adapter2:SliderAdapterExample = SliderAdapterExample(context, squad.user2!!.userDetails.images);
+        user2_slider.adapter = adapter
+
         showUser(squad.user1)
-
-
     }
 
-    private fun showUser(user: User){
-        work_profile.text = user.userDetails.work?.job_profile
-        education.text = user.userDetails.college?.college_name
-        //location.text = user.userDetails.location1.coordinates.toString()
-        profile_description.text = user.userDetails.about_me
+    private fun showUser(squadUser: User){
+        if(squadUser.userDetails.work?.job_profile == null){
+            home_work_profile_wrapper.visibility = View.GONE
+        }else{
+            home_work_profile_wrapper.visibility = View.VISIBLE
+        }
+        work_profile.text = squadUser.userDetails.work?.job_profile
+        if(squadUser.userDetails.college?.college_name == null){
+            home_education_wrapper.visibility = View.GONE
+        }else{
+            home_education_wrapper.visibility = View.VISIBLE
+        }
+        education.text = squadUser.userDetails.college?.college_name
+        if(squadUser.userDetails.location1 != null && user!!.userDetails.location1 != null){
+            location.text = Utils.calculateDistance(
+                squadUser.userDetails.location1.coordinates[0],
+                squadUser.userDetails.location1.coordinates[1],
+                user!!.userDetails.location1.coordinates[0],
+                user!!.userDetails.location1.coordinates[1]
+            ).toString() + " Kms away"
+        }else{
+            location.text = "0 Kms away"
+        }
+
+        profile_description.text = squadUser.userDetails.about_me
     }
     
     private fun showError(error:String?){
@@ -280,14 +340,16 @@ class HomeFragment() : Fragment() {
     }
 
     private fun replaceFragment(){
-        val transaction = fragmentManager?.beginTransaction()
 
-        val fragment = HomeFragment()
-        transaction?.replace(R.id.fragment_container, fragment)
         //transaction?.addToBackStack(null)
         currentIndex++
-        transaction?.commit()
+        val host = parentFragment as HomeHostFragment
+        host.replaceFragment(HomeFragment())
     }
 
 
+
+
 }
+
+

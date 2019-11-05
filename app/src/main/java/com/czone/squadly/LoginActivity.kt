@@ -52,7 +52,7 @@ class LoginActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
-        my_text_view = findViewById(R.id.my_text_view)
+        my_text_view = findViewById<TextView>(R.id.my_text_view)
         Utils.makeLinks(
             my_text_view,
             Pair("Terms of Service", View.OnClickListener {
@@ -79,6 +79,8 @@ class LoginActivity : AppCompatActivity() {
         loginBtn = findViewById(R.id.login_with_facebook);
         loginBtn.setOnClickListener {
 
+
+            LoginManager.getInstance().logInWithReadPermissions(this, Arrays.asList("public_profile", "email"));
             //startActivity(Intent(this, SearchingForScreen::class.java));
         }
         invite_code_btn = findViewById(R.id.invite_code_btn);
@@ -116,7 +118,7 @@ class LoginActivity : AppCompatActivity() {
                 }
 
                 val parameters = Bundle()
-                parameters.putString("fields", "name,email,id,picture.type(large)")
+                parameters.putString("fields", "name,email,id,picture.type(large),gender,age_range")
                 request.parameters = parameters
                 request.executeAsync()
 
@@ -136,14 +138,19 @@ class LoginActivity : AppCompatActivity() {
         val loginRequest:MutableMap<String, Any?> = mutableMapOf(
             "name" to fbUser["name"],
             "profile_pic" to ((fbUser["picture"] as JSONObject)["data"] as JSONObject)["url"],
-            "_id" to fbUser["id"],//is this FB userID or application's user ID
+            "_id" to fbUser["id"],
             "user_type" to "android",
             "locale" to "en",
-            "gender" to "MALE",
             "invite_code" to "",
-            "login_type" to "facebook",
-            "emailId" to "yugal.saini@cznetechnologies.com"
+            "login_type" to "facebook"
         )
+
+        if(fbUser.optString("gender") != null && fbUser.optString("gender") != ""){
+            loginRequest["gender"] = fbUser.optString("gender").toUpperCase()
+        }
+        if(fbUser.optString("email") != null && fbUser.optString("email") != ""){
+            loginRequest["emailId"] = fbUser.optString("email")
+        }
 
         disposable =
             ApiService.instance.login(loginRequest)
@@ -179,15 +186,20 @@ class LoginActivity : AppCompatActivity() {
 
 
                 })
-            startActivity(Intent(this, SearchingForScreen::class.java));
+
+                Utils.redirectAfterLogin(user, this)
+
             Log.d("info", user.toString())
         } else {
-
+            Toast.makeText(applicationContext, json["message"].toString(), Toast.LENGTH_SHORT)
+                .show()
         }
     }
 
     private fun showError(error:String?){
         Log.e("error", error)
+        Toast.makeText(applicationContext, error, Toast.LENGTH_SHORT)
+            .show()
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
