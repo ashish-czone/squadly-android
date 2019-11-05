@@ -195,6 +195,8 @@ class TurnOnLocationScreen : AppCompatActivity() {
     }
 
     fun onLocationResult(latitude: Double, longitude: Double){
+        mFusedLocationClient.removeLocationUpdates(locationCallback)
+
         val geocoder: Geocoder
         val addresses: List<Address>
         geocoder = Geocoder(this, Locale.getDefault())
