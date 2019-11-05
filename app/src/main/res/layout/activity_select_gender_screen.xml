@@ -14,7 +14,7 @@
             app:layout_constraintStart_toStartOf="parent"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Please select your gender"
+            android:text="@string/select_gender"
             android:fontFamily="@font/notosans_bold"
             android:textSize="24sp"
             android:textColor="@color/colorAccent"
@@ -51,7 +51,7 @@
             <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Male"
+                    android:text=""
                     android:fontFamily="@font/notosans_semibold"
                     android:textColor="#333"
                     android:textAlignment="center"
@@ -78,7 +78,7 @@
             <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Female"
+                    android:text="@string/female"
                     android:fontFamily="@font/notosans_semibold"
                     android:textColor="#333"
                     android:textAlignment="center"
@@ -89,7 +89,7 @@
 
     </LinearLayout>
     <Button
-            android:text="Submit"
+            android:text="@string/submit_btn_text"
             android:textAllCaps="false"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

@@ -39,6 +39,10 @@
     <string name="option4a">Couple Friends with Kids</string>
     <string name="option4b">Along with my Spouse/Partner &amp; kids</string>
 
+    <string name="select_gender">Please select your gender</string>
+    <string name="male">Male</string>
+    <string name="female">Female</string>
+
     <string name="turn_on_text">Please turn on your Location</string>
     <string name="location_permission">We need location permission on your device to help you find people nearby.
     </string>
