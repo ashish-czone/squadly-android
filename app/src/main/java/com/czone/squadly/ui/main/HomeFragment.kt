@@ -152,7 +152,7 @@ class HomeFragment() : Fragment() {
         shareButton.setOnClickListener {
             val sendIntent: Intent = Intent().apply {
                 action = Intent.ACTION_SEND
-                putExtra(Intent.EXTRA_TEXT, "Find <Name 1> & <Name 2> or other nice people to hang out with on Squadly.\n" +
+                putExtra(Intent.EXTRA_TEXT, "Find ${squads[currentIndex].user1.userDetails.name} & ${squads[currentIndex].user2.userDetails.name} or other nice people to hang out with on Squadly.\n" +
                         "Download here: <link>")
                 type = "text/plain"
             }
