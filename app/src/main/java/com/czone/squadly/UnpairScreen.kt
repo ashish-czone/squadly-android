@@ -62,7 +62,7 @@ class UnpairScreen : AppCompatActivity() {
             Log.d("info", user.toString())
             Toast.makeText(applicationContext, json["message"].toString(), Toast.LENGTH_SHORT)
                 .show()
-            finish()
+            startActivity(Intent(this, UnPairedScreen::class.java))
         } else if(json["success"].asBoolean == false){
             Log.d("error", json["message"].toString());
             Toast.makeText(applicationContext, json["message"].toString(), Toast.LENGTH_SHORT)
