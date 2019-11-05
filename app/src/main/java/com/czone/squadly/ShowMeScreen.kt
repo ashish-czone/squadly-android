@@ -17,7 +17,7 @@ import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 import kotlinx.android.synthetic.main.activity_edit_your_profile_screen.*
 
-abstract class ShowMeScreen : AppCompatActivity() {
+class ShowMeScreen : AppCompatActivity() {
     private lateinit var searchingForBtn: LinearLayout;
 
     private var options: ArrayList<LinearLayout> = ArrayList();
@@ -30,12 +30,12 @@ abstract class ShowMeScreen : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_show_me_screen)
-        var user = AppState.create().getUser();
+        user = AppState.create().getUser();
 
 
 
-        if(user != null && user.userDetails.is_leader){
-            searchingFor = user.userDetails.login_reason!!;
+        if(user != null && user!!.userDetails.is_leader){
+            searchingFor = user!!.userDetails.login_reason!!;
         }else{
             searchingFor = user?.partner?.userDetails?.login_reason!!;
         }
@@ -60,9 +60,12 @@ abstract class ShowMeScreen : AppCompatActivity() {
             if (index+1 == searchingFor){
                 showImage(searchingFor!!)
             }
-            linearLayout.setOnClickListener {
-                onOptionClicked(it, index+1)
+            if(user!!.userDetails.is_leader){
+                linearLayout.setOnClickListener {
+                    onOptionClicked(it, index+1)
+                }
             }
+
         }
 
         if(!user!!.userDetails.is_leader){
@@ -71,12 +74,11 @@ abstract class ShowMeScreen : AppCompatActivity() {
             }
             Toast.makeText(applicationContext, "You must be a leader", Toast.LENGTH_SHORT)
                 .show()
-        }else{
-            searchingForBtn = findViewById<LinearLayout>(R.id.searching_submit);
-            searchingForBtn.setOnClickListener {
-                editProfile()
+        }
+        searchingForBtn = findViewById<LinearLayout>(R.id.searching_submit);
+        searchingForBtn.setOnClickListener {
+            editProfile()
 
-            }
         }
 
     }
@@ -125,6 +127,10 @@ abstract class ShowMeScreen : AppCompatActivity() {
 
 
     private fun editProfile() {
+        if(!user?.userDetails?.is_leader!!){
+            finish()
+            return
+        }
 //        val nameTxt: EditText = findViewById(R.id.input_name)
         val user = AppState.create().getUser();
         val editProfileRequest:MutableMap<String, Any?> = mutableMapOf(
