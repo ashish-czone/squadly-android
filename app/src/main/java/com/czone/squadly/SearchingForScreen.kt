@@ -31,9 +31,9 @@ class SearchingForScreen : AppCompatActivity() {
         setContentView(R.layout.activity_searching_for_screen)
 
         var user = AppState.create().getUser();
-        if(user != null){
-            searchingFor = user.userDetails.login_reason!!;
-        }
+//        if(user != null){
+//            searchingFor = user.userDetails.login_reason!!;
+//        }
 
 
 
@@ -41,7 +41,7 @@ class SearchingForScreen : AppCompatActivity() {
         searchingForBtn.setOnClickListener {
             user!!.userDetails.login_reason = searchingFor
             AppState.create().saveUser(user!!);
-            startActivity(Intent(this, AgeActivity::class.java));
+            startActivity(Intent(this, SelectAgeScreen::class.java));
         }
 
         val option1:LinearLayout = findViewById(R.id.option_date)
