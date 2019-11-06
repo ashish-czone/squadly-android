@@ -162,13 +162,13 @@ class Utils{
                 }
             }else{
                 if(user?.userDetails?.squad_id == null){
-                    val intent = Intent(context, SearchingForScreen::class.java)
+                    val intent = Intent(context, SelectGenderScreen::class.java)
                     // set the new task and clear flags
                     intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                     context.startActivity(intent);
                 }else{
                     //This screen requires the name of the match_user_id to be displayed, will need to fetch
-                    val intent = Intent(context, TurnOnLocation2Screen::class.java)
+                    val intent = Intent(context, SelectGenderScreen::class.java)
                     // set the new task and clear flags
                     intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                     context.startActivity(intent);
