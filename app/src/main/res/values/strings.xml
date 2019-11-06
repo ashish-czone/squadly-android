@@ -39,6 +39,11 @@
     <string name="option4a">Couple Friends with Kids</string>
     <string name="option4b">Along with my Spouse/Partner &amp; kids</string>
 
+    <string name="select_gender">Please select your gender</string>
+    <string name="male">Male</string>
+    <string name="female">Female</string>
+    <string name="select_age">Please select your age</string>
+
     <string name="turn_on_text">Please turn on your Location</string>
     <string name="location_permission">We need location permission on your device to help you find people nearby.
     </string>
@@ -100,6 +105,12 @@
     </string>
     <string name="ok">Okay!</string>
     <string name="no">No, Take me back</string>
+
+    <string name="unpaired_title">Your last pair broke :( please Log In again</string>
+    <string name="unpaired_sub">Your Friend/Partner unpaired you, log in again to create a new pair or enter the invite code of a friend
+    </string>
+    <string name="facebook_login">Log In with Facebook</string>
+    <string name="have_invite_code">I have a Invite Code </string>
 
     <string name="tap_to_copy">Tap to copy</string>
     <string name="new_invite_title1">Your last squad broke :(</string>

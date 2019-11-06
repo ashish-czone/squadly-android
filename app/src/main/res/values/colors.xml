@@ -13,4 +13,6 @@
     <color name="black">#000</color>
     <color name="dull_red">#FE70A2</color>
     <color name="dull_grey">#C5C5C5</color>
+    <color name="lightPrimary">#f0f0ff</color>
+    <color name="colorAccent_opacity40">#665252C3</color>
 </resources>

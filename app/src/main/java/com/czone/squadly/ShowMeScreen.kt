@@ -21,7 +21,7 @@ class ShowMeScreen : AppCompatActivity() {
     private lateinit var searchingForBtn: LinearLayout;
 
     private var options: ArrayList<LinearLayout> = ArrayList();
-    var searchingFor:Int = 1;
+    var searchingFor:Int? = null
     var disposable: Disposable? = null
 
     var user: User? = null
@@ -30,16 +30,17 @@ class ShowMeScreen : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_show_me_screen)
-        var user = AppState.create().getUser();
-        if(user != null){
-            searchingFor = user.userDetails.login_reason;
+        user = AppState.create().getUser();
+
+
+
+        if(user != null && user!!.userDetails.is_leader){
+            searchingFor = user!!.userDetails.login_reason!!;
+        }else{
+            searchingFor = user?.partner?.userDetails?.login_reason!!;
         }
 
-        searchingForBtn = findViewById<LinearLayout>(R.id.searching_submit);
-        searchingForBtn.setOnClickListener {
-            editProfile()
 
-        }
 
 
         val option1:LinearLayout = findViewById(R.id.show_me_option_1)
@@ -57,11 +58,27 @@ class ShowMeScreen : AppCompatActivity() {
 
         options.forEachIndexed { index, linearLayout ->
             if (index+1 == searchingFor){
-                showImage(searchingFor)
+                showImage(searchingFor!!)
             }
-            linearLayout.setOnClickListener {
-                onOptionClicked(it, index+1)
+            if(user!!.userDetails.is_leader){
+                linearLayout.setOnClickListener {
+                    onOptionClicked(it, index+1)
+                }
             }
+
+        }
+
+        if(!user!!.userDetails.is_leader){
+            options.forEachIndexed { index, linearLayout ->
+                linearLayout.alpha = 0.5F
+            }
+            Toast.makeText(applicationContext, "You must be a leader", Toast.LENGTH_SHORT)
+                .show()
+        }
+        searchingForBtn = findViewById<LinearLayout>(R.id.searching_submit);
+        searchingForBtn.setOnClickListener {
+            editProfile()
+
         }
 
     }
@@ -110,6 +127,10 @@ class ShowMeScreen : AppCompatActivity() {
 
 
     private fun editProfile() {
+        if(!user?.userDetails?.is_leader!!){
+            finish()
+            return
+        }
 //        val nameTxt: EditText = findViewById(R.id.input_name)
         val user = AppState.create().getUser();
         val editProfileRequest:MutableMap<String, Any?> = mutableMapOf(

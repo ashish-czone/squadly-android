@@ -91,7 +91,14 @@ class PreferencesScreen : AppCompatActivity() {
         options.add("Couple Friends (Along with my Spouse/Partner)")
         options.add("Couple Friends with Kids (Along with my Spouse/Partner)")
 
-        searching_for.text = options[user.userDetails.login_reason-1]
+        var searchingFor: Int?
+        if(user != null && user.userDetails.is_leader){
+            searchingFor = user.userDetails.login_reason!!;
+        }else{
+            searchingFor = user?.partner?.userDetails?.login_reason!!;
+        }
+
+        searching_for.text = options[user.userDetails.login_reason!!-1]
 
 
         turnOnLocationBtn = findViewById<LinearLayout>(R.id.location_selector);
@@ -136,6 +143,7 @@ class PreferencesScreen : AppCompatActivity() {
     }
 
     fun onLocationResult(latitude: Double, longitude: Double){
+        mFusedLocationClient.removeLocationUpdates(locationCallback)
         val geocoder: Geocoder
         val addresses: List<Address>
         geocoder = Geocoder(this, Locale.getDefault())
@@ -151,7 +159,6 @@ class PreferencesScreen : AppCompatActivity() {
         val city = addresses[0].getLocality()
         val state = addresses[0].getAdminArea()
         val country = addresses[0].countryCode
-        val login_reason = addresses[0].countryCode
         val postalCode = addresses[0].postalCode.toInt()
         val user = AppState.create().getUser()
 
@@ -171,7 +178,6 @@ class PreferencesScreen : AppCompatActivity() {
             "areaCode" to postalCode
         )
         myLocationText.text = "Current Location (${city}, ${country})"
-        searching_for.text = "( ${login_reason})"
         editProfile(request)
     }
 

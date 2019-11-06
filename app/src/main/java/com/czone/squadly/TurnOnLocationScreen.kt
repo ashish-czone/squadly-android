@@ -195,6 +195,8 @@ class TurnOnLocationScreen : AppCompatActivity() {
     }
 
     fun onLocationResult(latitude: Double, longitude: Double){
+        mFusedLocationClient.removeLocationUpdates(locationCallback)
+
         val geocoder: Geocoder
         val addresses: List<Address>
         geocoder = Geocoder(this, Locale.getDefault())
@@ -256,7 +258,7 @@ class TurnOnLocationScreen : AppCompatActivity() {
             startActivity(intent);
             Log.d("info", user.toString())
         }else{
-            Toast.makeText(applicationContext, json["message"].toString(), Toast.LENGTH_SHORT)
+            Toast.makeText(applicationContext, json["error"].toString(), Toast.LENGTH_SHORT)
                 .show()
         }
 

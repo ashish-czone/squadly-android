@@ -24,7 +24,7 @@ class SearchingForScreen : AppCompatActivity() {
 
 //    var disposable: Disposable? = null
 
-    var searchingFor:Int = 1;
+    var searchingFor:Int? = null;
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,7 +32,7 @@ class SearchingForScreen : AppCompatActivity() {
 
         var user = AppState.create().getUser();
         if(user != null){
-            searchingFor = user.userDetails.login_reason;
+            searchingFor = user.userDetails.login_reason!!;
         }
 
 

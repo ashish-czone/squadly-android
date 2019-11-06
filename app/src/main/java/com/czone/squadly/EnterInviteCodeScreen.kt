@@ -26,13 +26,14 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
 import org.json.JSONObject
 import io.reactivex.disposables.Disposable
-
+import kotlinx.android.synthetic.main.activity_enter_invite_code_screen.*
 
 
 class EnterInviteCodeScreen : AppCompatActivity() {
 
     private lateinit var helpButton: Button;
     private lateinit var invite_submit_btn: Button;
+    private lateinit var invite_back_btn: Button;
     var disposable: Disposable? = null
 
     private var pinTxts: ArrayList<EditText> = ArrayList()
@@ -46,6 +47,11 @@ class EnterInviteCodeScreen : AppCompatActivity() {
         helpButton.setOnClickListener {
             Utils.showCustomDialog(this, "Invite Code doesn't exist", "This invite code doesn’t exist.\n\n " +
                     "Please verify the code or ask your partner to share it again.");
+        }
+
+        invite_back_btn = findViewById(R.id.invite_back_btn);
+        invite_back_btn.setOnClickListener {
+            startActivity(Intent(this, InviteYourFriendScreen::class.java));
         }
 
         invite_submit_btn = findViewById(R.id.invite_submit_btn);

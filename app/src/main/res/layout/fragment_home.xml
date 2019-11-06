@@ -6,10 +6,50 @@
                                              android:layout_width="match_parent"
                                              android:layout_height="match_parent"
                                              tools:context=".ui.main.HomeFragment">
-
-    <ScrollView
+    <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="match_parent"
+            android:id="@+id/empty_home"
+            android:visibility="gone">
+
+        <ImageView android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/cactus"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                android:id="@+id/cactus"
+                />
+        <TextView android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toBottomOf="@id/cactus"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:text="@string/empty_home_title"
+                android:layout_marginTop="45dp"
+                android:textSize="18sp"
+                android:textColor="@color/subheading"
+                android:id="@+id/empty_home_title"
+                android:textStyle="bold"
+                />
+        <TextView android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toBottomOf="@id/empty_home_title"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:text="@string/empty_home_sub"
+                android:layout_marginTop="10dp"
+                android:textSize="14sp"
+                android:textColor="@color/subheading"
+                />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <ScrollView
+            android:id="@+id/squads_container"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            >
         <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -25,8 +65,8 @@
                 <androidx.viewpager2.widget.ViewPager2
                         android:id="@+id/user1_slider"
                         android:layout_width="0dp"
-                        android:layout_height="300dp"
-android:orientation="vertical"
+                        android:layout_height="200dp"
+                        android:orientation="vertical"
                         android:layout_marginStart="8dp"
                         android:layout_marginEnd="2dp"
                         android:layout_weight="1"
@@ -35,7 +75,7 @@ android:orientation="vertical"
                 <androidx.viewpager2.widget.ViewPager2
                         android:id="@+id/user2_slider"
                         android:layout_width="0dp"
-                        android:layout_height="300dp"
+                        android:layout_height="200dp"
                         android:orientation="vertical"
                         android:layout_marginStart="8dp"
                         android:layout_marginEnd="2dp"
@@ -77,16 +117,14 @@ android:orientation="vertical"
                             android:textColor="@color/subheading"/>
                 </LinearLayout>
                 <LinearLayout
-                              android:layout_width="32dp"
-                              android:layout_height="32dp"
-                              app:layout_constraintEnd_toEndOf="parent"
-                              android:layout_marginEnd="8dp"
-                              app:layout_constraintStart_toStartOf="parent"
-                              android:layout_marginStart="8dp"
-                              android:layout_marginBottom="8dp"
-                              app:layout_constraintBottom_toBottomOf="parent"
-                              android:layout_marginTop="8dp"
-                              app:layout_constraintTop_toTopOf="parent">
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                              android:layout_width="wrap_content"
+                              android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                              >
                     <ImageView android:layout_width="wrap_content"
                                android:layout_height="wrap_content"
                                android:src="@drawable/and"

@@ -63,31 +63,34 @@
             android:orientation="vertical"
     >
 
-        <LinearLayout android:layout_width="match_parent"
-                      android:layout_height="wrap_content"
-                      android:orientation="vertical"
-                      android:padding="20dp">
-            <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textSize="16sp"
-                    android:textColor="@color/black"
-                    android:layout_marginBottom="20dp"
-                    android:text="@string/pause_account_title1" />
+        <LinearLayout
+                android:id="@+id/pause_message_txt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
 
             <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textSize="16sp"
+                    android:layout_marginBottom="20dp"
+                    android:text="@string/pause_account_title1"
                     android:textColor="@color/black"
-                    android:text="@string/pause_account_title2" />
+                    android:textSize="16sp" />
+
+            <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/pause_account_title2"
+                    android:textColor="@color/black"
+                    android:textSize="16sp" />
         </LinearLayout>
 
 
 
     </LinearLayout>
     <LinearLayout
-            android:id="@+id/pause_account_option_1"
+            android:id="@+id/pause_account_options_wrapper"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:layout_constraintTop_toBottomOf="@+id/pause_text_desc"

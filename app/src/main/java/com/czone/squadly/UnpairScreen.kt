@@ -5,6 +5,7 @@ import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
 import android.widget.Button
+import android.widget.Toast
 import com.czone.squadly.Models.User
 import com.czone.squadly.api.ApiService
 import com.czone.squadly.utils.AppState
@@ -59,9 +60,13 @@ class UnpairScreen : AppCompatActivity() {
             val user: User? = Gson().fromJson(json, User::class.java)
             AppState.create().saveUser(user!!)
             Log.d("info", user.toString())
-            finish()
+            Toast.makeText(applicationContext, json["message"].toString(), Toast.LENGTH_SHORT)
+                .show()
+            startActivity(Intent(this, UnPairedScreen::class.java))
         } else if(json["success"].asBoolean == false){
             Log.d("error", json["message"].toString());
+            Toast.makeText(applicationContext, json["message"].toString(), Toast.LENGTH_SHORT)
+                .show()
 
 
         }
@@ -69,6 +74,8 @@ class UnpairScreen : AppCompatActivity() {
 
     private fun showError(error:String?){
         Log.e("error", error)
+        Toast.makeText(applicationContext, error, Toast.LENGTH_SHORT)
+            .show()
     }
 
     override fun onPause() {
