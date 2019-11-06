@@ -32,6 +32,7 @@
             android:layout_marginStart="20dp"
             android:layout_marginEnd="20dp">
         <LinearLayout
+                android:id="@+id/male_block"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -48,17 +49,20 @@
                     android:layout_height="0dp"
                     android:src="@drawable/male_icon"
                     android:layout_weight="1"/>
+
             <TextView
+                    android:id="@+id/male_text"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/male"
+                    android:layout_height="12dp"
+                    android:layout_marginBottom="20dp"
                     android:fontFamily="@font/notosans_semibold"
-                    android:textColor="#333"
+                    android:text="@string/male"
                     android:textAlignment="center"
-                    android:layout_marginBottom="20dp"/>
+                    android:textColor="#333" />
 
         </LinearLayout>
         <LinearLayout
+                android:id="@+id/female_block"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -76,6 +80,7 @@
                     android:src="@drawable/female_icon"
                     android:layout_weight="1"/>
             <TextView
+                    android:id="@+id/female_text"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/female"
