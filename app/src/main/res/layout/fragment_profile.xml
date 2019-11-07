@@ -84,14 +84,14 @@
                             android:id="@+id/profile1_text"
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
-                            android:text="Allan"
+                            android:maxLines="1"
+                            android:ellipsize="end"
                             android:textStyle="bold"
                             android:textColor="@color/subheading"/>
                     <TextView
                             android:id="@+id/profile1_subtext"
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
-                            android:text="24, Male"
                             android:textColor="@color/subheading"/>
                 </LinearLayout>
                 <LinearLayout
@@ -124,14 +124,14 @@
                             android:id="@+id/profile2_text"
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
-                            android:text="Joanna"
+                            android:maxLines="1"
+                            android:ellipsize="end"
                             android:textStyle="bold"
                             android:textColor="@color/light_shade"/>
                     <TextView
                             android:id="@+id/profile2_subtext"
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
-                            android:text="22, Female"
                             android:textColor="@color/light_shade"/>
                 </LinearLayout>
 
