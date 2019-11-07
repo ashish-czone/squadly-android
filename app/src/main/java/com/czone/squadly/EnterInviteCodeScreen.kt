@@ -51,7 +51,7 @@ class EnterInviteCodeScreen : AppCompatActivity() {
 
         invite_back_btn = findViewById(R.id.invite_back_btn);
         invite_back_btn.setOnClickListener {
-            startActivity(Intent(this, InviteYourFriendScreen::class.java));
+            finish()
         }
 
         invite_submit_btn = findViewById(R.id.invite_submit_btn);
