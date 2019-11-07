@@ -43,18 +43,15 @@ class EnterInviteCodeScreen : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_enter_invite_code_screen)
 
-        helpButton = findViewById<Button>(R.id.invite_help_btn);
         helpButton.setOnClickListener {
             Utils.showCustomDialog(this, "Invite Code doesn't exist", "This invite code doesn’t exist.\n\n " +
                     "Please verify the code or ask your partner to share it again.");
         }
 
-        invite_back_btn = findViewById(R.id.invite_back_btn);
         invite_back_btn.setOnClickListener {
             startActivity(Intent(this, InviteYourFriendScreen::class.java));
         }
 
-        invite_submit_btn = findViewById(R.id.invite_submit_btn);
         invite_submit_btn.setOnClickListener {
             checkInviteCode();
 
