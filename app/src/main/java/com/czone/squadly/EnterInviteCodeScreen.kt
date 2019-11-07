@@ -45,8 +45,8 @@ class EnterInviteCodeScreen : AppCompatActivity() {
 
         helpButton = findViewById<Button>(R.id.invite_help_btn);
         helpButton.setOnClickListener {
-            Utils.showCustomDialog(this, "Invite Code doesn't exist", "This invite code doesn’t exist.\n\n " +
-                    "Please verify the code or ask your partner to share it again.");
+            Utils.showCustomDialog(this, "What is Invite Code?", "Every person gets a unique invite code which can be used to add their partner in the profile.\n\n " +
+                    "If you don’t have a invite code, then Log in with facebook.");
         }
 
         invite_back_btn = findViewById(R.id.invite_back_btn);
