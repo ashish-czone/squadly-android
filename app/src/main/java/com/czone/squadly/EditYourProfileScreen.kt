@@ -449,7 +449,7 @@ class EditYourProfileScreen : AppCompatActivity() {
         val user = AppState.create().getUser();
         var work_job_profile: String?
         var work_company_name: String?
-        var college: MutableMap<String, Any>?
+        var college_college_name: String?
         var about_me: String?
 //        var age_dob: Int?
         if(input_work.text.toString() == ""){
@@ -465,11 +465,10 @@ class EditYourProfileScreen : AppCompatActivity() {
         }
 
         if(input_school.text.toString() == ""){
-            college = null
+            college_college_name = null
         }else{
-            college = mutableMapOf(
-                "college_name" to input_school.text.toString()
-            )
+            college_college_name= input_school.text.toString()
+
         }
 
         if(input_about.text.toString() == ""){
@@ -481,17 +480,17 @@ class EditYourProfileScreen : AppCompatActivity() {
 
 
         val editProfileRequest:MutableMap<String, Any?> = mutableMapOf(
-            "name" to input_name.text.toString(),
+//            "name" to input_name.text.toString(),
             "images" to images,
             "_id" to user?.userDetails?._id.toString(),
             "work" to mutableMapOf<String, Any?>(
                 "job_profile" to work_job_profile,
                 "company_name" to work_company_name
             ),
-            "college" to college,
+            "college" to college_college_name,
             "about_me" to about_me,
-            "height" to "",
-            "age" to input_dob.text.toString().toInt()
+            "height" to ""
+//            "age" to input_dob.text.toString().toInt()
         )
 
         disposable =
