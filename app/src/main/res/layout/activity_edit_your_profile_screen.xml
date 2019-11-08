@@ -78,7 +78,7 @@
                     android:orientation="horizontal"
                     android:weightSum="2">
 
-                <LinearLayout
+                <FrameLayout
                         android:layout_width="0dp"
                         android:layout_height="200dp"
                         android:layout_marginStart="2dp"
@@ -90,13 +90,26 @@
 
                     <ImageView
                             android:id="@+id/image_selector"
-                            android:layout_width="match_parent"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:background="@drawable/add"
+                            android:layout_gravity="center_vertical|center_horizontal"
+                            android:src="@drawable/add"
+                            android:scaleType="centerCrop"
                             android:clickable="true"
                             android:focusable="true" />
-                </LinearLayout>
+
+                    <ImageView
+                            android:layout_marginTop="10dp"
+                            android:layout_marginEnd="10dp"
+                            android:id="@+id/removeBtn"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="top|end"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:scaleType="center"
+                            android:src="@drawable/remove" />
+                </FrameLayout>
 
                 <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/image_recycler_view"
@@ -104,113 +117,19 @@
                         android:layout_height="200dp"
                         android:layout_weight="1"
                         android:layout_marginTop="50dp"
+                        android:layout_marginStart="2dp"
+                        android:layout_marginEnd="2dp"
                         app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
                         app:spanCount="2"
                     />
-<!--                <LinearLayout-->
-<!--                        android:layout_width="0dp"-->
-<!--                        android:layout_height="wrap_content"-->
-<!--                        android:layout_weight="1"-->
-<!--                        android:orientation="vertical"-->
-<!--                        android:weightSum="2">-->
-
-<!--                    <LinearLayout-->
-<!--                            android:layout_width="match_parent"-->
-<!--                            android:layout_height="0dp"-->
-<!--                            android:layout_marginTop="50dp"-->
-<!--                            android:layout_marginBottom="2dp"-->
-<!--                            android:layout_weight="1"-->
-<!--                            android:orientation="horizontal"-->
-<!--                            android:weightSum="2">-->
-
-<!--                        <LinearLayout-->
-<!--                                android:layout_width="0dp"-->
-<!--                                android:layout_height="100dp"-->
-<!--                                android:layout_marginStart="2dp"-->
-<!--                                android:layout_marginEnd="2dp"-->
-<!--                                android:layout_weight="1"-->
-<!--                                android:background="@drawable/description_bg"-->
-<!--                                android:gravity="center"-->
-<!--                                android:orientation="horizontal">-->
-
-<!--                            <ImageView-->
-<!--                                    android:id="@+id/image_selector2"-->
-<!--                                    android:layout_width="wrap_content"-->
-<!--                                    android:layout_height="wrap_content"-->
-<!--                                    android:layout_gravity="center"-->
-<!--                                    android:background="@drawable/add" />-->
-<!--                        </LinearLayout>-->
-
-<!--                        <LinearLayout-->
-<!--                                android:layout_width="0dp"-->
-<!--                                android:layout_height="100dp"-->
-<!--                                android:layout_marginStart="2dp"-->
-<!--                                android:layout_marginEnd="2dp"-->
-<!--                                android:layout_weight="1"-->
-<!--                                android:background="@drawable/description_bg"-->
-<!--                                android:gravity="center"-->
-<!--                                android:orientation="horizontal">-->
-
-<!--                            <ImageView-->
-<!--                                    android:id="@+id/image_selector3"-->
-<!--                                    android:layout_width="wrap_content"-->
-<!--                                    android:layout_height="wrap_content"-->
-<!--                                    android:layout_gravity="center"-->
-<!--                                    android:background="@drawable/add" />-->
-<!--                        </LinearLayout>-->
-<!--                    </LinearLayout>-->
-
-<!--                    <LinearLayout-->
-<!--                            android:layout_width="match_parent"-->
-<!--                            android:layout_height="0dp"-->
-<!--                            android:layout_marginTop="2dp"-->
-<!--                            android:layout_weight="1"-->
-<!--                            android:orientation="horizontal"-->
-<!--                            android:weightSum="2">-->
-
-<!--                        <LinearLayout-->
-<!--                                android:layout_width="0dp"-->
-<!--                                android:layout_height="100dp"-->
-<!--                                android:layout_marginStart="2dp"-->
-<!--                                android:layout_marginEnd="2dp"-->
-<!--                                android:layout_weight="1"-->
-<!--                                android:background="@drawable/description_bg"-->
-<!--                                android:gravity="center">-->
-
-<!--                            <ImageView-->
-<!--                                    android:id="@+id/image_selector4"-->
-<!--                                    android:layout_width="wrap_content"-->
-<!--                                    android:layout_height="wrap_content"-->
-<!--                                    android:layout_gravity="center"-->
-<!--                                    android:background="@drawable/add" />-->
-<!--                        </LinearLayout>-->
-
-<!--                        <LinearLayout-->
-<!--                                android:layout_width="0dp"-->
-<!--                                android:layout_height="100dp"-->
-<!--                                android:layout_marginStart="2dp"-->
-<!--                                android:layout_marginEnd="2dp"-->
-<!--                                android:layout_weight="1"-->
-<!--                                android:background="@drawable/description_bg"-->
-<!--                                android:gravity="center">-->
-
-<!--                            <ImageView-->
-<!--                                    android:id="@+id/image_selector5"-->
-<!--                                    android:layout_width="wrap_content"-->
-<!--                                    android:layout_height="wrap_content"-->
-<!--                                    android:layout_gravity="center"-->
-<!--                                    android:background="@drawable/add" />-->
-<!--                        </LinearLayout>-->
-<!--                    </LinearLayout>-->
-<!--                </LinearLayout>-->
             </LinearLayout>
 
             <LinearLayout
                     android:id="@+id/drag_text"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="30dp"
-                    android:layout_marginBottom="40dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="20dp"
                     android:gravity="center"
                     app:layout_constraintTop_toBottomOf="@+id/gallery">
 
@@ -278,6 +197,8 @@
                             android:layout_height="wrap_content"
                             android:background="@android:color/transparent"
                             android:inputType="text"
+                            android:focusable="false"
+                            android:clickable="false"
                             android:text="David"
                             android:textColorHint="@color/subheading" />
                 </LinearLayout>
@@ -336,6 +257,8 @@
                             android:layout_height="wrap_content"
                             android:background="@android:color/transparent"
                             android:hint="Your Age"
+                            android:focusable="false"
+                            android:clickable="false"
                             android:inputType="text"
                             android:textColorHint="@color/light_grey" />
                 </LinearLayout>

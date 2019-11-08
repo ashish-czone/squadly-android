@@ -31,6 +31,7 @@ import com.google.gson.JsonObject
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
+import kotlinx.android.synthetic.main.activity_login.*
 import org.json.JSONObject
 import java.util.*
 import kotlin.collections.HashMap
@@ -135,6 +136,7 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun login(fbUser: JSONObject) {
+        progressBar_cyclic.visibility = View.VISIBLE
         val loginRequest:MutableMap<String, Any?> = mutableMapOf(
             "name" to fbUser["name"],
             "profile_pic" to ((fbUser["picture"] as JSONObject)["data"] as JSONObject)["url"],
@@ -168,6 +170,7 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun showResult(json: JsonObject) {
+        progressBar_cyclic.visibility = View.GONE
         if (json["success"].asBoolean == true) {
             val user: User? = Gson().fromJson(json, User::class.java)
             AppState.create().saveUser(user!!)
@@ -186,6 +189,7 @@ class LoginActivity : AppCompatActivity() {
 
 
                 })
+
 
                 Utils.redirectAfterLogin(user, this)
 
