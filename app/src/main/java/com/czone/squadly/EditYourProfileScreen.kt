@@ -35,9 +35,11 @@ import android.os.Environment.getExternalStoragePublicDirectory
 import android.os.SystemClock
 import androidx.annotation.RequiresApi
 import androidx.core.content.FileProvider
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView
 import com.czone.squadly.Models.College
+import com.czone.squadly.data.GridSpacingItemDecoration
 import com.czone.squadly.data.ItemMoveCallback
 import com.czone.squadly.data.RecyclerViewAdapter
 import com.czone.squadly.utils.Utils
@@ -193,6 +195,10 @@ class EditYourProfileScreen : AppCompatActivity() {
 
 
         image_recycler_view.adapter = mAdapter
+
+        image_recycler_view.setLayoutManager(GridLayoutManager(applicationContext, 2))
+        val itemDecoration = GridSpacingItemDecoration(applicationContext, R.dimen.item_offset)
+        image_recycler_view.addItemDecoration(itemDecoration);
 
         images = user!!.userDetails.images
         for ((index, image) in images.withIndex()){
