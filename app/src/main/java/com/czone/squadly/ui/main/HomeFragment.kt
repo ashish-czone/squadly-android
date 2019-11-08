@@ -259,10 +259,10 @@ class HomeFragment() : Fragment() {
         education.text = squadUser.userDetails.college?.college_name
         if(squadUser.userDetails.location1 != null && user!!.userDetails.location1 != null){
             location.text = Utils.calculateDistance(
-                squadUser.userDetails.location1.coordinates[0],
                 squadUser.userDetails.location1.coordinates[1],
-                user!!.userDetails.location1.coordinates[0],
-                user!!.userDetails.location1.coordinates[1]
+                squadUser.userDetails.location1.coordinates[0],
+                user!!.userDetails.location1.coordinates[1],
+                user!!.userDetails.location1.coordinates[0]
             ).toString() + " Kms away"
         }else{
             location.text = "0 Kms away"
