@@ -278,6 +278,8 @@
                             android:layout_height="wrap_content"
                             android:background="@android:color/transparent"
                             android:inputType="text"
+                            android:focusable="false"
+                            android:clickable="false"
                             android:text="David"
                             android:textColorHint="@color/subheading" />
                 </LinearLayout>
@@ -336,6 +338,8 @@
                             android:layout_height="wrap_content"
                             android:background="@android:color/transparent"
                             android:hint="Your Age"
+                            android:focusable="false"
+                            android:clickable="false"
                             android:inputType="text"
                             android:textColorHint="@color/light_grey" />
                 </LinearLayout>
