@@ -44,7 +44,7 @@ class HelpCentreScreen : AppCompatActivity() {
 
     }
     override fun onBackPressed() {
-        startActivity(Intent(this, HomeActivity::class.java))
+       finish()
     }
 }
 

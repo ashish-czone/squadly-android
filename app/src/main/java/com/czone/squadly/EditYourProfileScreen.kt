@@ -47,6 +47,7 @@ import okhttp3.MultipartBody
 import okhttp3.RequestBody
 import java.io.File
 import java.io.IOException
+import java.lang.Exception
 import java.text.SimpleDateFormat
 import java.util.*
 import kotlin.collections.ArrayList
@@ -227,7 +228,7 @@ class EditYourProfileScreen : AppCompatActivity() {
 
     fun openImageSelection(imgView: ImageView, index: Int){
         imageView = imgView
-        selectedImageIndex = index
+        selectedImageIndex = index+1
         bottomSheetDialog.show()
     }
 
@@ -445,53 +446,22 @@ class EditYourProfileScreen : AppCompatActivity() {
             return
         }
 
-        val nameTxt:EditText = findViewById(R.id.input_name)
         val user = AppState.create().getUser();
-        var work_job_profile: String?
-        var work_company_name: String?
-        var college: MutableMap<String, Any>?
-        var about_me: String?
-//        var age_dob: Int?
-        if(input_work.text.toString() == ""){
-            work_job_profile = null
-        }else{
-            work_job_profile = input_work.text.toString()
-        }
-
-        if(input_company.text.toString() == ""){
-            work_company_name = null
-        }else{
-            work_company_name = input_company.text.toString()
-        }
-
-        if(input_school.text.toString() == ""){
-            college = null
-        }else{
-            college = mutableMapOf(
-                "college_name" to input_school.text.toString()
-            )
-        }
-
-        if(input_about.text.toString() == ""){
-            about_me = null
-        }else{
-            about_me = input_about.text.toString()
-        }
 
 
 
         val editProfileRequest:MutableMap<String, Any?> = mutableMapOf(
-//            "name" to input_name.text.toString(),
             "images" to images,
             "_id" to user?.userDetails?._id.toString(),
             "work" to mutableMapOf<String, Any?>(
-                "job_profile" to work_job_profile,
-                "company_name" to work_company_name
+                "job_profile" to input_work.text.toString(),
+                "company_name" to input_company.text.toString()
             ),
-            "college" to college,
-            "about_me" to about_me,
+            "college" to mutableMapOf<String, Any?> (
+                "college_name" to input_school.text.toString()
+            ),
+            "about_me" to input_about.text.toString(),
             "height" to ""
-//            "age" to input_dob.text.toString().toInt()
         )
 
         disposable =
@@ -539,7 +509,13 @@ class EditYourProfileScreen : AppCompatActivity() {
 
     private fun showUploadResult(json: JsonObject) {
         if (json["success"].asBoolean == true) {
-            images[selectedImageIndex] = imageUploadKey
+            try{
+                images[selectedImageIndex] = imageUploadKey
+            }catch (ex: Exception){
+                Log.e("Set image array", ex.message)
+            }
+
+
         }else{
 
         }
