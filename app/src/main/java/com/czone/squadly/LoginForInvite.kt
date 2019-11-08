@@ -187,6 +187,7 @@ class LoginForInvite : AppCompatActivity() {
 //    }
 
     private fun showResult(json: JsonObject) {
+        progressBar_cyclic.visibility = View.GONE
         if (json["success"].asBoolean == true) {
             //Decode result to user and save in state
             val user: User? = Gson().fromJson(json, User::class.java)
@@ -208,7 +209,7 @@ class LoginForInvite : AppCompatActivity() {
 
                 })
 
-            progressBar_cyclic.visibility = View.GONE
+
 
             val codeName = intent.getStringExtra("inviteCodeUser")
             val intent = Intent(this, SelectGenderScreen::class.java)

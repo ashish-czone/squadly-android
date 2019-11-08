@@ -170,6 +170,7 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun showResult(json: JsonObject) {
+        progressBar_cyclic.visibility = View.GONE
         if (json["success"].asBoolean == true) {
             val user: User? = Gson().fromJson(json, User::class.java)
             AppState.create().saveUser(user!!)
@@ -188,7 +189,7 @@ class LoginActivity : AppCompatActivity() {
 
 
                 })
-                progressBar_cyclic.visibility = View.GONE
+
 
                 Utils.redirectAfterLogin(user, this)
 
