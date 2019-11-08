@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="colorPrimary">#0000</color>
-    <color name="colorPrimaryDark">#fff</color>
+    <color name="colorPrimaryDark">#0000</color>
     <color name="colorAccent">#5252C3</color>
     <color name="subheading">#333</color>
     <color name="white">#fff</color>
@@ -15,4 +15,7 @@
     <color name="dull_grey">#C5C5C5</color>
     <color name="lightPrimary">#f0f0ff</color>
     <color name="colorAccent_opacity40">#665252C3</color>
+    <color name="pinFieldLibraryAccent">#FF4081</color>
+    <color name="inactivePinFieldColor">#808080</color>
+    <color name="pinFieldLibraryTransparent">#00000000</color>
 </resources>
