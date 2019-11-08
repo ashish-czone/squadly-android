@@ -79,7 +79,9 @@
                         app:layout_constraintWidth_percent="0.5"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
-                        android:id="@+id/block_male">
+                        android:id="@+id/block_male"
+                        android:paddingStart="20dp"
+                        android:paddingEnd="30dp">
                     <TextView
                             android:id="@+id/profile1_text"
                             android:layout_height="wrap_content"
@@ -87,12 +89,14 @@
                             android:maxLines="1"
                             android:ellipsize="end"
                             android:textStyle="bold"
-                            android:textColor="@color/subheading"/>
+                            android:textColor="@color/subheading"
+                            android:textSize="18sp"/>
                     <TextView
                             android:id="@+id/profile1_subtext"
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
-                            android:textColor="@color/subheading"/>
+                            android:textColor="@color/subheading"
+                            android:textSize="14sp"/>
                 </LinearLayout>
                 <LinearLayout
                         app:layout_constraintTop_toTopOf="parent"
@@ -119,6 +123,8 @@
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintWidth_percent="0.5"
+                        android:paddingStart="30dp"
+                        android:paddingEnd="20dp"
                 >
                     <TextView
                             android:id="@+id/profile2_text"
@@ -127,12 +133,14 @@
                             android:maxLines="1"
                             android:ellipsize="end"
                             android:textStyle="bold"
-                            android:textColor="@color/light_shade"/>
+                            android:textColor="@color/light_shade"
+                            android:textSize="18sp"/>
                     <TextView
                             android:id="@+id/profile2_subtext"
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
-                            android:textColor="@color/light_shade"/>
+                            android:textColor="@color/light_shade"
+                            android:textSize="14sp"/>
                 </LinearLayout>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
