@@ -37,6 +37,7 @@ import androidx.annotation.RequiresApi
 import androidx.core.content.FileProvider
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView
+import com.czone.squadly.Models.College
 import com.czone.squadly.data.ItemMoveCallback
 import com.czone.squadly.data.RecyclerViewAdapter
 import com.czone.squadly.utils.Utils
@@ -435,11 +436,20 @@ class EditYourProfileScreen : AppCompatActivity() {
     }
 
     private fun editProfile() {
+        if(input_name.text.toString() == ""){
+            Toast.makeText(this, "Name cannot be empty!", Toast.LENGTH_LONG).show()
+            return
+        }
+        if(input_dob.text.toString() == ""){
+            Toast.makeText(this, "Age cannot be empty!", Toast.LENGTH_LONG).show()
+            return
+        }
+
         val nameTxt:EditText = findViewById(R.id.input_name)
         val user = AppState.create().getUser();
         var work_job_profile: String?
         var work_company_name: String?
-        var college_name: String?
+        var college: MutableMap<String, Any>?
         var about_me: String?
 //        var age_dob: Int?
         if(input_work.text.toString() == ""){
@@ -455,9 +465,11 @@ class EditYourProfileScreen : AppCompatActivity() {
         }
 
         if(input_school.text.toString() == ""){
-            college_name = null
+            college = null
         }else{
-            college_name = input_school.text.toString()
+            college = mutableMapOf(
+                "college_name" to input_school.text.toString()
+            )
         }
 
         if(input_about.text.toString() == ""){
@@ -466,26 +478,20 @@ class EditYourProfileScreen : AppCompatActivity() {
             about_me = input_about.text.toString()
         }
 
-//        if(input_dob.text.toString().toInt() == ""){
-//            age_dob = null
-//        }else{
-//            age_dob = input_dob.text.toString().toInt()
-//        }
+
 
         val editProfileRequest:MutableMap<String, Any?> = mutableMapOf(
-            "name" to input_name.text.toString(),
+//            "name" to input_name.text.toString(),
             "images" to images,
             "_id" to user?.userDetails?._id.toString(),
             "work" to mutableMapOf<String, Any?>(
                 "job_profile" to work_job_profile,
                 "company_name" to work_company_name
             ),
-            "college" to mutableMapOf(
-                "college_name" to college_name
-        ),
+            "college" to college,
             "about_me" to about_me,
-            "height" to "",
-            "age" to input_dob.text.toString().toInt()
+            "height" to ""
+//            "age" to input_dob.text.toString().toInt()
         )
 
         disposable =

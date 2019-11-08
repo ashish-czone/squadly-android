@@ -12,11 +12,8 @@ import android.widget.Button
 import android.widget.RadioButton
 import android.widget.TextView
 import android.widget.Toast
-import com.czone.squadly.HomeActivity
-import com.czone.squadly.LoginActivity
+import com.czone.squadly.*
 import com.czone.squadly.Models.User
-import com.czone.squadly.R
-import com.czone.squadly.ViewProfileOfPartnerScreen
 import com.czone.squadly.api.ApiService
 import com.czone.squadly.utils.AppState
 import com.google.gson.Gson
@@ -120,12 +117,11 @@ class ReportDialogFragment: DialogFragment(){
         if (json["success"].asBoolean == true) {
             val user: User? = Gson().fromJson(json, User::class.java)
             AppState.create().saveUser(user!!)
-            Log.d("info", user.toString())
             val duration = Toast.LENGTH_SHORT
             Toast.makeText(context, json["message"].toString(), duration)
                 .show()
-            var intent = Intent(activity, HomeActivity::class.java)
-            startActivity(intent);
+//            var intent = Intent(activity, EditYourProfileScreen::class.java)
+//            startActivity(intent);
 
         } else if(json["success"].asBoolean == false){
             Log.d("error", json["message"].toString());
@@ -140,6 +136,7 @@ class ReportDialogFragment: DialogFragment(){
 
     private fun showError(error:String?){
         Log.e("error", error)
+
     }
 
     override fun onPause() {

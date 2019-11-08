@@ -44,8 +44,8 @@ class TurnOnLocationScreen : AppCompatActivity() {
     private lateinit var turnOnLocationBtn: Button;
     private lateinit var mFusedLocationClient: FusedLocationProviderClient;
     private val locationRequestCode = 1000
-    private var wayLatitude = 0.0
     private var wayLongitude = 0.0
+    private var wayLatitude = 0.0
 
     private val locationRequest: LocationRequest = LocationRequest.create()
     private var locationCallback: LocationCallback? = null
@@ -70,15 +70,15 @@ class TurnOnLocationScreen : AppCompatActivity() {
                 }
                 for (location in locationResult.locations) {
                     if (location != null) {
-                        wayLatitude = location.latitude
                         wayLongitude = location.longitude
+                        wayLatitude = location.latitude
                         Toast.makeText(applicationContext, String.format(
                             Locale.US,
                             "%s -- %s",
-                            wayLatitude,
-                            wayLongitude
+                            wayLongitude,
+                            wayLatitude
                         ), Toast.LENGTH_SHORT).show()
-                        onLocationResult(wayLatitude, wayLongitude)
+                        onLocationResult(wayLongitude,wayLatitude)
                     }
                 }
             }
@@ -106,15 +106,17 @@ class TurnOnLocationScreen : AppCompatActivity() {
                 // already permission granted
                 mFusedLocationClient.lastLocation.addOnSuccessListener(this) { location ->
                     if (location != null) {
-                        wayLatitude = location.latitude
+
                         wayLongitude = location.longitude
+                        wayLatitude = location.latitude
                         Toast.makeText(this, String.format(
                             Locale.US,
                             "%s -- %s",
-                            wayLatitude,
-                            wayLongitude
+
+                            wayLongitude,
+                            wayLatitude
                         ), Toast.LENGTH_SHORT).show()
-                        onLocationResult(wayLatitude, wayLongitude)
+                        onLocationResult(wayLongitude,wayLatitude)
                     }else{
                         checkProviderEnabled()
                     }
@@ -175,16 +177,17 @@ class TurnOnLocationScreen : AppCompatActivity() {
                 if (grantResults.size > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                     mFusedLocationClient.getLastLocation().addOnSuccessListener(this, { location ->
                         if (location != null) {
-                            wayLatitude = location.getLatitude()
                             wayLongitude = location.getLongitude()
+                            wayLatitude = location.getLatitude()
 
                             Toast.makeText(this, String.format(
                                 Locale.US,
                                 "%s -- %s",
-                                wayLatitude,
-                                wayLongitude
+
+                                wayLongitude,
+                                wayLatitude
                             ), Toast.LENGTH_SHORT).show()
-                            onLocationResult(wayLatitude, wayLongitude)
+                            onLocationResult( wayLongitude,wayLatitude)
                         }
                     })
                 } else {
@@ -195,13 +198,16 @@ class TurnOnLocationScreen : AppCompatActivity() {
     }
 
     fun onLocationResult(latitude: Double, longitude: Double){
+        mFusedLocationClient.removeLocationUpdates(locationCallback)
+
         val geocoder: Geocoder
         val addresses: List<Address>
         geocoder = Geocoder(this, Locale.getDefault())
 
         addresses = geocoder.getFromLocation(
-            latitude,
+
             longitude,
+            latitude,
             1
         ) // Here 1 represent max location result to returned, by documents it recommended 1 to 5
 
@@ -220,8 +226,9 @@ class TurnOnLocationScreen : AppCompatActivity() {
             "location" to mutableMapOf(
                 "type" to "Point",
                 "coordinates" to mutableListOf<Double>(
-                    latitude,
-                    longitude
+
+                    longitude,
+                    latitude
                 )
             ),
             "address" to address,

@@ -183,6 +183,7 @@ class TurnOnLocation2Screen : AppCompatActivity() {
     }
 
     fun onLocationResult(latitude: Double, longitude: Double){
+        mFusedLocationClient.removeLocationUpdates(locationCallback)
         val geocoder: Geocoder
         val addresses: List<Address>
         geocoder = Geocoder(this, Locale.getDefault())
@@ -213,8 +214,9 @@ class TurnOnLocation2Screen : AppCompatActivity() {
             "location" to mutableMapOf(
                 "type" to "Point",
                 "coordinates" to mutableListOf<Double>(
-                    latitude,
-                    longitude
+
+                    longitude,
+                    latitude
                 )
             ),
             "address" to address,

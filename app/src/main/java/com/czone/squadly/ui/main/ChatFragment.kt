@@ -84,8 +84,17 @@ class ChatFragment : Fragment() {
 
             }
             if(snapshots == null){
+                squads_list_wrapper.visibility = View.GONE
+                empty_chat.visibility = View.VISIBLE
                 return@EventListener
             }
+            if(snapshots.count() == 0){
+                squads_list_wrapper.visibility = View.GONE
+                empty_chat.visibility = View.VISIBLE
+                return@EventListener
+            }
+            squads_list_wrapper.visibility = View.VISIBLE
+            empty_chat.visibility = View.GONE
             val messages = mutableListOf<SquadMessage>()
             for (doc in snapshots) {
                 getChats(doc.id, EventListener<QuerySnapshot>() { snapshots1: QuerySnapshot?, e: FirebaseFirestoreException? ->

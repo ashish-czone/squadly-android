@@ -120,10 +120,12 @@ class LoginForInvite : AppCompatActivity() {
             "login_type" to "facebook"
         )
 
-        if(fbUser["gender"] != null){
+        if(fbUser.has("gender") && fbUser["gender"] != null){
             loginRequest["gender"] = fbUser["gender"].toString().toUpperCase()
+        }else{
+            loginRequest["gender"] = "MALE"
         }
-        if(fbUser["email"] != null){
+        if(fbUser.has("email") && fbUser["email"] != null){
             loginRequest["emailId"] = fbUser["email"]
         }
 
@@ -205,7 +207,7 @@ class LoginForInvite : AppCompatActivity() {
                 })
 
             val codeName = intent.getStringExtra("inviteCodeUser")
-            val intent = Intent(this, TurnOnLocation2Screen::class.java)
+            val intent = Intent(this, SelectGenderScreen::class.java)
 
             intent.putExtra("inviteCodeUser", codeName)
 

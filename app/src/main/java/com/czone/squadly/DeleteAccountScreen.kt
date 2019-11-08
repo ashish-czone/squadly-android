@@ -16,6 +16,7 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 import kotlinx.android.synthetic.main.activity_delete_account_screen.*
+import kotlinx.android.synthetic.main.activity_pause_account_screen.*
 
 class  DeleteAccountScreen : AppCompatActivity() {
 
@@ -28,12 +29,14 @@ class  DeleteAccountScreen : AppCompatActivity() {
     private lateinit var submitForBtn: Button;
     var disposable: Disposable? = null
     var user: User? = null
+    private var options: ArrayList<RadioButton> = ArrayList();
 
     var reason:String = "";
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_delete_account_screen)
+        user = AppState.create().getUser();
 
         button1 = findViewById(R.id.radioButtonDelete1);
         button2 = findViewById(R.id.radioButtonDelete2);
@@ -41,35 +44,55 @@ class  DeleteAccountScreen : AppCompatActivity() {
         button4 = findViewById(R.id.radioButtonDelete4);
         button5 = findViewById(R.id.radioButtonDelete5);
         button6 = findViewById(R.id.radioButtonDelete6);
-        button1.setOnClickListener {
-            selectRadio(it, "I dont know how to use Squadly")
-        }
-        button2.setOnClickListener {
-            selectRadio(it, "I can’t match my preference")
-        }
-        button3.setOnClickListener {
-            selectRadio(it, "This is temporary, I’ll be back")
-        }
-        button4.setOnClickListener {
-            selectRadio(it, "I get a lot of abusive messages")
-        }
-        button5.setOnClickListener {
-            selectRadio(it ,"I received too many notifications")
-        }
-        button6.setOnClickListener {
-            if(input_reason.text.toString() == ""){
-                Toast.makeText(this, "Please enter a reason", Toast.LENGTH_LONG)
-                    .show()
-            }else{
-                selectRadio(it, input_reason.text.toString())
-            }
+        options.add(button1)
+        options.add(button2)
+        options.add(button3)
+        options.add(button4)
+        options.add(button5)
+        options.add(button6)
 
-        }
+
 
         submitForBtn = findViewById<Button>(R.id.delete_account_btn);
-        submitForBtn.setOnClickListener {
-            //            AppState.create().saveState("login_reason", searchingFor.toString());
-            deleteAccount()
+        if(user!!.userDetails.is_leader) {
+            button1.setOnClickListener {
+                selectRadio(it, "I dont know how to use Squadly")
+            }
+            button2.setOnClickListener {
+                selectRadio(it, "I can’t match my preference")
+            }
+            button3.setOnClickListener {
+                selectRadio(it, "This is temporary, I’ll be back")
+            }
+            button4.setOnClickListener {
+                selectRadio(it, "I get a lot of abusive messages")
+            }
+            button5.setOnClickListener {
+                selectRadio(it ,"I received too many notifications")
+            }
+            button6.setOnClickListener {
+                if(input_reason.text.toString() == ""){
+                    Toast.makeText(this, "Please enter a reason", Toast.LENGTH_LONG)
+                        .show()
+                }else{
+                    selectRadio(it, input_reason.text.toString())
+                }
+
+            }
+            submitForBtn.setOnClickListener {
+                //            AppState.create().saveState("login_reason", searchingFor.toString());
+                deleteAccount()
+            }
+        }
+        else{
+            submitForBtn.alpha = 0.5f
+            delete_message.alpha = 0.5f
+            delete_reason_area.alpha = 0.5f
+            options.forEach {
+                it.isEnabled = false
+            }
+            Toast.makeText(applicationContext, "Only the inviting person can delete the account", Toast.LENGTH_SHORT)
+                .show()
         }
 
         deleteAccountBackButton.setOnClickListener {
@@ -114,6 +137,9 @@ class  DeleteAccountScreen : AppCompatActivity() {
             val user: User? = Gson().fromJson(json, User::class.java)
             AppState.create().saveUser(user!!)
             Log.d("info", user.toString())
+            val duration = Toast.LENGTH_SHORT
+            Toast.makeText(applicationContext, json["message"].toString(), duration)
+                .show()
             finish()
         } else if(json["success"].asBoolean == false){
             Log.d("error", json["message"].toString());
