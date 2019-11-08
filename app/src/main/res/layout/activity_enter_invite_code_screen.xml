@@ -20,6 +20,7 @@
             android:layout_marginStart="48dp"
             android:layout_marginEnd="48dp"
             android:textStyle="bold"
+            android:fontFamily="@font/notosans_regular"
             android:lineSpacingExtra="5dp"
             app:layout_constraintTop_toTopOf="parent"
     />
@@ -30,82 +31,32 @@
                   android:weightSum="10"
                   android:gravity="center"
                   android:orientation="horizontal">
+
         <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:weightSum="6"
                 android:layout_weight="7"
                 android:gravity="center"
-        >
-
-            <EditText
-                    android:id="@+id/editInviteCode1"
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_weight="1"
-                    android:ems="10"
+                android:orientation="horizontal">
+            <com.poovam.pinedittextfield.LinePinField
+                    android:id="@+id/invite_code_field"
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:inputType="text"
                     android:hint="@string/dot"
-                    android:maxLength="1"
-                    android:paddingBottom="20dp"
-                    android:textAlignment="center"
-                    android:textColorHint="@color/dull_grey" />
-
-            <EditText
-                    android:id="@+id/editInviteCode2"
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_weight="1"
-                    android:ems="10"
-                    android:hint="@string/dot"
-                    android:maxLength="1"
-                    android:paddingBottom="20dp"
-                    android:textAlignment="center"
-                    android:textColorHint="@color/dull_grey" />
-            <EditText
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:ems="10"
-                    android:layout_weight="1"
-                    android:paddingBottom="20dp"
-                    android:hint="@string/dot"
-                    android:textColorHint="@color/dull_grey"
-                    android:textAlignment="center"
-                    android:maxLength="1"
-                    android:id="@+id/editInviteCode3"/>
-            <EditText
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:ems="10"
-                    android:layout_weight="1"
-                    android:paddingBottom="20dp"
-                    android:hint="@string/dot"
-                    android:textColorHint="@color/dull_grey"
-                    android:textAlignment="center"
-                    android:maxLength="1"
-                    android:id="@+id/editInviteCode4"/>
-            <EditText
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:ems="10"
-                    android:layout_weight="1"
-                    android:paddingBottom="20dp"
-                    android:hint="@string/dot"
-                    android:textColorHint="@color/dull_grey"
-                    android:textAlignment="center"
-                    android:maxLength="1"
-                    android:id="@+id/editInviteCode5"/>
-            <EditText
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:ems="10"
-                    android:layout_weight="1"
-                    android:paddingBottom="20dp"
-                    android:hint="@string/dot"
-                    android:textColorHint="@color/dull_grey"
-                    android:textAlignment="center"
-                    android:maxLength="1"
-                    android:id="@+id/editInviteCode6"/>
+                    android:textSelectHandle="@drawable/text_handle"
+                    android:textSize="26sp"
+                    app:distanceInBetween="12dp"
+                    app:bottomTextPaddingDp="5dp"
+                    app:fieldColor="@color/faded_black"
+                    app:highlightColor="@color/subheading"
+                    app:highlightType="allFields"
+                    app:isCursorEnabled="true"
+                    app:isCustomBackground="false"
+                    app:lineThickness="1dp"
+                    app:noOfFields="6"
+                    app:highlightSingleFieldMode="true"
+                    app:fieldBgColor="@color/subheading"/>
         </LinearLayout>
     </LinearLayout>
 
