@@ -13,7 +13,7 @@
   ~ See the License for the specific language governing permissions and
   ~ limitations under the License.
   -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
         android:id="@+id/item"
         android:layout_width="match_parent"
         android:layout_height="100dp"
@@ -30,4 +30,18 @@
             android:focusable="true"
             android:scaleType="center"
             android:src="@drawable/add" />
-</LinearLayout>
+
+    <ImageView
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="10dp"
+            android:id="@+id/removeBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:clickable="true"
+            android:focusable="true"
+            android:scaleType="center"
+            android:src="@drawable/remove" />
+
+
+</FrameLayout>
