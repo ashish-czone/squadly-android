@@ -33,6 +33,7 @@
                 android:textSize="18sp"
                 android:textColor="@color/subheading"
                 android:id="@+id/empty_chat_title"
+                android:fontFamily="@font/notosans_regular"
                 android:textStyle="bold"
                 />
         <TextView android:layout_width="250dp"
@@ -44,6 +45,7 @@
                 android:textAlignment="center"
                 android:layout_marginTop="10dp"
                 android:textSize="14sp"
+                android:fontFamily="@font/notosans_regular"
                 android:textColor="@color/subheading"
                 />
 

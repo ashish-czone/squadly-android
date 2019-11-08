@@ -90,12 +90,14 @@
                             android:ellipsize="end"
                             android:textStyle="bold"
                             android:textColor="@color/subheading"
+                            android:fontFamily="@font/notosans_regular"
                             android:textSize="18sp"/>
                     <TextView
                             android:id="@+id/profile1_subtext"
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
                             android:textColor="@color/subheading"
+                            android:fontFamily="@font/notosans_regular"
                             android:textSize="14sp"/>
                 </LinearLayout>
                 <LinearLayout
@@ -134,12 +136,14 @@
                             android:ellipsize="end"
                             android:textStyle="bold"
                             android:textColor="@color/light_shade"
+                            android:fontFamily="@font/notosans_regular"
                             android:textSize="18sp"/>
                     <TextView
                             android:id="@+id/profile2_subtext"
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
                             android:textColor="@color/light_shade"
+                            android:fontFamily="@font/notosans_regular"
                             android:textSize="14sp"/>
                 </LinearLayout>
 

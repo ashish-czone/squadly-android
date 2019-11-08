@@ -105,13 +105,15 @@
                             android:maxLines="1"
                             android:ellipsize="end"
                             android:textStyle="bold"
-                            android:textColor="@color/subheading"/>
+                            android:textColor="@color/subheading"
+                            android:fontFamily="@font/notosans_regular"/>
                     <TextView
                             android:id="@+id/profile1_subtext"
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
                             android:textSize="12sp"
                             android:layout_marginTop="4dp"
+                            android:fontFamily="@font/notosans_regular"
                             android:textColor="@color/subheading"/>
                 </LinearLayout>
                 <LinearLayout
@@ -151,6 +153,7 @@
                             android:maxLines="1"
                             android:ellipsize="end"
                             android:textStyle="bold"
+                            android:fontFamily="@font/notosans_regular"
                             android:textColor="@color/light_shade"/>
                     <TextView
                             android:id="@+id/profile2_subtext"
@@ -158,6 +161,7 @@
                             android:layout_width="wrap_content"
                             android:textSize="12sp"
                             android:layout_marginTop="4dp"
+                            android:fontFamily="@font/notosans_regular"
                             android:textColor="@color/light_shade"/>
                 </LinearLayout>
 
