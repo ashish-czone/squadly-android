@@ -38,12 +38,11 @@
                 android:layout_weight="7"
                 android:gravity="center"
                 android:orientation="horizontal">
-            <com.poovam.pinedittextfield.LinePinField
+            <com.czone.squadly.utils.pin.LinePinField
                     android:id="@+id/invite_code_field"
                     android:layout_width="wrap_content"
                     android:layout_height="50dp"
                     android:inputType="text"
-                    android:hint="@string/dot"
                     android:textSelectHandle="@drawable/text_handle"
                     android:textSize="26sp"
                     app:distanceInBetween="12dp"
