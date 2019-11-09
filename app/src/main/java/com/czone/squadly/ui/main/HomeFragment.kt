@@ -43,6 +43,7 @@ import kotlinx.android.synthetic.main.fragment_profile.profile1_text
 import com.czone.squadly.data.SliderAdapterExample
 import com.czone.squadly.data.SquadsAdapter
 import com.czone.squadly.utils.VerticalViewPager
+import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.tabs.TabLayout
 import com.smarteist.autoimageslider.IndicatorAnimations
 import com.smarteist.autoimageslider.SliderAnimations
@@ -66,9 +67,12 @@ class HomeFragment() : Fragment() {
     private lateinit var adapter: SliderAdapterExample
 
 
+
     //var squads: List<Squad> = mutableListOf()
 
     companion object{
+        lateinit var likeBtn: FloatingActionButton
+        lateinit var unlikeBtn: FloatingActionButton
         private var squads: List<Squad> = mutableListOf()
         var currentIndex: Int = 0
     }
