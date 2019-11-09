@@ -1,5 +1,6 @@
 package com.czone.squadly.ui.main
 
+import android.content.DialogInterface
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -60,6 +61,7 @@ import kotlinx.android.synthetic.main.fragment_home.work_profile as work_profile
  * A placeholder fragment containing a simple view.
  */
 class HomeFragment() : Fragment() {
+
 
 
     var disposable: Disposable? = null
@@ -142,18 +144,30 @@ class HomeFragment() : Fragment() {
 
         val reportButton:LinearLayout = view.findViewById(R.id.reportButton)
         reportButton.setOnClickListener {
-            val reportFragment = ReportDialogFragment()
+            if(squads.isEmpty()){
+                Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
+                    .show()
+                return@setOnClickListener
+            }
+            val reportFragment = ReportDialogFragment(this)
+
             val bundle = Bundle()
             bundle.putString("squad_id", squads[currentIndex]._id.oid)
             bundle.putString("squad_user1", squads[currentIndex].user1.userDetails.name)
             bundle.putString("squad_user2", squads[currentIndex].user2.userDetails.name)
             reportFragment.arguments = bundle
             reportFragment.show(fragmentManager!!, "Title")
+
         }
 
 
 
         shareButton.setOnClickListener {
+            if(squads.isEmpty()){
+                Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
+                    .show()
+                return@setOnClickListener
+            }
             val sendIntent: Intent = Intent().apply {
                 action = Intent.ACTION_SEND
                 putExtra(Intent.EXTRA_TEXT, "Find ${squads[currentIndex].user1.userDetails.name} & ${squads[currentIndex].user2.userDetails.name} or other nice people to hang out with on Squadly.\n" +
@@ -171,6 +185,8 @@ class HomeFragment() : Fragment() {
 
 
     }
+
+
 
     private fun showResult(result: JsonObject){
         if(result["success"].asBoolean == true){
@@ -280,6 +296,11 @@ class HomeFragment() : Fragment() {
     }
 
     private fun seenSquad() {
+        if(squads.isEmpty()){
+            Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
+                .show()
+            return
+        }
 //        val nameTxt: EditText = findViewById(R.id.input_name)
         val user = AppState.create().getUser();
         val seenSquadRequest:MutableMap<String, Any?> = mutableMapOf(
@@ -318,6 +339,11 @@ class HomeFragment() : Fragment() {
     }
 
     private fun uneenSquad() {
+        if(squads.isEmpty()){
+            Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
+                .show()
+            return
+        }
 //        val nameTxt: EditText = findViewById(R.id.input_name)
         val user = AppState.create().getUser();
         val unseenSquadRequest:MutableMap<String, Any?> = mutableMapOf(
@@ -358,7 +384,7 @@ class HomeFragment() : Fragment() {
         disposable?.dispose()
     }
 
-    private fun replaceFragment(){
+    public fun replaceFragment(){
 
         //transaction?.addToBackStack(null)
         currentIndex++
