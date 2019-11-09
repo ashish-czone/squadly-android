@@ -1,6 +1,7 @@
 package com.czone.squadly.data
 
 import android.content.Context
+import android.content.res.Resources
 import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
@@ -11,6 +12,9 @@ import com.czone.squadly.EditYourProfileScreen
 import com.czone.squadly.R
 import java.util.*
 import kotlin.collections.ArrayList
+import android.util.DisplayMetrics
+
+
 
 
 class RecyclerViewAdapter(private val mContext: Context, private val data: ArrayList<String>) :
@@ -26,6 +30,10 @@ class RecyclerViewAdapter(private val mContext: Context, private val data: Array
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyViewHolder {
         val itemView =
             LayoutInflater.from(parent.context).inflate(R.layout.cardview_row, parent, false)
+        val displayMetrics = DisplayMetrics()
+        val width = Resources.getSystem().getDisplayMetrics().widthPixels;
+        val x = ((width-20)/2) /2 - 10
+        itemView.layoutParams.height = x
         return MyViewHolder(itemView)
     }
 

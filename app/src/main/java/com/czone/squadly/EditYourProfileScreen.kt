@@ -27,6 +27,7 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.content.DialogInterface
 import android.content.pm.PackageManager
+import android.content.res.Resources
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
@@ -197,8 +198,13 @@ class EditYourProfileScreen : AppCompatActivity() {
         image_recycler_view.adapter = mAdapter
 
         image_recycler_view.setLayoutManager(GridLayoutManager(applicationContext, 2))
-        val itemDecoration = GridSpacingItemDecoration(applicationContext, R.dimen.item_offset)
-        image_recycler_view.addItemDecoration(itemDecoration);
+
+
+        image_recycler_view.addItemDecoration(GridSpacingItemDecoration(3, 20, false));
+
+        val width = Resources.getSystem().getDisplayMetrics().widthPixels;
+        val x = (width-20)/2
+        profilePicWrapper.layoutParams.height = x
 
         images = user!!.userDetails.images
         for ((index, image) in images.withIndex()){
