@@ -187,7 +187,7 @@ class EditYourProfileScreen : AppCompatActivity() {
         images = user!!.userDetails.images
         for ((index, image) in images.withIndex()){
             if(index == 0){
-                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector);
+                Utils.showProfilePic(imageSelector, image, user?.userDetails?.gender)
             }
 //            else if(index == 1){
 //                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector2);
