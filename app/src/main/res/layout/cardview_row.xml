@@ -31,6 +31,12 @@
             android:scaleType="center"
             android:src="@drawable/add" />
 
+
+    <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+        android:id="@+id/image_holder"
+        />
     <ImageView
             android:layout_marginTop="10dp"
             android:layout_marginEnd="10dp"
@@ -42,6 +48,9 @@
             android:focusable="true"
             android:scaleType="center"
             android:src="@drawable/remove" />
-
-
+    <ProgressBar
+            android:visibility="gone"
+            android:id="@+id/imgLoader"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
 </FrameLayout>

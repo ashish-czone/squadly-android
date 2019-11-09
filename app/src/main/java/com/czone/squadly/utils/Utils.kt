@@ -195,7 +195,7 @@ class Utils{
 
                 Picasso
                     .get()
-                    .load(url)
+                    .load(getImageUrl(url))
                     .placeholder(placeholder)
                     .error(placeholder)
                     .into(imageView);
