@@ -188,6 +188,10 @@
         <item>Ten</item>
     </array>
 
+    <string name="float_warn_show_me">Only the inviting person can change this preference.</string>
+    <string name="float_warn_pause">Only the inviting person can pause the account.</string>
+    <string name="float_warn_delete">Only the inviting person can delete the account.</string>
+
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>
