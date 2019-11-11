@@ -25,7 +25,9 @@ import com.google.gson.JsonObject
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
+import kotlinx.android.synthetic.main.activity_login.*
 import kotlinx.android.synthetic.main.activity_login_for_invite.*
+import kotlinx.android.synthetic.main.activity_login_for_invite.progressBar_cyclic
 import org.json.JSONObject
 import java.util.*
 
@@ -109,7 +111,7 @@ class LoginForInvite : AppCompatActivity() {
         })
     }
     private fun login(fbUser: JSONObject) {
-
+        progressBar_cyclic.visibility = View.VISIBLE
         val loginRequest:MutableMap<String, Any?> = mutableMapOf(
             "name" to fbUser["name"],
             "profile_pic" to ((fbUser["picture"] as JSONObject)["data"] as JSONObject)["url"],
@@ -185,6 +187,7 @@ class LoginForInvite : AppCompatActivity() {
 //    }
 
     private fun showResult(json: JsonObject) {
+        progressBar_cyclic.visibility = View.GONE
         if (json["success"].asBoolean == true) {
             //Decode result to user and save in state
             val user: User? = Gson().fromJson(json, User::class.java)
@@ -205,6 +208,8 @@ class LoginForInvite : AppCompatActivity() {
 
 
                 })
+
+
 
             val codeName = intent.getStringExtra("inviteCodeUser")
             val intent = Intent(this, SelectGenderScreen::class.java)

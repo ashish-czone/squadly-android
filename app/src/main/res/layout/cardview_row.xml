@@ -16,24 +16,41 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
         android:id="@+id/item"
         android:layout_width="match_parent"
-        android:layout_height="100dp"
+        android:layout_height="wrap_content"
         android:clickable="true"
         android:focusable="true"
-        android:foreground="?selectableItemBackground"
         android:background="@drawable/description_bg"
-        android:layout_marginStart="2dp"
-        android:layout_marginTop="5dp"
-        android:layout_marginEnd="2dp"
         >
+    <ImageView
+            android:id="@+id/plusBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:scaleType="center"
+            android:src="@drawable/add" />
 
 
     <ImageView
-            android:id="@+id/plusBtn"
-            android:clickable="true"
-            android:focusable="true"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+        android:id="@+id/image_holder"
+        />
+    <ImageView
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="10dp"
+            android:id="@+id/removeBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical|center_horizontal"
+            android:layout_gravity="top|end"
+            android:clickable="true"
+            android:focusable="true"
             android:scaleType="center"
-            android:src="@drawable/add" />
+            android:src="@drawable/remove" />
+    <ProgressBar
+            android:visibility="gone"
+            android:id="@+id/imgLoader"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
 </FrameLayout>

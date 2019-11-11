@@ -27,17 +27,21 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.content.DialogInterface
 import android.content.pm.PackageManager
+import android.content.res.Resources
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
 import android.os.Environment.DIRECTORY_DCIM
 import android.os.Environment.getExternalStoragePublicDirectory
 import android.os.SystemClock
+import android.view.View
 import androidx.annotation.RequiresApi
 import androidx.core.content.FileProvider
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView
 import com.czone.squadly.Models.College
+import com.czone.squadly.data.GridSpacingItemDecoration
 import com.czone.squadly.data.ItemMoveCallback
 import com.czone.squadly.data.RecyclerViewAdapter
 import com.czone.squadly.utils.Utils
@@ -47,6 +51,7 @@ import okhttp3.MultipartBody
 import okhttp3.RequestBody
 import java.io.File
 import java.io.IOException
+import java.lang.Exception
 import java.text.SimpleDateFormat
 import java.util.*
 import kotlin.collections.ArrayList
@@ -153,30 +158,7 @@ class EditYourProfileScreen : AppCompatActivity() {
             bottomSheetDialog.show()
 
         }
-//        imageSelector2 = findViewById(R.id.image_selector2)
-//        imageSelector2.setOnClickListener {
-//            imageView = imageSelector2
-//            selectedImageIndex = 1
-//            bottomSheetDialog.show()
-//        }
-//        imageSelector3 = findViewById(R.id.image_selector3)
-//        imageSelector3.setOnClickListener {
-//            imageView = imageSelector3
-//            selectedImageIndex = 2
-//            bottomSheetDialog.show()
-//        }
-//        imageSelector4 = findViewById(R.id.image_selector4)
-//        imageSelector4.setOnClickListener {
-//            imageView = imageSelector4
-//            selectedImageIndex = 3
-//            bottomSheetDialog.show()
-//        }
-//        imageSelector5 = findViewById(R.id.image_selector5)
-//        imageSelector5.setOnClickListener {
-//            imageView = imageSelector5
-//            selectedImageIndex = 4
-//            bottomSheetDialog.show()
-//        }
+
 
         var stringArrayList =  ArrayList<String>();
         stringArrayList.add("Item 1");
@@ -184,7 +166,7 @@ class EditYourProfileScreen : AppCompatActivity() {
         stringArrayList.add("Item 3");
         stringArrayList.add("Item 4");
 
-        mAdapter = RecyclerViewAdapter(this, stringArrayList);
+        mAdapter = RecyclerViewAdapter(this, user!!.userDetails.images);
 
         var callback: ItemTouchHelper.Callback = ItemMoveCallback(mAdapter);
         var touchHelper = ItemTouchHelper(callback);
@@ -193,10 +175,19 @@ class EditYourProfileScreen : AppCompatActivity() {
 
         image_recycler_view.adapter = mAdapter
 
+        val layoutManager = GridLayoutManager(applicationContext, 2)
+        image_recycler_view.setLayoutManager(layoutManager)
+
+        image_recycler_view.addItemDecoration(GridSpacingItemDecoration(3, 20, false));
+
+        val width = Resources.getSystem().getDisplayMetrics().widthPixels;
+        val x = (width-20)/2
+        profilePicWrapper.layoutParams.height = x
+
         images = user!!.userDetails.images
         for ((index, image) in images.withIndex()){
             if(index == 0){
-                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector);
+                Utils.showProfilePic(imageSelector, image, user?.userDetails?.gender)
             }
 //            else if(index == 1){
 //                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector2);
@@ -221,14 +212,34 @@ class EditYourProfileScreen : AppCompatActivity() {
 //        editProfile()
     }
 
+//    fun updateImageRecyclerView(){
+//        val data = images
+//        for (position in 0..3){
+//            val holder = image_recycler_view.findViewHolderForAdapterPosition(position) as RecyclerViewAdapter.MyViewHolder
+//            if(data.lastIndex < position){
+//                Utils.showProfilePic(holder.imageHolder, data[position+1], user!!.userDetails.gender)
+//            }else if(data.lastIndex == position){
+//                holder.plusBtn.visibility = View.VISIBLE
+//            }else{
+//                holder.plusBtn.visibility = View.GONE
+//            }
+//        }
+//    }
+
     override fun onBackPressed() {
         editProfile()
     }
 
     fun openImageSelection(imgView: ImageView, index: Int){
         imageView = imgView
-        selectedImageIndex = index
+        selectedImageIndex = index+1
         bottomSheetDialog.show()
+    }
+
+    fun removeImage(position: Int){
+        images.removeAt(position+1)
+        mAdapter.data = images
+        mAdapter.notifyDataSetChanged()
     }
 
     //
@@ -445,53 +456,22 @@ class EditYourProfileScreen : AppCompatActivity() {
             return
         }
 
-        val nameTxt:EditText = findViewById(R.id.input_name)
         val user = AppState.create().getUser();
-        var work_job_profile: String?
-        var work_company_name: String?
-        var college: MutableMap<String, Any>?
-        var about_me: String?
-//        var age_dob: Int?
-        if(input_work.text.toString() == ""){
-            work_job_profile = null
-        }else{
-            work_job_profile = input_work.text.toString()
-        }
-
-        if(input_company.text.toString() == ""){
-            work_company_name = null
-        }else{
-            work_company_name = input_company.text.toString()
-        }
-
-        if(input_school.text.toString() == ""){
-            college = null
-        }else{
-            college = mutableMapOf(
-                "college_name" to input_school.text.toString()
-            )
-        }
-
-        if(input_about.text.toString() == ""){
-            about_me = null
-        }else{
-            about_me = input_about.text.toString()
-        }
 
 
 
         val editProfileRequest:MutableMap<String, Any?> = mutableMapOf(
-//            "name" to input_name.text.toString(),
             "images" to images,
             "_id" to user?.userDetails?._id.toString(),
             "work" to mutableMapOf<String, Any?>(
-                "job_profile" to work_job_profile,
-                "company_name" to work_company_name
+                "job_profile" to input_work.text.toString(),
+                "company_name" to input_company.text.toString()
             ),
-            "college" to college,
-            "about_me" to about_me,
+            "college" to mutableMapOf<String, Any?> (
+                "college_name" to input_school.text.toString()
+            ),
+            "about_me" to input_about.text.toString(),
             "height" to ""
-//            "age" to input_dob.text.toString().toInt()
         )
 
         disposable =
@@ -505,7 +485,14 @@ class EditYourProfileScreen : AppCompatActivity() {
     }
 
     private fun fileUpload(imagePath: Uri) {
+        if(selectedImageIndex == 0){
+            imgLoaderMain.visibility = View.VISIBLE
+        }else{
+            val holder = image_recycler_view.findViewHolderForAdapterPosition(selectedImageIndex-1) as RecyclerViewAdapter.MyViewHolder
+            holder.imgLoader.visibility = View.VISIBLE
+        }
 
+        bottomSheetDialog.hide()
         var realPath:String? = getRealPathFromURI(imagePath)
         var file:File = File(realPath)// initialize file here
 
@@ -533,16 +520,56 @@ class EditYourProfileScreen : AppCompatActivity() {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
                     { result -> showUploadResult(result) },
-                    { error -> showError(error.message) }
+                    { error -> showUploadError(error.message) }
                 )
     }
 
     private fun showUploadResult(json: JsonObject) {
-        if (json["success"].asBoolean == true) {
-            images[selectedImageIndex] = imageUploadKey
-        }else{
+        if(selectedImageIndex == 0){
+            imgLoaderMain.visibility = View.GONE
+            if (json["success"].asBoolean == true) {
+                if(images.isEmpty()){
+                    images.add(imageUploadKey)
+                }else{
+                    images[0] = imageUploadKey
+                }
+                Utils.showProfilePic(imageView, imageUploadKey+"?=" + System.currentTimeMillis(), user!!.userDetails.gender)
+                Toast.makeText(this, "File Uploaded", Toast.LENGTH_LONG).show()
 
+            }else{
+
+                Toast.makeText(this, json["error"].toString(), Toast.LENGTH_LONG).show()
+            }
+        }else{
+            val holder = image_recycler_view.findViewHolderForAdapterPosition(selectedImageIndex-1) as RecyclerViewAdapter.MyViewHolder
+            holder.imgLoader.visibility = View.GONE
+            if (json["success"].asBoolean == true) {
+
+                images.add(imageUploadKey)
+                mAdapter.data = images
+                mAdapter.notifyDataSetChanged()
+                Toast.makeText(this, "File Uploaded", Toast.LENGTH_LONG).show()
+
+            }else{
+                imageView.setImageBitmap(null)
+                holder.imageHolder.visibility = View.GONE
+                holder.plusBtn.visibility = View.VISIBLE
+                Toast.makeText(this, json["error"].toString(), Toast.LENGTH_LONG).show()
+            }
         }
+
+    }
+
+    private fun showUploadError(error:String?){
+        Log.e("error", error)
+        if(selectedImageIndex != 0){
+            val holder = image_recycler_view.findViewHolderForAdapterPosition(selectedImageIndex-1) as RecyclerViewAdapter.MyViewHolder
+            holder.imgLoader.visibility = View.GONE
+            imageView.setImageBitmap(null)
+            imageView.visibility = View.GONE
+        }
+
+        Toast.makeText(this, "An error occurred while uploading your image", Toast.LENGTH_LONG).show()
     }
 
     private fun showResult(json: JsonObject) {

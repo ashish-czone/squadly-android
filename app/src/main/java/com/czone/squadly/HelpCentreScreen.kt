@@ -15,7 +15,7 @@ class HelpCentreScreen : AppCompatActivity() {
 
         var backBtn:LinearLayout = findViewById(R.id.HelpBackBtn)
         backBtn.setOnClickListener {
-            startActivity(Intent(this, HomeActivity::class.java))
+            finish()
         }
         var tutorialBtn:LinearLayout = findViewById(R.id.tutorial)
         tutorialBtn.setOnClickListener {
@@ -44,7 +44,7 @@ class HelpCentreScreen : AppCompatActivity() {
 
     }
     override fun onBackPressed() {
-        startActivity(Intent(this, HomeActivity::class.java))
+       finish()
     }
 }
 

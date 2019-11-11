@@ -41,7 +41,8 @@ class MainActivity : AppCompatActivity() {
 
                 if(viewPager.currentItem == 2){
                     if(via == "helpScreen"){
-                        startActivity(Intent(this, HelpCentreScreen::class.java))
+                        //startActivity(Intent(this, HelpCentreScreen::class.java))
+                        finish()
                     }else{
                         startActivity(Intent(this, LoginActivity::class.java))
                     }
