@@ -128,7 +128,7 @@ class EditYourProfileScreen : AppCompatActivity() {
         bottomSheetDialog = BottomSheetDialog(this)
         bottomSheetDialog.setContentView(dialogView)
 
-        bottomSheetDialog.findViewById<TextView>(R.id.open_camera_btn)!!.setOnClickListener {
+        bottomSheetDialog.findViewById<LinearLayout>(R.id.open_camera_btn)!!.setOnClickListener {
             permissions = arrayListOf()
             permissions.add(Manifest.permission.CAMERA);
             permissions.add(Manifest.permission.READ_EXTERNAL_STORAGE);
@@ -142,7 +142,7 @@ class EditYourProfileScreen : AppCompatActivity() {
 
         }
 
-        bottomSheetDialog.findViewById<TextView>(R.id.open_gallery_button)!!.setOnClickListener {
+        bottomSheetDialog.findViewById<LinearLayout>(R.id.open_gallery_button)!!.setOnClickListener {
             permissions = arrayListOf()
             permissions.add(Manifest.permission.READ_EXTERNAL_STORAGE);
             permissionsToRequest = findUnAskedPermissions(permissions);
