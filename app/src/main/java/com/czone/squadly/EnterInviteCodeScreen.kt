@@ -60,6 +60,8 @@ class EnterInviteCodeScreen : AppCompatActivity() {
 
         }
 
+        invite_code_field.onChange {  }
+
 //        val code1:EditText = findViewById(R.id.editInviteCode1)
 //        code1.onChange {  }
 //        pinTxts.add(code1)
@@ -83,11 +85,7 @@ class EnterInviteCodeScreen : AppCompatActivity() {
     }
 
     fun getPinEntry(): String{
-        var pin: String = "";
-        pinTxts.forEach {
-            pin += it.text;
-        }
-        return pin;
+        return invite_code_field.text.toString()
     }
 
     fun EditText.onChange(cb: (String) -> Unit) {
@@ -95,24 +93,8 @@ class EnterInviteCodeScreen : AppCompatActivity() {
 
             override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
                 // TODO Auto-generated method stub
-                val text = currentFocus as TextView
 
-                if (text != null && text.length() > 0) {
-                    val next = text.focusSearch(View.FOCUS_RIGHT) // or FOCUS_FORWARD
-                    if(next is EditText){
-                        next.requestFocus()
-                        invite_submit_btn.isEnabled = getPinEntry().length == 6
-                    }
-
-
-                }else{
-                    val prev = text.focusSearch(View.FOCUS_LEFT) // or FOCUS_FORWARD
-                    if(prev is EditText){
-                        prev.requestFocus()
-                        invite_submit_btn.isEnabled = getPinEntry().length == 6
-                    }
-                }
-
+                invite_submit_btn.isEnabled = getPinEntry().length == 6
 
 
             }

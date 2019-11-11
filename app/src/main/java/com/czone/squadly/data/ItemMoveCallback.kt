@@ -3,7 +3,7 @@ package com.czone.squadly.data
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.ItemTouchHelper
 
-class ItemMoveCallback(private val mAdapter: ItemTouchHelperContract) : ItemTouchHelper.Callback() {
+class ItemMoveCallback(private val mAdapter: RecyclerViewAdapter) : ItemTouchHelper.Callback() {
 
     override fun isLongPressDragEnabled(): Boolean {
         return true
@@ -22,6 +22,7 @@ class ItemMoveCallback(private val mAdapter: ItemTouchHelperContract) : ItemTouc
         recyclerView: RecyclerView,
         viewHolder: RecyclerView.ViewHolder
     ): Int {
+
         val dragFlags = ItemTouchHelper.UP or ItemTouchHelper.DOWN or ItemTouchHelper.START or ItemTouchHelper.END
         return ItemTouchHelper.Callback.makeMovementFlags(dragFlags, 0)
     }
@@ -30,8 +31,13 @@ class ItemMoveCallback(private val mAdapter: ItemTouchHelperContract) : ItemTouc
         recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder,
         target: RecyclerView.ViewHolder
     ): Boolean {
-        mAdapter.onRowMoved(viewHolder.adapterPosition, target.adapterPosition)
-        return true
+        if(mAdapter.data.lastIndex > viewHolder.adapterPosition && mAdapter.data.lastIndex > target.adapterPosition){
+            mAdapter.onRowMoved(viewHolder.adapterPosition, target.adapterPosition)
+            return true
+        }else{
+            return false
+        }
+
     }
 
     override fun onSelectedChanged(

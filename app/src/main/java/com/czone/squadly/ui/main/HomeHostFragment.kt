@@ -8,7 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 
 import com.czone.squadly.R
-
+import kotlinx.android.synthetic.main.fragment_home_host.*
 
 
 /**
@@ -22,13 +22,22 @@ class HomeHostFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
+
         // Inflate the layout for this fragment
         val view = inflater.inflate(R.layout.fragment_home_host, container, false)
+
+        return view
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        HomeFragment.likeBtn = likeBtn
+        HomeFragment.unlikeBtn = unlikeBtn
         if (fragment == null) {
             replaceFragment(HomeFragment());
         }
-        return view
     }
+
 
     public fun replaceFragment(fragment: Fragment){
         val transaction = childFragmentManager?.beginTransaction()
