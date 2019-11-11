@@ -18,6 +18,8 @@ import io.reactivex.schedulers.Schedulers
 import kotlinx.android.synthetic.main.activity_edit_your_profile_screen.*
 import kotlinx.android.synthetic.main.activity_edit_your_profile_screen.progressBar_cyclic
 import kotlinx.android.synthetic.main.activity_login.*
+import kotlinx.android.synthetic.main.activity_pause_account_screen.*
+import kotlinx.android.synthetic.main.activity_show_me_screen.*
 
 class ShowMeScreen : AppCompatActivity() {
     private lateinit var searchingForBtn: LinearLayout;
@@ -76,6 +78,10 @@ class ShowMeScreen : AppCompatActivity() {
             }
             Toast.makeText(applicationContext, "You must be a leader", Toast.LENGTH_SHORT)
                 .show()
+            showme_msg.visibility = View.VISIBLE
+        }
+        else{
+            showme_msg.visibility = View.GONE
         }
         searchingForBtn = findViewById<LinearLayout>(R.id.searching_submit);
         searchingForBtn.setOnClickListener {

@@ -83,6 +83,7 @@ class  DeleteAccountScreen : AppCompatActivity() {
                 //            AppState.create().saveState("login_reason", searchingFor.toString());
                 deleteAccount()
             }
+            delete_msg.visibility = View.GONE
         }
         else{
             submitForBtn.alpha = 0.5f
@@ -93,6 +94,7 @@ class  DeleteAccountScreen : AppCompatActivity() {
             }
             Toast.makeText(applicationContext, "Only the inviting person can delete the account", Toast.LENGTH_SHORT)
                 .show()
+            delete_msg.visibility = View.VISIBLE
         }
 
         deleteAccountBackButton.setOnClickListener {
