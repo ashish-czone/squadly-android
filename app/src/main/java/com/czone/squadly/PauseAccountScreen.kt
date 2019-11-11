@@ -17,7 +17,9 @@ import com.google.gson.JsonObject
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
+import kotlinx.android.synthetic.main.activity_edit_your_profile_screen.*
 import kotlinx.android.synthetic.main.activity_pause_account_screen.*
+import kotlinx.android.synthetic.main.activity_view_profile_of_partner_screen.*
 
 class PauseAccountScreen : AppCompatActivity() {
 
@@ -75,8 +77,11 @@ class PauseAccountScreen : AppCompatActivity() {
             }
             submitForBtn.setOnClickListener {
                 //            AppState.create().saveState("login_reason", searchingFor.toString());
+
                 pauseAccount()
             }
+            pause_msg.visibility = View.GONE
+
         }else{
             submitForBtn.alpha = 0.5f
             pause_account_options_wrapper.alpha = 0.5f
@@ -86,6 +91,7 @@ class PauseAccountScreen : AppCompatActivity() {
             }
             Toast.makeText(applicationContext, "Only the inviting person can pause the account", Toast.LENGTH_SHORT)
                 .show()
+            pause_msg.visibility = View.VISIBLE
         }
 
 
