@@ -11,6 +11,7 @@ import android.widget.RadioButton
 import android.widget.Toast
 import com.czone.squadly.Models.User
 import com.czone.squadly.api.ApiService
+import com.czone.squadly.ui.main.HomeFragment
 import com.czone.squadly.utils.AppState
 import com.google.gson.Gson
 import com.google.gson.JsonObject
@@ -20,6 +21,7 @@ import io.reactivex.schedulers.Schedulers
 import kotlinx.android.synthetic.main.activity_edit_your_profile_screen.*
 import kotlinx.android.synthetic.main.activity_pause_account_screen.*
 import kotlinx.android.synthetic.main.activity_view_profile_of_partner_screen.*
+import kotlinx.android.synthetic.main.fragment_home.*
 
 class PauseAccountScreen : AppCompatActivity() {
 
@@ -139,7 +141,9 @@ class PauseAccountScreen : AppCompatActivity() {
             val duration = Toast.LENGTH_SHORT
             Toast.makeText(applicationContext, json["message"].toString(), duration)
                 .show()
-            finish()
+//            paused_account.visibility = View.VISIBLE
+            startActivity(Intent(this, HomeFragment::class.java));
+
         } else if(json["success"].asBoolean == false){
             Log.d("error", json["message"].toString());
             val duration = Toast.LENGTH_SHORT
