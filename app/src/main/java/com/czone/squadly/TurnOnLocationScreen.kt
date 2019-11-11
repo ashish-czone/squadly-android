@@ -222,7 +222,8 @@ class TurnOnLocationScreen : AppCompatActivity() {
         val request:MutableMap<String, Any?> = mutableMapOf(
             "_id" to user!!.userDetails._id.toString(),
             "login_reason" to user.userDetails.login_reason,
-            "age" to 25,
+            "age" to user.userDetails.age,
+            "gender" to user.userDetails.gender,
             "location" to mutableMapOf(
                 "type" to "Point",
                 "coordinates" to mutableListOf<Double>(
