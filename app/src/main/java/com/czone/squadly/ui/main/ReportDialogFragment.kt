@@ -23,7 +23,7 @@ import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 import kotlinx.android.synthetic.main.dialog_report.*
 
-class ReportDialogFragment: DialogFragment(){
+class ReportDialogFragment(private val mContext: HomeFragment? = null): DialogFragment(){
 
     private lateinit var button1: RadioButton;
     private lateinit var button2: RadioButton;
@@ -115,11 +115,12 @@ class ReportDialogFragment: DialogFragment(){
     }
     private fun showResult(json: JsonObject) {
         if (json["success"].asBoolean == true) {
-            val user: User? = Gson().fromJson(json, User::class.java)
-            AppState.create().saveUser(user!!)
+
             val duration = Toast.LENGTH_SHORT
-            Toast.makeText(context, json["message"].toString(), duration)
+            Toast.makeText(context, "Squad has been reported", duration)
                 .show()
+            dismiss()
+            mContext?.replaceFragment()
 //            var intent = Intent(activity, EditYourProfileScreen::class.java)
 //            startActivity(intent);
 

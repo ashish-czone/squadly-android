@@ -96,6 +96,9 @@
     <string name="work">WORK</string>
     <string name="college">COLLEGE</string>
     <string name="about_me">ABOUT ME</string>
+    <string name="camera">Camera</string>
+    <string name="gallery">Gallery</string>
+
 
     <string name="brag">Brag about yourself here...</string>
     <string name="my_pair">MY PAIR</string>
