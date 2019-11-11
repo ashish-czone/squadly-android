@@ -167,8 +167,8 @@ class PreferencesScreen : AppCompatActivity() {
             "location" to mutableMapOf(
                 "type" to "Point",
                 "coordinates" to mutableListOf<Double>(
-                    latitude,
-                    longitude
+                    longitude,
+                    latitude
                 )
             ),
             "address" to address,
