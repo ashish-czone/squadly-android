@@ -16,6 +16,8 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 import kotlinx.android.synthetic.main.activity_edit_your_profile_screen.*
+import kotlinx.android.synthetic.main.activity_edit_your_profile_screen.progressBar_cyclic
+import kotlinx.android.synthetic.main.activity_login.*
 
 class ShowMeScreen : AppCompatActivity() {
     private lateinit var searchingForBtn: LinearLayout;
@@ -77,12 +79,14 @@ class ShowMeScreen : AppCompatActivity() {
         }
         searchingForBtn = findViewById<LinearLayout>(R.id.searching_submit);
         searchingForBtn.setOnClickListener {
+            progressBar_cyclic.visibility = View.VISIBLE
             editProfile()
 
         }
 
     }
     override fun onBackPressed() {
+        progressBar_cyclic.visibility = View.VISIBLE
         editProfile()
     }
 
@@ -148,6 +152,7 @@ class ShowMeScreen : AppCompatActivity() {
                 )
     }
     private fun showResult(json: JsonObject) {
+        progressBar_cyclic.visibility = View.GONE
         if (json["success"].asBoolean == true) {
             val user: User? = Gson().fromJson(json, User::class.java)
             AppState.create().saveUser(user!!)
