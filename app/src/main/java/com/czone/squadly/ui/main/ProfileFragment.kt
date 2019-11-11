@@ -20,6 +20,7 @@ import com.squareup.picasso.Picasso
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
+import kotlinx.android.synthetic.main.activity_preferences_screen.*
 import kotlinx.android.synthetic.main.fragment_profile.*
 
 /**
@@ -109,6 +110,11 @@ class ProfileFragment : Fragment() {
                 )
     }
 
+    override fun onResume() {
+        super.onResume()
+        user = AppState.create().getUser()
+        Utils.showProfilePic(self_account, user?.userDetails?.profile_pic+"?=" + System.currentTimeMillis(), user?.userDetails?.gender)
+    }
     private fun showResult(result: JsonObject){
         if(result["success"].asBoolean == true){
             user?.partner = Gson().fromJson(result, User::class.java)
