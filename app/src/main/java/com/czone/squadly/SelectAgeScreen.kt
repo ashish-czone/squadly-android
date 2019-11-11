@@ -14,7 +14,6 @@ import com.czone.squadly.utils.AppState
 //import kotlinx.android.synthetic.main.activity_age.*
 import kotlinx.android.synthetic.main.activity_select_age_screen.*
 
-import com.shawnlin.numberpicker.NumberPicker;
 
 
 class SelectAgeScreen : AppCompatActivity() {
