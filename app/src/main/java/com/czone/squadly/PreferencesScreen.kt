@@ -46,7 +46,7 @@ class PreferencesScreen : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_preferences_screen)
 
-        val user = AppState.create().getUser()
+        user = AppState.create().getUser()
         myLocationText.text = "Current Location (${user!!.userDetails.city}, ${user!!.userDetails.country})"
         searching_for.text = " (${user!!.userDetails.login_reason}"
 
@@ -92,13 +92,13 @@ class PreferencesScreen : AppCompatActivity() {
         options.add("Couple Friends with Kids (Along with my Spouse/Partner)")
 
         var searchingFor: Int?
-        if(user != null && user.userDetails.is_leader){
-            searchingFor = user.userDetails.login_reason!!;
+        if(user != null && user!!.userDetails.is_leader){
+            searchingFor = user!!.userDetails.login_reason!!;
         }else{
             searchingFor = user?.partner?.userDetails?.login_reason!!;
         }
 
-        searching_for.text = options[user.userDetails.login_reason!!-1]
+        searching_for.text = options[user!!.userDetails.login_reason!!-1]
 
 
         turnOnLocationBtn = findViewById<LinearLayout>(R.id.location_selector);
@@ -138,6 +138,13 @@ class PreferencesScreen : AppCompatActivity() {
 
         }
     }
+
+    override fun onResume() {
+        super.onResume()
+        user = AppState.create().getUser()
+        searching_for.text = options[user!!.userDetails.login_reason!!-1]
+    }
+
     override fun onBackPressed() {
         finish()
     }
@@ -167,8 +174,8 @@ class PreferencesScreen : AppCompatActivity() {
             "location" to mutableMapOf(
                 "type" to "Point",
                 "coordinates" to mutableListOf<Double>(
-                    latitude,
-                    longitude
+                    longitude,
+                    latitude
                 )
             ),
             "address" to address,
