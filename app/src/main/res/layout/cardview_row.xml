@@ -16,7 +16,7 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
         android:id="@+id/item"
         android:layout_width="match_parent"
-        android:layout_height="100dp"
+        android:layout_height="101dp"
         android:clickable="true"
         android:focusable="true"
         android:background="@drawable/description_bg"
@@ -42,6 +42,4 @@
             android:focusable="true"
             android:scaleType="center"
             android:src="@drawable/remove" />
-
-
 </FrameLayout>
