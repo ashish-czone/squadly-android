@@ -45,6 +45,8 @@ import com.czone.squadly.data.GridSpacingItemDecoration
 import com.czone.squadly.data.ItemMoveCallback
 import com.czone.squadly.data.RecyclerViewAdapter
 import com.czone.squadly.utils.Utils
+import kotlinx.android.synthetic.main.activity_edit_your_profile_screen.progressBar_cyclic
+import kotlinx.android.synthetic.main.activity_login.*
 import kotlinx.android.synthetic.main.activity_view_profile_of_partner_screen.*
 import okhttp3.MediaType
 import okhttp3.MultipartBody
@@ -126,7 +128,7 @@ class EditYourProfileScreen : AppCompatActivity() {
         bottomSheetDialog = BottomSheetDialog(this)
         bottomSheetDialog.setContentView(dialogView)
 
-        bottomSheetDialog.findViewById<TextView>(R.id.open_camera_btn)!!.setOnClickListener {
+        bottomSheetDialog.findViewById<LinearLayout>(R.id.open_camera_btn)!!.setOnClickListener {
             permissions = arrayListOf()
             permissions.add(Manifest.permission.CAMERA);
             permissions.add(Manifest.permission.READ_EXTERNAL_STORAGE);
@@ -140,7 +142,7 @@ class EditYourProfileScreen : AppCompatActivity() {
 
         }
 
-        bottomSheetDialog.findViewById<TextView>(R.id.open_gallery_button)!!.setOnClickListener {
+        bottomSheetDialog.findViewById<LinearLayout>(R.id.open_gallery_button)!!.setOnClickListener {
             permissions = arrayListOf()
             permissions.add(Manifest.permission.READ_EXTERNAL_STORAGE);
             permissionsToRequest = findUnAskedPermissions(permissions);
@@ -205,6 +207,7 @@ class EditYourProfileScreen : AppCompatActivity() {
 
             //NavUtils.navigateUpFromSameTask(this)
             editProfile()
+            progressBar_cyclic.visibility = View.VISIBLE
 
         }
 
@@ -227,6 +230,7 @@ class EditYourProfileScreen : AppCompatActivity() {
 //    }
 
     override fun onBackPressed() {
+        progressBar_cyclic.visibility = View.VISIBLE
         editProfile()
     }
 
@@ -304,7 +308,7 @@ class EditYourProfileScreen : AppCompatActivity() {
                         }
                     }
                 } else {
-                    Toast.makeText(this, "Permissions garanted.", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, "Permissions granted.", Toast.LENGTH_LONG).show()
                     captureFromCamera()
                 }
             }
@@ -573,6 +577,7 @@ class EditYourProfileScreen : AppCompatActivity() {
     }
 
     private fun showResult(json: JsonObject) {
+        progressBar_cyclic.visibility = View.GONE
         if (json["success"].asBoolean == true) {
             val user: User? = Gson().fromJson(json, User::class.java)
             AppState.create().saveUser(user!!)

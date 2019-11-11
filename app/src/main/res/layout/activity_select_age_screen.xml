@@ -21,26 +21,24 @@
                 android:layout_marginEnd="20dp"
                 />
 
-        <com.shawnlin.numberpicker.NumberPicker
-                app:layout_constraintTop_toBottomOf="@+id/title"
-                android:layout_marginTop="180dp"
+        <com.super_rabbit.wheel_picker.WheelPicker
+                android:layout_marginTop="120dp"
                 android:id="@+id/select_age_picker"
                 android:layout_width="match_parent"
-                android:layout_height="280dp"
+                android:layout_height="320dp"
                 android:layout_centerInParent="true"
-                app:np_width="80dp"
-                app:np_height="200dp"
-                app:np_max="80"
-                app:np_min="16"
-                app:np_wheelItemCount="5"
-                app:np_fadingEdgeStrength="0.5"
-                app:np_dividerThickness="0dp"
-                app:np_dividerDistance="60dp"
-                app:np_selectedTextColor="#333"
-                app:np_selectedTextSize="36sp"
-                app:np_textColor="#66333333"
-                app:np_textSize="24sp"
-                app:np_value="18" />
+                app:layout_constraintTop_toBottomOf="@id/title"
+                app:layout_constraintStart_toStartOf="parent"
+                app:align="CENTER"
+                app:fadingEdgeEnabled="true"
+                app:max="80"
+                app:min="16"
+                app:wheelItemCount="5"
+                app:textColor="#66333333"
+                app:selectedTextColor="#333333"
+                app:wrapSelectorWheel="true"
+                app:textSize="30sp"
+                />
 
         <Button
                 android:text="@string/submit_btn_text"

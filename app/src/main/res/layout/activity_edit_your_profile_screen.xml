@@ -502,8 +502,8 @@
                             android:layout_weight="1"
                             android:clickable="true"
                             android:focusable="true"
-                            android:text="Britney"
-                            android:textSize="14sp" />
+                            android:fontFamily="@font/notosans_regular"
+                            />
 
                     <ImageView
                             android:id="@+id/link"
@@ -517,5 +517,15 @@
         </LinearLayout>
 
     </ScrollView>
+
+    <ProgressBar
+            android:visibility="gone"
+            android:id="@+id/progressBar_cyclic"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
