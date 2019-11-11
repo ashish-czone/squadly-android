@@ -28,15 +28,16 @@
                 android:layout_height="320dp"
                 android:layout_centerInParent="true"
                 app:layout_constraintTop_toBottomOf="@id/title"
+                app:layout_constraintStart_toStartOf="parent"
                 app:align="CENTER"
                 app:fadingEdgeEnabled="true"
                 app:max="80"
                 app:min="16"
                 app:wheelItemCount="5"
                 app:textColor="#66333333"
-                app:selectedTextColor="#333"
+                app:selectedTextColor="#333333"
                 app:wrapSelectorWheel="true"
-                app:textSize="24sp"
+                app:textSize="30sp"
                 />
 
         <Button
