@@ -62,26 +62,6 @@ class EnterInviteCodeScreen : AppCompatActivity() {
 
         invite_code_field.onChange {  }
 
-//        val code1:EditText = findViewById(R.id.editInviteCode1)
-//        code1.onChange {  }
-//        pinTxts.add(code1)
-//        val code2:EditText = findViewById(R.id.editInviteCode2)
-//        code2.onChange {  }
-//        pinTxts.add(code2)
-//        val code3:EditText = findViewById(R.id.editInviteCode3)
-//        code3.onChange {  }
-//        pinTxts.add(code3)
-//        val code4:EditText = findViewById(R.id.editInviteCode4)
-//        code4.onChange {  }
-//        pinTxts.add(code4)
-//        val code5:EditText = findViewById(R.id.editInviteCode5)
-//        code5.onChange {  }
-//        pinTxts.add(code5)
-//        val code6:EditText = findViewById(R.id.editInviteCode6)
-//        code6.onChange {  }
-//        pinTxts.add(code6)
-
-
     }
 
     fun getPinEntry(): String{
