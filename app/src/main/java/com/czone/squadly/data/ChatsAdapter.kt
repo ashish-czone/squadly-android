@@ -56,7 +56,7 @@ class ChatsAdapter(private var chats: List<ChatMessage>, private var userId: Str
         }
 
         fun bind(chat: ChatMessage) {
-            message.setText(chat.message)
+            message.setText(chat.body)
         }
     }
 

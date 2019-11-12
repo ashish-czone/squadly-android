@@ -65,11 +65,11 @@ class SquadsAdapter(private var squads: List<SquadMessage>, private var userId: 
 
         fun bind(squad: SquadMessage) {
             message.setText(squad.message)
-            name.setText("${squad.user1_name} and ${squad.user2_name}")
+            name.setText("${squad.user1!!.name} and ${squad.user2!!.name}")
             sent.setText(squad.sent.toString())
             itemView.setOnClickListener {
                 val intent = Intent(itemView.context, ConversationScreen::class.java)
-                intent.putExtra("roomId", squad.id)
+                intent.putExtra("roomId", squad.match_id)
                 startActivity(itemView.context, intent, null)
             }
         }
