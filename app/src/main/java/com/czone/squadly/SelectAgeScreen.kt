@@ -31,7 +31,7 @@ class SelectAgeScreen : AppCompatActivity() {
             var user = AppState.create().getUser();
 
             val numberPicker: WheelPicker = findViewById(R.id.select_age_picker) as WheelPicker
-
+            numberPicker.scrollToValue("24")
             numberPicker.setOnValueChangeListener(object : OnValueChangeListener {
                 override fun onValueChange(picker: WheelPicker, oldVal: String, newVal: String) {
                     val out = String.format("Current: %s", newVal)
