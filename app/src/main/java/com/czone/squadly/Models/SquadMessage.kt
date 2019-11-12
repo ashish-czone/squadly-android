@@ -17,8 +17,3 @@ class SquadMessage(
 
 )
 
-class SquadMessageUser{
-    lateinit var gender: String
-    lateinit var name: String
-    lateinit var user_id: String
-}
