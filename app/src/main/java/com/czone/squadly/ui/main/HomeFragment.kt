@@ -114,7 +114,8 @@ class HomeFragment() : Fragment() {
         var tsLong = System.currentTimeMillis()/1000;
 
         if(user!!.userDetails.pause != null){
-            if(user!!.userDetails.pause?.get("time")!! > tsLong){
+            val pauseTime = user!!.userDetails.pause?.get("time")!!
+            if(pauseTime > tsLong){
                 paused_account.visibility = View.VISIBLE
                 squads_container.visibility = View.GONE
             }
