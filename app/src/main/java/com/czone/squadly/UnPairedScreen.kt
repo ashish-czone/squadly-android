@@ -22,6 +22,7 @@ class UnPairedScreen : AppCompatActivity() {
 
     private lateinit var have_invite_btn: Button;
     private lateinit var fb_login_btn: Button;
+    private lateinit var help_btn_unpaired: Button;
     var user: User? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
