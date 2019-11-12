@@ -36,7 +36,7 @@ class SelectAgeScreen : AppCompatActivity() {
                 override fun onValueChange(picker: WheelPicker, oldVal: String, newVal: String) {
                     val out = String.format("Current: %s", newVal)
                     age = newVal.toInt()
-                    Toast.makeText(applicationContext, out, Toast.LENGTH_SHORT).show()
+//                    Toast.makeText(applicationContext, out, Toast.LENGTH_SHORT).show()
                 }
             })
 
