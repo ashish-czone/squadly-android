@@ -6,6 +6,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.czone.squadly.Models.ChatMessage
 import com.czone.squadly.Models.SquadMessage
+import com.czone.squadly.Models.SquadMessageUser
 import com.czone.squadly.ui.main.ChatFragment
 import com.google.firebase.firestore.*
 
@@ -29,7 +30,24 @@ class FirestoreViewModel : ViewModel(){
 
                 var savedAddressList : MutableList<SquadMessage> = mutableListOf()
                 for (doc in value!!) {
-                    var addressItem = doc.toObject(SquadMessage::class.java)
+                    //var addressItem = doc.toObject(SquadMessage::class.java)
+                    var user1 = doc.get("user1") as MutableMap<String, String>
+                    var user2 = doc.get("user2") as MutableMap<String, String>
+                    var addressItem = SquadMessage(
+                        doc.id,
+                        doc.getString("match_id"),
+                        doc.getString("match_squad_id"),
+                        SquadMessageUser(
+                            user1["gender"]!!,
+                            user1["name"]!!,
+                            user1["user_id"]!!
+                        ),
+                        SquadMessageUser(
+                            user2["gender"]!!,
+                            user2["name"]!!,
+                            user2["user_id"]!!
+                        )
+                    )
                     savedAddressList.add(addressItem)
                     getChats(addressItem.match_id!!)
                 }
