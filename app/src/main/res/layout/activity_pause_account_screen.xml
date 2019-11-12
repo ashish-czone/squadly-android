@@ -222,4 +222,20 @@
             android:textColor="@color/white"
             android:textSize="14sp"/>
 
+    <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="100dp"
+            android:id="@+id/pause_msg"
+            android:background="@drawable/floating_warning"
+            android:fontFamily="@font/notosans_regular"
+            android:lineSpacingExtra="5dp"
+            android:padding="10dp"
+            android:text="@string/float_warn_pause"
+            android:textAlignment="center"
+            android:textColor="@color/subheading"
+            android:textSize="14sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

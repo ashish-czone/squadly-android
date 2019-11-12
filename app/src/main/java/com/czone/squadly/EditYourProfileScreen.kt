@@ -308,7 +308,7 @@ class EditYourProfileScreen : AppCompatActivity() {
                         }
                     }
                 } else {
-                    Toast.makeText(this, "Permissions garanted.", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, "Permissions granted.", Toast.LENGTH_LONG).show()
                     captureFromCamera()
                 }
             }

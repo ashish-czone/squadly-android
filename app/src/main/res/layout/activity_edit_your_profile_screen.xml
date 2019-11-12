@@ -502,8 +502,10 @@
                             android:layout_weight="1"
                             android:clickable="true"
                             android:focusable="true"
-                            android:text="Britney"
-                            android:textSize="14sp" />
+                            android:fontFamily="@font/notosans_regular"
+                            android:textSize="16sp"
+                            android:textColor="@color/subheading"
+                            />
 
                     <ImageView
                             android:id="@+id/link"

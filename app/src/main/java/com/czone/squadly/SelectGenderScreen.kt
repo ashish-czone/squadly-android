@@ -9,7 +9,6 @@ import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.czone.squadly.utils.AppState
-import com.shawnlin.numberpicker.NumberPicker
 import kotlinx.android.synthetic.main.activity_select_gender_screen.*
 import kotlinx.android.synthetic.main.activity_select_gender_screen.view.*
 import kotlinx.android.synthetic.main.activity_select_gender_screen.view.male_text

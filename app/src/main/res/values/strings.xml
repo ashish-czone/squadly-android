@@ -188,6 +188,14 @@
         <item>Ten</item>
     </array>
 
+    <string name="float_warn_show_me">Only the inviting person can change this preference.</string>
+    <string name="float_warn_pause">Only the inviting person can pause the account.</string>
+    <string name="float_warn_delete">Only the inviting person can delete the account.</string>
+
+    <string name="account_paused">Your account has been paused</string>
+    <string name="paused_acnt_sub">Your profile won’t be visible to people around you for the next 24 hours.</string>
+    <string name="resume_my_account">Resume my Account</string>
+
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>
