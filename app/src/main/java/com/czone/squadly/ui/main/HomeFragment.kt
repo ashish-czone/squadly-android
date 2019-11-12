@@ -111,6 +111,19 @@ class HomeFragment() : Fragment() {
 //            sliderView.setScrollTimeInSec(4); //set scroll delay in seconds :
 //            sliderView.startAutoCycle();
 
+        var tsLong = System.currentTimeMillis()/1000;
+
+        if(user!!.userDetails.pause != null){
+            if(user!!.userDetails.pause?.get("time")!! > tsLong){
+                paused_account.visibility = View.VISIBLE
+                squads_container.visibility = View.GONE
+            }
+        }
+
+        resume_account_btn.setOnClickListener {
+            resumeAccount()
+        }
+
         likeBtn.setOnClickListener {
             seenSquad()
         }
@@ -187,6 +200,48 @@ class HomeFragment() : Fragment() {
     }
 
 
+    private fun resumeAccount() {
+//        val nameTxt: EditText = findViewById(R.id.input_name)
+        user = AppState.create().getUser();
+        val pauseAccountRequest:MutableMap<String, Any?> = mutableMapOf(
+            "_id" to user?.userDetails?._id.toString(),
+            "time_sec" to "-1"
+        )
+
+        disposable =
+            ApiService.instance.pauseAccount(pauseAccountRequest)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                    { result -> showResumeResult(result) },
+                    { error -> showResumeError(error.message) }
+                )
+    }
+    private fun showResumeResult(json: JsonObject) {
+        if (json["success"].asBoolean == true) {
+            val user: User? = Gson().fromJson(json, User::class.java)
+            AppState.create().saveUser(user!!)
+            Log.d("info", user.toString())
+            val duration = Toast.LENGTH_SHORT
+            Toast.makeText(context, json["message"].toString(), duration)
+                .show()
+            paused_account.visibility = View.GONE
+            squads_container.visibility = View.VISIBLE
+
+
+        } else if(json["success"].asBoolean == false){
+            Log.d("error", json["message"].toString());
+            val duration = Toast.LENGTH_SHORT
+            Toast.makeText(context, json["message"].toString(), duration)
+                .show()
+
+
+        }
+    }
+
+    private fun showResumeError(error:String?){
+        Log.e("error", error)
+    }
 
     private fun showResult(result: JsonObject){
         if(result["success"].asBoolean == true){

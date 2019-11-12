@@ -28,13 +28,17 @@ import androidx.core.app.ComponentActivity
 import androidx.core.app.ComponentActivity.ExtraData
 import androidx.core.content.ContextCompat.getSystemService
 import android.icu.lang.UCharacter.GraphemeClusterBreak.T
-
+import android.view.View
+import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModelProviders
+import com.czone.squadly.data.FirestoreViewModel
+import com.czone.squadly.data.SquadsAdapter
+import kotlinx.android.synthetic.main.fragment_chat.*
 
 
 class ConversationScreen : AppCompatActivity() {
 
     private lateinit var adapter: ChatsAdapter
-    private lateinit var db: FirebaseFirestore
 
     private lateinit var roomId:String
     private lateinit var user: User
@@ -58,9 +62,7 @@ class ConversationScreen : AppCompatActivity() {
         const val COLLECTION_KEY = "chats"
     }
 
-    private val firestoreChat by lazy {
-        FirebaseFirestore.getInstance().collection(COLLECTION_KEY).document()
-    }
+
 
     @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -68,7 +70,6 @@ class ConversationScreen : AppCompatActivity() {
 
 
 
-        db = FirebaseFirestore.getInstance()
         roomId = intent.getStringExtra("roomId")
 
         user = AppState.create().getUser()!!
@@ -103,40 +104,26 @@ class ConversationScreen : AppCompatActivity() {
         input_chat.setText(EMOJI)
     }
 
-    fun getChats(roomId: String, listener: EventListener<QuerySnapshot>) {
-        db!!.collection(COLLECTION_KEY)
-            .whereEqualTo("chat_room_id", roomId)
-            .orderBy("sent", Query.Direction.DESCENDING)
-            .addSnapshotListener(listener)
-    }
 
     private fun showChatMessages() {
-        getChats(roomId, EventListener<QuerySnapshot>() { snapshots: QuerySnapshot?, e: FirebaseFirestoreException? ->
+        val firestoreViewModel = ViewModelProviders.of(this)
+            .get(FirestoreViewModel::class.java)
 
-                if (e != null) {
-                    Log.e("ChatRoomActivity", "Listen failed.", e)
+        firestoreViewModel.getChats(roomId)!!.observe(this, Observer {
+            if (it != null) {
+                Log.e("ChatRoomActivity", "Listen failed.")
 
-                }
-                if(snapshots == null){
-                    return@EventListener
-                }
-                val messages = mutableListOf<ChatMessage>()
-                for (doc in snapshots) {
-                    messages.add(
-                        ChatMessage(
-                            doc.id,
-                            doc.getString("chat_room_id"),
-                            doc.getString("sender_id"),
-                            doc.getString("message"),
-                            doc.getLong("sent")
-                        )
-                    )
-                }
+            }
+            if(it == null){
+                return@Observer
+            }
 
-                adapter = ChatsAdapter(messages, user.userDetails._id.toString())
-                chats.adapter = adapter
-                adapter.notifyDataSetChanged()
+            adapter = ChatsAdapter(it, user.userDetails._id.toString())
+            chats.adapter = adapter
+            adapter.notifyDataSetChanged()
         })
+
+
     }
 
 
