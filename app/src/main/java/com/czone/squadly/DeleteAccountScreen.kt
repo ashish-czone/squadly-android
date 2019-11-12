@@ -1,5 +1,6 @@
 package com.czone.squadly
 
+import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
@@ -142,7 +143,13 @@ class  DeleteAccountScreen : AppCompatActivity() {
             val duration = Toast.LENGTH_SHORT
             Toast.makeText(applicationContext, json["message"].toString(), duration)
                 .show()
-            finish()
+            AppState.create().clearUser()
+            AppState.create().clearState("matches")
+            AppState.create().clearState("messages")
+            val intent = Intent(applicationContext, LoginActivity::class.java)
+            // set the new task and clear flags
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            startActivity(intent);
         } else if(json["success"].asBoolean == false){
             Log.d("error", json["message"].toString());
             val duration = Toast.LENGTH_SHORT

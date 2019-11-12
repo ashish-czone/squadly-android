@@ -29,6 +29,12 @@ class AppState{
         return sharedPrefs.getString(key, "")
     }
 
+    fun clearState(key: String){
+        val editor = sharedPrefs.edit()
+        editor.remove(key)
+        editor.apply()
+    }
+
     fun saveUser(user: User){
         if(user.authentication == null){
             val storedUser: User? = AppState.create().getUser()
@@ -46,6 +52,10 @@ class AppState{
         }
         return gson.fromJson(json, User::class.java)
 
+    }
+
+    fun clearUser(){
+        clearState("user")
     }
 
     companion object{
