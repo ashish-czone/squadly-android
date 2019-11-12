@@ -31,7 +31,7 @@ class SelectAgeScreen : AppCompatActivity() {
             var user = AppState.create().getUser();
 
             val numberPicker: WheelPicker = findViewById(R.id.select_age_picker) as WheelPicker
-
+            numberPicker.scrollToValue("24")
             numberPicker.setOnValueChangeListener(object : OnValueChangeListener {
                 override fun onValueChange(picker: WheelPicker, oldVal: String, newVal: String) {
                     val out = String.format("Current: %s", newVal)
@@ -41,11 +41,9 @@ class SelectAgeScreen : AppCompatActivity() {
             })
 
             submitBtn = findViewById(R.id.age_submit_btn)
-
             submitBtn.setOnClickListener {
-
                 user!!.userDetails.age = age
-                AppState.create().saveUser(user);
+                AppState.create().saveUser(user)
 
                 if(user.userDetails.squad_id == null){
                     startActivity(Intent(applicationContext, TurnOnLocationScreen::class.java))
@@ -53,12 +51,5 @@ class SelectAgeScreen : AppCompatActivity() {
                     startActivity(Intent(applicationContext, TurnOnLocation2Screen::class.java))
                 }
             }
-
         }
-
-
-
     }
-
-
-
