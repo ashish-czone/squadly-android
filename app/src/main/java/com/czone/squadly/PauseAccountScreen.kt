@@ -142,7 +142,7 @@ class PauseAccountScreen : AppCompatActivity() {
             Toast.makeText(applicationContext, json["message"].toString(), duration)
                 .show()
 //            paused_account.visibility = View.VISIBLE
-            startActivity(Intent(this, HomeFragment::class.java));
+            startActivity(Intent(this, HomeActivity::class.java));
 
         } else if(json["success"].asBoolean == false){
             Log.d("error", json["message"].toString());
