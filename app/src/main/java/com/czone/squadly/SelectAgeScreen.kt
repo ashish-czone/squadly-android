@@ -41,11 +41,9 @@ class SelectAgeScreen : AppCompatActivity() {
             })
 
             submitBtn = findViewById(R.id.age_submit_btn)
-
             submitBtn.setOnClickListener {
-
                 user!!.userDetails.age = age
-                AppState.create().saveUser(user);
+                AppState.create().saveUser(user)
 
                 if(user.userDetails.squad_id == null){
                     startActivity(Intent(applicationContext, TurnOnLocationScreen::class.java))
@@ -53,12 +51,5 @@ class SelectAgeScreen : AppCompatActivity() {
                     startActivity(Intent(applicationContext, TurnOnLocation2Screen::class.java))
                 }
             }
-
         }
-
-
-
     }
-
-
-
