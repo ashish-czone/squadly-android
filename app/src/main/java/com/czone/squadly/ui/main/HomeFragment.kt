@@ -111,15 +111,7 @@ class HomeFragment() : Fragment() {
 //            sliderView.setScrollTimeInSec(4); //set scroll delay in seconds :
 //            sliderView.startAutoCycle();
 
-        var tsLong = System.currentTimeMillis()/1000;
 
-        if(user!!.userDetails.pause != null){
-            val pauseTime = user!!.userDetails.pause?.get("time")!!
-            if(pauseTime > tsLong){
-                paused_account.visibility = View.VISIBLE
-                squads_container.visibility = View.GONE
-            }
-        }
 
         resume_account_btn.setOnClickListener {
             resumeAccount()
@@ -194,7 +186,20 @@ class HomeFragment() : Fragment() {
         }
 
 
-        getNextSquads()
+        var tsLong = System.currentTimeMillis()/1000;
+
+        if(user!!.userDetails.pause != null){
+            val pauseTime = user!!.userDetails.pause?.get("time")!!
+            if(pauseTime > tsLong){
+                paused_account.visibility = View.VISIBLE
+                squads_container.visibility = View.GONE
+                likeBtn.hide()
+                unlikeBtn.hide()
+            }
+        }else{
+            getNextSquads()
+        }
+
         Log.i("HomeFragment", currentIndex.toString())
 
 
@@ -228,6 +233,8 @@ class HomeFragment() : Fragment() {
                 .show()
             paused_account.visibility = View.GONE
             squads_container.visibility = View.VISIBLE
+            likeBtn.show()
+            unlikeBtn.show()
 
 
         } else if(json["success"].asBoolean == false){
