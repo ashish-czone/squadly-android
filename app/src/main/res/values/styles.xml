@@ -7,6 +7,7 @@
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
         <item name="colorAccent">@color/colorAccent</item>
         <item name="android:fontFamily">@font/notosans_bold</item>
+        <item name="android:statusBarColor">@color/light_grey</item>
     </style>
 
     <style name="CardView.SearchingFor" parent="android:Widget.TextView">
