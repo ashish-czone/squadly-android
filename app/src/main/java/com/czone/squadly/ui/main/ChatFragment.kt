@@ -93,7 +93,7 @@ class ChatFragment : Fragment() {
                         Log.e("ChatRoomActivity", "Listen failed.")
 
                     }
-                    if(it2 == null){
+                    if(it2 == null || it2.isEmpty()){
                         return@Observer
                     }
 
