@@ -226,6 +226,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="100dp"
+            android:layout_marginStart="40dp"
+            android:layout_marginEnd="40dp"
             android:id="@+id/pause_msg"
             android:background="@drawable/floating_warning"
             android:fontFamily="@font/notosans_regular"
