@@ -141,7 +141,7 @@ class  DeleteAccountScreen : AppCompatActivity() {
             AppState.create().saveUser(user!!)
             Log.d("info", user.toString())
             val duration = Toast.LENGTH_SHORT
-            Toast.makeText(applicationContext, json["message"].toString(), duration)
+            Toast.makeText(applicationContext, "Delete Account Successfully", duration)
                 .show()
             AppState.create().clearUser()
             AppState.create().clearState("matches")
