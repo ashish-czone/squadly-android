@@ -210,9 +210,10 @@
     <Button
             android:text="@string/pause_my_account"
             android:textAllCaps="false"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:id="@+id/pause_account_btn"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             android:layout_marginBottom="45dp"
