@@ -191,8 +191,9 @@ class HomeFragment() : Fragment() {
         if(user!!.userDetails.pause != null){
             val pauseTime = user!!.userDetails.pause?.get("time")!!
             if(pauseTime > tsLong){
-                paused_account.visibility = View.VISIBLE
                 squads_container.visibility = View.GONE
+                paused_account.visibility = View.VISIBLE
+
                 likeBtn.hide()
                 unlikeBtn.hide()
             }
@@ -229,7 +230,7 @@ class HomeFragment() : Fragment() {
             AppState.create().saveUser(user!!)
             Log.d("info", user.toString())
             val duration = Toast.LENGTH_SHORT
-            Toast.makeText(context, json["message"].toString(), duration)
+            Toast.makeText(context, "Account Resume", duration)
                 .show()
             paused_account.visibility = View.GONE
             squads_container.visibility = View.VISIBLE
