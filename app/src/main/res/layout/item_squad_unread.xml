@@ -47,7 +47,7 @@
         android:paddingTop="5dp"
         >
     <TextView
-            android:layout_width="match_parent"
+            android:layout_width="170dp"
             android:layout_height="wrap_content"
             android:id="@+id/squad_name"
             android:textSize="14sp"
@@ -56,15 +56,33 @@
             android:fontFamily="@font/notosans_semibold"
             android:textColor="@color/subheading"
             />
-    <TextView
+    <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:id="@+id/chat_message"
-            android:textSize="12sp"
-            android:fontFamily="@font/notosans_semibold"
-            android:textColor="@color/grey"
-            android:layout_marginTop="10dp"
-            />
+            android:orientation="horizontal"
+            android:weightSum="1">
+        <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/chat_message_name"
+                android:textSize="12sp"
+                android:text="Joanna: "
+                android:fontFamily="@font/notosans_semibold"
+                android:textStyle="bold"
+                android:textColor="@color/grey"
+                android:layout_marginTop="10dp"
+                />
+        <TextView
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:id="@+id/chat_message"
+                android:textSize="12sp"
+                android:fontFamily="@font/notosans_semibold"
+                android:textColor="@color/grey"
+                android:layout_marginTop="10dp"
+                />
+    </LinearLayout>
 
 </LinearLayout>
 <LinearLayout
