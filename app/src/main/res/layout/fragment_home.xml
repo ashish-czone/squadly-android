@@ -80,7 +80,7 @@
                 android:textAllCaps="false"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:id="@+id/pause_account_btn"
+                android:id="@+id/resume_account_btn"
                 app:layout_constraintTop_toBottomOf="@+id/paused_acnt_sub"
                 app:layout_constraintStart_toStartOf="parent"
                 android:layout_marginTop="45dp"
