@@ -172,12 +172,20 @@ class ConversationScreen : AppCompatActivity() {
     private fun sendMessage() {
 
         val chat = mutableMapOf<String, Any>()
-        chat.put("chat_room_id", roomId)
-        chat.put("sender_id", user.userDetails._id.toString())
-        chat.put("message", input_chat.text.toString())
-        chat.put("sent", System.currentTimeMillis())
+        chat.put("attachmentType", 6)
+        chat.put("matchId", roomId)
+        chat.put("sendName", user.userDetails.name)
+        chat.put("senderId", user.userDetails._id.toString())
+        chat.put("body", input_chat.text.toString())
+        chat.put("date", System.currentTimeMillis())
+        chat.put("msgStatus", 0)
         input_chat.setText("")
-        FirebaseFirestore.getInstance().collection(COLLECTION_KEY).document().set(chat)
+        FirebaseFirestore.getInstance()
+            .collection("chat_new")
+            .document(roomId)
+            .collection("msg_list")
+            .document()
+            .set(chat)
             .addOnSuccessListener{
                 Toast.makeText(this, "Message Sent", Toast.LENGTH_SHORT).show()
             }

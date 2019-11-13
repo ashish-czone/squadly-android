@@ -13,7 +13,7 @@ import com.czone.squadly.Models.SquadMessage
 import com.czone.squadly.R
 
 
-class SquadsAdapter(private var squads: List<SquadMessage>, private var userId: String) :
+class SquadsAdapter(public var squads: List<SquadMessage>, private var userId: String) :
     RecyclerView.Adapter<SquadsAdapter.SquadViewHolder>() {
 
 
