@@ -76,8 +76,6 @@ class ShowMeScreen : AppCompatActivity() {
             options.forEachIndexed { index, linearLayout ->
                 linearLayout.alpha = 0.5F
             }
-            Toast.makeText(applicationContext, "You must be a leader", Toast.LENGTH_SHORT)
-                .show()
             showme_msg.visibility = View.VISIBLE
         }
         else{
