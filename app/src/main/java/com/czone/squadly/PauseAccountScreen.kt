@@ -51,16 +51,6 @@ class PauseAccountScreen : AppCompatActivity() {
         options.add(option3)
         options.add(option4)
 
-//        options.forEachIndexed { index, linearLayout ->
-//            if (index+1 == searchingFor){
-//                showImage(searchingFor)
-//            }
-//            linearLayout.setOnClickListener {
-//                onOptionClicked(it, index+1)
-//            }
-//        }
-
-
 
 
         submitForBtn = findViewById<Button>(R.id.pause_account_btn);
@@ -91,8 +81,6 @@ class PauseAccountScreen : AppCompatActivity() {
             options.forEach {
                 it.isEnabled = false
             }
-            Toast.makeText(applicationContext, "Only the inviting person can pause the account", Toast.LENGTH_SHORT)
-                .show()
             pause_msg.visibility = View.VISIBLE
         }
 
