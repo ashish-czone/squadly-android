@@ -93,8 +93,6 @@ class  DeleteAccountScreen : AppCompatActivity() {
             options.forEach {
                 it.isEnabled = false
             }
-            Toast.makeText(applicationContext, "Only the inviting person can delete the account", Toast.LENGTH_SHORT)
-                .show()
             delete_msg.visibility = View.VISIBLE
         }
 

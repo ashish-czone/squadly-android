@@ -58,9 +58,10 @@ class FirestoreViewModel : ViewModel(){
         return savedSquads
     }
 
-    fun getChats(squadId: String) : MutableLiveData<List<ChatMessage>>?{
+    fun getChats(squadId: String) : LiveData<List<ChatMessage>>{
 
             db!!.collection("chat_new").document(squadId).collection("msg_list")
+                .orderBy("date", Query.Direction.DESCENDING)
                 .addSnapshotListener(EventListener<QuerySnapshot>() { value: QuerySnapshot?, e: FirebaseFirestoreException? ->
 
                     if (e != null) {
@@ -68,23 +69,31 @@ class FirestoreViewModel : ViewModel(){
                         savedMessages[squadId]?.value = null
                         return@EventListener
                     }
-
+//                    savedSquads.value!!.forEachIndexed { index, it ->
+//                        if(it.match_id == squadId){
+//                            savedSquads.value!![index].message = it.message
+//                            savedSquads.value!![index].sent = it.sent
+//                        }
+//                    }
                     var savedMessagesList : MutableList<ChatMessage> = mutableListOf()
                     for (doc in value!!) {
-                        var addressItem = doc.toObject(ChatMessage::class.java)
+                        var addressItem =
+                            ChatMessage(
+                                doc.id,
+                                doc.getLong("attachmentType"),
+                                doc.getString("matchId"),
+                                doc.getString("sendName"),
+                                doc.getString("senderId"),
+                                doc.getString("body"),
+                                doc.getLong("date"),
+                                doc.getLong("messageStatus")
+                            )
+
                         savedMessagesList.add(addressItem)
                     }
                     savedMessages[squadId]?.value = savedMessagesList
 
-//                    messages.add(
-//                        ChatMessage(
-//                            doc.id,
-//                            doc.getString("chat_room_id"),
-//                            doc.getString("sender_id"),
-//                            doc.getString("message"),
-//                            doc.getLong("sent")
-//                        )
-//                    )
+
                     //                    if (e == null) {
 //
 //                        for (dc in snapshots!!.documentChanges) {
@@ -98,7 +107,10 @@ class FirestoreViewModel : ViewModel(){
 
 
                 })
-            return savedMessages[squadId]
+        if(savedMessages[squadId] == null){
+            savedMessages[squadId] = MutableLiveData()
+        }
+            return savedMessages[squadId]!!
 
 
     }
