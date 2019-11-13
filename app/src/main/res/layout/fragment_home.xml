@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-                                             xmlns:app="http://schemas.android.com/apk/res-auto"
-                                             xmlns:tools="http://schemas.android.com/tools"
-                                             android:id="@+id/fragment_container"
-                                             android:layout_width="match_parent"
-                                             android:layout_height="match_parent"
-                                             tools:context=".ui.main.HomeFragment">
+<androidx.constraintlayout.widget.ConstraintLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:id="@+id/fragment_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".ui.main.HomeFragment">
     <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
@@ -45,59 +46,79 @@
                 />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
+
     <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/paused_account"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:id="@+id/paused_account"
-            android:visibility="gone">
-        <TextView android:layout_width="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:layout_constraintTop_toBottomOf="@id/paused_account"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                android:text="@string/account_paused"
-                android:layout_marginTop="45dp"
-                android:textSize="18sp"
-                android:textColor="@color/subheading"
-                android:id="@+id/paused_acnt_title"
-                android:fontFamily="@font/notosans_semibold"
-                />
-        <TextView android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                app:layout_constraintTop_toBottomOf="@id/paused_acnt_title"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                android:text="@string/paused_acnt_sub"
-                android:layout_marginTop="10dp"
-                android:textSize="14sp"
-                android:textColor="@color/subheading"
-                android:id="@+id/paused_acnt_sub"
-                android:fontFamily="@font/notosans_regular"
-                />
-        <Button
-                android:text="@string/resume_my_account"
-                android:textAllCaps="false"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/pause_account_btn"
-                app:layout_constraintTop_toBottomOf="@+id/paused_acnt_sub"
-                app:layout_constraintStart_toStartOf="parent"
-                android:layout_marginTop="45dp"
-                android:background="@drawable/inverted_shape"
-                android:textColor="@color/white"
-                android:textSize="14sp"
-                android:fontFamily="@font/notosans_regular"/>
+                android:gravity="center"
+                android:orientation="vertical"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                    android:id="@+id/paused_acnt_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="40dp"
+                    android:layout_marginEnd="40dp"
+                    android:fontFamily="@font/notosans_semibold"
+                    android:text="@string/account_paused"
+                    android:textColor="@color/subheading"
+                    android:textSize="18sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/paused_account" />
+
+            <TextView
+                    android:id="@+id/paused_acnt_sub"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="40dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginEnd="40dp"
+                    android:fontFamily="@font/notosans_regular"
+                    android:text="@string/paused_acnt_sub"
+                    android:textAlignment="center"
+                    android:textColor="@color/subheading"
+                    android:textSize="14sp"
+                    app:layout_constraintTop_toBottomOf="@id/paused_acnt_title" />
+
+            <Button
+                    android:id="@+id/resume_account_btn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="45dp"
+                    android:background="@drawable/inverted_shape"
+                    android:fontFamily="@font/notosans_regular"
+                    android:gravity="center"
+                    android:text="@string/resume_my_account"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="14sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/paused_acnt_sub" />
+        </LinearLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
     <ScrollView
             android:id="@+id/squads_container"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:visibility="gone"
             >
         <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical" android:id="@+id/linearLayout2">
+                android:orientation="vertical"
+                android:id="@+id/linearLayout2">
 
             <LinearLayout android:layout_width="match_parent"
                           android:layout_height="wrap_content"

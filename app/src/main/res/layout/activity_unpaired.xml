@@ -8,7 +8,8 @@
         tools:context=".UnPairedScreen">
 
 
-    <LinearLayout android:layout_width="match_parent"
+    <LinearLayout app:layout_constraintTop_toTopOf="parent"
+            android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:weightSum="10"
             android:orientation="vertical">
@@ -38,12 +39,12 @@
                     android:layout_marginBottom="10dp"
                     android:textStyle="bold"
                     android:lineSpacingExtra="5dp"
-
                     />
             <LinearLayout android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:weightSum="10">
+                    android:weightSum="10"
+                    android:layout_marginTop="15dp">
                 <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -58,35 +59,31 @@
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
+
     <Button
-            android:text="@string/fb_btn_text"
-            android:textAllCaps="false"
+            app:layout_constraintBottom_toTopOf="@id/have_invite_btn_wrap"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:id="@+id/fb_login_btn"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toTopOf="@id/have_invite_btn_wrap"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="16dp"
-            android:layout_marginBottom="20dp"
+            android:text="@string/fb_btn_text"
+            android:textAllCaps="false"
             android:background="@drawable/inverted_shape"
             android:textColor="@color/white"
             android:fontFamily="@font/notosans_medium"
-            android:textSize="16sp"/>
+            android:textSize="16sp"
+            android:layout_marginBottom="20dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"/>
     <LinearLayout
-            android:id="@+id/have_invite_btn_wrap"
-            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
+            android:id="@+id/have_invite_btn_wrap"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="20dp"
             android:orientation="horizontal"
             android:weightSum="1">
-
         <Button
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
                 android:layout_weight="1"
                 android:id="@+id/have_invite_btn"
                 android:background="@drawable/shape"
@@ -94,18 +91,21 @@
                 android:text="@string/invite_code_btn"
                 android:textAllCaps="false"
                 android:textColor="@color/colorAccent"
-                android:textSize="16sp" />
+                android:textSize="16sp"
+                android:layout_marginStart="16dp"
+                android:layout_marginBottom="20dp"/>
         <Button
                 android:id="@+id/help_btn_unpaired"
                 android:layout_width="50dp"
                 android:layout_height="50dp"
                 android:layout_marginStart="20dp"
-                android:layout_marginEnd="20dp"
                 android:background="@drawable/round_button"
                 android:fontFamily="@font/notosans_medium"
                 android:text="@string/help_btn"
                 android:textColor="@color/colorAccent"
-                android:textSize="16sp" />
+                android:textSize="16sp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginBottom="20dp"/>
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

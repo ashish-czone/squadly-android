@@ -109,7 +109,7 @@
     <string name="ok">Okay!</string>
     <string name="no">No, Take me back</string>
 
-    <string name="unpaired_title">Your last pair broke :( please Log In again</string>
+    <string name="unpaired_title">Your last pair broke :( \nplease Log In again</string>
     <string name="unpaired_sub">Your Friend/Partner unpaired you, log in again to create a new pair or enter the invite code of a friend
     </string>
 

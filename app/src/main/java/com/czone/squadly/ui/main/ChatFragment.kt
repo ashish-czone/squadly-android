@@ -16,9 +16,11 @@ import com.czone.squadly.ConversationScreen
 import com.czone.squadly.EditYourProfileScreen
 import com.czone.squadly.Models.ChatMessage
 import com.czone.squadly.Models.SquadMessage
+import com.czone.squadly.Models.SquadMessageUser
 import com.czone.squadly.Models.User
 import com.czone.squadly.R
 import com.czone.squadly.data.ChatsAdapter
+import com.czone.squadly.data.FirestoreViewModel
 import com.czone.squadly.data.SquadsAdapter
 import com.czone.squadly.utils.AppState
 import com.google.firebase.firestore.*
@@ -38,8 +40,11 @@ class ChatFragment : Fragment() {
     private lateinit var user: User
     private lateinit var adapter: SquadsAdapter
 
+    private var squadsList: MutableList<String> = mutableListOf<String>()
+
+
     companion object {
-        const val COLLECTION_KEY = "squads"
+        const val COLLECTION_KEY = "squad"
     }
 
     override fun onCreateView(
@@ -62,94 +67,31 @@ class ChatFragment : Fragment() {
         showSquads()
     }
 
-    fun getSquads(userId: String, listener: EventListener<QuerySnapshot>) {
-        db!!.collection(ChatFragment.COLLECTION_KEY)
-            .whereEqualTo("user_id", userId)
-            .addSnapshotListener(listener)
-    }
 
-    fun getChats(roomId: String, listener: EventListener<QuerySnapshot>) {
-        db!!.collection(ConversationScreen.COLLECTION_KEY)
-            .whereEqualTo("chat_room_id", roomId)
-            .orderBy("sent", Query.Direction.DESCENDING)
-            .limit(1)
-            .addSnapshotListener(listener)
-    }
 
     private fun showSquads() {
-        getSquads(user!!.userDetails._id.toString(), EventListener<QuerySnapshot>() { snapshots: QuerySnapshot?, e: FirebaseFirestoreException? ->
+        val firestoreViewModel = ViewModelProviders.of(this)
+            .get(FirestoreViewModel::class.java)
 
-            if (e != null) {
-                Log.e("ChatRoomActivity", "Listen failed.", e)
-
-            }
-            if(snapshots == null){
+        firestoreViewModel.getSquads(user!!.userDetails._id.toString()).observe(this, Observer {
+            if(it == null){
                 squads_list_wrapper.visibility = View.GONE
                 empty_chat.visibility = View.VISIBLE
-                return@EventListener
+                return@Observer
             }
-            if(snapshots.count() == 0){
+            if(it.count() == 0){
                 squads_list_wrapper.visibility = View.GONE
                 empty_chat.visibility = View.VISIBLE
-                return@EventListener
+                return@Observer
             }
             squads_list_wrapper.visibility = View.VISIBLE
             empty_chat.visibility = View.GONE
-            val messages = mutableListOf<SquadMessage>()
-            for (doc in snapshots) {
-                getChats(doc.id, EventListener<QuerySnapshot>() { snapshots1: QuerySnapshot?, e: FirebaseFirestoreException? ->
 
-                    if (e != null) {
-                        Log.e("ChatRoomActivity", "Listen failed.", e)
-
-                    }
-                    if(snapshots1 == null){
-                        return@EventListener
-                    }
-                    if(snapshots1.size() == 0){
-                        messages.add(
-                            SquadMessage(
-                                doc.id,
-                                doc.getString("user_id")!!,
-                                doc.getString("user1_name"),
-                                doc.getString("user1_pic"),
-                                doc.getString("user2_name"),
-                                doc.getString("user2_pic"),
-                                "",
-                                null
-                            )
-                        )
-                    }else{
-                        for (doc1 in snapshots1) {
-                            messages.add(
-                                SquadMessage(
-                                    doc.id,
-                                    doc.getString("user_id")!!,
-                                    doc.getString("user1_name"),
-                                    doc.getString("user1_pic"),
-                                    doc.getString("user2_name"),
-                                    doc.getString("user2_pic"),
-                                    doc1.getString("message"),
-                                    doc1.getLong("sent")
-                                )
-                            )
-                        }
-                    }
-                    messages.sortByDescending {
-                        it.sent
-                    }
-
-                    adapter = SquadsAdapter(messages, user.userDetails._id.toString())
-                    squads.adapter = adapter
-                    adapter.notifyDataSetChanged()
-
-
-                })
-
-
-            }
-
+            adapter = SquadsAdapter(it, user.userDetails._id.toString())
+            squads.adapter = adapter
+            adapter.notifyDataSetChanged()
         })
+
     }
 
 }

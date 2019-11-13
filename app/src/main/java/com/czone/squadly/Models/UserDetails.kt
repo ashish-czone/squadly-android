@@ -42,5 +42,6 @@ data class UserDetails (
     @SerializedName("country") var country : String,
     @SerializedName("areaCode") var areaCode : Int,
     @SerializedName("work") var work : Work?,
-    @SerializedName("college") var college : College?
+    @SerializedName("college") var college : College?,
+    @SerializedName("pause") var pause: MutableMap<String, Int>?
 )
