@@ -72,12 +72,13 @@ class SquadsAdapter(public var squads: List<SquadMessage>, private var userId: S
         }
 
         fun bind(squad: SquadMessage) {
-            message.setText(squad.message)
+
             name.setText("${squad.user1!!.name} and ${squad.user2!!.name}")
             if(squad.sent != null){
                 sent.setText(Utils.convertLongToTime(squad.sent!!))
             }
-            sender_name.text = squad.message
+            sender_name.text = squad.sender_name+":"
+            message.text = squad.message
             Utils.showProfilePic(user1_pic, "profile_"+ squad.user1!!.name, squad.user1!!.gender)
             Utils.showProfilePic(user2_pic, "profile_"+ squad.user2!!.name, squad.user2!!.gender)
 
