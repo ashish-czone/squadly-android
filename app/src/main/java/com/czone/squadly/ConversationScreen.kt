@@ -31,8 +31,10 @@ import android.icu.lang.UCharacter.GraphemeClusterBreak.T
 import android.view.View
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
+import com.czone.squadly.Models.SquadMessage
 import com.czone.squadly.data.FirestoreViewModel
 import com.czone.squadly.data.SquadsAdapter
+import com.czone.squadly.utils.Utils
 import kotlinx.android.synthetic.main.fragment_chat.*
 
 
@@ -49,6 +51,8 @@ class ConversationScreen : AppCompatActivity() {
 
 
     companion object {
+
+        public lateinit var squad: SquadMessage
         // [U+1F469] (WOMAN) + [U+200D] (ZERO WIDTH JOINER) + [U+1F4BB] (PERSONAL COMPUTER)
         private val WOMAN_TECHNOLOGIST = ""
        private val WOMAN_DANCER = EmojiCompat.get().process("")
@@ -66,14 +70,26 @@ class ConversationScreen : AppCompatActivity() {
     @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-
-
-        roomId = intent.getStringExtra("roomId")
-
-        user = AppState.create().getUser()!!
         setContentView(R.layout.activity_conversation_screen)
         setSupportActionBar(findViewById(R.id.toolbar))
+        user = AppState.create().getUser()!!
+
+        conversation_user1.text = squad.user1!!.name
+        conversation_user2.text = squad.user2!!.name
+
+        Utils.showProfilePic(pic1, user.userDetails.profile_pic, user.userDetails.gender)
+        if(user.partner == null){
+            Utils.showProfilePic(pic2, user.partner!!.userDetails.profile_pic, user.partner!!.userDetails.gender)
+        }else{
+            //load partner
+        }
+        Utils.showProfilePic(pic3, "profile_"+ squad.user1!!.user_id, squad.user1!!.gender)
+        Utils.showProfilePic(pic4, "profile_"+ squad.user2!!.user_id, squad.user2!!.gender)
+
+        roomId = squad.match_id!!
+
+
+
 
         input_chat_btn = findViewById(R.id.input_chat_btn);
         input_chat_btn.setOnClickListener {
@@ -88,9 +104,6 @@ class ConversationScreen : AppCompatActivity() {
 
 
 
-
-
-        supportActionBar?.title = "Allan & Joanna"
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         //supportActionBar?.setDisplayOptions()
         // set a LinearLayoutManager with default orientation

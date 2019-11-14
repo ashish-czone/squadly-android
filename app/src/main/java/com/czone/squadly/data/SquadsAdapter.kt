@@ -7,10 +7,12 @@ import androidx.recyclerview.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import androidx.core.content.ContextCompat.startActivity
 import com.czone.squadly.ConversationScreen
 import com.czone.squadly.Models.SquadMessage
 import com.czone.squadly.R
+import com.czone.squadly.utils.Utils
 
 
 class SquadsAdapter(public var squads: List<SquadMessage>, private var userId: String) :
@@ -56,20 +58,33 @@ class SquadsAdapter(public var squads: List<SquadMessage>, private var userId: S
         var message: TextView
         var name :TextView
         var sent: TextView
+        var sender_name: TextView
+        var user1_pic:ImageView
+        var user2_pic:ImageView
 
         init {
             message = itemView.findViewById(R.id.chat_message)
             name = itemView.findViewById(R.id.squad_name)
             sent = itemView.findViewById(R.id.latest_message_time)
+            sender_name = itemView.findViewById(R.id.chat_sender_name)
+            user1_pic = itemView.findViewById(R.id.user1_pic)
+            user2_pic = itemView.findViewById(R.id.user2_pic)
         }
 
         fun bind(squad: SquadMessage) {
             message.setText(squad.message)
             name.setText("${squad.user1!!.name} and ${squad.user2!!.name}")
-            sent.setText(squad.sent.toString())
+            if(squad.sent != null){
+                sent.setText(Utils.convertLongToTime(squad.sent!!))
+            }
+            sender_name.text = squad.message
+            Utils.showProfilePic(user1_pic, "profile_"+ squad.user1!!.name, squad.user1!!.gender)
+            Utils.showProfilePic(user2_pic, "profile_"+ squad.user2!!.name, squad.user2!!.gender)
+
             itemView.setOnClickListener {
                 val intent = Intent(itemView.context, ConversationScreen::class.java)
-                intent.putExtra("roomId", squad.match_id)
+                ConversationScreen.squad = squad
+                //intent.putExtra("roomId", squad.match_id)
                 startActivity(itemView.context, intent, null)
             }
         }

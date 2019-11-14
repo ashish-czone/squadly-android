@@ -102,6 +102,7 @@ class ChatFragment : Fragment() {
                         if(squad.match_id == it1.match_id){
                             squad.message = it2.first().body
                             squad.sent = it2.first().date
+                            squad.sender_name = it2.first().sendName
                         }
                     }
                     adapter = SquadsAdapter(newSquads, user.userDetails._id.toString())
