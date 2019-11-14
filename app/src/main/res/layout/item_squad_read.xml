@@ -20,12 +20,26 @@
             android:layout_marginEnd="10dp"
             >
 
-        <de.hdodenhof.circleimageview.CircleImageView
+        <LinearLayout
                 android:layout_width="60dp"
                 android:layout_height="60dp"
-                android:src="@drawable/boy"
-                app:civ_border_width="0dp"
-                />
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/round_icon"
+                android:id="@+id/test_clip"
+                >
+            <ImageView android:layout_width="30dp"
+                    android:layout_height="60dp"
+                    android:src="@drawable/boy"
+                    android:scaleType="fitXY"
+                    android:id="@+id/user1_pic"
+                    />
+            <ImageView android:layout_width="30dp"
+                    android:layout_height="60dp"
+                    android:src="@drawable/girl"
+                    android:scaleType="fitXY"
+                    android:id="@+id/user2_pic"
+                    />
+        </LinearLayout>
 
     </LinearLayout>
     <LinearLayout
@@ -51,9 +65,8 @@
             <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:id="@+id/chat_message_name"
-                    android:textSize="13sp"
-                    android:text="Joanna: "
+                    android:id="@+id/chat_sender_name"
+                    android:textSize="12sp"
                     android:fontFamily="@font/notosans_semibold"
                     android:textStyle="bold"
                     android:textColor="@color/grey"
@@ -64,12 +77,10 @@
                     android:layout_weight="1"
                     android:layout_height="wrap_content"
                     android:id="@+id/chat_message"
-                    android:textSize="13sp"
+                    android:textSize="12sp"
                     android:fontFamily="@font/notosans_semibold"
                     android:textColor="@color/grey"
                     android:layout_marginTop="10dp"
-                    android:maxLines="1"
-                    android:ellipsize="end"
                     />
         </LinearLayout>
 
