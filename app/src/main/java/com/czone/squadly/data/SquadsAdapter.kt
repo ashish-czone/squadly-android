@@ -12,6 +12,7 @@ import androidx.core.content.ContextCompat.startActivity
 import com.czone.squadly.ConversationScreen
 import com.czone.squadly.Models.SquadMessage
 import com.czone.squadly.R
+import com.czone.squadly.utils.AppState
 import com.czone.squadly.utils.Utils
 
 
@@ -21,7 +22,7 @@ class SquadsAdapter(public var squads: List<SquadMessage>, private var userId: S
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SquadViewHolder {
         val view: View
-        if (viewType == SENT) {
+        if (viewType == READ) {
             view = LayoutInflater.from(parent.context).inflate(
                 R.layout.item_squad_read,
                 parent,
@@ -43,10 +44,17 @@ class SquadsAdapter(public var squads: List<SquadMessage>, private var userId: S
 
     override fun getItemViewType(position: Int): Int {
         //To be revisited, to toggle between read and unread view
-        return if (squads[position].id!!.contentEquals(userId)) {
-            SENT
+        val messages = AppState.create().getMessages()
+        if(squads[position].sent == null){
+            return READ
+        }
+        if(messages?.get(squads[position].match_id) == null){
+            return UNREAD
+        }
+        return if (squads[position].sent!! > messages[squads[position].match_id]!!) {
+            UNREAD
         } else {
-            RECEIVED
+            READ
         }
     }
 
@@ -77,7 +85,7 @@ class SquadsAdapter(public var squads: List<SquadMessage>, private var userId: S
             if(squad.sent != null){
                 sent.setText(Utils.convertLongToTime(squad.sent!!))
             }
-            sender_name.text = squad.sender_name+":"
+            sender_name.text = squad.sender_name
             message.text = squad.message
             Utils.showProfilePic(user1_pic, "profile_"+ squad.user1!!.name, squad.user1!!.gender)
             Utils.showProfilePic(user2_pic, "profile_"+ squad.user2!!.name, squad.user2!!.gender)
@@ -92,7 +100,7 @@ class SquadsAdapter(public var squads: List<SquadMessage>, private var userId: S
     }
 
     companion object {
-        private val SENT =  0
-        private val RECEIVED = 1
+        private val READ =  0
+        private val UNREAD = 1
     }
 }

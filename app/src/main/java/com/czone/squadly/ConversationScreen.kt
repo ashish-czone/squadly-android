@@ -124,10 +124,11 @@ class ConversationScreen : AppCompatActivity() {
                 Log.e("ChatRoomActivity", "Listen failed.")
 
             }
-            if(it == null){
+            if(it == null || it.isEmpty()){
                 return@Observer
             }
 
+            AppState.create().saveMessage(roomId, it.first().date!!)
             adapter = ChatsAdapter(it, user.userDetails._id.toString())
             chats.adapter = adapter
             adapter.notifyDataSetChanged()
