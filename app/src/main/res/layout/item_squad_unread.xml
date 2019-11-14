@@ -58,7 +58,7 @@
         android:paddingTop="5dp"
         >
     <TextView
-            android:layout_width="170dp"
+            android:layout_width="150dp"
             android:layout_height="wrap_content"
             android:id="@+id/squad_name"
             android:textSize="14sp"
@@ -73,9 +73,7 @@
             android:orientation="horizontal"
             android:weightSum="1">
         <TextView
-                android:layout_width="100dp"
-                android:maxLines="1"
-                android:ellipsize="end"
+                android:layout_width="60dp"
                 android:layout_height="wrap_content"
                 android:id="@+id/chat_sender_name"
                 android:textSize="12sp"
@@ -83,7 +81,8 @@
                 android:textStyle="bold"
                 android:textColor="@color/grey"
                 android:layout_marginTop="10dp"
-                />
+                android:maxLines="1"
+                android:ellipsize="end"/>
         <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

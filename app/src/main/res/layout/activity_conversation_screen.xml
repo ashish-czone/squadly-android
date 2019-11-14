@@ -48,7 +48,7 @@
                 <TextView android:layout_height="wrap_content"
                         android:layout_width="wrap_content"
                         android:gravity="center"
-                        android:text="and"
+                        android:text="@string/and"
                         android:layout_marginStart="5dp"
                         android:layout_marginEnd="5dp"
                         android:fontFamily="@font/notosans_medium"
