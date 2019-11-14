@@ -8,6 +8,7 @@ import android.content.Context
 import com.czone.squadly.MainApplication
 import com.czone.squadly.Models.User
 import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 
 
 class AppState{
@@ -52,6 +53,29 @@ class AppState{
         }
         return gson.fromJson(json, User::class.java)
 
+    }
+
+    fun saveMessage(roomId:String, time: Long){
+        var messages = getMessages()
+        if(messages == null){
+            messages = mutableMapOf()
+        }
+        messages[roomId] = time
+        val jsonString = gson.toJson(messages)
+        saveState("chatMessages", jsonString)
+    }
+
+    fun getMessages(): MutableMap<String, Long>?{
+        val json = getState("chatMessages")
+        if(json == null){
+            return mutableMapOf()
+        }
+        val mapType = object : TypeToken<MutableMap<String, Long>>() {}.getType()
+        return gson.fromJson(json, mapType)
+    }
+
+    fun clearMessages(){
+        clearState("chatMessages")
     }
 
     fun clearUser(){
