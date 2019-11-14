@@ -86,7 +86,7 @@ class ConversationScreen : AppCompatActivity() {
         Utils.showProfilePic(pic4, "profile_"+ squad.user2!!.user_id, squad.user2!!.gender)
 
         roomId = squad.match_id!!
-
+        conversation_user1.text = roomId
 
 
 
