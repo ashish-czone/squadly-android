@@ -12,30 +12,28 @@
         android:layout_marginEnd="10dp"
         >
     <de.hdodenhof.circleimageview.CircleImageView
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
             android:id="@+id/chat_sender_pic"
             app:civ_border_width="0dp"
-            android:paddingStart="5dp"
-            android:paddingEnd="10dp"
             />
     <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:weightSum="1"
-            android:paddingTop="5dp"
-            android:paddingBottom="5dp"
-            android:paddingStart="10dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+            android:paddingStart="20dp"
             android:paddingEnd="20dp"
             android:background="@drawable/chat_recieved_bubble"
             >
         <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="60dp"
                 android:layout_height="wrap_content"
-                android:textColor="@color/white"
-                android:textSize="12sp"
-                android:maxLength="5"
+                android:textColor="@color/colorAccent"
+                android:textSize="14sp"
+                android:maxLines="1"
                 android:ellipsize="end"
                 android:fontFamily="@font/notosans_semibold"
                 android:id="@+id/chat_sender_name"
@@ -44,19 +42,20 @@
                 android:id="@+id/chat_message"
                 android:layout_width="wrap_content"
                 android:layout_height="0dp"
-                android:textColor="@color/white"
+                android:textColor="@color/subheading"
                 android:textSize="14sp"
                 android:layout_weight="1"
-                android:layout_marginTop="5dp"
+                android:layout_marginTop="3dp"
                 />
         <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:id="@+id/chat_sent_time"
-                android:textColor="@color/white"
+                android:textColor="@color/light_grey"
                 android:textSize="12sp"
                 android:fontFamily="@font/notosans_medium"
                 android:layout_gravity="end"
+                android:gravity="end"
                 android:layout_marginTop="5dp"
                 />
 

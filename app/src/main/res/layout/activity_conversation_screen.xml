@@ -37,7 +37,7 @@
                         android:id="@+id/conversation_user1"
                         android:layout_height="wrap_content"
                         android:layout_width="80dp"
-                        android:maxLines="4"
+                        android:maxLines="1"
                         android:ellipsize="end"
                         android:gravity="end"
                         android:fontFamily="@font/notosans_medium"
