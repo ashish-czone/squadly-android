@@ -5,11 +5,11 @@ import java.util.*
 
 class ChatMessage(
     var id: String,
-    var attachmentType:Int?,
+    var attachmentType:Long?,
     var matchId: String?,
     var sendName: String?,
     var senderId: String?,
     var body: String?,
     var date: Long?,
-    var msgStatus: Int?
+    var msgStatus: Long?
 )

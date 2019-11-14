@@ -87,6 +87,30 @@ class ChatFragment : Fragment() {
             squads_list_wrapper.visibility = View.VISIBLE
             empty_chat.visibility = View.GONE
 
+            it.forEach { it1 ->
+                firestoreViewModel.getChats(it1.match_id!!).observe(this, Observer { it2 ->
+                    if (it2 != null) {
+                        Log.e("ChatRoomActivity", "Listen failed.")
+
+                    }
+                    if(it2 == null || it2.isEmpty()){
+                        return@Observer
+                    }
+
+                    val newSquads = adapter.squads
+                    newSquads.forEach { squad ->
+                        if(squad.match_id == it1.match_id){
+                            squad.message = it2.first().body
+                            squad.sent = it2.first().date
+                        }
+                    }
+                    adapter = SquadsAdapter(newSquads, user.userDetails._id.toString())
+                    squads.adapter = adapter
+                    adapter.notifyDataSetChanged()
+                })
+
+            }
+
             adapter = SquadsAdapter(it, user.userDetails._id.toString())
             squads.adapter = adapter
             adapter.notifyDataSetChanged()
