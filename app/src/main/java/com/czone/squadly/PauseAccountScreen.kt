@@ -103,7 +103,6 @@ class PauseAccountScreen : AppCompatActivity() {
     }
 
 
-
     private fun pauseAccount() {
 //        val nameTxt: EditText = findViewById(R.id.input_name)
         user = AppState.create().getUser();
