@@ -28,7 +28,7 @@
                 >
             <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="100dp"
+                    android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:layout_gravity="center_horizontal"
                     android:gravity="center"
@@ -36,12 +36,14 @@
                 <TextView
                         android:id="@+id/conversation_user1"
                         android:layout_height="wrap_content"
-                        android:layout_width="wrap_content"
+                        android:layout_width="80dp"
+                        android:maxLines="1"
+                        android:ellipsize="end"
                         android:gravity="end"
                         android:fontFamily="@font/notosans_medium"
                         android:textSize="18sp"
                         android:textColor="@color/subheading"
-                        android:ellipsize="end"
+
                         />
                 <TextView android:layout_height="wrap_content"
                         android:layout_width="wrap_content"
@@ -55,11 +57,12 @@
                 <TextView
                         android:id="@+id/conversation_user2"
                         android:layout_height="wrap_content"
-                        android:layout_width="wrap_content"
+                        android:layout_width="80dp"
                         android:gravity="start"
                         android:fontFamily="@font/notosans_medium"
                         android:textSize="18sp"
                         android:textColor="@color/subheading"
+                        android:maxLines="1"
                         android:ellipsize="end"
                         />
             </LinearLayout>
@@ -151,19 +154,6 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:weightSum="1">
-            <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:background="@color/white">
-                <ImageView
-                        android:id="@+id/input_emoji_btn"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:src="@drawable/emoji"
-                        android:layout_marginStart="12dp"
-                        android:layout_gravity="center"
-                        />
-            </LinearLayout>
             <androidx.emoji.widget.EmojiAppCompatEditText
                 android:id="@+id/input_chat"
                 android:layout_height="wrap_content"
