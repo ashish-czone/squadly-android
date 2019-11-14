@@ -50,15 +50,14 @@ class ConversationScreen : AppCompatActivity() {
 
     companion object {
         // [U+1F469] (WOMAN) + [U+200D] (ZERO WIDTH JOINER) + [U+1F4BB] (PERSONAL COMPUTER)
-        private val WOMAN_TECHNOLOGIST = "\uD83D\uDC69\u200D\uD83D\uDCBB"
-       private val WOMAN_DANCER = EmojiCompat.get().process("neutral face \uD83D\uDE10")
+        private val WOMAN_TECHNOLOGIST = ""
+       private val WOMAN_DANCER = EmojiCompat.get().process("")
 
 
         // [U+1F469] (WOMAN) + [U+200D] (ZERO WIDTH JOINER) + [U+1F3A4] (MICROPHONE)
-        private val WOMAN_SINGER = "\uD83D\uDC69\u200D\uD83C\uDFA4"
+        private val WOMAN_SINGER = ""
 
-        @JvmField
-        val EMOJI = WOMAN_TECHNOLOGIST + " " + WOMAN_SINGER + " " + WOMAN_DANCER
+
         const val COLLECTION_KEY = "chats"
     }
 
@@ -79,7 +78,6 @@ class ConversationScreen : AppCompatActivity() {
         input_chat_btn = findViewById(R.id.input_chat_btn);
         input_chat_btn.setOnClickListener {
             sendMessage()
-
         }
 
         input_emoji_btn = findViewById(R.id.input_emoji_btn);
@@ -101,7 +99,6 @@ class ConversationScreen : AppCompatActivity() {
         chats.layoutManager = manager
         showChatMessages()
 
-        input_chat.setText(EMOJI)
     }
 
 
@@ -170,7 +167,10 @@ class ConversationScreen : AppCompatActivity() {
     }
 
     private fun sendMessage() {
-
+        if (input_chat.text.toString() == "") {
+            Toast.makeText(this, "Please Enter Message", Toast.LENGTH_SHORT).show()
+            return
+        }
         val chat = mutableMapOf<String, Any>()
         chat.put("attachmentType", 6)
         chat.put("matchId", roomId)
