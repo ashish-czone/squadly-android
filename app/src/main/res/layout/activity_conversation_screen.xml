@@ -101,7 +101,6 @@
         </LinearLayout>
         </androidx.appcompat.widget.Toolbar>
     <LinearLayout
-                app:layout_constraintTop_toBottomOf="@id/toolbar"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintBottom_toTopOf="@id/input_wrap"
@@ -127,13 +126,10 @@
                     android:background="@drawable/whitebg_br25"
                     />
             <androidx.recyclerview.widget.RecyclerView
-                    android:background="@color/dull_red"
                     android:id="@+id/chats"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:layout_constraintTop_toBottomOf="@+id/currentTime"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent" />
+                    app:layout_constraintTop_toBottomOf="@+id/currentTime" />
         </LinearLayout>
     <LinearLayout
             app:layout_constraintStart_toStartOf="parent"
