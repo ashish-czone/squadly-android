@@ -64,7 +64,8 @@ class SquadsAdapter(public var squads: List<SquadMessage>, private var userId: S
 
     class SquadViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         var message: TextView
-        var name :TextView
+        var user1_name :TextView
+        var user2_name :TextView
         var sent: TextView
         var sender_name: TextView
         var user1_pic:ImageView
@@ -72,7 +73,8 @@ class SquadsAdapter(public var squads: List<SquadMessage>, private var userId: S
 
         init {
             message = itemView.findViewById(R.id.chat_message)
-            name = itemView.findViewById(R.id.squad_name)
+            user1_name = itemView.findViewById(R.id.squad_user1)
+            user2_name = itemView.findViewById(R.id.squad_user2)
             sent = itemView.findViewById(R.id.latest_message_time)
             sender_name = itemView.findViewById(R.id.chat_sender_name)
             user1_pic = itemView.findViewById(R.id.user1_pic)
@@ -81,7 +83,8 @@ class SquadsAdapter(public var squads: List<SquadMessage>, private var userId: S
 
         fun bind(squad: SquadMessage) {
 
-            name.setText("${squad.user1!!.name} and ${squad.user2!!.name}")
+            user1_name.setText(squad.user1!!.name)
+            user2_name.setText(squad.user2!!.name)
             if(squad.sent != null){
                 sent.setText(Utils.convertLongToTime(squad.sent!!))
             }
