@@ -61,7 +61,6 @@ class SquadsAdapter(public var squads: List<SquadMessage>, private var userId: S
         var sender_name: TextView
         var user1_pic:ImageView
         var user2_pic:ImageView
-        var chat_sender_name:TextView
 
         init {
             message = itemView.findViewById(R.id.chat_message)
@@ -70,17 +69,16 @@ class SquadsAdapter(public var squads: List<SquadMessage>, private var userId: S
             sender_name = itemView.findViewById(R.id.chat_sender_name)
             user1_pic = itemView.findViewById(R.id.user1_pic)
             user2_pic = itemView.findViewById(R.id.user2_pic)
-            chat_sender_name = itemView.findViewById(R.id.chat_sender_name)
         }
 
         fun bind(squad: SquadMessage) {
-            message.setText(squad.message)
+
             name.setText("${squad.user1!!.name} and ${squad.user2!!.name}")
             if(squad.sent != null){
                 sent.setText(Utils.convertLongToTime(squad.sent!!))
             }
-            chat_sender_name.text = squad.sender_name+":"
-            sender_name.text = squad.message
+            sender_name.text = squad.sender_name+":"
+            message.text = squad.message
             Utils.showProfilePic(user1_pic, "profile_"+ squad.user1!!.name, squad.user1!!.gender)
             Utils.showProfilePic(user2_pic, "profile_"+ squad.user2!!.name, squad.user2!!.gender)
 
