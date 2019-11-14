@@ -6,8 +6,13 @@ import androidx.recyclerview.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import com.czone.squadly.Models.ChatMessage
 import com.czone.squadly.R
+import com.czone.squadly.utils.Utils
+import org.w3c.dom.Text
+import java.text.SimpleDateFormat
+import java.util.*
 
 
 class ChatsAdapter(private var chats: List<ChatMessage>, private var userId: String) :
@@ -29,7 +34,7 @@ class ChatsAdapter(private var chats: List<ChatMessage>, private var userId: Str
                 false
             )
         }
-        return ChatViewHolder(view)
+        return ChatViewHolder(view, viewType)
     }
 
     override fun onBindViewHolder(holder: ChatViewHolder, position: Int) {
@@ -48,16 +53,35 @@ class ChatsAdapter(private var chats: List<ChatMessage>, private var userId: Str
             return chats.size
     }
 
-    class ChatViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+    class ChatViewHolder(itemView: View, var viewType: Int) : RecyclerView.ViewHolder(itemView) {
         var message: TextView
+        var senderName: TextView? = null
+        var senderPic: ImageView? = null
+        var sent: TextView
+
 
         init {
             message = itemView.findViewById(R.id.chat_message)
+            sent = itemView.findViewById(R.id.chat_sent_time)
+
+            if(viewType == RECEIVED){
+                senderName = itemView.findViewById(R.id.chat_sender_name)
+                senderPic = itemView.findViewById(R.id.chat_sender_pic)
+            }
+
         }
 
         fun bind(chat: ChatMessage) {
-            message.setText(chat.body)
+            if(viewType == RECEIVED){
+                senderName!!.text = chat.sendName
+                Utils.showProfilePic(senderPic!!, "profile_"+ chat.senderId, "MALE")
+            }
+
+            sent.text = Utils.convertLongToTime(chat.date!!)
+            message.text = chat.body
         }
+
+
     }
 
     companion object {

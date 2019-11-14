@@ -28,6 +28,8 @@ import com.squareup.picasso.Picasso
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
+import java.text.SimpleDateFormat
+import java.util.*
 import kotlin.math.round
 
 class Utils{
@@ -200,6 +202,12 @@ class Utils{
                     .error(placeholder)
                     .into(imageView);
             }
+        }
+
+        fun convertLongToTime(time: Long): String {
+            val date = Date(time)
+            val format = SimpleDateFormat("dd/MM/yyyy hh:mm a")
+            return format.format(date)
         }
     }
 }
