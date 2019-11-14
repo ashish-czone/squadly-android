@@ -32,9 +32,15 @@ import android.view.View
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import com.czone.squadly.Models.SquadMessage
+import com.czone.squadly.api.ApiService
 import com.czone.squadly.data.FirestoreViewModel
 import com.czone.squadly.data.SquadsAdapter
 import com.czone.squadly.utils.Utils
+import com.google.gson.Gson
+import com.google.gson.JsonObject
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.disposables.Disposable
+import io.reactivex.schedulers.Schedulers
 import kotlinx.android.synthetic.main.fragment_chat.*
 
 
@@ -44,6 +50,9 @@ class ConversationScreen : AppCompatActivity() {
 
     private lateinit var roomId:String
     private lateinit var user: User
+    var disposable: Disposable? = null
+
+    var users: User? = null
 
     private lateinit var input_chat_btn: ImageView;
 
@@ -80,7 +89,7 @@ class ConversationScreen : AppCompatActivity() {
         if(user.partner == null){
             Utils.showProfilePic(pic2, user.partner!!.userDetails.profile_pic, user.partner!!.userDetails.gender)
         }else{
-            //load partner
+            getProfile()  //load partner
         }
         Utils.showProfilePic(pic3, "profile_"+ squad.user1!!.user_id, squad.user1!!.gender)
         Utils.showProfilePic(pic4, "profile_"+ squad.user2!!.user_id, squad.user2!!.gender)
@@ -200,6 +209,47 @@ class ConversationScreen : AppCompatActivity() {
                     e ->
                 Log.e("ERROR", e.message)
             }
+    }
+
+
+    private fun getProfile() {
+//        val nameTxt: EditText = findViewById(R.id.input_name)
+        users = AppState.create().getUser();
+        val getProfileRequest:MutableMap<String, Any?> = mutableMapOf(
+            "_id" to user?.userDetails?.match_user_id
+        )
+
+        disposable =
+            ApiService.instance.getProfile(getProfileRequest)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                    { result -> showResult(result) },
+                    { error -> showError(error.message) }
+                )
+    }
+
+    private fun showResult(json: JsonObject) {
+        if (json["success"].asBoolean == true) {
+//            val user: User? = Gson().fromJson(json, User::class.java)
+//            AppState.create().saveUser(user!!)
+            user?.partner = Gson().fromJson(json, User::class.java)
+            AppState.create().saveUser(user!!)
+
+            Log.d("info", user.toString())
+
+        } else if(json["success"].asBoolean == false){
+            Log.d("error", json["message"].toString());
+
+        }
+    }
+    private fun showError(error:String?){
+        Log.e("error", error)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        disposable?.dispose()
     }
 
 
