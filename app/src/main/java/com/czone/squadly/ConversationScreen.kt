@@ -45,7 +45,6 @@ class ConversationScreen : AppCompatActivity() {
 
     private lateinit var input_chat_btn: ImageView;
 
-    private lateinit var input_emoji_btn: ImageView;
 
 
     companion object {
@@ -78,12 +77,6 @@ class ConversationScreen : AppCompatActivity() {
         input_chat_btn = findViewById(R.id.input_chat_btn);
         input_chat_btn.setOnClickListener {
             sendMessage()
-        }
-
-        input_emoji_btn = findViewById(R.id.input_emoji_btn);
-        input_emoji_btn.setOnClickListener {
-            getEmoji()
-
         }
 
 
