@@ -13,7 +13,8 @@ class SquadMessage(
 
     //last message sent in this group
     var message: String? = null,
-    var sent: Long? = null
+    var sent: Long? = null,
+    var sender_name: String? = null
 
 )
 
