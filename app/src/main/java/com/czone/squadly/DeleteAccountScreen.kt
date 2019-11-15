@@ -149,6 +149,7 @@ class  DeleteAccountScreen : AppCompatActivity() {
             AppState.create().clearUser()
             AppState.create().clearState("matches")
             AppState.create().clearState("messages")
+            AppState.create().clearState("clearChats")
             AppState.create().clearMessages()
             val intent = Intent(applicationContext, LoginActivity::class.java)
             // set the new task and clear flags

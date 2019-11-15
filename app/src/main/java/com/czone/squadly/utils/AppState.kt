@@ -78,6 +78,26 @@ class AppState{
         clearState("chatMessages")
     }
 
+    fun saveClearChat(roomId:String, time: Long){
+        var messages = getClearChats()
+        if(messages == null){
+            messages = mutableMapOf()
+        }
+        messages[roomId] = time
+        val jsonString = gson.toJson(messages)
+        saveState("clearChats", jsonString)
+    }
+
+    fun getClearChats(): MutableMap<String, Long>{
+        val json = getState("clearChats")
+        if(json == null){
+            return mutableMapOf()
+        }
+        val mapType = object : TypeToken<MutableMap<String, Long>>() {}.getType()
+        return gson.fromJson(json, mapType) ?: mutableMapOf()
+    }
+
+
     fun clearUser(){
         clearState("user")
     }

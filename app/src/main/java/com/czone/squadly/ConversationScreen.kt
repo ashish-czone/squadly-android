@@ -158,6 +158,7 @@ class ConversationScreen : AppCompatActivity() {
             }
             R.id.action_clear_chat -> {
                 //newGame()
+                ClearChatDialogFragment.roomId = roomId
                 ClearChatDialogFragment().show(supportFragmentManager, "Title")
                 true
             }

@@ -389,6 +389,7 @@ class HomeFragment() : Fragment() {
             if(json["is_squad_group"].asBoolean == true){
                 var intent = Intent(context, ItsMatchScreen::class.java)
                 ItsMatchScreen.squad = squads[currentIndex]
+                ItsMatchScreen.roomId = json["match_id"].asString
                 startActivity(intent)
             }
             replaceFragment()

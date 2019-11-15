@@ -8,6 +8,7 @@ import com.czone.squadly.Models.ChatMessage
 import com.czone.squadly.Models.SquadMessage
 import com.czone.squadly.Models.SquadMessageUser
 import com.czone.squadly.ui.main.ChatFragment
+import com.czone.squadly.utils.AppState
 import com.google.firebase.firestore.*
 
 class FirestoreViewModel : ViewModel(){
@@ -60,8 +61,14 @@ class FirestoreViewModel : ViewModel(){
 
     fun getChats(squadId: String) : LiveData<List<ChatMessage>>{
 
-            db!!.collection("chat_new").document(squadId).collection("msg_list")
+            val query = db!!.collection("chat_new").document(squadId).collection("msg_list")
                 .orderBy("date", Query.Direction.DESCENDING)
+
+            val clearChatStamps = AppState.create().getClearChats()
+            if(clearChatStamps[squadId] != null){
+                query.whereEqualTo(FieldPath.of("chat_new/$squadId/msg_list/date"), clearChatStamps[squadId] as Long)
+            }
+                 query
                 .addSnapshotListener(EventListener<QuerySnapshot>() { value: QuerySnapshot?, e: FirebaseFirestoreException? ->
 
                     if (e != null) {

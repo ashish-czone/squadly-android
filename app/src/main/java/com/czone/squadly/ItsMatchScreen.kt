@@ -14,6 +14,7 @@ class ItsMatchScreen : AppCompatActivity() {
 
     companion object{
         lateinit var squad: Squad
+        lateinit var roomId: String
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -30,7 +31,7 @@ class ItsMatchScreen : AppCompatActivity() {
         conversation_btn.setOnClickListener {
             var squadMessage = SquadMessage(
                 "",
-                squad.match_id,
+                roomId,
                 squad._id.oid,
                 SquadMessageUser(
                     squad.user1.userDetails.gender!!,
