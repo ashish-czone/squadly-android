@@ -75,12 +75,14 @@ class ChatsAdapter(private var chats: List<ChatMessage>, private var userId: Str
 
         fun bind(chat: ChatMessage) {
             val msgDate = Date(chat.date!!)
-            val format = SimpleDateFormat("yyyy-MM-dd")
+            val format = SimpleDateFormat("MMM dd, yyyy")
             val msgDateString = format.format(msgDate)
             if(msgDateString != lastMessageDate){
                 currentTime.visibility = View.VISIBLE
                 currentTime.text = msgDateString
                 lastMessageDate = msgDateString
+            }else{
+                currentTime.visibility = View.GONE
             }
             if(viewType == RECEIVED){
                 senderName!!.text = chat.sendName
