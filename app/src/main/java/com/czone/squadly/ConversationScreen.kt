@@ -163,6 +163,8 @@ class ConversationScreen : AppCompatActivity() {
             }
             R.id.action_unmatch -> {
                 //showHelp()
+                UnmatchDialogFragment.roomId = roomId
+                UnmatchDialogFragment.squad = squad
                 UnmatchDialogFragment().show(supportFragmentManager, "Title")
                 true
             }
