@@ -91,7 +91,7 @@
                             android:textStyle="bold"
                             android:textColor="@color/subheading"
                             android:fontFamily="@font/notosans_regular"
-                            android:textSize="18sp"/>
+                            android:textSize="16sp"/>
                     <TextView
                             android:id="@+id/profile1_subtext"
                             android:layout_height="wrap_content"
@@ -137,7 +137,7 @@
                             android:textStyle="bold"
                             android:textColor="@color/light_shade"
                             android:fontFamily="@font/notosans_regular"
-                            android:textSize="18sp"/>
+                            android:textSize="16sp"/>
                     <TextView
                             android:id="@+id/profile2_subtext"
                             android:layout_height="wrap_content"
