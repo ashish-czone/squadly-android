@@ -117,6 +117,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintBottom_toTopOf="@id/input_wrap"
+                android:paddingTop="175dp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
@@ -125,8 +126,7 @@
             <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/chats"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    app:layout_constraintTop_toBottomOf="@+id/toolbar" />
+                    android:layout_height="wrap_content" />
         </LinearLayout>
     <LinearLayout
             android:paddingTop="5dp"
