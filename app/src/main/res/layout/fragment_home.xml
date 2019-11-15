@@ -46,7 +46,6 @@
                 />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-
     <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/paused_account"
             android:layout_width="match_parent"
