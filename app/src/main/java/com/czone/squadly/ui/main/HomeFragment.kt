@@ -230,7 +230,7 @@ class HomeFragment() : Fragment() {
             AppState.create().saveUser(user!!)
             Log.d("info", user.toString())
             val duration = Toast.LENGTH_SHORT
-            Toast.makeText(context, "Account Resume", duration)
+            Toast.makeText(context, "Account Resumed", duration)
                 .show()
             paused_account.visibility = View.GONE
             squads_container.visibility = View.VISIBLE

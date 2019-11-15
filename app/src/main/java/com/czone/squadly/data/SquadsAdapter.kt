@@ -8,6 +8,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.LinearLayout
 import androidx.core.content.ContextCompat.startActivity
 import com.czone.squadly.ConversationScreen
 import com.czone.squadly.Models.SquadMessage
@@ -71,6 +72,7 @@ class SquadsAdapter(public var squads: List<SquadMessage>, private var userId: S
         var sender_name: TextView
         var user1_pic:ImageView
         var user2_pic:ImageView
+        var roundedContainer: LinearLayout
 
         init {
             message = itemView.findViewById(R.id.chat_message)
@@ -80,10 +82,11 @@ class SquadsAdapter(public var squads: List<SquadMessage>, private var userId: S
             sender_name = itemView.findViewById(R.id.chat_sender_name)
             user1_pic = itemView.findViewById(R.id.user1_pic)
             user2_pic = itemView.findViewById(R.id.user2_pic)
+            roundedContainer = itemView.findViewById(R.id.test_clip)
         }
 
         fun bind(squad: SquadMessage) {
-
+            roundedContainer.clipToOutline = true
             user1_name.setText(squad.user1!!.name)
             user2_name.setText(squad.user2!!.name)
             if(squad.sent != null){

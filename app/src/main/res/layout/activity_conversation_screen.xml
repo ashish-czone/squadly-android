@@ -122,27 +122,11 @@
                 android:orientation="vertical"
                 android:layout_gravity="bottom"
                 android:id="@+id/chat_wrap">
-            <TextView
-                    android:gravity="center_horizontal|bottom"
-                    android:id="@+id/currentTime"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="November 14, 2019"
-                    android:textColor="@color/subheading"
-                    android:textSize="12sp"
-                    android:fontFamily="@font/notosans_medium"
-                    android:paddingTop="10dp"
-                    android:paddingBottom="10dp"
-                    android:paddingStart="20dp"
-                    android:paddingEnd="20dp"
-                    android:layout_gravity="center"
-                    android:background="@drawable/whitebg_br25"
-                    />
             <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/chats"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:layout_constraintTop_toBottomOf="@+id/currentTime" />
+                    app:layout_constraintTop_toBottomOf="@+id/toolbar" />
         </LinearLayout>
     <LinearLayout
             android:paddingTop="5dp"
