@@ -9,6 +9,7 @@ import androidx.appcompat.app.AlertDialog
 import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
+import com.czone.squadly.Models.SquadMessage
 import com.czone.squadly.Models.User
 import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
@@ -23,10 +24,14 @@ class UnmatchDialogFragment: DialogFragment(){
     var disposable: Disposable? = null
     var user: User? = null
 
+    companion object{
+        lateinit var roomId:String
+        lateinit var squad:SquadMessage
+    }
+
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
 
-        var squad_user1 = arguments?.getString("squad_user1")!!
-        var squad_user2 = arguments?.getString("squad_user2")!!
+
         return activity?.let {
             val builder = AlertDialog.Builder(it)
             // Get the layout inflater
@@ -37,7 +42,7 @@ class UnmatchDialogFragment: DialogFragment(){
             val promptView = inflater.inflate(R.layout.dialog_unmatch, null)
 
             unmatchsquad = promptView.findViewById(R.id.unmatchsquad)
-            unmatchsquad.text = "Are you sure you want to unmatch $squad_user1 & $squad_user2?"
+            unmatchsquad.text = "Are you sure you want to unmatch ${squad.user1!!.name} & ${squad.user2!!.name}?"
 
             val btnAdd1 = promptView.findViewById(R.id.cancel_btn) as Button
 
@@ -70,10 +75,10 @@ class UnmatchDialogFragment: DialogFragment(){
         val leaveSquadRequest:MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
             "self_squad_id" to user?.userDetails?.squad_id.toString(),
-            "match_id" to user?.userDetails?.match_user_id,
+            "match_id" to roomId,
             "user1_id" to user?.partner?.userDetails?._id.toString(),
-            "user2_id" to "",
-            "user3_id" to ""
+            "user2_id" to squad.user1!!.user_id,
+            "user3_id" to squad.user2!!.user_id
         )
 
         disposable =
@@ -90,7 +95,7 @@ class UnmatchDialogFragment: DialogFragment(){
         if (json["success"].asBoolean == true) {
 
             val duration = Toast.LENGTH_SHORT
-            Toast.makeText(context, "Unmatch successfully ", duration)
+            Toast.makeText(context, "Unmatched successfully ", duration)
                 .show()
             dismiss()
 //            mContext?.replaceFragment()
