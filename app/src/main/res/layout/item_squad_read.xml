@@ -17,19 +17,21 @@
             android:layout_height="60dp"
             android:layout_marginEnd="20dp"
             android:id="@+id/test_clip"
-            android:background="@drawable/round_button"
+            android:background="@drawable/image_bg_circle"
+            android:clipChildren="true"
+            android:layout_gravity="center"
             >
         <ImageView android:layout_width="30dp"
                 android:layout_height="60dp"
-                android:src="@drawable/boy"
-                android:scaleType="fitXY"
+                android:scaleType="centerCrop"
                 android:id="@+id/user1_pic"
+                android:layout_gravity="center"
                 />
         <ImageView android:layout_width="30dp"
                 android:layout_height="60dp"
-                android:src="@drawable/girl"
-                android:scaleType="fitXY"
+                android:scaleType="centerCrop"
                 android:id="@+id/user2_pic"
+                android:layout_gravity="center"
                 />
     </LinearLayout>
     <LinearLayout
