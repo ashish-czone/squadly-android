@@ -224,12 +224,12 @@ class ConversationScreen : AppCompatActivity() {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
-                    { result -> showResult(result) },
-                    { error -> showError(error.message) }
+                    { result -> showPartnerResult(result) },
+                    { error -> showPartnerError(error.message) }
                 )
     }
 
-    private fun showResult(json: JsonObject) {
+    private fun showPartnerResult(json: JsonObject) {
         if (json["success"].asBoolean == true) {
 //            val user: User? = Gson().fromJson(json, User::class.java)
 //            AppState.create().saveUser(user!!)
@@ -243,7 +243,7 @@ class ConversationScreen : AppCompatActivity() {
 
         }
     }
-    private fun showError(error:String?){
+    private fun showPartnerError(error:String?){
         Log.e("error", error)
     }
 

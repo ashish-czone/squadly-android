@@ -72,15 +72,20 @@ class  DeleteAccountScreen : AppCompatActivity() {
                 selectRadio(it ,"I received too many notifications")
             }
             button6.setOnClickListener {
-                if(input_reason.text.toString() == ""){
-                    Toast.makeText(this, "Please enter a reason", Toast.LENGTH_LONG)
-                        .show()
-                }else{
-                    selectRadio(it, input_reason.text.toString())
-                }
+
+                    selectRadio(it, "Other")
+
 
             }
             submitForBtn.setOnClickListener {
+                if(reason == "Other" && input_reason.text.toString() == ""){
+                    Toast.makeText(this, "Please enter a reason", Toast.LENGTH_LONG)
+                        .show()
+                    return@setOnClickListener
+                }
+                if(reason == "Other"){
+                    reason = input_reason.text.toString()
+                }
                 //            AppState.create().saveState("login_reason", searchingFor.toString());
                 deleteAccount()
             }
@@ -139,7 +144,7 @@ class  DeleteAccountScreen : AppCompatActivity() {
             AppState.create().saveUser(user!!)
             Log.d("info", user.toString())
             val duration = Toast.LENGTH_SHORT
-            Toast.makeText(applicationContext, "Delete Account Successfully", duration)
+            Toast.makeText(applicationContext, "Account deleted successfully", duration)
                 .show()
             AppState.create().clearUser()
             AppState.create().clearState("matches")
