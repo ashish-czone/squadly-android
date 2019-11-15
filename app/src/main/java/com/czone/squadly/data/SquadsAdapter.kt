@@ -21,6 +21,7 @@ class SquadsAdapter(public var squads: List<SquadMessage>, private var userId: S
     RecyclerView.Adapter<SquadsAdapter.SquadViewHolder>() {
 
 
+
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SquadViewHolder {
         val view: View
         if (viewType == READ) {

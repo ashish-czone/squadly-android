@@ -19,6 +19,7 @@ class ChatsAdapter(private var chats: List<ChatMessage>, private var userId: Str
     RecyclerView.Adapter<ChatsAdapter.ChatViewHolder>() {
 
 
+
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ChatViewHolder {
         val view: View
         if (viewType == SENT) {
@@ -58,11 +59,12 @@ class ChatsAdapter(private var chats: List<ChatMessage>, private var userId: Str
         var senderName: TextView? = null
         var senderPic: ImageView? = null
         var sent: TextView
-
+        var currentTime: TextView
 
         init {
             message = itemView.findViewById(R.id.chat_message)
             sent = itemView.findViewById(R.id.chat_sent_time)
+            currentTime = itemView.findViewById(R.id.currentTime)
 
             if(viewType == RECEIVED){
                 senderName = itemView.findViewById(R.id.chat_sender_name)
@@ -72,6 +74,14 @@ class ChatsAdapter(private var chats: List<ChatMessage>, private var userId: Str
         }
 
         fun bind(chat: ChatMessage) {
+            val msgDate = Date(chat.date!!)
+            val format = SimpleDateFormat("yyyy-MM-dd")
+            val msgDateString = format.format(msgDate)
+            if(msgDateString != lastMessageDate){
+                currentTime.visibility = View.VISIBLE
+                currentTime.text = msgDateString
+                lastMessageDate = msgDateString
+            }
             if(viewType == RECEIVED){
                 senderName!!.text = chat.sendName
                 Utils.showProfilePic(senderPic!!, "profile_"+ chat.senderId, "MALE")
@@ -87,5 +97,6 @@ class ChatsAdapter(private var chats: List<ChatMessage>, private var userId: Str
     companion object {
         private val SENT =  0
         private val RECEIVED = 1
+        private var lastMessageDate: String? = null
     }
 }
