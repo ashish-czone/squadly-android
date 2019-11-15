@@ -1,69 +1,85 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
         xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:weightSum="1"
         android:gravity="top"
-        android:paddingTop="16dp"
-        android:paddingBottom="16dp"
-        android:layout_marginBottom="1dp"
-        android:background="#fff"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
         android:paddingStart="20dp"
         android:paddingEnd="20dp"
+        android:layout_marginBottom="1dp"
         >
     <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="10dp"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:layout_marginEnd="20dp"
+            android:id="@+id/test_clip"
+            android:background="@drawable/image_bg_circle"
+            android:clipChildren="true"
+            android:layout_gravity="center"
             >
-
-        <LinearLayout
-                android:layout_width="60dp"
+        <ImageView android:layout_width="30dp"
                 android:layout_height="60dp"
-                android:layout_marginEnd="10dp"
-                android:background="@drawable/round_icon"
-                android:id="@+id/test_clip"
-                >
-            <ImageView android:layout_width="30dp"
-                    android:layout_height="60dp"
-                    android:src="@drawable/boy"
-                    android:scaleType="fitXY"
-                    android:id="@+id/user1_pic"
-                    />
-            <ImageView android:layout_width="30dp"
-                    android:layout_height="60dp"
-                    android:src="@drawable/girl"
-                    android:scaleType="fitXY"
-                    android:id="@+id/user2_pic"
-                    />
-        </LinearLayout>
-
+                android:scaleType="centerCrop"
+                android:id="@+id/user1_pic"
+                android:layout_gravity="center"
+                />
+        <ImageView android:layout_width="30dp"
+                android:layout_height="60dp"
+                android:scaleType="centerCrop"
+                android:id="@+id/user2_pic"
+                android:layout_gravity="center"
+                />
     </LinearLayout>
     <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical"
-            android:paddingTop="5dp"
             >
 
-        <TextView
-                android:id="@+id/squad_name"
-                android:layout_width="match_parent"
+        <LinearLayout
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/notosans_semibold"
-                android:textColor="@color/subheading"
-                android:textSize="14sp" />
+                android:orientation="horizontal">
+            <TextView
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:id="@+id/squad_user1"
+                    android:layout_width="60dp"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/notosans_semibold"
+                    android:textColor="@color/subheading"
+                    android:textSize="14sp" />
+            <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/notosans_semibold"
+                    android:textColor="@color/subheading"
+                    android:textSize="14sp"
+                    android:text="@string/and"
+                    android:layout_marginStart="3dp"
+                    android:layout_marginEnd="3dp" />
+            <TextView
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:id="@+id/squad_user2"
+                    android:layout_width="60dp"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/notosans_semibold"
+                    android:textColor="@color/subheading"
+                    android:textSize="14sp" />
+        </LinearLayout>
         <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:weightSum="1">
             <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="60dp"
                     android:layout_height="wrap_content"
                     android:id="@+id/chat_sender_name"
                     android:textSize="12sp"
@@ -71,24 +87,38 @@
                     android:textStyle="bold"
                     android:textColor="@color/grey"
                     android:layout_marginTop="10dp"
+                    android:maxLines="1"
+                    android:ellipsize="end"/>
+            <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="12sp"
+                    android:fontFamily="@font/notosans_semibold"
+                    android:text=":"
+                    android:textStyle="bold"
+                    android:textColor="@color/grey"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="3dp"
                     />
             <TextView
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
+                    android:layout_width="100dp"
                     android:layout_height="wrap_content"
                     android:id="@+id/chat_message"
                     android:textSize="12sp"
                     android:fontFamily="@font/notosans_semibold"
                     android:textColor="@color/grey"
                     android:layout_marginTop="10dp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
                     />
         </LinearLayout>
 
     </LinearLayout>
     <LinearLayout
-            android:layout_width="wrap_content"
+            android:layout_width="80dp"
             android:layout_height="wrap_content"
-            android:paddingTop="5dp">
+            android:layout_gravity="center_horizontal"
+            >
         <androidx.emoji.widget.EmojiAppCompatTextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -96,6 +126,7 @@
                 android:textSize="12sp"
                 android:fontFamily="@font/notosans_medium"
                 android:textColor="@color/grey"
+                android:gravity="end"
                 />
 
     </LinearLayout>
