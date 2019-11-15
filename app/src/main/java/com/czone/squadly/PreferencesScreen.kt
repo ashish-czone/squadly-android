@@ -98,7 +98,7 @@ class PreferencesScreen : AppCompatActivity() {
             searchingFor = user?.partner?.userDetails?.login_reason!!;
         }
 
-        searching_for.text = options[user!!.userDetails.login_reason!!-1]
+        searching_for.text = options[searchingFor-1]
 
 
         turnOnLocationBtn = findViewById<LinearLayout>(R.id.location_selector);
@@ -142,7 +142,10 @@ class PreferencesScreen : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         user = AppState.create().getUser()
-        searching_for.text = options[user!!.userDetails.login_reason!!-1]
+        if(user!!.userDetails.is_leader){
+            searching_for.text = options[user!!.userDetails.login_reason!!-1]
+        }
+
     }
 
     override fun onBackPressed() {
