@@ -22,11 +22,9 @@ class UnmatchDialogFragment: DialogFragment(){
     private lateinit var unmatchsquad: TextView
     var disposable: Disposable? = null
     var user: User? = null
-    lateinit var squad_id:String
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
 
-        squad_id = arguments?.getString("squad_id")!!
         var squad_user1 = arguments?.getString("squad_user1")!!
         var squad_user2 = arguments?.getString("squad_user2")!!
         return activity?.let {

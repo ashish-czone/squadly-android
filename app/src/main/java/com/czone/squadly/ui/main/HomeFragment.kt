@@ -20,6 +20,7 @@ import androidx.viewpager.widget.PagerAdapter
 import androidx.viewpager.widget.ViewPager
 import androidx.viewpager2.widget.ViewPager2
 import com.czone.squadly.EditYourProfileScreen
+import com.czone.squadly.ItsMatchScreen
 import com.czone.squadly.Models.Squad
 import com.czone.squadly.Models.User
 import com.czone.squadly.R
@@ -385,6 +386,11 @@ class HomeFragment() : Fragment() {
     }
     private fun seenResult(json: JsonObject) {
         if (json["success"].asBoolean == true) {
+            if(json["is_squad_group"].asBoolean == true){
+                var intent = Intent(context, ItsMatchScreen::class.java)
+                ItsMatchScreen.squad = squads[currentIndex]
+                startActivity(intent)
+            }
             replaceFragment()
             Log.d("info", user.toString())
 
