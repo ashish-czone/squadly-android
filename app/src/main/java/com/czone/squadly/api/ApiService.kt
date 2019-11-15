@@ -115,6 +115,12 @@ interface ApiService {
             Observable<JsonObject>
 
     @Headers("Content-Type: application/json")
+    @POST("leaveSquad")
+    fun leaveSquad(
+        @Body user:MutableMap<String, Any?>):
+            Observable<JsonObject>
+
+    @Headers("Content-Type: application/json")
     @POST("saveFcmAccessToken")
     fun saveFcmAccessToken(
         @Body user:MutableMap<String, Any?>):
