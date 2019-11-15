@@ -12,12 +12,12 @@
         android:paddingEnd="20dp"
         android:layout_marginBottom="1dp">
     <FrameLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:layout_marginEnd="20dp">
         <LinearLayout
                 android:layout_width="60dp"
                 android:layout_height="60dp"
-                android:layout_marginEnd="20dp"
                 android:id="@+id/test_clip"
                 android:background="@drawable/image_bg_circle"
                 android:clipChildren="true"
@@ -37,7 +37,9 @@
                     />
         </LinearLayout>
         <ImageView
-                android:foregroundGravity="center_horizontal"
+                android:layout_marginEnd="4dp"
+                android:layout_marginTop="4dp"
+                android:layout_gravity="top|end"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:src="@drawable/round_icon" />
