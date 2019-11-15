@@ -15,7 +15,7 @@ import java.text.SimpleDateFormat
 import java.util.*
 
 
-class ChatsAdapter(private var chats: List<ChatMessage>, private var userId: String) :
+class ChatsAdapter(var chats: List<ChatMessage>, private var userId: String) :
     RecyclerView.Adapter<ChatsAdapter.ChatViewHolder>() {
 
 
@@ -39,7 +39,7 @@ class ChatsAdapter(private var chats: List<ChatMessage>, private var userId: Str
     }
 
     override fun onBindViewHolder(holder: ChatViewHolder, position: Int) {
-        holder.bind(chats[position])
+        holder.bind(chats, position)
     }
 
     override fun getItemViewType(position: Int): Int {
@@ -73,14 +73,28 @@ class ChatsAdapter(private var chats: List<ChatMessage>, private var userId: Str
 
         }
 
-        fun bind(chat: ChatMessage) {
+        fun bind(chats: List<ChatMessage>, position: Int) {
+            val chat = chats[position]
             val msgDate = Date(chat.date!!)
             val format = SimpleDateFormat("MMM dd, yyyy")
             val msgDateString = format.format(msgDate)
-            if(msgDateString != lastMessageDate){
+            var msgDateString1: String?
+            if(chats.size-1 == position){
+                msgDateString1 = null
+            }else{
+                val msgDate1 = Date(chats[position+1].date!!)
+
+
+
+
+
+                val format1 = SimpleDateFormat("MMM dd, yyyy")
+                msgDateString1 = format1.format(msgDate1)
+            }
+
+            if(msgDateString != msgDateString1){
                 currentTime.visibility = View.VISIBLE
                 currentTime.text = msgDateString
-                lastMessageDate = msgDateString
             }else{
                 currentTime.visibility = View.GONE
             }
@@ -99,6 +113,5 @@ class ChatsAdapter(private var chats: List<ChatMessage>, private var userId: Str
     companion object {
         private val SENT =  0
         private val RECEIVED = 1
-        private var lastMessageDate: String? = null
     }
 }
