@@ -7,7 +7,7 @@ import android.view.View
 import androidx.recyclerview.widget.RecyclerView
 import androidx.annotation.DimenRes
 import android.util.TypedValue
-
+import com.czone.squadly.utils.Utils
 
 
 class GridSpacingItemDecoration(
@@ -16,17 +16,7 @@ class GridSpacingItemDecoration(
     private val includeEdge: Boolean
 ) : RecyclerView.ItemDecoration() {
 
-    fun dpToPixels(dp: Float): Float{
-        // Converts 14 dip into its equivalent px
-        val dip = dp
 
-        val px = TypedValue.applyDimension(
-            TypedValue.COMPLEX_UNIT_DIP,
-            dip,
-            Resources.getSystem().getDisplayMetrics()
-        )
-        return px
-    }
 
     override fun getItemOffsets(
         outRect: Rect,
@@ -35,7 +25,8 @@ class GridSpacingItemDecoration(
         state: RecyclerView.State
     ) {
         val position = parent.getChildAdapterPosition(view) // item position
-        val pixels = dpToPixels(10f).toInt()
+        val pixels = Utils.dpToPixels( 8f).toInt()
+        //val pixels = 10
         if(position == 1){
             outRect.left = pixels
         }

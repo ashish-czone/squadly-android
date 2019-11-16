@@ -11,6 +11,7 @@ import com.czone.squadly.utils.AppState
 import android.view.View
 import android.widget.*
 import com.czone.squadly.Models.User
+import kotlinx.android.synthetic.main.activity_invite_your_friend_screen.*
 import kotlinx.android.synthetic.main.activity_its_match_screen.*
 
 class InviteYourFriendScreen : AppCompatActivity() {

@@ -20,6 +20,7 @@ import androidx.viewpager.widget.PagerAdapter
 import androidx.viewpager.widget.ViewPager
 import androidx.viewpager2.widget.ViewPager2
 import com.czone.squadly.EditYourProfileScreen
+import com.czone.squadly.ItsMatchScreen
 import com.czone.squadly.Models.Squad
 import com.czone.squadly.Models.User
 import com.czone.squadly.R
@@ -49,7 +50,9 @@ import com.google.android.material.tabs.TabLayout
 import com.smarteist.autoimageslider.IndicatorAnimations
 import com.smarteist.autoimageslider.SliderAnimations
 import com.smarteist.autoimageslider.SliderView
+import kotlinx.android.synthetic.main.activity_edit_your_profile_screen.*
 import kotlinx.android.synthetic.main.activity_main.view.*
+import kotlinx.android.synthetic.main.fragment_home.progressBar_cyclic
 import java.lang.Math.*
 import kotlinx.android.synthetic.main.fragment_home.education as education1
 import kotlinx.android.synthetic.main.fragment_home.location as location1
@@ -119,10 +122,12 @@ class HomeFragment() : Fragment() {
 
         likeBtn.setOnClickListener {
             seenSquad()
+            progressBar_cyclic.visibility = View.VISIBLE
         }
 
         unlikeBtn.setOnClickListener {
             uneenSquad()
+            progressBar_cyclic.visibility = View.VISIBLE
         }
 
         block_user1.setOnClickListener {
@@ -253,6 +258,7 @@ class HomeFragment() : Fragment() {
     }
 
     private fun showResult(result: JsonObject){
+        progressBar_cyclic.visibility = View.GONE
         if(result["success"].asBoolean == true){
             val listType = object : TypeToken<List<Squad>>() { }.type
             squads = Gson().fromJson(result["data"], listType)
@@ -275,7 +281,7 @@ class HomeFragment() : Fragment() {
     private fun getNextSquads(){
         if(squads.isEmpty() || currentIndex >= squads.size){
             currentIndex = 0
-
+            progressBar_cyclic.visibility = View.VISIBLE
             val request:MutableMap<String, Any?> = mutableMapOf(
 
                 "_id" to user?.userDetails?._id.toString()
@@ -356,6 +362,7 @@ class HomeFragment() : Fragment() {
     }
     
     private fun showError(error:String?){
+        progressBar_cyclic.visibility = View.GONE
         Log.e("error", error)
     }
 
@@ -384,7 +391,14 @@ class HomeFragment() : Fragment() {
                 )
     }
     private fun seenResult(json: JsonObject) {
+        progressBar_cyclic.visibility = View.GONE
         if (json["success"].asBoolean == true) {
+            if(json["is_squad_group"].asBoolean == true){
+                var intent = Intent(context, ItsMatchScreen::class.java)
+                ItsMatchScreen.squad = squads[currentIndex]
+                ItsMatchScreen.roomId = json["match_id"].asString
+                startActivity(intent)
+            }
             replaceFragment()
             Log.d("info", user.toString())
 
@@ -428,6 +442,7 @@ class HomeFragment() : Fragment() {
     }
 
     private fun unseenResult(json: JsonObject) {
+        progressBar_cyclic.visibility = View.GONE
         if (json["success"].asBoolean == true) {
             replaceFragment()
             Log.d("info", user.toString())

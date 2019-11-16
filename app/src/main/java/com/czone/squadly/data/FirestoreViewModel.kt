@@ -8,6 +8,7 @@ import com.czone.squadly.Models.ChatMessage
 import com.czone.squadly.Models.SquadMessage
 import com.czone.squadly.Models.SquadMessageUser
 import com.czone.squadly.ui.main.ChatFragment
+import com.czone.squadly.utils.AppState
 import com.google.firebase.firestore.*
 
 class FirestoreViewModel : ViewModel(){
@@ -16,9 +17,13 @@ class FirestoreViewModel : ViewModel(){
     var db = FirebaseFirestore.getInstance()
     var savedSquads : MutableLiveData<List<SquadMessage>> = MutableLiveData()
     var savedMessages : MutableMap<String, MutableLiveData<List<ChatMessage>>> = mutableMapOf()
+    var chatListener: MutableMap<String, ListenerRegistration> = mutableMapOf()
+
+    var squadsListener: ListenerRegistration? = null
 
     fun getSquads(userId: String): LiveData<List<SquadMessage>> {
-        db!!.collection("squad").document(userId).collection("chat_threads")
+        squadsListener?.remove()
+        squadsListener = db!!.collection("squad").document(userId).collection("chat_threads")
             //.whereEqualTo("user_id", userId)
             .addSnapshotListener(EventListener<QuerySnapshot> { value, e ->
 
@@ -60,8 +65,17 @@ class FirestoreViewModel : ViewModel(){
 
     fun getChats(squadId: String) : LiveData<List<ChatMessage>>{
 
-            db!!.collection("chat_new").document(squadId).collection("msg_list")
+            var query = db!!.collection("chat_new").document(squadId).collection("msg_list")
                 .orderBy("date", Query.Direction.DESCENDING)
+
+            val clearChatStamps = AppState.create().getClearChats()
+            if(clearChatStamps[squadId] != null){
+                query = query.whereGreaterThan("date", clearChatStamps[squadId] as Long)
+            }
+
+            Log.e("Query", query.toString())
+            chatListener[squadId]?.remove()
+            chatListener[squadId] = query
                 .addSnapshotListener(EventListener<QuerySnapshot>() { value: QuerySnapshot?, e: FirebaseFirestoreException? ->
 
                     if (e != null) {

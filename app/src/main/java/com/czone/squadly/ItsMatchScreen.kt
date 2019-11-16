@@ -1,12 +1,55 @@
 package com.czone.squadly
 
+import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import com.czone.squadly.Models.Squad
+import com.czone.squadly.Models.SquadMessage
+import com.czone.squadly.Models.SquadMessageUser
+import com.czone.squadly.utils.AppState
+import com.czone.squadly.utils.Utils
+import kotlinx.android.synthetic.main.activity_its_match_screen.*
 
 class ItsMatchScreen : AppCompatActivity() {
+
+    companion object{
+        lateinit var squad: Squad
+        lateinit var roomId: String
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_its_match_screen)
+
+        Utils.showProfilePic(match_squad_user1, squad.user1.userDetails.profile_pic, squad.user1.userDetails.gender)
+        Utils.showProfilePic(match_squad_user2, squad.user2.userDetails.profile_pic, squad.user2.userDetails.gender)
+
+        val user = AppState.create().getUser()
+        Utils.showProfilePic(home_squad_user1, user!!.userDetails.profile_pic, user!!.userDetails.gender)
+        Utils.showProfilePic(home_squad_user2, user.partner!!.userDetails.profile_pic, user.partner!!.userDetails.gender)
+
+        conversation_btn.setOnClickListener {
+            var squadMessage = SquadMessage(
+                "",
+                roomId,
+                squad._id.oid,
+                SquadMessageUser(
+                    squad.user1.userDetails.gender!!,
+                    squad.user1.userDetails.name,
+                    squad.user1.userDetails._id
+                ),
+                SquadMessageUser(
+                    squad.user2.userDetails.gender!!,
+                    squad.user2.userDetails.name,
+                    squad.user2.userDetails._id
+                )
+            )
+            ConversationScreen.squad = squadMessage
+            val intent = Intent(applicationContext, ConversationScreen::class.java)
+            startActivity(intent)
+        }
+        match_screen_back_btn.setOnClickListener {
+            finish()
+        }
     }
 }

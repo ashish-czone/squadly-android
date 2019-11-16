@@ -183,7 +183,8 @@ class EditYourProfileScreen : AppCompatActivity() {
         image_recycler_view.addItemDecoration(GridSpacingItemDecoration(3, 20, false));
 
         val width = Resources.getSystem().getDisplayMetrics().widthPixels;
-        val x = (width-20)/2
+        val pixels = Utils.dpToPixels( 16f).toInt()
+        val x = (width-pixels)/2
         profilePicWrapper.layoutParams.height = x
 
         images = user!!.userDetails.images
@@ -403,7 +404,7 @@ class EditYourProfileScreen : AppCompatActivity() {
 
 
     public override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-
+        super.onActivityResult(requestCode, resultCode, data)
         // Result code is RESULT_OK only if the user selects an Image
         if (resultCode == Activity.RESULT_OK)
             when (requestCode) {

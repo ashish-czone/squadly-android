@@ -67,13 +67,18 @@ class ChatFragment : Fragment() {
         showSquads()
     }
 
+    override fun onResume() {
+        super.onResume()
+        showSquads()
+    }
 
 
     private fun showSquads() {
         val firestoreViewModel = ViewModelProviders.of(this)
             .get(FirestoreViewModel::class.java)
-
-        firestoreViewModel.getSquads(user!!.userDetails._id.toString()).observe(this, Observer {
+        val liveData = firestoreViewModel.getSquads(user!!.userDetails._id.toString())
+        liveData.removeObservers(this)
+        liveData.observe(this, Observer {
             if(it == null){
                 squads_list_wrapper.visibility = View.GONE
                 empty_chat.visibility = View.VISIBLE
@@ -97,13 +102,16 @@ class ChatFragment : Fragment() {
                         return@Observer
                     }
 
-                    val newSquads = adapter.squads
+                    var newSquads = adapter.squads
                     newSquads.forEach { squad ->
                         if(squad.match_id == it1.match_id){
                             squad.message = it2.first().body
                             squad.sent = it2.first().date
                             squad.sender_name = it2.first().sendName
                         }
+                    }
+                    newSquads = newSquads.sortedBy {
+                        it.sent
                     }
                     adapter = SquadsAdapter(newSquads, user.userDetails._id.toString())
                     squads.adapter = adapter
