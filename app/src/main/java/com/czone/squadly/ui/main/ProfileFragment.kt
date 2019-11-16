@@ -22,6 +22,10 @@ import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 import kotlinx.android.synthetic.main.activity_preferences_screen.*
 import kotlinx.android.synthetic.main.fragment_profile.*
+import io.reactivex.internal.util.NotificationLite.disposable
+import io.reactivex.internal.disposables.DisposableHelper.dispose
+
+
 
 /**
  * A placeholder fragment containing a simple view.
@@ -104,7 +108,15 @@ class ProfileFragment : Fragment() {
                 )
     }
 
+    override fun onDestroy() {
+        this.disposable?.dispose()
+        super.onDestroy()
+    }
+
     private fun updatePartnerUI(){
+        if(view == null){
+            return
+        }
         partner_account = view!!.findViewById(R.id.partner_avatar);
         //Picasso.get().load(user?.partner?.userDetails?.profile_pic).into(partner_account);
         Utils.showProfilePic(partner_account, user?.partner?.userDetails?.profile_pic, user?.partner?.userDetails?.gender)

@@ -204,9 +204,9 @@ class Utils{
             }
         }
 
-        fun convertLongToTime(time: Long): String {
+        fun convertLongToTime(time: Long, format: String = "dd/MM/yyyy hh:mm a"): String {
             val date = Date(time)
-            val format = SimpleDateFormat("dd/MM/yyyy hh:mm a")
+            val format = SimpleDateFormat(format)
             return format.format(date)
         }
     }

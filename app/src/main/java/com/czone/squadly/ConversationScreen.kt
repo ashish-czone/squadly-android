@@ -112,7 +112,25 @@ class ConversationScreen : AppCompatActivity() {
         val manager = LinearLayoutManager(this)
         manager.reverseLayout = true
         chats.layoutManager = manager
+        chats.addOnLayoutChangeListener { vw, left, top, right, bottom,
+            oldLeft, oldTop, oldRight, oldBottom ->
+            if ( bottom < oldBottom) {
+               chats.postDelayed( {
+                   chats.scrollToPosition(0)
+               }, 50)
+
+            }
+
+        }
         showChatMessages()
+
+    }
+
+    fun clearChat(){
+        AppState.create().saveClearChat(roomId, System.currentTimeMillis())
+        showChatMessages()
+        adapter.chats = mutableListOf()
+        adapter.notifyDataSetChanged()
 
     }
 
@@ -120,8 +138,9 @@ class ConversationScreen : AppCompatActivity() {
     private fun showChatMessages() {
         val firestoreViewModel = ViewModelProviders.of(this)
             .get(FirestoreViewModel::class.java)
-
-        firestoreViewModel.getChats(roomId)!!.observe(this, Observer {
+        val liveData = firestoreViewModel.getChats(roomId)!!
+        liveData.removeObservers(this)
+        liveData.observe(this, Observer {
             if (it != null) {
                 Log.e("ChatRoomActivity", "Listen failed.")
 
@@ -155,7 +174,7 @@ class ConversationScreen : AppCompatActivity() {
             }
             R.id.action_clear_chat -> {
                 //newGame()
-                ClearChatDialogFragment.roomId = roomId
+
                 ClearChatDialogFragment().show(supportFragmentManager, "Title")
                 true
             }
