@@ -15,8 +15,9 @@ import java.text.SimpleDateFormat
 import java.util.*
 
 
-class ChatsAdapter(private var chats: List<ChatMessage>, private var userId: String) :
+class ChatsAdapter(var chats: List<ChatMessage>, private var userId: String) :
     RecyclerView.Adapter<ChatsAdapter.ChatViewHolder>() {
+
 
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ChatViewHolder {
@@ -38,7 +39,7 @@ class ChatsAdapter(private var chats: List<ChatMessage>, private var userId: Str
     }
 
     override fun onBindViewHolder(holder: ChatViewHolder, position: Int) {
-        holder.bind(chats[position])
+        holder.bind(chats, position)
     }
 
     override fun getItemViewType(position: Int): Int {
@@ -58,11 +59,12 @@ class ChatsAdapter(private var chats: List<ChatMessage>, private var userId: Str
         var senderName: TextView? = null
         var senderPic: ImageView? = null
         var sent: TextView
-
+        var currentTime: TextView
 
         init {
             message = itemView.findViewById(R.id.chat_message)
             sent = itemView.findViewById(R.id.chat_sent_time)
+            currentTime = itemView.findViewById(R.id.currentTime)
 
             if(viewType == RECEIVED){
                 senderName = itemView.findViewById(R.id.chat_sender_name)
@@ -71,7 +73,31 @@ class ChatsAdapter(private var chats: List<ChatMessage>, private var userId: Str
 
         }
 
-        fun bind(chat: ChatMessage) {
+        fun bind(chats: List<ChatMessage>, position: Int) {
+            val chat = chats[position]
+            val msgDate = Date(chat.date!!)
+            val format = SimpleDateFormat("MMM dd, yyyy")
+            val msgDateString = format.format(msgDate)
+            var msgDateString1: String?
+            if(chats.size-1 == position){
+                msgDateString1 = null
+            }else{
+                val msgDate1 = Date(chats[position+1].date!!)
+
+
+
+
+
+                val format1 = SimpleDateFormat("MMM dd, yyyy")
+                msgDateString1 = format1.format(msgDate1)
+            }
+
+            if(msgDateString != msgDateString1){
+                currentTime.visibility = View.VISIBLE
+                currentTime.text = msgDateString
+            }else{
+                currentTime.visibility = View.GONE
+            }
             if(viewType == RECEIVED){
                 senderName!!.text = chat.sendName
                 Utils.showProfilePic(senderPic!!, "profile_"+ chat.senderId, "MALE")

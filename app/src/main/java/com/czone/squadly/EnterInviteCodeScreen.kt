@@ -130,8 +130,9 @@ class EnterInviteCodeScreen : AppCompatActivity() {
         }else if(result["success"].asBoolean == false){
 
             val duration = Toast.LENGTH_SHORT
-            Toast.makeText(applicationContext, result["message"].toString(), duration)
-                .show()
+            //Toast.makeText(applicationContext, result["message"].toString(), duration)
+                //.show()
+            Utils.showCustomDialog(this, "Invite Code doesn’t exist", "This invite code doesn’t exist.\n\nPlease verify the code or ask your partner to share it again.");
 
         }
 

@@ -8,10 +8,14 @@ import androidx.appcompat.app.AlertDialog
 import android.view.View
 import android.widget.Button
 import com.czone.squadly.R
-
+import com.czone.squadly.utils.AppState
 
 
 class ClearChatDialogFragment: DialogFragment(){
+
+    companion object{
+        lateinit var roomId: String
+    }
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         return activity?.let {
@@ -34,6 +38,7 @@ class ClearChatDialogFragment: DialogFragment(){
                 }
                 btnAdd2.setOnClickListener {
                     dismiss()
+                    AppState.create().saveClearChat(roomId, System.currentTimeMillis())
                 }
 
 

@@ -20,6 +20,7 @@ import androidx.viewpager.widget.PagerAdapter
 import androidx.viewpager.widget.ViewPager
 import androidx.viewpager2.widget.ViewPager2
 import com.czone.squadly.EditYourProfileScreen
+import com.czone.squadly.ItsMatchScreen
 import com.czone.squadly.Models.Squad
 import com.czone.squadly.Models.User
 import com.czone.squadly.R
@@ -230,7 +231,7 @@ class HomeFragment() : Fragment() {
             AppState.create().saveUser(user!!)
             Log.d("info", user.toString())
             val duration = Toast.LENGTH_SHORT
-            Toast.makeText(context, "Account Resume", duration)
+            Toast.makeText(context, "Account Resumed", duration)
                 .show()
             paused_account.visibility = View.GONE
             squads_container.visibility = View.VISIBLE
@@ -385,6 +386,12 @@ class HomeFragment() : Fragment() {
     }
     private fun seenResult(json: JsonObject) {
         if (json["success"].asBoolean == true) {
+            if(json["is_squad_group"].asBoolean == true){
+                var intent = Intent(context, ItsMatchScreen::class.java)
+                ItsMatchScreen.squad = squads[currentIndex]
+                ItsMatchScreen.roomId = json["match_id"].asString
+                startActivity(intent)
+            }
             replaceFragment()
             Log.d("info", user.toString())
 

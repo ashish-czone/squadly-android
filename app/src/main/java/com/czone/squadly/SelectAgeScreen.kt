@@ -21,7 +21,7 @@ import com.super_rabbit.wheel_picker.WheelPicker
 class SelectAgeScreen : AppCompatActivity() {
     private lateinit var submitBtn: Button;
     private lateinit var ageList: ArrayList<Int>
-    var age:Int = 1
+    var age:Int = 24
 
 
 

@@ -50,7 +50,10 @@ class ProfileFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        getPartner()
         user = AppState.create().getUser()
+
+        //updatePartnerUI();
 
         edit_your_profile = view.findViewById(R.id.edit_your_profile);
         edit_your_profile.setOnClickListener {
@@ -73,16 +76,7 @@ class ProfileFragment : Fragment() {
         }
 
 
-        partner_account = view.findViewById(R.id.partner_avatar);
-        //Picasso.get().load(user?.partner?.userDetails?.profile_pic).into(partner_account);
-        Utils.showProfilePic(partner_account, user?.partner?.userDetails?.profile_pic, user?.partner?.userDetails?.gender)
-        profile2_text.text = user?.partner?.userDetails?.name
-        profile2_subtext.text = "${user?.partner?.userDetails?.age}, ${user?.partner?.userDetails?.gender}"
-        partner_account.setOnClickListener {
-            var intent = Intent(activity, ViewProfileOfPartnerScreen::class.java)
-            intent.putExtra("selectedUserType", "partner")
-            startActivity(intent);
-        }
+
 
         self_account = view.findViewById(R.id.self_avatar);
 //        Picasso.get().load(user?.userDetails?.profile_pic).into(self_account);
@@ -108,6 +102,54 @@ class ProfileFragment : Fragment() {
                     { result -> showResult(result) },
                     { error -> showError(error.message) }
                 )
+    }
+
+    private fun updatePartnerUI(){
+        partner_account = view!!.findViewById(R.id.partner_avatar);
+        //Picasso.get().load(user?.partner?.userDetails?.profile_pic).into(partner_account);
+        Utils.showProfilePic(partner_account, user?.partner?.userDetails?.profile_pic, user?.partner?.userDetails?.gender)
+        profile2_text.text = user?.partner?.userDetails?.name
+        profile2_subtext.text = "${user?.partner?.userDetails?.age}, ${user?.partner?.userDetails?.gender}"
+        partner_account.setOnClickListener {
+            var intent = Intent(activity, ViewProfileOfPartnerScreen::class.java)
+            intent.putExtra("selectedUserType", "partner")
+            startActivity(intent);
+        }
+    }
+
+    private fun getPartner() {
+//        val nameTxt: EditText = findViewById(R.id.input_name)
+        user = AppState.create().getUser();
+        val getProfileRequest:MutableMap<String, Any?> = mutableMapOf(
+            "_id" to user?.userDetails?.match_user_id
+        )
+
+        disposable =
+            ApiService.instance.getProfile(getProfileRequest)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                    { result -> showPartnerResult(result) },
+                    { error -> showPartnerError(error.message) }
+                )
+    }
+
+    private fun showPartnerResult(json: JsonObject) {
+        if (json["success"].asBoolean == true) {
+//            val user: User? = Gson().fromJson(json, User::class.java)
+//            AppState.create().saveUser(user!!)
+            user?.partner = Gson().fromJson(json, User::class.java)
+            AppState.create().saveUser(user!!)
+            updatePartnerUI();
+            Log.d("info", user.toString())
+
+        } else if(json["success"].asBoolean == false){
+            Log.d("error", json["message"].toString());
+
+        }
+    }
+    private fun showPartnerError(error:String?){
+        Log.e("error", error)
     }
 
     override fun onResume() {
