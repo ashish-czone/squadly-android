@@ -103,7 +103,7 @@ class ChatsAdapter(var chats: List<ChatMessage>, private var userId: String) :
                 Utils.showProfilePic(senderPic!!, "profile_"+ chat.senderId, "MALE")
             }
 
-            sent.text = Utils.convertLongToTime(chat.date!!)
+            sent.text = Utils.convertLongToTime(chat.date!!, "h:mm a")
             message.text = chat.body
         }
 
