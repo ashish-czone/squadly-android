@@ -51,6 +51,9 @@
     <ProgressBar
             android:visibility="gone"
             android:id="@+id/imgLoader"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:indeterminate="true"
+            android:indeterminateTint="@color/dull_red"
+            android:layout_gravity="center" />
 </FrameLayout>
