@@ -143,12 +143,12 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
 //        Picasso.get().load(displayUser?.userDetails?.profile_pic).into(profilepic);
         Utils.showProfilePic(profilepic, displayUser?.userDetails?.profile_pic, displayUser?.userDetails?.gender)
 
-        if(displayUser?.userDetails?.work?.job_profile == null){
+        if(displayUser?.userDetails?.work?.job_profile == null || displayUser?.userDetails?.work?.job_profile == ""){
             work_profile_wrapper.visibility = View.GONE
         }else{
             work_profile_wrapper.visibility = View.VISIBLE
         }
-        if(displayUser?.userDetails?.college?.college_name == null){
+        if(displayUser?.userDetails?.college?.college_name == null || displayUser?.userDetails?.college?.college_name == ""){
             education_wrapper.visibility = View.GONE
         }else{
             education_wrapper.visibility = View.VISIBLE

@@ -222,7 +222,7 @@ class ConversationScreen : AppCompatActivity() {
             .document()
             .set(chat)
             .addOnSuccessListener{
-                Toast.makeText(this, "Message Sent", Toast.LENGTH_SHORT).show()
+//                Toast.makeText(this, "Message Sent", Toast.LENGTH_SHORT).show()
             }
             .addOnFailureListener {
                     e ->
