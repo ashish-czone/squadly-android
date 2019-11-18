@@ -78,7 +78,7 @@ class TurnOnLocationScreen : AppCompatActivity() {
                             wayLongitude,
                             wayLatitude
                         ), Toast.LENGTH_SHORT).show()
-                        onLocationResult(wayLongitude,wayLatitude)
+                        onLocationResult(wayLatitude, wayLongitude)
                     }
                 }
             }
