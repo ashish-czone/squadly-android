@@ -335,13 +335,13 @@ class HomeFragment() : Fragment() {
     }
 
     private fun showUser(squadUser: User){
-        if(squadUser.userDetails.work?.job_profile == null && squadUser.userDetails.work?.job_profile == ""){
+        if(squadUser.userDetails.work?.job_profile == null || squadUser.userDetails.work?.job_profile == ""){
             home_work_profile_wrapper.visibility = View.GONE
         }else{
             home_work_profile_wrapper.visibility = View.VISIBLE
         }
         work_profile.text = squadUser.userDetails.work?.job_profile
-        if(squadUser.userDetails.college?.college_name == null && squadUser.userDetails.college?.college_name == ""){
+        if(squadUser.userDetails.college?.college_name == null || squadUser.userDetails.college?.college_name == ""){
             home_education_wrapper.visibility = View.GONE
         }else{
             home_education_wrapper.visibility = View.VISIBLE
