@@ -98,6 +98,7 @@ class UnmatchDialogFragment: DialogFragment(){
             Toast.makeText(context, "Unmatched successfully ", duration)
                 .show()
             dismiss()
+            activity?.finish()
 //            mContext?.replaceFragment()
 //            var intent = Intent(activity, EditYourProfileScreen::class.java)
 //            startActivity(intent);
