@@ -21,7 +21,12 @@ class ItsMatchScreen : AppCompatActivity() {
 
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_its_match_screen)
-        return
+//        Utils.showProfilePic(match_squad_user1, "profile_105065694296362", "MALE")
+//        Utils.showProfilePic(match_squad_user2, "profile_105065694296362", "MALE")
+//        Utils.showProfilePic(home_squad_user1, "profile_105065694296362", "MALE")
+//        Utils.showProfilePic(home_squad_user2, "profile_105065694296362", "MALE")
+//
+//        return
         Utils.showProfilePic(match_squad_user1, squad.user1.userDetails.profile_pic, squad.user1.userDetails.gender)
         Utils.showProfilePic(match_squad_user2, squad.user2.userDetails.profile_pic, squad.user2.userDetails.gender)
 
