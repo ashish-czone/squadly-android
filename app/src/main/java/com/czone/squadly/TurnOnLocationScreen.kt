@@ -206,8 +206,9 @@ class TurnOnLocationScreen : AppCompatActivity() {
 
         addresses = geocoder.getFromLocation(
 
-            longitude,
+
             latitude,
+            longitude,
             1
         ) // Here 1 represent max location result to returned, by documents it recommended 1 to 5
 
