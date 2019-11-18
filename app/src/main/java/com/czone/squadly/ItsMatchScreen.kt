@@ -18,9 +18,11 @@ class ItsMatchScreen : AppCompatActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_its_match_screen)
 
+        super.onCreate(savedInstanceState)
+
+        setContentView(R.layout.activity_its_match_screen)
+            return
         Utils.showProfilePic(match_squad_user1, squad.user1.userDetails.profile_pic, squad.user1.userDetails.gender)
         Utils.showProfilePic(match_squad_user2, squad.user2.userDetails.profile_pic, squad.user2.userDetails.gender)
 
