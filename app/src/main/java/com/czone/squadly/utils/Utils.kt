@@ -202,6 +202,7 @@ class Utils{
                     .load(getImageUrl(url))
                     .placeholder(placeholder)
                     .error(placeholder)
+                    .memoryPolicy(MemoryPolicy.NO_CACHE, MemoryPolicy.NO_STORE)
                     .into(imageView);
             }
         }
