@@ -131,6 +131,11 @@ class HomeFragment() : Fragment() {
         }
 
         block_user1.setOnClickListener {
+            if(squads.isEmpty()){
+                Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
+                    .show()
+                return@setOnClickListener
+            }
             val txt1 = block_user1.getChildAt(0 ) as TextView;
             txt1.setTextColor(Color.parseColor("#333333"));
             val txt2 = block_user1.getChildAt(1 ) as TextView;
@@ -142,6 +147,11 @@ class HomeFragment() : Fragment() {
             showUser(squads[currentIndex].user1)
         }
         block_user2.setOnClickListener {
+            if(squads.isEmpty()){
+                Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
+                    .show()
+                return@setOnClickListener
+            }
             val txt1 = block_user1.getChildAt(0 ) as TextView;
             txt1.setTextColor(Color.parseColor("#C8CDD2"));
             val txt2 = block_user1.getChildAt(1 ) as TextView;
@@ -229,6 +239,7 @@ class HomeFragment() : Fragment() {
                     { error -> showResumeError(error.message) }
                 )
     }
+
     private fun showResumeResult(json: JsonObject) {
         if (json["success"].asBoolean == true) {
             val user: User? = Gson().fromJson(json, User::class.java)
@@ -390,6 +401,7 @@ class HomeFragment() : Fragment() {
                     { error -> seenError(error.message) }
                 )
     }
+
     private fun seenResult(json: JsonObject) {
         progressBar_cyclic.visibility = View.GONE
         if (json["success"].asBoolean == true) {
@@ -412,6 +424,7 @@ class HomeFragment() : Fragment() {
 
         }
     }
+
     private fun seenError(error:String?){
         Log.e("error", error)
     }
@@ -454,6 +467,7 @@ class HomeFragment() : Fragment() {
                 .show()
         }
     }
+
     private fun unseenError(error:String?){
         Log.e("error", error)
     }
