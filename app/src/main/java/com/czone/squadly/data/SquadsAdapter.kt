@@ -94,8 +94,8 @@ class SquadsAdapter(public var squads: List<SquadMessage>, private var userId: S
             }
             sender_name.text = squad.sender_name
             message.text = squad.message
-            Utils.showProfilePic(user1_pic, "profile_"+ squad.user1!!.name, squad.user1!!.gender)
-            Utils.showProfilePic(user2_pic, "profile_"+ squad.user2!!.name, squad.user2!!.gender)
+            Utils.showProfilePic(user1_pic, "profile_"+ squad.user1!!.user_id, squad.user1!!.gender)
+            Utils.showProfilePic(user2_pic, "profile_"+ squad.user2!!.user_id, squad.user2!!.gender)
 
             itemView.setOnClickListener {
                 val intent = Intent(itemView.context, ConversationScreen::class.java)
