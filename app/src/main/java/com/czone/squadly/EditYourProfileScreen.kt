@@ -610,6 +610,7 @@ class EditYourProfileScreen : AppCompatActivity() {
 
     private fun showError(error:String?){
         Log.e("error", error)
+        Toast.makeText(this, error, Toast.LENGTH_LONG).show()
     }
 
     override fun onPause() {
