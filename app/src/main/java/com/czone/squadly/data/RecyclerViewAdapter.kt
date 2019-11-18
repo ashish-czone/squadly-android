@@ -51,7 +51,7 @@ class RecyclerViewAdapter(private val mContext: Context, var data: MutableList<S
             (mContext as EditYourProfileScreen).openImageSelection(holder.imageHolder, position)
         }
         holder.removeBtn.setOnClickListener {
-            (mContext as EditYourProfileScreen).removeImage(position)
+            (mContext as EditYourProfileScreen).removeImage(position+1)
         }
         val user = AppState.create().getUser()
         //Below case means we have image available for this position
