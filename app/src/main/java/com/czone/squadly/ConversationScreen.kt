@@ -159,9 +159,6 @@ class ConversationScreen : AppCompatActivity() {
     }
 
 
-
-
-
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         val inflater: MenuInflater = menuInflater
         inflater.inflate(R.menu.conversation_menu, menu)

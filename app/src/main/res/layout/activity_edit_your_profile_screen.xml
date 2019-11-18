@@ -99,8 +99,10 @@
                     <ProgressBar
                             android:visibility="gone"
                             android:id="@+id/imgLoaderMain"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent" />
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            android:layout_gravity="center"
+                            />
 
                 </FrameLayout>
 
@@ -499,12 +501,14 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="16dp"
+                            android:layout_marginEnd="16dp"
                             android:layout_weight="1"
                             android:clickable="true"
                             android:focusable="true"
                             android:fontFamily="@font/notosans_regular"
                             android:textSize="16sp"
                             android:textColor="@color/subheading"
+                            android:ellipsize="end"
                             />
 
                     <ImageView
