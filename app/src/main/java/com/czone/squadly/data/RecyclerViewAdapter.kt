@@ -36,8 +36,11 @@ class RecyclerViewAdapter(private val mContext: Context, var data: MutableList<S
             LayoutInflater.from(parent.context).inflate(R.layout.cardview_row, parent, false)
         val displayMetrics = DisplayMetrics()
         val width = Resources.getSystem().getDisplayMetrics().widthPixels;
-        val bigCardHeight = ((width-20)/2)
-        val smallCardHeight = (bigCardHeight - 10)/2
+        val pixels = Utils.dpToPixels( 16f).toInt()
+        val bigCardHeight = ((width-pixels)/2)
+
+        val pixels1 = Utils.dpToPixels( 8f).toInt()
+        val smallCardHeight = (bigCardHeight - pixels1)/2
         itemView.layoutParams.height = smallCardHeight
         return MyViewHolder(itemView)
     }

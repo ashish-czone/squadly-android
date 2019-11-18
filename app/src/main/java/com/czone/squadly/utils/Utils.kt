@@ -2,6 +2,7 @@ package com.czone.squadly.utils
 
 import android.content.Context
 import android.content.Intent
+import android.content.res.Resources
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import androidx.core.content.ContextCompat
@@ -11,6 +12,7 @@ import android.text.*
 import android.text.method.LinkMovementMethod
 import android.text.style.ClickableSpan
 import android.util.Log
+import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -208,6 +210,18 @@ class Utils{
             val date = Date(time)
             val format = SimpleDateFormat(format)
             return format.format(date)
+        }
+
+        fun dpToPixels(dp: Float): Float{
+            // Converts 14 dip into its equivalent px
+            val dip = dp
+
+            val px = TypedValue.applyDimension(
+                TypedValue.COMPLEX_UNIT_DIP,
+                dip,
+                Resources.getSystem().getDisplayMetrics()
+            )
+            return px
         }
     }
 }
