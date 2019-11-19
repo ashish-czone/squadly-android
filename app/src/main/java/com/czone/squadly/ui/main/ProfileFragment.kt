@@ -24,7 +24,11 @@ import kotlinx.android.synthetic.main.activity_preferences_screen.*
 import kotlinx.android.synthetic.main.fragment_profile.*
 import io.reactivex.internal.util.NotificationLite.disposable
 import io.reactivex.internal.disposables.DisposableHelper.dispose
-
+import kotlinx.android.synthetic.main.activity_view_profile_of_partner_screen.*
+import kotlinx.android.synthetic.main.fragment_profile.profile1_subtext
+import kotlinx.android.synthetic.main.fragment_profile.profile1_text
+import kotlinx.android.synthetic.main.fragment_profile.profile2_subtext
+import kotlinx.android.synthetic.main.fragment_profile.profile2_text
 
 
 /**
@@ -35,9 +39,13 @@ class ProfileFragment : Fragment() {
     private lateinit var edit_your_profile: LinearLayout;
     private lateinit var preferences: LinearLayout;
     private lateinit var settings: LinearLayout;
+    private lateinit var blockself: LinearLayout;
+    private lateinit var blockpartner: LinearLayout;
     private lateinit var help_centre: LinearLayout;
     private lateinit var partner_account: de.hdodenhof.circleimageview.CircleImageView;
     private lateinit var self_account: de.hdodenhof.circleimageview.CircleImageView;
+//    val blockself:LinearLayout = findViewById(R.id.block_male);
+//    val blockpartner:LinearLayout = findViewById(R.id.linearLayout);
 
     var disposable: Disposable? = null
     var user: User? = null
@@ -82,6 +90,7 @@ class ProfileFragment : Fragment() {
 
 
 
+
         self_account = view.findViewById(R.id.self_avatar);
 //        Picasso.get().load(user?.userDetails?.profile_pic).into(self_account);
         Utils.showProfilePic(self_account, user?.userDetails?.profile_pic, user?.userDetails?.gender)
@@ -91,6 +100,13 @@ class ProfileFragment : Fragment() {
             var intent = Intent(activity, ViewProfileOfPartnerScreen::class.java)
             intent.putExtra("selectedUserType", "self")
             startActivity(intent);
+        }
+        blockself = view.findViewById(R.id.block_male);
+        blockself.setOnClickListener {
+            var intent = Intent(activity, ViewProfileOfPartnerScreen::class.java)
+            intent.putExtra("selectedUserType", "self")
+            startActivity(intent);
+
         }
 
         val request:MutableMap<String, Any?> = mutableMapOf(
@@ -126,6 +142,13 @@ class ProfileFragment : Fragment() {
             var intent = Intent(activity, ViewProfileOfPartnerScreen::class.java)
             intent.putExtra("selectedUserType", "partner")
             startActivity(intent);
+        }
+        blockpartner = view!!.findViewById(R.id.linearLayout);
+        blockpartner.setOnClickListener {
+            var intent = Intent(activity, ViewProfileOfPartnerScreen::class.java)
+            intent.putExtra("selectedUserType", "partner")
+            startActivity(intent);
+
         }
     }
 
