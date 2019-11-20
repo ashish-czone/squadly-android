@@ -6,8 +6,6 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         tools:context=".DeleteAccountScreen">
-
-
     <com.google.android.material.appbar.AppBarLayout
             android:layout_height="wrap_content"
             android:layout_width="match_parent"
@@ -55,7 +53,6 @@
         </LinearLayout>
 
     </com.google.android.material.appbar.AppBarLayout>
-
     <LinearLayout
             app:layout_constraintTop_toBottomOf="@id/tabbar"
             android:id="@+id/pause_text_desc"
@@ -267,7 +264,6 @@
                 android:textColorHint="@color/light_grey"
         />
     </LinearLayout>
-
     <Button
             android:text="@string/delete_my_account"
             android:textAllCaps="false"
@@ -282,7 +278,6 @@
             android:background="@drawable/inverted_shape"
             android:textColor="@color/white"
             android:textSize="14sp"/>
-
     <TextView
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -300,5 +295,4 @@
             android:textAlignment="center"
             android:textColor="@color/subheading"
             android:background="@drawable/floating_warning" />
-
 </androidx.constraintlayout.widget.ConstraintLayout>
