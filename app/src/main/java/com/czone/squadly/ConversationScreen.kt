@@ -129,8 +129,11 @@ class ConversationScreen : AppCompatActivity() {
     fun clearChat(){
         AppState.create().saveClearChat(roomId, System.currentTimeMillis())
         showChatMessages()
-        adapter.chats = mutableListOf()
-        adapter.notifyDataSetChanged()
+        if(::adapter.isInitialized){
+            adapter.chats = mutableListOf()
+            adapter.notifyDataSetChanged()
+        }
+
 
     }
 
