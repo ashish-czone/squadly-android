@@ -18,10 +18,15 @@ import com.google.gson.JsonObject
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
-import kotlinx.android.synthetic.main.activity_edit_your_profile_screen.*
 import kotlinx.android.synthetic.main.activity_pause_account_screen.*
-import kotlinx.android.synthetic.main.activity_view_profile_of_partner_screen.*
 import kotlinx.android.synthetic.main.fragment_home.*
+import android.R.attr.colorPrimary
+import android.content.res.ColorStateList
+import android.graphics.Color
+
+
+
+
 
 class PauseAccountScreen : AppCompatActivity() {
 
@@ -92,7 +97,6 @@ class PauseAccountScreen : AppCompatActivity() {
     override fun onBackPressed() {
         finish()
     }
-
     fun selectRadio(btn: View, time: Long){
         option1.isChecked = false
         option2.isChecked = false
@@ -101,8 +105,6 @@ class PauseAccountScreen : AppCompatActivity() {
         (btn as RadioButton).isChecked = true
         timeSec = time
     }
-
-
     private fun pauseAccount() {
 //        val nameTxt: EditText = findViewById(R.id.input_name)
         user = AppState.create().getUser();
@@ -140,11 +142,9 @@ class PauseAccountScreen : AppCompatActivity() {
 
         }
     }
-
     private fun showError(error:String?){
         Log.e("error", error)
     }
-
     override fun onPause() {
         super.onPause()
         disposable?.dispose()
