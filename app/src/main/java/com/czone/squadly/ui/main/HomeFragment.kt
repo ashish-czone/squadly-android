@@ -52,6 +52,7 @@ import com.smarteist.autoimageslider.SliderAnimations
 import com.smarteist.autoimageslider.SliderView
 import kotlinx.android.synthetic.main.activity_edit_your_profile_screen.*
 import kotlinx.android.synthetic.main.activity_main.view.*
+import kotlinx.android.synthetic.main.activity_select_gender_screen.*
 import kotlinx.android.synthetic.main.fragment_home.progressBar_cyclic
 import java.lang.Math.*
 import kotlinx.android.synthetic.main.fragment_home.education as education1
@@ -123,11 +124,15 @@ class HomeFragment() : Fragment() {
         }
 
         likeBtn.setOnClickListener {
+            likebackground.setBackgroundResource(R.drawable.liked)
+            likebackground.visibility = View.VISIBLE
             seenSquad()
             progressBar_cyclic.visibility = View.VISIBLE
         }
 
         unlikeBtn.setOnClickListener {
+            unlikebackground.setBackgroundResource(R.drawable.disliked)
+            unlikebackground.visibility = View.VISIBLE
             uneenSquad()
             progressBar_cyclic.visibility = View.VISIBLE
         }
