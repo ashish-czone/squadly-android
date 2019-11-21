@@ -70,6 +70,8 @@ class HomeFragment() : Fragment() {
     var disposable: Disposable? = null
     var user: User? = null
     private lateinit var adapter: SliderAdapterExample
+    private lateinit var slider1:androidx.viewpager2.widget.ViewPager2
+    private lateinit var slider2: androidx.viewpager2.widget.ViewPager2
 
 
 
@@ -131,36 +133,11 @@ class HomeFragment() : Fragment() {
         }
 
         block_user1.setOnClickListener {
-            if(squads.isEmpty()){
-                Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
-                    .show()
-                return@setOnClickListener
-            }
-            val txt1 = block_user1.getChildAt(0 ) as TextView;
-            txt1.setTextColor(Color.parseColor("#333333"));
-            val txt2 = block_user1.getChildAt(1 ) as TextView;
-            txt2.setTextColor(Color.parseColor("#333333"));
-            val txt3 = block_user2.getChildAt(0) as TextView
-            txt3.setTextColor(Color.parseColor("#C8CDD2"))
-            val txt4 = block_user2.getChildAt(1) as TextView
-            txt4.setTextColor(Color.parseColor("#C8CDD2"))
-            showUser(squads[currentIndex].user1)
+            onUser1ImageClick();
         }
+
         block_user2.setOnClickListener {
-            if(squads.isEmpty()){
-                Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
-                    .show()
-                return@setOnClickListener
-            }
-            val txt1 = block_user1.getChildAt(0 ) as TextView;
-            txt1.setTextColor(Color.parseColor("#C8CDD2"));
-            val txt2 = block_user1.getChildAt(1 ) as TextView;
-            txt2.setTextColor(Color.parseColor("#C8CDD2"));
-            val txt3 = block_user2.getChildAt(0) as TextView
-            txt3.setTextColor(Color.parseColor("#333333"))
-            val txt4 = block_user2.getChildAt(1) as TextView
-            txt4.setTextColor(Color.parseColor("#333333"))
-            showUser(squads[currentIndex].user2)
+            onUser2ImageClick()
         }
 
         val reportButton:LinearLayout = view.findViewById(R.id.reportButton)
@@ -330,7 +307,8 @@ class HomeFragment() : Fragment() {
 //        Picasso.get().load("https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/profile_2130699300289688").into(profile1_pic);
         //Picasso.get().load(squad.user1!!.userDetails.profile_pic).into(profile1_pic);
         //Utils.showProfilePic(self_pic, squad.user1!!.userDetails.profile_pic, squad.user1!!.userDetails.gender)
-        var adapter:SliderAdapterExample = SliderAdapterExample(context, squad.user1!!.userDetails.images);
+        var adapter:SliderAdapterExample = SliderAdapterExample(context, squad.user1!!.userDetails.images, this.onUser1ImageClick, squad.user1!!.userDetails.gender!!);
+
         user1_slider.adapter = adapter
         profile1_text.text = squad.user1.userDetails.name
         profile1_subtext.text = "${squad.user1.userDetails.age}, ${squad.user1.userDetails.gender}"
@@ -339,10 +317,48 @@ class HomeFragment() : Fragment() {
         //Utils.showProfilePic(partner_pic, squad.user2!!.userDetails.profile_pic, squad.user2!!.userDetails.gender)
         profile2_text.text = squad.user2.userDetails.name
         profile2_subtext.text = "${squad.user2.userDetails.age}, ${squad.user2.userDetails.gender}"
-        var adapter2:SliderAdapterExample = SliderAdapterExample(context, squad.user2!!.userDetails.images);
-        user2_slider.adapter = adapter
+        var adapter2:SliderAdapterExample = SliderAdapterExample(context, squad.user2!!.userDetails.images, this.onUser2ImageClick, squad.user1!!.userDetails.gender!!);
+        user2_slider.adapter = adapter2
 
         showUser(squad.user1)
+    }
+
+    val onUser1ImageClick: () -> Unit = {
+        if(squads.isEmpty()){
+            Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
+                .show()
+
+        }else{
+            val txt1 = block_user1.getChildAt(0 ) as TextView;
+            txt1.setTextColor(Color.parseColor("#333333"));
+            val txt2 = block_user1.getChildAt(1 ) as TextView;
+            txt2.setTextColor(Color.parseColor("#333333"));
+            val txt3 = block_user2.getChildAt(0) as TextView
+            txt3.setTextColor(Color.parseColor("#C8CDD2"))
+            val txt4 = block_user2.getChildAt(1) as TextView
+            txt4.setTextColor(Color.parseColor("#C8CDD2"))
+            showUser(squads[currentIndex].user1)
+        }
+
+    }
+
+    val onUser2ImageClick: () -> Unit = {
+        if(squads.isEmpty()){
+            Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
+                .show()
+
+        }else{
+            val txt1 = block_user1.getChildAt(0 ) as TextView;
+            txt1.setTextColor(Color.parseColor("#C8CDD2"));
+            val txt2 = block_user1.getChildAt(1 ) as TextView;
+            txt2.setTextColor(Color.parseColor("#C8CDD2"));
+            val txt3 = block_user2.getChildAt(0) as TextView
+            txt3.setTextColor(Color.parseColor("#333333"))
+            val txt4 = block_user2.getChildAt(1) as TextView
+            txt4.setTextColor(Color.parseColor("#333333"))
+            showUser(squads[currentIndex].user2)
+        }
+
     }
 
     private fun showUser(squadUser: User){
