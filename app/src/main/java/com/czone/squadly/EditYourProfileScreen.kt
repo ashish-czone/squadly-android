@@ -47,6 +47,7 @@ import com.czone.squadly.data.RecyclerViewAdapter
 import com.czone.squadly.utils.Utils
 import kotlinx.android.synthetic.main.activity_edit_your_profile_screen.progressBar_cyclic
 import kotlinx.android.synthetic.main.activity_login.*
+import kotlinx.android.synthetic.main.activity_preferences_screen.*
 import kotlinx.android.synthetic.main.activity_view_profile_of_partner_screen.*
 import okhttp3.MediaType
 import okhttp3.MultipartBody
@@ -613,6 +614,13 @@ class EditYourProfileScreen : AppCompatActivity() {
         Toast.makeText(this, error, Toast.LENGTH_LONG).show()
     }
 
+
+    override fun onResume() {
+        super.onResume()
+        user = AppState.create().getUser()
+
+
+    }
     override fun onPause() {
         super.onPause()
         disposable?.dispose()
