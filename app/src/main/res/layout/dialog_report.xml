@@ -134,7 +134,7 @@
                 android:layout_height="match_parent"
                 android:src="@drawable/divider" />
         <EditText
-                android:id="@+id/input_reason"
+                android:id="@+id/input_reportreason"
                 android:layout_width="match_parent"
                 android:background="@drawable/grey_rounded_bg"
                 android:layout_height="100dp"

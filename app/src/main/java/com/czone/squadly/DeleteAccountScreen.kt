@@ -32,7 +32,7 @@ class  DeleteAccountScreen : AppCompatActivity() {
     var user: User? = null
     private var options: ArrayList<RadioButton> = ArrayList();
 
-    var reason:String = "";
+    var reason:String? = null;
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -87,6 +87,11 @@ class  DeleteAccountScreen : AppCompatActivity() {
                     reason = input_reason.text.toString()
                 }
                 //            AppState.create().saveState("login_reason", searchingFor.toString());
+                if(reason == null){
+                    Toast.makeText(this, "Please select a reason", Toast.LENGTH_LONG)
+                        .show()
+                    return@setOnClickListener
+                }
                 deleteAccount()
             }
             delete_msg.visibility = View.GONE

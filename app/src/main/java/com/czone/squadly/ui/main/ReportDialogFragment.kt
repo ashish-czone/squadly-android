@@ -8,10 +8,7 @@ import android.util.Log
 import androidx.fragment.app.DialogFragment
 import androidx.appcompat.app.AlertDialog
 import android.view.View
-import android.widget.Button
-import android.widget.RadioButton
-import android.widget.TextView
-import android.widget.Toast
+import android.widget.*
 import com.czone.squadly.*
 import com.czone.squadly.Models.User
 import com.czone.squadly.api.ApiService
@@ -21,7 +18,9 @@ import com.google.gson.JsonObject
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
+import kotlinx.android.synthetic.main.activity_delete_account_screen.*
 import kotlinx.android.synthetic.main.dialog_report.*
+import kotlinx.android.synthetic.main.dialog_report.input_reportreason
 
 class ReportDialogFragment(private val mContext: HomeFragment? = null): DialogFragment(){
 
@@ -32,8 +31,9 @@ class ReportDialogFragment(private val mContext: HomeFragment? = null): DialogFr
     private lateinit var reportsquadly:TextView
     var disposable: Disposable? = null
     var user: User? = null
-    var reason:String = "";
+    var reason:String? = null;
     lateinit var squad_id:String
+    private lateinit var input_reportreason: EditText
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
 
@@ -55,6 +55,7 @@ class ReportDialogFragment(private val mContext: HomeFragment? = null): DialogFr
             button2 = promptView.findViewById(R.id.radioButtonReport2)
             button3 = promptView.findViewById(R.id.radioButtonReport3)
             button4 = promptView.findViewById(R.id.radioButtonReport4)
+            input_reportreason = promptView.findViewById(R.id.input_reportreason)
 
             button1.setOnClickListener {
                 selectRadio(it, "Sexual Content")
@@ -69,6 +70,7 @@ class ReportDialogFragment(private val mContext: HomeFragment? = null): DialogFr
                 selectRadio(it, "Other")
             }
 
+
             val btnAdd1 = promptView.findViewById(R.id.report_cancel_btn) as Button
             val btnAdd2 = promptView.findViewById(R.id.report_submit_btn) as Button
                 // Add action buttons
@@ -76,6 +78,22 @@ class ReportDialogFragment(private val mContext: HomeFragment? = null): DialogFr
                     dismiss()
                 }
                 btnAdd2.setOnClickListener {
+                    if(reason == "Other"){
+                        if(input_reportreason.text.toString() == ""){
+                            Toast.makeText(context, "Please enter a reason", Toast.LENGTH_LONG)
+                                .show()
+                            return@setOnClickListener
+                        }else{
+                            reason = input_reportreason.text.toString()
+                        }
+
+                    }
+                    if(reason == null){
+                        Toast.makeText(context, "Please select a reason", Toast.LENGTH_LONG)
+                            .show()
+                        return@setOnClickListener
+                    }
+
                     reportSquad()
 
                 }
