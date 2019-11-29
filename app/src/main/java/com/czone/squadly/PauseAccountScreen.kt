@@ -37,7 +37,7 @@ class PauseAccountScreen : AppCompatActivity() {
     private lateinit var submitForBtn: Button;
     private var options: ArrayList<RadioButton> = ArrayList();
     var disposable: Disposable? = null
-    var timeSec: Long = 0;
+    var timeSec: Long? = null;
 
     var user: User? = null
 
@@ -74,8 +74,14 @@ class PauseAccountScreen : AppCompatActivity() {
             }
             submitForBtn.setOnClickListener {
                 //            AppState.create().saveState("login_reason", searchingFor.toString());
-
-                pauseAccount()
+                if(timeSec == null){
+                    Toast.makeText(this, "Please select a reason", Toast.LENGTH_LONG)
+                        .show()
+                    return@setOnClickListener
+                }
+                else {
+                    pauseAccount()
+                }
             }
             pause_msg.visibility = View.GONE
 

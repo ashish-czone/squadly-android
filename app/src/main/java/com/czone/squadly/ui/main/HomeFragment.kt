@@ -124,6 +124,8 @@ class HomeFragment() : Fragment() {
         }
 
         likeBtn.setOnClickListener {
+            likeBtn.isEnabled = false
+            unlikeBtn.isEnabled = false
             likebackground.setBackgroundResource(R.drawable.liked)
             likebackground.visibility = View.VISIBLE
             seenSquad()
@@ -131,6 +133,8 @@ class HomeFragment() : Fragment() {
         }
 
         unlikeBtn.setOnClickListener {
+            likeBtn.isEnabled = false
+            unlikeBtn.isEnabled = false
             unlikebackground.setBackgroundResource(R.drawable.disliked)
             unlikebackground.visibility = View.VISIBLE
             uneenSquad()
@@ -193,6 +197,8 @@ class HomeFragment() : Fragment() {
 
                 likeBtn.hide()
                 unlikeBtn.hide()
+            }else{
+                getNextSquads()
             }
         }else{
             getNextSquads()
@@ -234,6 +240,8 @@ class HomeFragment() : Fragment() {
             squads_container.visibility = View.VISIBLE
             likeBtn.show()
             unlikeBtn.show()
+            getNextSquads()
+
 
 
         } else if(json["success"].asBoolean == false){
@@ -398,7 +406,7 @@ class HomeFragment() : Fragment() {
         Log.e("error", error)
     }
 
-    private fun seenSquad() {
+     private fun seenSquad() {
         if(squads.isEmpty()){
             Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
                 .show()
@@ -424,6 +432,8 @@ class HomeFragment() : Fragment() {
     }
 
     private fun seenResult(json: JsonObject) {
+        likeBtn.isEnabled = true
+        unlikeBtn.isEnabled = true
         progressBar_cyclic.visibility = View.GONE
         if (json["success"].asBoolean == true) {
             if(json["is_squad_group"].asBoolean == true){
@@ -447,6 +457,8 @@ class HomeFragment() : Fragment() {
     }
 
     private fun seenError(error:String?){
+        likeBtn.isEnabled = true
+        unlikeBtn.isEnabled = true
         Log.e("error", error)
     }
 
@@ -476,6 +488,8 @@ class HomeFragment() : Fragment() {
     }
 
     private fun unseenResult(json: JsonObject) {
+        likeBtn.isEnabled = true
+        unlikeBtn.isEnabled = true
         progressBar_cyclic.visibility = View.GONE
         if (json["success"].asBoolean == true) {
             replaceFragment()
@@ -490,6 +504,8 @@ class HomeFragment() : Fragment() {
     }
 
     private fun unseenError(error:String?){
+        likeBtn.isEnabled = true
+        unlikeBtn.isEnabled = true
         Log.e("error", error)
     }
 

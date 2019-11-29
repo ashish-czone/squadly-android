@@ -130,6 +130,7 @@ class EditYourProfileScreen : AppCompatActivity() {
         bottomSheetDialog.setContentView(dialogView)
 
         bottomSheetDialog.findViewById<LinearLayout>(R.id.open_camera_btn)!!.setOnClickListener {
+            bottomSheetDialog.hide()
             permissions = arrayListOf()
             permissions.add(Manifest.permission.CAMERA);
             permissions.add(Manifest.permission.READ_EXTERNAL_STORAGE);
@@ -144,6 +145,7 @@ class EditYourProfileScreen : AppCompatActivity() {
         }
 
         bottomSheetDialog.findViewById<LinearLayout>(R.id.open_gallery_button)!!.setOnClickListener {
+            bottomSheetDialog.hide()
             permissions = arrayListOf()
             permissions.add(Manifest.permission.READ_EXTERNAL_STORAGE);
             permissionsToRequest = findUnAskedPermissions(permissions);
@@ -498,7 +500,7 @@ class EditYourProfileScreen : AppCompatActivity() {
             holder.imgLoader.visibility = View.VISIBLE
         }
 
-        bottomSheetDialog.hide()
+
         var realPath:String? = getRealPathFromURI(imagePath)
         var file:File = File(realPath)// initialize file here
 

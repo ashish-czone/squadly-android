@@ -43,7 +43,7 @@ class HomeHostFragment : Fragment() {
         val transaction = childFragmentManager?.beginTransaction()
 
         //val fragment = HomeFragment()
-        transaction?.setCustomAnimations(android.R.anim.slide_in_left, android.R.anim.slide_out_right)
+        transaction?.setCustomAnimations(R.anim.slide_in_bottom, R.anim.slide_out_top)
 
         transaction?.replace(R.id.hosted_fragment, fragment)
         //transaction?.addToBackStack(null)
