@@ -1,6 +1,7 @@
 package com.czone.squadly.data
 
 
+import android.content.Context
 import android.content.Intent
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
@@ -15,6 +16,8 @@ import com.czone.squadly.Models.SquadMessage
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppState
 import com.czone.squadly.utils.Utils
+import java.text.SimpleDateFormat
+import java.util.*
 
 
 class SquadsAdapter(public var squads: List<SquadMessage>, private var userId: String) :
@@ -90,7 +93,8 @@ class SquadsAdapter(public var squads: List<SquadMessage>, private var userId: S
             user1_name.setText(squad.user1!!.name)
             user2_name.setText(squad.user2!!.name)
             if(squad.sent != null){
-                sent.setText(Utils.convertLongToTime(squad.sent!!))
+                //sent.setText(Utils.convertLongToTime(squad.sent!!))
+                sent.text = squad.sent!!.showTime(itemView.context)
             }
             sender_name.text = squad.sender_name
             message.text = squad.message
@@ -109,5 +113,34 @@ class SquadsAdapter(public var squads: List<SquadMessage>, private var userId: S
     companion object {
         private val READ =  0
         private val UNREAD = 1
+    }
+}
+
+fun Long.showTime(context: Context): String {
+    val calender = Calendar.getInstance()
+    val calendarNow = Calendar.getInstance()
+    calendarNow.time = Date()
+    calender.time = Date(this)
+    val year = calender.get(Calendar.YEAR)
+    val month = calender.get(Calendar.MONTH)
+    val day = calender.get(Calendar.DAY_OF_MONTH)
+    val yearNow = calendarNow.get(Calendar.YEAR)
+    val monthNow = calendarNow.get(Calendar.MONTH)
+    val dayNow = calendarNow.get(Calendar.DAY_OF_MONTH)
+    val yearDiff = yearNow - year
+    val monthDiff = monthNow - month
+    val dayDiff = dayNow - day
+    return if (yearDiff != 0) {
+        SimpleDateFormat("dd MMM yyyy", Locale.getDefault()).format(Date(this))
+    } else {
+        if (monthDiff != 0) {
+            SimpleDateFormat("dd MMM", Locale.getDefault()).format(Date(this))
+        } else {
+            when (dayDiff) {
+                0 -> SimpleDateFormat("hh:mm a", Locale.getDefault()).format(Date(this))
+                1 -> context.resources.getString(R.string.yesterday)
+                else -> SimpleDateFormat("dd MMM", Locale.getDefault()).format(Date(this))
+            }
+        }
     }
 }

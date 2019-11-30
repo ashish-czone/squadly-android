@@ -43,5 +43,6 @@ data class UserDetails (
     @SerializedName("areaCode") var areaCode : Int,
     @SerializedName("work") var work : Work?,
     @SerializedName("college") var college : College?,
-    @SerializedName("pause") var pause: MutableMap<String, Int>?
+    @SerializedName("pause") var pause: MutableMap<String, Int>?,
+    @SerializedName("last_pair_broken") var last_pair_broken : Boolean
 )
