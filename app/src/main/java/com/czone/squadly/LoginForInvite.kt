@@ -221,6 +221,7 @@ class LoginForInvite : AppCompatActivity() {
                 (json["userDetails"].asJsonObject)["match_user_id"].asString
         } else if (json["success"].asBoolean == false) {
             Log.d("error", json["message"].toString());
+            LoginManager.getInstance().logOut();
             val duration = Toast.LENGTH_SHORT
             Toast.makeText(applicationContext, json["message"].toString(), duration)
                 .show()
