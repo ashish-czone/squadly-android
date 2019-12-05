@@ -124,9 +124,7 @@
                           android:weightSum="2"
                           android:layout_marginTop="10dp">
 
-
-                <androidx.viewpager2.widget.ViewPager2
-                        android:id="@+id/user1_slider"
+                <androidx.constraintlayout.widget.ConstraintLayout
                         android:layout_width="0dp"
                         android:layout_height="200dp"
                         android:orientation="vertical"
@@ -135,20 +133,134 @@
                         android:layout_weight="1"
                         android:clickable="true"
                         android:focusable="true"
-                   />
+                        >
+                    <androidx.viewpager2.widget.ViewPager2
+                            android:id="@+id/user1_slider"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            android:orientation="vertical"
+                            />
+                    <LinearLayout
+                            android:visibility="gone"
+                            android:id="@+id/user1_slider_indicator"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            app:layout_constraintEnd_toEndOf="@id/user1_slider"
+                            app:layout_constraintBottom_toBottomOf="@id/user1_slider"
+                            android:background="@drawable/dot_indicator_bg"
+                            android:padding="6dp"
+                            android:layout_marginBottom="8dp"
+                            android:layout_marginEnd="8dp"
+                            >
 
-                <androidx.viewpager2.widget.ViewPager2
-                        android:id="@+id/user2_slider"
+                        <ImageView
+
+                                android:layout_marginBottom="8dp"
+                                android:layout_gravity="top|end"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:src="@drawable/white_dot" />
+                        <ImageView
+                                android:layout_marginBottom="8dp"
+                                android:layout_gravity="top|end"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:src="@drawable/white_dot" />
+                        <ImageView
+                                android:layout_marginBottom="8dp"
+                                android:layout_gravity="top|end"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:src="@drawable/white_dot" />
+                        <ImageView
+                                android:layout_marginBottom="8dp"
+                                android:layout_gravity="top|end"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:src="@drawable/white_dot" />
+                        <ImageView
+                                android:layout_gravity="top|end"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:src="@drawable/white_dot" />
+
+                    </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
                         android:layout_width="0dp"
                         android:layout_height="200dp"
                         android:orientation="vertical"
-                        android:layout_marginStart="2dp"
-                        android:layout_marginEnd="8dp"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="2dp"
                         android:layout_weight="1"
                         android:clickable="true"
                         android:focusable="true"
-                        />
+                        >
+                <androidx.viewpager2.widget.ViewPager2
+                        android:id="@+id/user2_slider"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        android:orientation="vertical"
+                        >
 
+                </androidx.viewpager2.widget.ViewPager2>
+                    <LinearLayout
+                            android:visibility="gone"
+                            android:id="@+id/user2_slider_indicator"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            app:layout_constraintEnd_toEndOf="@id/user2_slider"
+                            app:layout_constraintBottom_toBottomOf="@id/user2_slider"
+                            android:background="@drawable/dot_indicator_bg"
+                            android:padding="6dp"
+                            android:layout_marginBottom="8dp"
+                            android:layout_marginEnd="8dp"
+                            >
+
+                        <ImageView
+
+                                android:layout_marginBottom="8dp"
+                                android:layout_gravity="top|end"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:src="@drawable/white_dot" />
+                        <ImageView
+                                android:layout_marginBottom="8dp"
+                                android:layout_gravity="top|end"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:src="@drawable/white_dot" />
+                        <ImageView
+                                android:layout_marginBottom="8dp"
+                                android:layout_gravity="top|end"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:src="@drawable/white_dot" />
+                        <ImageView
+                                android:layout_marginBottom="8dp"
+                                android:layout_gravity="top|end"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:src="@drawable/white_dot" />
+                        <ImageView
+                                android:layout_gravity="top|end"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:src="@drawable/white_dot" />
+
+                    </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
             </LinearLayout>
             <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
                                                          android:layout_height="wrap_content"

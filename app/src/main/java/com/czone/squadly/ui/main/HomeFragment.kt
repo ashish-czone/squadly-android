@@ -5,16 +5,13 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import android.content.Intent
 import android.graphics.Color
 import android.util.Log
-import android.widget.Button
-import android.widget.LinearLayout
-import android.widget.Toast
+import android.widget.*
 import androidx.fragment.app.FragmentTransaction
 import androidx.viewpager.widget.PagerAdapter
 import androidx.viewpager.widget.ViewPager
@@ -320,9 +317,42 @@ class HomeFragment() : Fragment() {
 //        Picasso.get().load("https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/profile_2130699300289688").into(profile1_pic);
         //Picasso.get().load(squad.user1!!.userDetails.profile_pic).into(profile1_pic);
         //Utils.showProfilePic(self_pic, squad.user1!!.userDetails.profile_pic, squad.user1!!.userDetails.gender)
+        if(squad.user1!!.userDetails.images.count() > 1){
+
+            for (i in 0 until user1_slider_indicator.childCount){
+                if( i < squad.user1!!.userDetails.images.count()){
+                    user1_slider_indicator.getChildAt(i).visibility = View.VISIBLE
+                }else{
+                    user1_slider_indicator.getChildAt(i).visibility = View.GONE
+                }
+
+            }
+            var lastImage = (user1_slider_indicator.getChildAt(squad.user1!!.userDetails.images.count() - 1) as ImageView)
+            var lp = lastImage.layoutParams as ViewGroup.MarginLayoutParams
+            lp.setMargins(0, 0, 0, 0);
+            lastImage.layoutParams = lp
+            lastImage.requestLayout()
+            user1_slider_indicator.visibility = View.VISIBLE
+        }
         var adapter:SliderAdapterExample = SliderAdapterExample(context, squad.user1!!.userDetails.images, this.onUser1ImageClick, squad.user1!!.userDetails.gender!!);
 
         user1_slider.adapter = adapter
+        user1_slider.registerOnPageChangeCallback(object: ViewPager2.OnPageChangeCallback() {
+            //override method(s) what you need it
+            override fun onPageSelected(position: Int) {
+                super.onPageSelected(position)
+                for (i in 0 until squad.user1!!.userDetails.images.count()){
+                    if( i == position ){
+                        (user1_slider_indicator.getChildAt(i) as ImageView).setImageResource(R.drawable.white_dot)
+                    }else{
+                        (user1_slider_indicator.getChildAt(i) as ImageView).setImageResource(R.drawable.white_dot_25)
+                    }
+
+                }
+            }
+
+        })
+
         profile1_text.text = squad.user1.userDetails.name
         profile1_subtext.text = "${squad.user1.userDetails.age}, ${squad.user1.userDetails.gender}"
 //        Picasso.get().load("http://i.imgur.com/DvpvklR.png").into(profile2_pic);
@@ -330,8 +360,41 @@ class HomeFragment() : Fragment() {
         //Utils.showProfilePic(partner_pic, squad.user2!!.userDetails.profile_pic, squad.user2!!.userDetails.gender)
         profile2_text.text = squad.user2.userDetails.name
         profile2_subtext.text = "${squad.user2.userDetails.age}, ${squad.user2.userDetails.gender}"
-        var adapter2:SliderAdapterExample = SliderAdapterExample(context, squad.user2!!.userDetails.images, this.onUser2ImageClick, squad.user1!!.userDetails.gender!!);
+        if(squad.user2!!.userDetails.images.count() > 1){
+
+            for (i in 0 until user2_slider_indicator.childCount){
+                if( i < squad.user2!!.userDetails.images.count()){
+                    user2_slider_indicator.getChildAt(i).visibility = View.VISIBLE
+                }else{
+                    user2_slider_indicator.getChildAt(i).visibility = View.GONE
+                }
+
+            }
+            var lastImage = (user2_slider_indicator.getChildAt(squad.user2!!.userDetails.images.count() - 1) as ImageView)
+            var lp = lastImage.layoutParams as ViewGroup.MarginLayoutParams
+            lp.setMargins(0, 0, 0, 0);
+            lastImage.layoutParams = lp
+            lastImage.requestLayout()
+            user2_slider_indicator.visibility = View.VISIBLE
+        }
+        var adapter2:SliderAdapterExample = SliderAdapterExample(context, squad.user2!!.userDetails.images, this.onUser2ImageClick, squad.user2!!.userDetails.gender!!);
         user2_slider.adapter = adapter2
+
+        user2_slider.registerOnPageChangeCallback(object: ViewPager2.OnPageChangeCallback() {
+            //override method(s) what you need it
+            override fun onPageSelected(position: Int) {
+                super.onPageSelected(position)
+                for (i in 0 until squad.user2!!.userDetails.images.count()){
+                    if( i == position ){
+                        (user2_slider_indicator.getChildAt(i) as ImageView).setImageResource(R.drawable.white_dot)
+                    }else{
+                        (user2_slider_indicator.getChildAt(i) as ImageView).setImageResource(R.drawable.white_dot_25)
+                    }
+
+                }
+            }
+
+        })
 
         showUser(squad.user1)
     }

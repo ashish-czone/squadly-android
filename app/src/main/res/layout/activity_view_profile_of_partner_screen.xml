@@ -67,19 +67,70 @@
                       android:layout_height="wrap_content"
                       android:orientation="vertical"
                       >
-            <LinearLayout android:layout_width="match_parent"
+            <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
                           android:layout_height="match_parent"
                           android:layout_marginTop="77dp"
                           android:layout_marginStart="8dp"
                           android:layout_marginEnd="8dp"
             >
-                <ImageView
+                <androidx.viewpager2.widget.ViewPager2
+                        android:orientation="vertical"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
                         android:id="@+id/profilepic"
                         android:layout_width="match_parent"
                         android:layout_height="400dp"
                         >
-                </ImageView>
-            </LinearLayout>
+                </androidx.viewpager2.widget.ViewPager2>
+                <LinearLayout
+                        android:visibility="gone"
+                        android:id="@+id/profilepic_indicator"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        app:layout_constraintEnd_toEndOf="@id/profilepic"
+                        app:layout_constraintBottom_toBottomOf="@id/profilepic"
+                        android:background="@drawable/dot_indicator_bg"
+                        android:padding="6dp"
+                        android:layout_marginBottom="8dp"
+                        android:layout_marginEnd="8dp"
+                        >
+
+                    <ImageView
+
+                            android:layout_marginBottom="8dp"
+                            android:layout_gravity="top|end"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:src="@drawable/white_dot" />
+                    <ImageView
+                            android:layout_marginBottom="8dp"
+                            android:layout_gravity="top|end"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:src="@drawable/white_dot" />
+                    <ImageView
+                            android:layout_marginBottom="8dp"
+                            android:layout_gravity="top|end"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:src="@drawable/white_dot" />
+                    <ImageView
+                            android:layout_marginBottom="8dp"
+                            android:layout_gravity="top|end"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:src="@drawable/white_dot" />
+                    <ImageView
+                            android:layout_gravity="top|end"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:src="@drawable/white_dot" />
+
+                </LinearLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
             <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
                     android:layout_height="wrap_content"

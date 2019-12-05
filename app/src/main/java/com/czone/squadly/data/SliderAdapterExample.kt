@@ -19,7 +19,7 @@ import com.squareup.picasso.Picasso
 import java.util.concurrent.Callable
 
 
-class SliderAdapterExample(private val context: Context?, private val data: MutableList<String>, private var callback: () -> Unit, private var gender: String) :
+class SliderAdapterExample(private val context: Context?, private val data: MutableList<String>, private var callback: (() -> Unit)?, private var gender: String) :
     RecyclerView.Adapter<SliderAdapterExample.MyViewHolder>() {
 
     class MyViewHolder(internal var rowView: View) : RecyclerView.ViewHolder(rowView) {
@@ -37,9 +37,12 @@ class SliderAdapterExample(private val context: Context?, private val data: Muta
         val itemView =
             LayoutInflater.from(parent.context).inflate(R.layout.image_slider_layout_item, parent, false)
         itemView.isClickable = true
-        itemView.setOnClickListener {
-            callback()
+        if(callback != null){
+            itemView.setOnClickListener {
+                callback!!()
+            }
         }
+
         return MyViewHolder(itemView)
     }
 

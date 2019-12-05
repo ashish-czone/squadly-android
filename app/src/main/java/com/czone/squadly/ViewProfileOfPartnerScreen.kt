@@ -9,15 +9,18 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.core.app.NavUtils
 import androidx.fragment.app.Fragment
+import androidx.viewpager2.widget.ViewPager2
 import com.czone.squadly.utils.AppState
 import com.czone.squadly.*
 import com.czone.squadly.Models.User
 import com.czone.squadly.api.ApiService
+import com.czone.squadly.data.SliderAdapterExample
 import com.czone.squadly.utils.Utils
 import com.google.gson.Gson
 import com.google.gson.JsonObject
@@ -73,12 +76,10 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
         toggleHighlighted(selectedUserType)
         blockSelf.setOnClickListener {
             viewUser(user!!)
-            Utils.showProfilePic(profilepic, user?.userDetails?.profile_pic, user?.userDetails?.gender)
             toggleHighlighted("self")
         }
         blockPartner.setOnClickListener {
             viewUser(user!!.partner!!)
-            Utils.showProfilePic(profilepic, user?.partner?.userDetails?.profile_pic, user?.partner?.userDetails?.gender)
             toggleHighlighted("partner")
         }
 
@@ -108,6 +109,8 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
 
 
         }
+
+
 
 //        self_account = findViewById(R.id.self_avatar);
 //        Picasso.get().load(user?.userDetails?.profile_pic).into(self_account);
@@ -139,9 +142,51 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
 
 
 
+    private fun showSlider(user: User){
+        if(user.userDetails.images.count() > 1){
+
+            for (i in 0 until profilepic_indicator.childCount){
+                if( i < user.userDetails.images.count()){
+                    profilepic_indicator.getChildAt(i).visibility = View.VISIBLE
+                }else{
+                    profilepic_indicator.getChildAt(i).visibility = View.GONE
+                }
+
+            }
+            var lastImage = (profilepic_indicator.getChildAt(user.userDetails.images.count() - 1) as ImageView)
+            var lp = lastImage.layoutParams as ViewGroup.MarginLayoutParams
+            lp.setMargins(0, 0, 0, 0);
+            lastImage.layoutParams = lp
+            lastImage.requestLayout()
+            profilepic_indicator.visibility = View.VISIBLE
+        }else{
+            profilepic_indicator.visibility = View.GONE
+        }
+        var adapter2: SliderAdapterExample = SliderAdapterExample(applicationContext, user.userDetails.images, null, user.userDetails.gender!!);
+        profilepic.adapter = adapter2
+
+        profilepic.registerOnPageChangeCallback(object: ViewPager2.OnPageChangeCallback() {
+            //override method(s) what you need it
+            override fun onPageSelected(position: Int) {
+                super.onPageSelected(position)
+                for (i in 0 until user.userDetails.images.count()){
+                    if( i == position ){
+                        (profilepic_indicator.getChildAt(i) as ImageView).setImageResource(R.drawable.white_dot)
+                    }else{
+                        (profilepic_indicator.getChildAt(i) as ImageView).setImageResource(R.drawable.white_dot_25)
+                    }
+
+                }
+            }
+
+        })
+    }
+
+
     private fun viewUser(displayUser: User){
 //        Picasso.get().load(displayUser?.userDetails?.profile_pic).into(profilepic);
-        Utils.showProfilePic(profilepic, displayUser?.userDetails?.profile_pic, displayUser?.userDetails?.gender)
+        //Utils.showProfilePic(profilepic, displayUser?.userDetails?.profile_pic, displayUser?.userDetails?.gender)
+        showSlider(displayUser!!)
 
         if(displayUser?.userDetails?.work?.job_profile == null || displayUser?.userDetails?.work?.job_profile == ""){
             work_profile_wrapper.visibility = View.GONE
