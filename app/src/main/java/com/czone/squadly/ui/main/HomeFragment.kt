@@ -259,7 +259,7 @@ class HomeFragment() : Fragment() {
     }
 
     private fun showResult(result: JsonObject){
-        progressBar_cyclic.visibility = View.GONE
+        progressBar_cyclic?.visibility = View.GONE
         if(result["success"].asBoolean == true){
             val listType = object : TypeToken<List<Squad>>() { }.type
             squads = Gson().fromJson(result["data"], listType)
@@ -402,7 +402,7 @@ class HomeFragment() : Fragment() {
     }
     
     private fun showError(error:String?){
-        progressBar_cyclic.visibility = View.GONE
+        progressBar_cyclic?.visibility = View.GONE
         Log.e("error", error)
     }
 
