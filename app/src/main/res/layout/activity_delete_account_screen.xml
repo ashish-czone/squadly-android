@@ -267,14 +267,13 @@
     <Button
             android:text="@string/delete_my_account"
             android:textAllCaps="false"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:id="@+id/delete_account_btn"
             app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             android:layout_marginBottom="45dp"
-            android:layout_marginStart="126dp"
-            android:layout_marginEnd="126dp"
             android:background="@drawable/inverted_shape"
             android:textColor="@color/white"
             android:textSize="14sp"/>
