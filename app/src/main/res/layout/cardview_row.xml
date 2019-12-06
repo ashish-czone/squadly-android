@@ -14,13 +14,13 @@
   ~ limitations under the License.
   -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
         android:id="@+id/item"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:clickable="true"
         android:focusable="true"
-        android:background="@drawable/description_bg"
-        >
+        android:background="@drawable/image_card_bg">
     <ImageView
             android:id="@+id/plusBtn"
             android:layout_width="match_parent"
@@ -31,13 +31,20 @@
             android:scaleType="center"
             android:src="@drawable/add" />
 
-
+    <androidx.cardview.widget.CardView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="8dp"
+            >
     <ImageView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
         android:id="@+id/image_holder"
+            android:scaleType="centerCrop"
         />
+    </androidx.cardview.widget.CardView>
     <ImageView
+            android:elevation="12dp"
             android:layout_marginTop="10dp"
             android:layout_marginEnd="10dp"
             android:id="@+id/removeBtn"
@@ -49,6 +56,7 @@
             android:scaleType="center"
             android:src="@drawable/remove" />
     <ProgressBar
+            android:elevation="10dp"
             android:visibility="gone"
             android:id="@+id/imgLoader"
             android:layout_width="50dp"

@@ -32,7 +32,7 @@
                 android:textSize="18sp"
                 android:textColor="@color/subheading"
                 android:id="@+id/empty_home_title"
-                android:textStyle="bold"
+                android:fontFamily="@font/notosans_semibold"
                 />
         <TextView android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -40,9 +40,12 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 android:text="@string/empty_home_sub"
+                android:layout_marginLeft="68dp"
+                android:layout_marginRight="68dp"
                 android:layout_marginTop="10dp"
                 android:textSize="14sp"
                 android:textColor="@color/subheading"
+                android:fontFamily="@font/notosans_regular"
                 />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
@@ -118,40 +121,48 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:id="@+id/linearLayout2">
-            <LinearLayout android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          android:orientation="horizontal"
-                          android:weightSum="2"
-                          android:layout_marginTop="10dp">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
-                        android:layout_width="0dp"
-                        android:layout_height="200dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
                         android:orientation="vertical"
-                        android:layout_marginStart="8dp"
-                        android:layout_marginEnd="2dp"
                         android:layout_weight="1"
                         android:clickable="true"
                         android:focusable="true"
                         >
-                    <androidx.viewpager2.widget.ViewPager2
-                            android:id="@+id/user1_slider"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintTop_toTopOf="parent"
+
+                    <androidx.cardview.widget.CardView
+                            android:id="@+id/slider1_card"
+                            android:layout_width="0dp"
+                            android:layout_height="200dp"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginTop="8dp"
+                            android:layout_marginEnd="4dp"
+                            android:layout_marginBottom="4dp"
+                            app:cardCornerRadius="4dp"
+                            app:cardElevation="4dp"
                             app:layout_constraintBottom_toBottomOf="parent"
-                            android:orientation="vertical"
-                            />
+                            app:layout_constraintEnd_toStartOf="@id/slider2_card"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
+
+                        <androidx.viewpager2.widget.ViewPager2
+                                android:id="@+id/user1_slider"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+
+                                android:orientation="vertical" />
+                    </androidx.cardview.widget.CardView>
+
                     <LinearLayout
+                            android:elevation="12dp"
                             android:visibility="gone"
                             android:id="@+id/user1_slider_indicator"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
-                            app:layout_constraintEnd_toEndOf="@id/user1_slider"
-                            app:layout_constraintBottom_toBottomOf="@id/user1_slider"
+                            app:layout_constraintEnd_toEndOf="@id/slider1_card"
+                            app:layout_constraintBottom_toBottomOf="@id/slider1_card"
                             android:background="@drawable/dot_indicator_bg"
                             android:padding="6dp"
                             android:layout_marginBottom="8dp"
@@ -190,38 +201,41 @@
                                 android:src="@drawable/white_dot" />
 
                     </LinearLayout>
-                </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <androidx.constraintlayout.widget.ConstraintLayout
-                        android:layout_width="0dp"
-                        android:layout_height="200dp"
-                        android:orientation="vertical"
-                        android:layout_marginStart="8dp"
-                        android:layout_marginEnd="2dp"
-                        android:layout_weight="1"
-                        android:clickable="true"
-                        android:focusable="true"
-                        >
-                <androidx.viewpager2.widget.ViewPager2
-                        android:id="@+id/user2_slider"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        android:orientation="vertical"
-                        >
 
-                </androidx.viewpager2.widget.ViewPager2>
+                    <androidx.cardview.widget.CardView
+                            android:id="@+id/slider2_card"
+                            android:layout_width="0dp"
+                            android:layout_height="200dp"
+                            android:layout_marginStart="4dp"
+                            android:layout_marginTop="8dp"
+                            android:layout_marginEnd="8dp"
+                            android:layout_marginBottom="4dp"
+                            app:cardCornerRadius="4dp"
+                            app:cardElevation="4dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toEndOf="@id/slider1_card"
+                            app:layout_constraintTop_toTopOf="parent">
+
+                        <androidx.viewpager2.widget.ViewPager2
+                                android:id="@+id/user2_slider"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:orientation="vertical">
+
+                        </androidx.viewpager2.widget.ViewPager2>
+                    </androidx.cardview.widget.CardView>
+
                     <LinearLayout
+                            android:elevation="12dp"
                             android:visibility="gone"
                             android:id="@+id/user2_slider_indicator"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
-                            app:layout_constraintEnd_toEndOf="@id/user2_slider"
-                            app:layout_constraintBottom_toBottomOf="@id/user2_slider"
+                            app:layout_constraintEnd_toEndOf="@id/slider2_card"
+                            app:layout_constraintBottom_toBottomOf="@id/slider2_card"
                             android:background="@drawable/dot_indicator_bg"
                             android:padding="6dp"
                             android:layout_marginBottom="8dp"
@@ -261,7 +275,7 @@
 
                     </LinearLayout>
                 </androidx.constraintlayout.widget.ConstraintLayout>
-            </LinearLayout>
+
             <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
                                                          android:layout_height="wrap_content"
                                                          android:orientation="horizontal"
@@ -354,6 +368,7 @@
                     app:cardCornerRadius="4dp"
                     android:layout_marginStart="8dp"
                     android:layout_marginEnd="8dp"
+
                     >
                 <LinearLayout android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -459,64 +474,96 @@
                     </LinearLayout>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
-            <LinearLayout android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          android:orientation="horizontal"
-                          android:weightSum="2"
-                          android:layout_marginBottom="80dp"
-            >
-                <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:background="@drawable/button_white"
-                        android:orientation="horizontal"
-                        android:gravity="center"
-                        android:layout_weight="1"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:id="@+id/reportButton"
-                >
-                    <ImageView
-                            android:id="@+id/report"
-                            android:layout_height="wrap_content"
-                            android:layout_width="wrap_content"
-                            android:src="@drawable/report_icon"
-                            android:layout_marginEnd="16dp"
-                    />
-                    <TextView
-                            android:layout_height="wrap_content"
-                            android:layout_width="wrap_content"
-                            android:text="@string/report_text"
-                            android:textSize="14sp"
-                            android:textColor="@color/faded_black"
-                            android:fontFamily="@font/notosans_medium"/>
-                </LinearLayout>
-                <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:background="@drawable/button_white"
-                        android:orientation="horizontal"
-                        android:gravity="center"
-                        android:id="@+id/shareButton"
-                        android:layout_weight="1">
-                    <ImageView
-                            android:id="@+id/share"
-                            android:layout_height="wrap_content"
-                            android:layout_width="wrap_content"
-                            android:src="@drawable/share_icon"
-                            android:layout_marginEnd="16dp"
-                    />
-                    <TextView
-                            android:layout_height="wrap_content"
-                            android:layout_width="wrap_content"
-                            android:textSize="14sp"
-                            android:text="@string/share_text"
-                            android:fontFamily="@font/notosans_medium"
-                            android:textColor="@color/faded_black"/>
-                </LinearLayout>
-            </LinearLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:weightSum="2"
+                    android:clipChildren="false">
+
+                <androidx.cardview.widget.CardView
+                        android:id="@+id/cardView2"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginEnd="10dp"
+                        android:layout_marginBottom="8dp"
+                        app:cardCornerRadius="4dp"
+                        app:cardElevation="4dp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintDimensionRatio="172:56"
+                        app:layout_constraintEnd_toStartOf="@+id/cardView"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                    <LinearLayout
+                            android:id="@+id/reportButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:orientation="horizontal">
+
+                        <ImageView
+                                android:id="@+id/report"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="16dp"
+                                android:src="@drawable/report_icon" />
+
+                        <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/notosans_medium"
+                                android:text="@string/report_text"
+                                android:textColor="@color/faded_black"
+                                android:textSize="14sp" />
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                        android:id="@+id/cardView"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginRight="8dp"
+                        android:layout_marginBottom="8dp"
+                        app:cardCornerRadius="4dp"
+                        app:cardElevation="4dp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintDimensionRatio="172:56"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/cardView2"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                    <LinearLayout
+                            android:id="@+id/shareButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="horizontal">
+
+                        <ImageView
+                                android:id="@+id/share"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="16dp"
+                                android:src="@drawable/share_icon" />
+
+                        <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/notosans_medium"
+                                android:text="@string/share_text"
+                                android:textColor="@color/faded_black"
+                                android:textSize="14sp" />
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+            </androidx.constraintlayout.widget.ConstraintLayout>
         </LinearLayout>
     </ScrollView>
 

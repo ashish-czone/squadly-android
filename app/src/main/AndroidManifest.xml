@@ -92,24 +92,24 @@
         </activity>
         <activity
                 android:name=".HelpCentreScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+                android:theme="@style/AppTheme.NoActionBar"
                 android:screenOrientation="portrait"/>
         <activity
                 android:name=".SettingsScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+                android:theme="@style/AppTheme.NoActionBar"
                 android:screenOrientation="portrait"/>
         <activity
                 android:name=".PreferencesScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+                android:theme="@style/AppTheme.NoActionBar"
                 android:screenOrientation="portrait"/>
         <activity
                 android:name=".ViewProfileOfPartnerScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+                android:theme="@style/AppTheme.NoActionBar"
                 android:screenOrientation="portrait"/>
         <activity
                 android:name=".EditYourProfileScreen"
                 android:parentActivityName=".HomeActivity"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+                android:theme="@style/AppTheme.NoActionBar"
                 android:screenOrientation="portrait"/>
         <activity
                 android:name=".HomeActivity"

@@ -22,7 +22,7 @@ class RecyclerViewAdapter(private val mContext: Context, var data: MutableList<S
     RecyclerView.Adapter<RecyclerViewAdapter.MyViewHolder>(),
     ItemMoveCallback.ItemTouchHelperContract {
 
-    inner class MyViewHolder(internal var rowView: View) : RecyclerView.ViewHolder(rowView) {
+    inner class MyViewHolder(var rowView: View) : RecyclerView.ViewHolder(rowView) {
 
         //val mTitle: TextView = rowView.findViewById(R.id.txtTitle)
         val plusBtn: ImageView = rowView.findViewById(R.id.plusBtn)
@@ -41,12 +41,14 @@ class RecyclerViewAdapter(private val mContext: Context, var data: MutableList<S
 
         val pixels1 = Utils.dpToPixels( 8f).toInt()
         val smallCardHeight = (bigCardHeight - pixels1)/2
+
         itemView.layoutParams.height = smallCardHeight
         return MyViewHolder(itemView)
     }
 
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
         //holder.mTitle.text = data[position]
+        holder.rowView.clipToOutline = true
         holder.plusBtn.setOnClickListener {
             (mContext as EditYourProfileScreen).openImageSelection(holder.imageHolder, holder.layoutPosition)
         }

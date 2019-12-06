@@ -84,19 +84,26 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="50dp"
                         android:layout_weight="1"
-                        android:background="@drawable/description_bg"
+                        android:background="@drawable/image_card_bg"
                         android:gravity="center">
+                    <androidx.cardview.widget.CardView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            app:cardCornerRadius="8dp"
+                            >
+                        <ImageView
+                                android:id="@+id/image_selector"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center_vertical|center_horizontal"
+                                android:src="@drawable/add"
+                                android:scaleType="centerCrop"
+                                android:clickable="true"
+                                android:focusable="true" />
+                    </androidx.cardview.widget.CardView>
 
-                    <ImageView
-                            android:id="@+id/image_selector"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center_vertical|center_horizontal"
-                            android:src="@drawable/add"
-                            android:scaleType="centerCrop"
-                            android:clickable="true"
-                            android:focusable="true" />
                     <ProgressBar
+                            android:elevation="10dp"
                             android:visibility="gone"
                             android:id="@+id/imgLoaderMain"
                             android:layout_width="50dp"

@@ -41,7 +41,7 @@
             <com.czone.squadly.utils.pin.LinePinField
                     android:id="@+id/invite_code_field"
                     android:layout_width="wrap_content"
-                    android:layout_height="50dp"
+                    android:layout_height="60dp"
                     android:inputType="text"
                     android:textSelectHandle="@drawable/text_handle"
                     android:textSize="26sp"
