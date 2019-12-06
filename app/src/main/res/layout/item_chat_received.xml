@@ -5,21 +5,22 @@
         xmlns:app="http://schemas.android.com/apk/res-auto"
         android:orientation="vertical">
     <androidx.cardview.widget.CardView
+            android:id="@+id/currentTimeWrapper"
             android:gravity="center_horizontal|bottom"
-            android:layout_marginTop="10dp"
-            android:layout_marginBottom="10dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="24dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             app:cardCornerRadius="25dp"
             app:cardElevation="2dp"
+            android:visibility="gone"
             >
         <TextView
 
                 android:id="@+id/currentTime"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:visibility="gone"
                 android:textColor="#333333"
                 android:textSize="10sp"
                 android:fontFamily="@font/notosans_medium"

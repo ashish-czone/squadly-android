@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import androidx.cardview.widget.CardView
 import com.czone.squadly.Models.ChatMessage
 import com.czone.squadly.R
 import com.czone.squadly.utils.Utils
@@ -60,11 +61,13 @@ class ChatsAdapter(var chats: List<ChatMessage>, private var userId: String) :
         var senderPic: ImageView? = null
         var sent: TextView
         var currentTime: TextView
+        var currentTimeWrapper: CardView
 
         init {
             message = itemView.findViewById(R.id.chat_message)
             sent = itemView.findViewById(R.id.chat_sent_time)
             currentTime = itemView.findViewById(R.id.currentTime)
+            currentTimeWrapper = itemView.findViewById(R.id.currentTimeWrapper)
 
             if(viewType == RECEIVED){
                 senderName = itemView.findViewById(R.id.chat_sender_name)
@@ -93,10 +96,10 @@ class ChatsAdapter(var chats: List<ChatMessage>, private var userId: String) :
             }
 
             if(msgDateString != msgDateString1){
-                currentTime.visibility = View.VISIBLE
+                currentTimeWrapper.visibility = View.VISIBLE
                 currentTime.text = msgDateString
             }else{
-                currentTime.visibility = View.GONE
+                currentTimeWrapper.visibility = View.GONE
             }
             if(viewType == RECEIVED){
                 senderName!!.text = chat.sendName
