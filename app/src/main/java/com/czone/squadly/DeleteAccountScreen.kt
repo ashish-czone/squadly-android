@@ -104,6 +104,7 @@ class  DeleteAccountScreen : AppCompatActivity() {
                 it.isEnabled = false
             }
             delete_msg.visibility = View.VISIBLE
+            input_reason.isEnabled = false
         }
 
         deleteAccountBackButton.setOnClickListener {

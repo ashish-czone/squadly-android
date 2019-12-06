@@ -20,14 +20,14 @@
             android:theme="@style/AppTheme"
             android:usesCleartextTraffic="true">
         <activity android:name=".SelectAgeScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+                android:theme="@style/AppTheme"
                 android:screenOrientation="portrait"
                 >
 
         </activity>
         <activity
                 android:name=".SelectGenderScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+                android:theme="@style/AppTheme"
                 android:screenOrientation="portrait">
 
 
@@ -35,131 +35,131 @@
 
         <activity
                 android:name=".PrivateChatScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+                android:theme="@style/AppTheme"
                 android:screenOrientation="portrait"/>
         <activity
                 android:name=".ConversationScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+                android:theme="@style/AppTheme"
                 android:screenOrientation="portrait"/>
         <activity
                 android:name=".EmptyChatScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+                android:theme="@style/AppTheme"
                 android:screenOrientation="portrait"/>
         <activity
                 android:name=".EmptyHomeScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+                android:theme="@style/AppTheme"
                 android:screenOrientation="portrait"/>
         <activity
                 android:name=".ItsMatchScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+                android:theme="@style/AppTheme"
                 android:screenOrientation="portrait">
 
 
         </activity>
         <activity
                 android:name=".NewInviteCodeScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+                android:theme="@style/AppTheme"
                 android:screenOrientation="portrait"/>
         <activity
                 android:name=".UnpairScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+                android:theme="@style/AppTheme"
                 android:screenOrientation="portrait">
 
         </activity>
         <activity
                 android:name=".UnPairedScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+                android:theme="@style/AppTheme"
                 android:screenOrientation="portrait">
 
         </activity>
         <activity
                 android:name=".DeleteAccountScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+                android:theme="@style/AppTheme"
                 android:screenOrientation="portrait">
 
         </activity>
         <activity
                 android:name=".PauseAccountScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+                android:theme="@style/AppTheme"
                 android:screenOrientation="portrait">
 
         </activity>
         <activity
                 android:name=".ShowMeScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+                android:theme="@style/AppTheme"
                 android:screenOrientation="portrait">
 
         </activity>
         <activity
                 android:name=".HelpCentreScreen"
-                android:theme="@style/AppTheme.NoActionBar"
+                android:theme="@style/AppTheme.NoActionBar.GreyBackground"
                 android:screenOrientation="portrait"/>
         <activity
                 android:name=".SettingsScreen"
-                android:theme="@style/AppTheme.NoActionBar"
+                android:theme="@style/AppTheme.NoActionBar.GreyBackground"
                 android:screenOrientation="portrait"/>
         <activity
                 android:name=".PreferencesScreen"
-                android:theme="@style/AppTheme.NoActionBar"
+                android:theme="@style/AppTheme.NoActionBar.GreyBackground"
                 android:screenOrientation="portrait"/>
         <activity
                 android:name=".ViewProfileOfPartnerScreen"
-                android:theme="@style/AppTheme.NoActionBar"
+                android:theme="@style/AppTheme.NoActionBar.GreyBackground"
                 android:screenOrientation="portrait"/>
         <activity
                 android:name=".EditYourProfileScreen"
                 android:parentActivityName=".HomeActivity"
-                android:theme="@style/AppTheme.NoActionBar"
+                android:theme="@style/AppTheme.NoActionBar.GreyBackground"
                 android:screenOrientation="portrait"/>
         <activity
                 android:name=".HomeActivity"
                 android:label="@string/title_activity_home"
-                android:theme="@style/AppTheme.NoActionBar"
+                android:theme="@style/AppTheme.NoActionBar.GreyBackground"
                 android:screenOrientation="portrait"/>
         <activity
                 android:name=".OnboardingCompleteScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+                android:theme="@style/AppTheme"
                 android:screenOrientation="portrait"/>
         <activity
                 android:name=".TurnOnLocation2Screen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+                android:theme="@style/AppTheme"
                 android:screenOrientation="portrait"/>
         <activity
                 android:name=".LoginForInvite"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+                android:theme="@style/AppTheme"
                 android:screenOrientation="portrait"/>
         <activity
                 android:name=".InviteCodeValid"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+                android:theme="@style/AppTheme"
                 android:screenOrientation="portrait"/>
         <activity
                 android:name=".EnterInviteCodeScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+                android:theme="@style/AppTheme"
                 android:windowSoftInputMode="adjustResize"
                 android:screenOrientation="portrait"/>
         <activity
                 android:name=".InviteYourFriendScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+                android:theme="@style/AppTheme"
                 android:screenOrientation="portrait"/>
         <activity
                 android:name=".TurnOnLocationScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+                android:theme="@style/AppTheme"
                 android:screenOrientation="portrait"/>
         <activity
                 android:name=".SearchingForScreen"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+                android:theme="@style/AppTheme"
                 android:screenOrientation="portrait"/>
         <activity
                 android:name=".LoginActivity"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+                android:theme="@style/AppTheme"
                 android:screenOrientation="portrait"/>
         <activity
                 android:name=".MainActivity"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+                android:theme="@style/AppTheme"
                 android:screenOrientation="portrait"/>
         <activity
                 android:name=".SplashActivity"
-                android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+                android:theme="@style/AppTheme"
                 android:screenOrientation="portrait">
 
 
