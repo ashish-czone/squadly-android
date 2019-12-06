@@ -51,7 +51,8 @@ class FirestoreViewModel : ViewModel(){
                             user2["gender"]!!,
                             user2["name"]!!,
                             user2["user_id"]!!
-                        )
+                        ),
+                        doc.getLong("create_time")
                     )
                     savedAddressList.add(addressItem)
                     getChats(addressItem.match_id!!)

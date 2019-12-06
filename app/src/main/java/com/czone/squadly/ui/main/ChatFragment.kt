@@ -78,7 +78,8 @@ class ChatFragment : Fragment() {
             .get(FirestoreViewModel::class.java)
         val liveData = firestoreViewModel.getSquads(user!!.userDetails._id.toString())
         liveData.removeObservers(this)
-        liveData.observe(this, Observer {
+        liveData.observe(this, Observer { it_val ->
+            var it = it_val
             if(it == null){
                 squads_list_wrapper.visibility = View.GONE
                 empty_chat.visibility = View.VISIBLE
@@ -91,6 +92,14 @@ class ChatFragment : Fragment() {
             }
             squads_list_wrapper.visibility = View.VISIBLE
             empty_chat.visibility = View.GONE
+
+
+            it = it.sortedBy {
+                it.create_time
+            }
+            adapter = SquadsAdapter(it, user.userDetails._id.toString())
+            squads.adapter = adapter
+            adapter.notifyDataSetChanged()
 
             it.forEach { it1 ->
                 firestoreViewModel.getChats(it1.match_id!!).observe(this, Observer { it2 ->
@@ -111,7 +120,11 @@ class ChatFragment : Fragment() {
                         }
                     }
                     newSquads = newSquads.sortedBy {
-                        it.sent
+                        if(it.sent != null){
+                            it.sent
+                        }else{
+                            it.create_time
+                        }
                     }
                     adapter = SquadsAdapter(newSquads, user.userDetails._id.toString())
                     squads.adapter = adapter
@@ -120,9 +133,7 @@ class ChatFragment : Fragment() {
 
             }
 
-            adapter = SquadsAdapter(it, user.userDetails._id.toString())
-            squads.adapter = adapter
-            adapter.notifyDataSetChanged()
+
         })
 
     }

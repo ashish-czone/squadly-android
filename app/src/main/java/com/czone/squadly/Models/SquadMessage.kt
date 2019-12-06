@@ -10,7 +10,7 @@ class SquadMessage(
     var match_squad_id: String?,
     var user1: SquadMessageUser?,
     var user2: SquadMessageUser?,
-
+    var create_time: Long? = null,
     //last message sent in this group
     var message: String? = null,
     var sent: Long? = null,
