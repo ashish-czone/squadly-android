@@ -72,15 +72,18 @@
                       android:textColor="@color/light_grey"
                       android:layout_marginBottom="10dp"
             />
+            <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#DDDDDD"/>
             <LinearLayout android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:orientation="horizontal"
-                          android:background="@drawable/description_bg"
+                          android:background="@color/white"
                           android:paddingTop="18dp"
                           android:paddingBottom="18dp"
                           android:paddingStart="18dp"
                           android:paddingEnd="18dp"
-                          android:layout_marginBottom="1dp"
                           android:weightSum="1"
             >
                 <TextView android:text="@string/matches"
@@ -101,10 +104,14 @@
                 />
 
             </LinearLayout>
+            <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#DDDDDD"/>
             <LinearLayout android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:orientation="horizontal"
-                          android:background="@drawable/description_bg"
+                          android:background="@color/white"
                           android:paddingTop="18dp"
                           android:paddingBottom="18dp"
                           android:paddingStart="18dp"
@@ -128,6 +135,10 @@
                         android:trackTint="#805252C3"
                 />
             </LinearLayout>
+            <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#DDDDDD"/>
         </LinearLayout>
         <LinearLayout android:layout_width="match_parent"
                       android:layout_height="wrap_content"
@@ -145,15 +156,18 @@
                       android:textColor="@color/light_grey"
                       android:layout_marginBottom="10dp"
             />
+            <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#DDDDDD"/>
             <LinearLayout android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:orientation="horizontal"
-                          android:background="@drawable/description_bg"
+                          android:background="@color/white"
                           android:paddingTop="18dp"
                           android:paddingBottom="18dp"
                           android:paddingStart="18dp"
                           android:paddingEnd="0dp"
-                          android:layout_marginBottom="1dp"
                           android:clickable="true"
                           android:focusable="true"
                           android:id="@+id/pause_account"
@@ -165,10 +179,14 @@
                           android:textColor="@color/subheading"
                 />
             </LinearLayout>
+            <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#DDDDDD"/>
             <LinearLayout android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:orientation="horizontal"
-                          android:background="@drawable/description_bg"
+                          android:background="@color/white"
                           android:paddingTop="18dp"
                           android:paddingBottom="18dp"
                           android:paddingStart="18dp"
@@ -184,6 +202,10 @@
                           android:textColor="@color/subheading"
                 />
             </LinearLayout>
+            <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#DDDDDD"/>
         </LinearLayout>
 
 

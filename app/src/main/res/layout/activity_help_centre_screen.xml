@@ -63,10 +63,14 @@
                       android:layout_marginTop="10dp"
                       android:layout_marginBottom="5dp"
                       android:orientation="vertical">
+            <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#DDDDDD"/>
             <LinearLayout android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:orientation="horizontal"
-                          android:background="@drawable/description_bg"
+                          android:background="@color/white"
                           android:paddingTop="18dp"
                           android:paddingBottom="18dp"
                           android:paddingStart="18dp"
@@ -82,16 +86,19 @@
                 >
                 </TextView>
             </LinearLayout>
+            <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#DDDDDD"/>
             <LinearLayout android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:orientation="horizontal"
-                          android:background="@drawable/description_bg"
+                          android:background="@color/white"
                           android:paddingTop="18dp"
                           android:paddingBottom="18dp"
                           android:paddingStart="18dp"
                           android:paddingEnd="0dp"
                     android:id="@+id/terms"
-                          android:layout_marginBottom="1dp"
             >
                 <TextView android:text="@string/terms"
                           android:layout_width="match_parent"
@@ -101,16 +108,19 @@
                 >
                 </TextView>
             </LinearLayout>
+            <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#DDDDDD"/>
             <LinearLayout android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:orientation="horizontal"
-                          android:background="@drawable/description_bg"
+                          android:background="@color/white"
                           android:paddingTop="18dp"
                           android:paddingBottom="18dp"
                           android:paddingStart="18dp"
                           android:paddingEnd="0dp"
                     android:id="@+id/privacy_policy"
-                          android:layout_marginBottom="1dp"
             >
                 <TextView android:text="@string/privacy_policy"
                           android:layout_width="match_parent"
@@ -120,10 +130,14 @@
                 >
                 </TextView>
             </LinearLayout>
+            <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#DDDDDD"/>
             <LinearLayout android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:orientation="horizontal"
-                          android:background="@drawable/description_bg"
+                          android:background="@color/white"
                           android:paddingTop="18dp"
                           android:paddingBottom="18dp"
                           android:paddingStart="18dp"
@@ -140,6 +154,10 @@
                 >
                 </TextView>
             </LinearLayout>
+            <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#DDDDDD"/>
         </LinearLayout>
     </LinearLayout>
 

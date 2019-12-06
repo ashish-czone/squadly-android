@@ -166,44 +166,53 @@
                         android:textColor="@color/light_grey"
                         android:textSize="12sp" />
 
-                <LinearLayout
+                <FrameLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/description_bg"
-                        android:gravity="center"
-                        android:orientation="horizontal"
-                        android:paddingStart="24dp"
-                        android:paddingTop="18dp"
-                        android:paddingEnd="0dp"
-                        android:paddingBottom="18dp">
-
+                        android:background="#DDDDDD">
                     <LinearLayout
-                            android:layout_width="40dp"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:orientation="horizontal">
-
-                        <ImageView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_gravity="center"
-                                android:layout_marginEnd="8dp"
-                                android:src="@drawable/user_icon"
-
-                                />
-                    </LinearLayout>
-
-                    <EditText
-                            android:id="@+id/input_name"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:background="@android:color/transparent"
-                            android:inputType="text"
-                            android:focusable="false"
-                            android:clickable="false"
-                            android:text="David"
-                            android:textColorHint="@color/subheading" />
-                </LinearLayout>
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:paddingStart="24dp"
+                            android:paddingTop="18dp"
+                            android:paddingEnd="0dp"
+                            android:paddingBottom="18dp"
+                            android:background="@color/white"
+                            android:layout_marginTop="1dp"
+                            android:layout_marginBottom="1dp"
+                            >
+
+                        <LinearLayout
+                                android:layout_width="40dp"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:orientation="horizontal">
+
+                            <ImageView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:layout_marginEnd="8dp"
+                                    android:src="@drawable/user_icon"
+
+                                    />
+                        </LinearLayout>
+
+                        <EditText
+                                android:id="@+id/input_name"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@android:color/transparent"
+                                android:inputType="text"
+                                android:focusable="false"
+                                android:clickable="false"
+                                android:text="David"
+                                android:textColorHint="@color/subheading" />
+                    </LinearLayout>
+                </FrameLayout>
+
             </LinearLayout>
 
             <LinearLayout
@@ -226,44 +235,50 @@
                         android:textColor="@color/light_grey"
                         android:textSize="12sp" />
 
-                <LinearLayout
+                <FrameLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/description_bg"
-                        android:gravity="center"
-                        android:orientation="horizontal"
-                        android:paddingStart="24dp"
-                        android:paddingTop="18dp"
-                        android:paddingEnd="0dp"
-                        android:paddingBottom="18dp">
-
+                    android:background="#DDDDDD">
                     <LinearLayout
-                            android:layout_width="40dp"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:orientation="horizontal">
-
-                        <ImageView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_gravity="center"
-                                android:layout_marginEnd="8dp"
-                                android:src="@drawable/calendar_icon"
-
-                                />
-                    </LinearLayout>
-
-                    <EditText
-                            android:id="@+id/input_dob"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:background="@android:color/transparent"
-                            android:hint="Your Age"
-                            android:focusable="false"
-                            android:clickable="false"
-                            android:inputType="text"
-                            android:textColorHint="@color/light_grey" />
-                </LinearLayout>
+                            android:background="@color/white"
+                            android:layout_marginVertical="1dp"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:paddingStart="24dp"
+                            android:paddingTop="18dp"
+                            android:paddingEnd="0dp"
+                            android:paddingBottom="18dp">
+
+                        <LinearLayout
+                                android:layout_width="40dp"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:orientation="horizontal">
+
+                            <ImageView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:layout_marginEnd="8dp"
+                                    android:src="@drawable/calendar_icon"
+
+                                    />
+                        </LinearLayout>
+
+                        <EditText
+                                android:id="@+id/input_dob"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@android:color/transparent"
+                                android:hint="Your Age"
+                                android:focusable="false"
+                                android:clickable="false"
+                                android:inputType="text"
+                                android:textColorHint="@color/light_grey" />
+                    </LinearLayout>
+                </FrameLayout>
             </LinearLayout>
 
             <LinearLayout
@@ -285,12 +300,14 @@
                         android:text="@string/work"
                         android:textColor="@color/light_grey"
                         android:textSize="12sp" />
-
+                <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                    android:background="#DDDDDD"/>
                 <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="1dp"
-                        android:background="@drawable/description_bg"
+                        android:background="@color/white"
                         android:gravity="center"
                         android:orientation="horizontal"
                         android:paddingStart="24dp"
@@ -323,11 +340,14 @@
                             android:inputType="text"
                             android:textColorHint="@color/light_grey" />
                 </LinearLayout>
-
+                <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#DDDDDD"/>
                 <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/description_bg"
+                        android:background="@color/white"
                         android:gravity="center"
                         android:orientation="horizontal"
                         android:paddingStart="24dp"
@@ -360,6 +380,10 @@
                             android:inputType="text"
                             android:textColorHint="@color/light_grey" />
                 </LinearLayout>
+                <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#DDDDDD"/>
             </LinearLayout>
 
             <LinearLayout
@@ -381,11 +405,14 @@
                         android:text="@string/college"
                         android:textColor="@color/light_grey"
                         android:textSize="12sp" />
-
+                <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#DDDDDD"/>
                 <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/description_bg"
+                        android:background="@color/white"
                         android:gravity="center"
                         android:orientation="horizontal"
                         android:paddingStart="24dp"
@@ -418,6 +445,10 @@
                             android:inputType="text"
                             android:textColorHint="@color/light_grey" />
                 </LinearLayout>
+                <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#DDDDDD"/>
             </LinearLayout>
 
             <LinearLayout
@@ -439,11 +470,14 @@
                         android:text="@string/about_me"
                         android:textColor="@color/light_grey"
                         android:textSize="12sp" />
-
+                <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#DDDDDD"/>
                 <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/description_bg"
+                        android:background="@color/white"
                         android:gravity="top"
                         android:orientation="horizontal"
                         android:paddingStart="24dp"
@@ -461,7 +495,10 @@
                             android:inputType="text|textMultiLine"
                             android:textColorHint="@color/light_grey" />
                 </LinearLayout>
-
+                <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#DDDDDD"/>
             </LinearLayout>
 
             <LinearLayout
@@ -469,7 +506,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:layout_marginBottom="5dp"
+                    android:layout_marginBottom="25dp"
                     android:orientation="vertical"
                     app:layout_constraintTop_toBottomOf="@+id/input_about_wrapper">
 
@@ -483,17 +520,20 @@
                         android:text="@string/my_pair"
                         android:textColor="@color/light_grey"
                         android:textSize="12sp" />
-
+                <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#DDDDDD"/>
                 <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/description_bg"
+                        android:background="@color/white"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingStart="24dp"
-                        android:paddingTop="18dp"
+                        android:paddingTop="7dp"
                         android:paddingEnd="24dp"
-                        android:paddingBottom="18dp"
+                        android:paddingBottom="7dp"
                         android:weightSum="1">
 
                     <de.hdodenhof.circleimageview.CircleImageView
@@ -529,6 +569,10 @@
                             android:focusable="true"
                             android:src="@drawable/link_icon" />
                 </LinearLayout>
+                <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#DDDDDD"/>
             </LinearLayout>
         </LinearLayout>
 
