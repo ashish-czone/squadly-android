@@ -205,7 +205,7 @@ class Utils{
                     .placeholder(placeholder)
                     .error(placeholder)
                     .networkPolicy(NetworkPolicy.NO_CACHE)
-                    //.memoryPolicy(MemoryPolicy.NO_CACHE, MemoryPolicy.NO_STORE)
+                    .memoryPolicy(MemoryPolicy.NO_CACHE, MemoryPolicy.NO_STORE)
                     .into(imageView);
             }
         }

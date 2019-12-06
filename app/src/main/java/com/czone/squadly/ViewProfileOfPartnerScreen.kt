@@ -45,6 +45,8 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
     private lateinit var self_account: de.hdodenhof.circleimageview.CircleImageView;
     private lateinit var partner_account: de.hdodenhof.circleimageview.CircleImageView;
 
+    var selectedUserType: String? = null;
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_view_profile_of_partner_screen)
@@ -66,14 +68,14 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
         profile2_text.text = user?.partner?.userDetails?.name
         profile2_subtext.text = "${user?.partner?.userDetails?.age}, ${user?.partner?.userDetails?.gender}"
 
-        var selectedUserType = intent.getStringExtra("selectedUserType")
+        selectedUserType = intent.getStringExtra("selectedUserType")
         if(selectedUserType == "self"){
             viewUser(user!!)
 
         }else{
             viewUser(user!!.partner!!)
         }
-        toggleHighlighted(selectedUserType)
+        toggleHighlighted(selectedUserType!!)
         blockSelf.setOnClickListener {
             viewUser(user!!)
             toggleHighlighted("self")
@@ -120,6 +122,18 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
 //
 //        }
     }
+
+    override fun onResume() {
+        super.onResume()
+        if(selectedUserType == "self"){
+            viewUser(user!!)
+
+        }else{
+            viewUser(user!!.partner!!)
+        }
+        toggleHighlighted(selectedUserType!!)
+    }
+
     override fun onBackPressed() {
         finish()
     }
