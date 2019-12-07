@@ -20,6 +20,5 @@ data class User (
     @SerializedName("is_invite_code_linked") var is_invite_code_linked : Boolean?,
     @SerializedName("message") var message : String?,
     @SerializedName("success") var success : Boolean?,
-    @SerializedName("userDetails") var userDetails : UserDetails,
-    @SerializedName("partner") var partner : User?
+    @SerializedName("userDetails") var userDetails : UserDetails
 )

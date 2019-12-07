@@ -71,6 +71,8 @@ class ConversationScreen : AppCompatActivity() {
 
 
         const val COLLECTION_KEY = "chats"
+
+        var viaItsMatchScreen:Boolean = false
     }
 
 
@@ -173,7 +175,15 @@ class ConversationScreen : AppCompatActivity() {
         // Handle item selection
         return when (item.itemId) {
             android.R.id.home -> {
-                finish()
+                if(viaItsMatchScreen){
+                    viaItsMatchScreen = false
+                    val intent = Intent(this, HomeActivity::class.java)
+                    startActivity(intent)
+
+                }else{
+                    finish()
+                }
+
                 true
             }
             R.id.action_clear_chat -> {
@@ -278,8 +288,17 @@ class ConversationScreen : AppCompatActivity() {
     }
 
 
+    override fun onBackPressed() {
+        super.onBackPressed()
+        if(viaItsMatchScreen){
+            viaItsMatchScreen = false
+            val intent = Intent(this, HomeActivity::class.java)
+            startActivity(intent)
 
-
+        }else{
+            finish()
+        }
+    }
 
 
 

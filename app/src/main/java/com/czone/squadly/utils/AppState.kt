@@ -56,9 +56,6 @@ class AppState{
         if(user.authentication == null){
             user.authentication = storedUser?.authentication
         }
-        if(user.partner == null){
-            user.partner = storedUser?.partner
-        }
 
         val jsonString = gson.toJson(user)
         saveState("user", jsonString)

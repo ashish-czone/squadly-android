@@ -53,6 +53,7 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
         val blockSelf:LinearLayout = findViewById(R.id.block_self);
         val blockPartner:LinearLayout = findViewById(R.id.block_partner);
         user = AppState.create().getUser()
+
 //        setContentView(R.layout.activity_view_profile_of_partner_screen)
 
 //        self_account = findViewById(R.id.self_avatar);
@@ -75,7 +76,7 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
             viewUser(user!!)
 
         }else{
-            viewUser(user!!.partner!!)
+            viewUser(partner!!)
         }
         toggleHighlighted(selectedUserType!!)
         blockSelf.setOnClickListener {
@@ -83,7 +84,7 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
             toggleHighlighted("self")
         }
         blockPartner.setOnClickListener {
-            viewUser(user!!.partner!!)
+            viewUser(partner!!)
             toggleHighlighted("partner")
         }
 
@@ -128,11 +129,12 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         user = AppState.create().getUser()
+        val partner = AppState.create().getPartner()
         if(selectedUserType == "self"){
             viewUser(user!!)
 
         }else{
-            viewUser(user!!.partner!!)
+            viewUser(partner!!)
         }
         toggleHighlighted(selectedUserType!!)
     }

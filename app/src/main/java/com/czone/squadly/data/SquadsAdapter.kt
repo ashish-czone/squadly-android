@@ -16,6 +16,7 @@ import com.czone.squadly.Models.SquadMessage
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppState
 import com.czone.squadly.utils.Utils
+import org.w3c.dom.Text
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -76,6 +77,7 @@ class SquadsAdapter(public var squads: List<SquadMessage>, private var userId: S
         var user1_pic:ImageView
         var user2_pic:ImageView
         var roundedContainer: LinearLayout
+        var colonSeparator: TextView
 
         init {
             message = itemView.findViewById(R.id.chat_message)
@@ -86,6 +88,7 @@ class SquadsAdapter(public var squads: List<SquadMessage>, private var userId: S
             user1_pic = itemView.findViewById(R.id.user1_pic)
             user2_pic = itemView.findViewById(R.id.user2_pic)
             roundedContainer = itemView.findViewById(R.id.test_clip)
+            colonSeparator = itemView.findViewById(R.id.colon_separator)
         }
 
         fun bind(squad: SquadMessage) {
@@ -95,6 +98,11 @@ class SquadsAdapter(public var squads: List<SquadMessage>, private var userId: S
             if(squad.sent != null){
                 //sent.setText(Utils.convertLongToTime(squad.sent!!))
                 sent.text = squad.sent!!.showTime(itemView.context)
+            }else{
+                sent.text = squad.create_time!!.showTime(itemView.context)
+            }
+            if(squad.message == null){
+                colonSeparator.visibility = View.GONE
             }
             sender_name.text = squad.sender_name
             message.text = squad.message

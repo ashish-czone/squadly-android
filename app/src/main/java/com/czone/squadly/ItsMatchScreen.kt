@@ -53,10 +53,20 @@ class ItsMatchScreen : AppCompatActivity() {
             )
             ConversationScreen.squad = squadMessage
             val intent = Intent(applicationContext, ConversationScreen::class.java)
+            ConversationScreen.viaItsMatchScreen = true
             startActivity(intent)
         }
         match_screen_back_btn.setOnClickListener {
-            finish()
+            val intent = Intent(this, HomeActivity::class.java)
+            startActivity(intent)
         }
     }
+
+    override fun onBackPressed() {
+        super.onBackPressed()
+        val intent = Intent(this, HomeActivity::class.java)
+        startActivity(intent)
+
+    }
+
 }
