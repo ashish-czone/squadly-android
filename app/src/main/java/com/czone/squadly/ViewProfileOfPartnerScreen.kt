@@ -65,8 +65,10 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
 
         profile1_text.text = user?.userDetails?.name
         profile1_subtext.text = "${user?.userDetails?.age}, ${user?.userDetails?.gender}"
-        profile2_text.text = user?.partner?.userDetails?.name
-        profile2_subtext.text = "${user?.partner?.userDetails?.age}, ${user?.partner?.userDetails?.gender}"
+
+        val partner = AppState.create().getPartner()
+        profile2_text.text = partner?.userDetails?.name
+        profile2_subtext.text = "${partner?.userDetails?.age}, ${partner?.userDetails?.gender}"
 
         selectedUserType = intent.getStringExtra("selectedUserType")
         if(selectedUserType == "self"){
@@ -125,6 +127,7 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        user = AppState.create().getUser()
         if(selectedUserType == "self"){
             viewUser(user!!)
 
@@ -235,8 +238,8 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
     @SuppressLint("SetTextI18n")
     private fun showResult(result: JsonObject){
         if(result["success"].asBoolean == true){
-        user?.partner = Gson().fromJson(result, User::class.java)
-        AppState.create().saveUser(user!!)
+        val partner = Gson().fromJson(result, User::class.java)
+        AppState.create().savePartner(partner!!)
 
 
 

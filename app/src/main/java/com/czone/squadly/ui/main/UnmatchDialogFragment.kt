@@ -71,12 +71,13 @@ class UnmatchDialogFragment: DialogFragment(){
     private fun leaveSquad() {
 //        val nameTxt: EditText = findViewById(R.id.input_name)
         val user = AppState.create().getUser();
+        val partner = AppState.create().getPartner()
         val user_data1= AppState.create().getUser();
         val leaveSquadRequest:MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
             "self_squad_id" to user?.userDetails?.squad_id.toString(),
             "match_id" to roomId,
-            "user1_id" to user?.partner?.userDetails?._id.toString(),
+            "user1_id" to partner?.userDetails?._id.toString(),
             "user2_id" to squad.user1!!.user_id,
             "user3_id" to squad.user2!!.user_id
         )

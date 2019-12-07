@@ -37,11 +37,11 @@ class ShowMeScreen : AppCompatActivity() {
         user = AppState.create().getUser();
 
 
-
+        val partner = AppState.create().getPartner()
         if(user != null && user!!.userDetails.is_leader){
             searchingFor = user!!.userDetails.login_reason!!;
         }else{
-            searchingFor = user?.partner?.userDetails?.login_reason!!;
+            searchingFor = partner?.userDetails?.login_reason!!;
         }
 
 

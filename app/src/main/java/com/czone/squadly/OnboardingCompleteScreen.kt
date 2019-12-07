@@ -66,6 +66,7 @@ class OnboardingCompleteScreen : AppCompatActivity() {
         if(result["success"].asBoolean == true){
             val partner = Gson().fromJson(result, User::class.java)
             name.text = "BOOM! You and " + partner.userDetails.name + " are all set"?: ""
+            AppState.create().savePartner(partner!!)
 
         }else if(result["success"].asBoolean == false){
 

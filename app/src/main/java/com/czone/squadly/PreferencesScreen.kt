@@ -91,11 +91,12 @@ class PreferencesScreen : AppCompatActivity() {
         options.add("Couple Friends (Along with my Spouse/Partner)")
         options.add("Couple Friends with Kids (Along with my Spouse/Partner)")
 
+        val partner = AppState.create().getPartner()
         var searchingFor: Int?
         if(user != null && user!!.userDetails.is_leader){
             searchingFor = user!!.userDetails.login_reason!!;
         }else{
-            searchingFor = user?.partner?.userDetails?.login_reason!!;
+            searchingFor = partner?.userDetails?.login_reason!!;
         }
 
         searching_for.text = options[searchingFor-1]

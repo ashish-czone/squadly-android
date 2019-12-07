@@ -65,7 +65,7 @@ class ProfileFragment : Fragment() {
         getPartner()
         user = AppState.create().getUser()
 
-        //updatePartnerUI();
+        updatePartnerUI();
 
         edit_your_profile = view.findViewById(R.id.edit_your_profile);
         edit_your_profile.setOnClickListener {
@@ -134,10 +134,11 @@ class ProfileFragment : Fragment() {
             return
         }
         partner_account = view!!.findViewById(R.id.partner_avatar);
-        //Picasso.get().load(user?.partner?.userDetails?.profile_pic).into(partner_account);
-        Utils.showProfilePic(partner_account, user?.partner?.userDetails?.profile_pic, user?.partner?.userDetails?.gender)
-        profile2_text.text = user?.partner?.userDetails?.name
-        profile2_subtext.text = "${user?.partner?.userDetails?.age}, ${user?.partner?.userDetails?.gender}"
+        //Picasso.get().load(partner?.userDetails?.profile_pic).into(partner_account);
+        val partner = AppState.create().getPartner()
+        Utils.showProfilePic(partner_account, partner?.userDetails?.profile_pic, partner?.userDetails?.gender)
+        profile2_text.text = partner?.userDetails?.name
+        profile2_subtext.text = "${partner?.userDetails?.age}, ${partner?.userDetails?.gender}"
         partner_account.setOnClickListener {
             var intent = Intent(activity, ViewProfileOfPartnerScreen::class.java)
             intent.putExtra("selectedUserType", "partner")
@@ -173,8 +174,8 @@ class ProfileFragment : Fragment() {
         if (json["success"].asBoolean == true) {
 //            val user: User? = Gson().fromJson(json, User::class.java)
 //            AppState.create().saveUser(user!!)
-            user?.partner = Gson().fromJson(json, User::class.java)
-            AppState.create().saveUser(user!!)
+            val partner = Gson().fromJson(json, User::class.java)
+            AppState.create().savePartner(partner!!)
             updatePartnerUI();
             Log.d("info", user.toString())
 
@@ -194,8 +195,8 @@ class ProfileFragment : Fragment() {
     }
     private fun showResult(result: JsonObject){
         if(result["success"].asBoolean == true){
-            user?.partner = Gson().fromJson(result, User::class.java)
-            AppState.create().saveUser(user!!)
+            val partner = Gson().fromJson(result, User::class.java)
+            AppState.create().savePartner(partner!!)
 
 
 

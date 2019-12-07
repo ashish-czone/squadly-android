@@ -21,7 +21,7 @@
                 android:orientation="vertical"
                 android:background="@drawable/no_rounded_rect"
                 android:paddingTop="15dp"
-                android:paddingBottom="20dp"
+                android:paddingBottom="12dp"
                 android:gravity="center_vertical"
                 >
             <LinearLayout
@@ -112,6 +112,13 @@
 
         </LinearLayout>
         </androidx.appcompat.widget.Toolbar>
+    <View
+            app:layout_constraintTop_toBottomOf="@id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:background="@color/colorAccent"
+            android:elevation="2dp"
+            />
     <LinearLayout
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -122,11 +129,7 @@
                 android:orientation="vertical"
                 android:layout_gravity="bottom"
                 android:id="@+id/chat_wrap">
-        <View
-                android:layout_width="match_parent"
-                android:layout_height="2dp"
-                android:background="@color/colorAccent"
-                />
+
             <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/chats"
                     android:layout_width="match_parent"

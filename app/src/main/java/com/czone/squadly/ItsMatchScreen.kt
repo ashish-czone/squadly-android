@@ -32,7 +32,8 @@ class ItsMatchScreen : AppCompatActivity() {
 
         val user = AppState.create().getUser()
         Utils.showProfilePic(home_squad_user1, user!!.userDetails.profile_pic, user!!.userDetails.gender)
-        Utils.showProfilePic(home_squad_user2, user.partner!!.userDetails.profile_pic, user.partner!!.userDetails.gender)
+        val partner = AppState.create().getPartner()
+        Utils.showProfilePic(home_squad_user2, partner!!.userDetails.profile_pic, partner!!.userDetails.gender)
 
         conversation_btn.setOnClickListener {
             var squadMessage = SquadMessage(

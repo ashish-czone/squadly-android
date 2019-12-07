@@ -153,6 +153,7 @@ class  DeleteAccountScreen : AppCompatActivity() {
             Toast.makeText(applicationContext, "Account deleted successfully", duration)
                 .show()
             AppState.create().clearUser()
+            AppState.create().clearPartner()
             AppState.create().clearState("matches")
             AppState.create().clearState("messages")
             AppState.create().clearState("clearChats")

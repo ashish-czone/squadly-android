@@ -36,12 +36,30 @@ class AppState{
         editor.apply()
     }
 
+    fun savePartner(partner: User){
+
+        val jsonString = gson.toJson(partner)
+        saveState("partner", jsonString)
+    }
+
+    fun getPartner():User?{
+        val json = getState("partner")
+        if(json == null){
+            return null
+        }
+        return gson.fromJson(json, User::class.java)
+
+    }
+
     fun saveUser(user: User){
+        val storedUser: User? = AppState.create().getUser()
         if(user.authentication == null){
-            val storedUser: User? = AppState.create().getUser()
             user.authentication = storedUser?.authentication
+        }
+        if(user.partner == null){
             user.partner = storedUser?.partner
         }
+
         val jsonString = gson.toJson(user)
         saveState("user", jsonString)
     }
@@ -100,6 +118,10 @@ class AppState{
 
     fun clearUser(){
         clearState("user")
+    }
+
+    fun clearPartner(){
+        clearState("partner")
     }
 
     companion object{
