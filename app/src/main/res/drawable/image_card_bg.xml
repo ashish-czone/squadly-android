@@ -3,11 +3,11 @@
        android:shape="rectangle" >
 
     <corners
-            android:bottomLeftRadius="12dp"
-            android:bottomRightRadius="12dp"
-            android:topLeftRadius="12dp"
-            android:topRightRadius="12dp"
-            android:radius="24dp"
+            android:bottomLeftRadius="8dp"
+            android:bottomRightRadius="8dp"
+            android:topLeftRadius="8dp"
+            android:topRightRadius="8dp"
+            android:radius="16dp"
 
     />
     <stroke

@@ -2,6 +2,7 @@ package com.czone.squadly.data
 
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.ItemTouchHelper
+import com.czone.squadly.R
 
 class ItemMoveCallback(private val mAdapter: RecyclerViewAdapter) : ItemTouchHelper.Callback() {
 
@@ -27,6 +28,8 @@ class ItemMoveCallback(private val mAdapter: RecyclerViewAdapter) : ItemTouchHel
         return ItemTouchHelper.Callback.makeMovementFlags(dragFlags, 0)
     }
 
+
+
     override fun onMove(
         recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder,
         target: RecyclerView.ViewHolder
@@ -50,6 +53,9 @@ class ItemMoveCallback(private val mAdapter: RecyclerViewAdapter) : ItemTouchHel
             if (viewHolder is RecyclerViewAdapter.MyViewHolder) {
                 val myViewHolder = viewHolder as RecyclerViewAdapter.MyViewHolder?
                 mAdapter.onRowSelected(myViewHolder!!)
+                viewHolder.rowView.clipToOutline = true
+                viewHolder.rowView.alpha = 0.5f
+                viewHolder.rowView.setBackgroundResource(R.drawable.image_card_bg)
             }
 
         }
@@ -65,6 +71,9 @@ class ItemMoveCallback(private val mAdapter: RecyclerViewAdapter) : ItemTouchHel
 
         if (viewHolder is RecyclerViewAdapter.MyViewHolder) {
             mAdapter.onRowClear(viewHolder)
+            viewHolder.rowView.clipToOutline = true
+            viewHolder.rowView.alpha = 1.0f
+            viewHolder.rowView.setBackgroundResource(R.drawable.image_card_bg)
         }
     }
 

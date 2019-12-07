@@ -48,6 +48,7 @@ class RecyclerViewAdapter(private val mContext: Context, var data: MutableList<S
 
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
         //holder.mTitle.text = data[position]
+        holder.rowView.setBackgroundResource(R.drawable.image_card_bg)
         holder.rowView.clipToOutline = true
         holder.plusBtn.setOnClickListener {
             (mContext as EditYourProfileScreen).openImageSelection(holder.imageHolder, holder.layoutPosition)
