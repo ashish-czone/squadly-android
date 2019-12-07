@@ -11,15 +11,18 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:id="@+id/empty_home"
-            android:visibility="gone">
-
+            android:elevation="12dp"
+            android:visibility="visible">
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                android:gravity="center">
         <ImageView android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@drawable/cactus"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent"
                 android:id="@+id/cactus"
                 />
         <TextView android:layout_width="wrap_content"
@@ -28,7 +31,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 android:text="@string/empty_home_title"
-                android:layout_marginTop="45dp"
+                android:layout_marginTop="0dp"
                 android:textSize="18sp"
                 android:textColor="@color/subheading"
                 android:id="@+id/empty_home_title"
@@ -46,8 +49,9 @@
                 android:textSize="14sp"
                 android:textColor="@color/subheading"
                 android:fontFamily="@font/notosans_regular"
+                android:textAlignment="center"
                 />
-
+        </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
     <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/paused_account"
