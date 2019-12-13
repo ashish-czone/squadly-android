@@ -20,6 +20,7 @@ import android.widget.Button
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
+import bolts.Task.delay
 import com.czone.squadly.*
 import com.czone.squadly.Models.User
 import com.czone.squadly.api.ApiService
@@ -201,11 +202,14 @@ class Utils{
 
                 var requestCreator = Picasso
                     .get()
+
                     .load(getImageUrl(url))
                     .placeholder(placeholder)
                     .error(placeholder)
 
                 if(cache == false){
+                    Picasso.get().invalidate(Utils.getImageUrl(url))
+                    delay(100)
                     requestCreator
                         .networkPolicy(NetworkPolicy.NO_CACHE)
                         .memoryPolicy(MemoryPolicy.NO_CACHE)
