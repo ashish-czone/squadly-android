@@ -207,6 +207,10 @@ class Utils{
                     placeholder = R.drawable.girl
                 }
 
+                if(cache == false) {
+                    profilePicUpdated = System.currentTimeMillis()
+                }
+
                 var requestCreator = Picasso
                     .get()
 
@@ -215,7 +219,6 @@ class Utils{
                     .error(placeholder)
 
                 if(cache == false){
-                    profilePicUpdated = System.currentTimeMillis()
                     Picasso.get().invalidate(Utils.getImageUrl(url))
 
                     requestCreator
