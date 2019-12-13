@@ -209,7 +209,7 @@ class Utils{
 
                 if(cache == false){
                     Picasso.get().invalidate(Utils.getImageUrl(url))
-                    delay(100)
+
                     requestCreator
                         .networkPolicy(NetworkPolicy.NO_CACHE)
                         .memoryPolicy(MemoryPolicy.NO_CACHE)
