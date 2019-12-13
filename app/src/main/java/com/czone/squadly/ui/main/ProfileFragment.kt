@@ -191,7 +191,7 @@ class ProfileFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         user = AppState.create().getUser()
-        Utils.showProfilePic(self_account, user?.userDetails?.profile_pic+"?=" + System.currentTimeMillis(), user?.userDetails?.gender)
+        Utils.showProfilePic(self_account, user?.userDetails?.profile_pic, user?.userDetails?.gender)
     }
     private fun showResult(result: JsonObject){
         if(result["success"].asBoolean == true){

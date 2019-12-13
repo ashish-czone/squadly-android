@@ -518,9 +518,7 @@ class EditYourProfileScreen : AppCompatActivity() {
             key = RequestBody.create(MultipartBody.FORM, "profile_"+user?.userDetails?._id)
         }else{
             imageUploadKey = "profile_"+user?.userDetails?._id+"_" +System.currentTimeMillis().toString()
-            key = RequestBody.create(MultipartBody.FORM, "profile_"+user?.userDetails?._id+"_"
-                    +System.currentTimeMillis().toString()
-            )
+            key = RequestBody.create(MultipartBody.FORM, imageUploadKey)
         }
 
         disposable =
@@ -543,7 +541,7 @@ class EditYourProfileScreen : AppCompatActivity() {
                     images[0] = imageUploadKey
                 }
                 Picasso.get().invalidate(Utils.getImageUrl(imageUploadKey))
-                Utils.showProfilePic(imageView, imageUploadKey, user!!.userDetails.gender)
+                Utils.showProfilePic(imageView, imageUploadKey, user!!.userDetails.gender, false)
                 Toast.makeText(this, "File Uploaded", Toast.LENGTH_LONG).show()
 
             }else{
