@@ -518,9 +518,7 @@ class EditYourProfileScreen : AppCompatActivity() {
             key = RequestBody.create(MultipartBody.FORM, "profile_"+user?.userDetails?._id)
         }else{
             imageUploadKey = "profile_"+user?.userDetails?._id+"_" +System.currentTimeMillis().toString()
-            key = RequestBody.create(MultipartBody.FORM, "profile_"+user?.userDetails?._id+"_"
-                    +System.currentTimeMillis().toString()
-            )
+            key = RequestBody.create(MultipartBody.FORM, imageUploadKey)
         }
 
         disposable =
