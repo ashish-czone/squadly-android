@@ -541,7 +541,7 @@ class EditYourProfileScreen : AppCompatActivity() {
                     images[0] = imageUploadKey
                 }
                 Picasso.get().invalidate(Utils.getImageUrl(imageUploadKey))
-                Utils.showProfilePic(imageView, imageUploadKey, user!!.userDetails.gender)
+                Utils.showProfilePic(imageView, imageUploadKey, user!!.userDetails.gender, false)
                 Toast.makeText(this, "File Uploaded", Toast.LENGTH_LONG).show()
 
             }else{

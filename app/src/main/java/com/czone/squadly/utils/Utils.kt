@@ -183,7 +183,7 @@ class Utils{
             }
         }
 
-        fun showProfilePic(imageView: ImageView, url: String?, gender: String?){
+        fun showProfilePic(imageView: ImageView, url: String?, gender: String?, cache: Boolean = true){
             if(url == null){
                 if(gender == "MALE"){
                     imageView.setImageResource(R.drawable.boy)
@@ -199,14 +199,20 @@ class Utils{
                     placeholder = R.drawable.girl
                 }
 
-                Picasso
+                var requestCreator = Picasso
                     .get()
                     .load(getImageUrl(url))
                     .placeholder(placeholder)
                     .error(placeholder)
+
+                if(cache == false){
+                    requestCreator
+                        .networkPolicy(NetworkPolicy.NO_CACHE)
+                        .memoryPolicy(MemoryPolicy.NO_CACHE)
+                }
                     //.networkPolicy(NetworkPolicy.NO_STORE)
                     //.memoryPolicy(MemoryPolicy.NO_CACHE, MemoryPolicy.NO_STORE)
-                    .into(imageView);
+                    requestCreator.into(imageView);
             }
         }
 
