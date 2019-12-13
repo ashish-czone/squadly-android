@@ -210,11 +210,12 @@ class Utils{
                 if(cache == false) {
                     profilePicUpdated = System.currentTimeMillis()
                 }
+                val newUrl = getImageUrl(url)
 
                 var requestCreator = Picasso
                     .get()
 
-                    .load(getImageUrl(url))
+                    .load(newUrl)
                     .placeholder(placeholder)
                     .error(placeholder)
 
