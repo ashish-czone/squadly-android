@@ -121,6 +121,11 @@ class HomeFragment() : Fragment() {
         }
 
         likeBtn.setOnClickListener {
+            if(squads.isEmpty()){
+                Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
+                    .show()
+                return@setOnClickListener
+            }
             likeBtn.isEnabled = false
             unlikeBtn.isEnabled = false
             likebackground.setBackgroundResource(R.drawable.liked)
@@ -130,6 +135,11 @@ class HomeFragment() : Fragment() {
         }
 
         unlikeBtn.setOnClickListener {
+            if(squads.isEmpty()){
+                Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
+                    .show()
+                return@setOnClickListener
+            }
             likeBtn.isEnabled = false
             unlikeBtn.isEnabled = false
             unlikebackground.setBackgroundResource(R.drawable.disliked)
