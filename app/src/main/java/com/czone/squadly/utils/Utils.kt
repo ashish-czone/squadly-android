@@ -41,7 +41,14 @@ class Utils{
 
     companion object{
 
+        var profilePicUpdated = System.currentTimeMillis()
+
+
         fun getImageUrl(key:String): String{
+            val user = AppState.create().getUser()
+            if(key == "profile_"+user?.userDetails?._id){
+                return "https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/"+key+"?t="+ profilePicUpdated;
+            }
             return "https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/"+key;
         }
 
@@ -208,6 +215,7 @@ class Utils{
                     .error(placeholder)
 
                 if(cache == false){
+                    profilePicUpdated = System.currentTimeMillis()
                     Picasso.get().invalidate(Utils.getImageUrl(url))
 
                     requestCreator
