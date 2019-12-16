@@ -1,7 +1,10 @@
 package com.czone.squadly.api
 
+import android.content.Intent
 import android.util.Log
+import com.czone.squadly.MainApplication
 import com.czone.squadly.Models.User
+import com.czone.squadly.UnPairedScreen
 import com.czone.squadly.utils.AppState
 import com.google.gson.JsonObject
 import io.reactivex.Observable
@@ -168,8 +171,17 @@ interface ApiService {
 
                     val request = builder.build()
 
-                    it.proceed(request)
+                    var response = it.proceed(request)
+                    if(response.code() == 423){
+                        AppState.create().clearUser()
+                        AppState.create().clearPartner()
+                        val context = MainApplication.applicationContext()
+                        val intent = Intent(context, UnPairedScreen::class.java)
+                        context.startActivity(intent)
+                    }
+                    response
                 }
+
             }
 
                 .build()
