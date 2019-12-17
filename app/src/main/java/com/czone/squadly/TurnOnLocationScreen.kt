@@ -35,6 +35,7 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 import org.json.JSONObject
+import java.io.IOException
 import java.lang.Exception
 import kotlin.collections.ArrayList
 
@@ -201,45 +202,64 @@ class TurnOnLocationScreen : AppCompatActivity() {
         mFusedLocationClient.removeLocationUpdates(locationCallback)
 
         val geocoder: Geocoder
-        val addresses: List<Address>
+        var addresses: List<Address> = emptyList()
         geocoder = Geocoder(this, Locale.getDefault())
 
-        addresses = geocoder.getFromLocation(
+        var errorMessage = ""
 
+        try {
+            addresses = geocoder.getFromLocation(
+                latitude,
+                longitude,
+                // In this sample, we get just a single address.
+                1)
+        } catch (ioException: IOException) {
+            // Catch network or other I/O problems.
+            errorMessage = "service_not_available"
+            Log.e("TAG", errorMessage, ioException)
+        } catch (illegalArgumentException: IllegalArgumentException) {
+            // Catch invalid latitude or longitude values.
+            errorMessage = "invalid lat long"
+            Log.e("TAG", "$errorMessage. Latitude = latitude , " +
+                    "Longitude =  longitude", illegalArgumentException)
+        }// Here 1 represent max location result to returned, by documents it recommended 1 to 5
+        if(addresses.isEmpty()){
+            if (errorMessage.isEmpty()) {
+                errorMessage = "no address found"
+                Log.e("TAG", errorMessage)
+            }
+            Toast.makeText(applicationContext, errorMessage, Toast.LENGTH_SHORT).show()
+        }else{
+            val address =
+                addresses[0].getAddressLine(0) // If any additional address line present than only, check with max available address lines by getMaxAddressLineIndex()
+            val city = addresses[0].getLocality()
+            val state = addresses[0].getAdminArea()
+            val country = addresses[0].countryCode
+            val postalCode = addresses[0].postalCode.toInt()
+            val user = AppState.create().getUser()
 
-            latitude,
-            longitude,
-            1
-        ) // Here 1 represent max location result to returned, by documents it recommended 1 to 5
+            val request:MutableMap<String, Any?> = mutableMapOf(
+                "_id" to user!!.userDetails._id.toString(),
+                "login_reason" to user.userDetails.login_reason,
+                "age" to user.userDetails.age,
+                "gender" to user.userDetails.gender,
+                "location" to mutableMapOf(
+                    "type" to "Point",
+                    "coordinates" to mutableListOf<Double>(
 
-        val address =
-            addresses[0].getAddressLine(0) // If any additional address line present than only, check with max available address lines by getMaxAddressLineIndex()
-        val city = addresses[0].getLocality()
-        val state = addresses[0].getAdminArea()
-        val country = addresses[0].countryCode
-        val postalCode = addresses[0].postalCode.toInt()
-        val user = AppState.create().getUser()
+                        longitude,
+                        latitude
+                    )
+                ),
+                "address" to address,
+                "city" to city,
+                "state" to state,
+                "country" to country,
+                "areaCode" to postalCode
+            )
+            onboarding(request)
+        }
 
-        val request:MutableMap<String, Any?> = mutableMapOf(
-            "_id" to user!!.userDetails._id.toString(),
-            "login_reason" to user.userDetails.login_reason,
-            "age" to user.userDetails.age,
-            "gender" to user.userDetails.gender,
-            "location" to mutableMapOf(
-                "type" to "Point",
-                "coordinates" to mutableListOf<Double>(
-
-                    longitude,
-                    latitude
-                )
-            ),
-            "address" to address,
-            "city" to city,
-            "state" to state,
-            "country" to country,
-            "areaCode" to postalCode
-        )
-        onboarding(request)
     }
 
     private fun onboarding(request: MutableMap<String, Any?>) {
