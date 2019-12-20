@@ -5,7 +5,7 @@
         xmlns:app="http://schemas.android.com/apk/res-auto"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        tools:context=".PrivateChatScreen">
+        tools:context=".view.activities.private_chat_screen.PrivateChatScreen">
 
 
     <androidx.appcompat.widget.Toolbar android:layout_width="match_parent"

@@ -8,7 +8,6 @@ import com.czone.squadly.utils.AppState
 import com.czone.squadly.utils.Utils
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
-import android.content.Context.NOTIFICATION_SERVICE
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Intent
@@ -18,6 +17,8 @@ import android.app.TaskStackBuilder
 import android.content.Context
 import android.graphics.Bitmap
 import android.media.RingtoneManager
+import com.czone.squadly.view.activities.main_activity.MainActivity
+import com.czone.squadly.view.activities.splash_activity_screen.SplashActivity
 import java.util.*
 
 

@@ -3,15 +3,12 @@ package com.czone.squadly.api
 import android.content.Intent
 import android.util.Log
 import com.czone.squadly.MainApplication
-import com.czone.squadly.Models.User
-import com.czone.squadly.UnPairedScreen
+import com.czone.squadly.view.activities.unpaired_screen.UnPairedScreen
 import com.czone.squadly.utils.AppState
 import com.google.gson.JsonObject
 import io.reactivex.Observable
-import io.reactivex.disposables.Disposable
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
-import org.json.JSONObject
 import retrofit2.Retrofit
 import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
 import retrofit2.converter.gson.GsonConverterFactory
@@ -20,10 +17,6 @@ import okhttp3.MultipartBody
 import okhttp3.RequestBody
 import retrofit2.http.POST
 import retrofit2.http.Multipart
-
-
-
-
 
 
 interface ApiService {
@@ -172,11 +165,13 @@ interface ApiService {
                     val request = builder.build()
 
                     var response = it.proceed(request)
-                    if(response.code() == 423){
+                    val code = response.code()
+                    if(code == 423){
                         AppState.create().clearUser()
                         AppState.create().clearPartner()
                         val context = MainApplication.applicationContext()
                         val intent = Intent(context, UnPairedScreen::class.java)
+                        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                         context.startActivity(intent)
                     }
                     response
