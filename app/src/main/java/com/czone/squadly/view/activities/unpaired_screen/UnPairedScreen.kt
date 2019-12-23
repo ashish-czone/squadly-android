@@ -164,7 +164,7 @@ class UnPairedScreen : AppCompatActivity() {
 
                 })
 
-
+            ApiService.unpaired = false
             Utils.redirectAfterLogin(user, this)
 
             Log.d("info", user.toString())

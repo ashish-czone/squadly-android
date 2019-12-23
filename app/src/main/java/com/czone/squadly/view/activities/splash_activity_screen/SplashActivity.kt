@@ -27,6 +27,8 @@ class SplashActivity : AppCompatActivity() {
     private var user: User? = null
 
 
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_splash_screen)
@@ -47,14 +49,17 @@ class SplashActivity : AppCompatActivity() {
             appConstants()
         }
         handler.postDelayed({
-            if(user?.userDetails?._id == null){
-                val intent = Intent(this, MainActivity::class.java)
-                startActivity(intent)
-            }else{
-                Utils.redirectAfterLogin(user, this)
-            }
+            if(!ApiService.unpaired){
+                if(user?.userDetails?._id == null){
+                    val intent = Intent(this, MainActivity::class.java)
+                    startActivity(intent)
+                }else{
+                    Utils.redirectAfterLogin(user, this)
+                }
 
                 finish()
+            }
+
 
         }, 3000)
 

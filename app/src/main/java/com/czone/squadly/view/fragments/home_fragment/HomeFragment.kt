@@ -173,20 +173,23 @@ class HomeFragment() : Fragment() {
 
         var tsLong = System.currentTimeMillis()/1000;
 
-        if(user!!.userDetails.pause != null){
-            val pauseTime = user!!.userDetails.pause?.get("time")!!
-            if(pauseTime > tsLong){
-                squads_container.visibility = View.GONE
-                paused_account.visibility = View.VISIBLE
+        if(user != null){
+            if(user!!.userDetails.pause != null){
+                val pauseTime = user!!.userDetails.pause?.get("time")!!
+                if(pauseTime > tsLong){
+                    squads_container.visibility = View.GONE
+                    paused_account.visibility = View.VISIBLE
 
-                likeBtn.hide()
-                unlikeBtn.hide()
+                    likeBtn.hide()
+                    unlikeBtn.hide()
+                }else{
+                    getNextSquads()
+                }
             }else{
                 getNextSquads()
             }
-        }else{
-            getNextSquads()
         }
+
 
         Log.i("HomeFragment", currentIndex.toString())
 

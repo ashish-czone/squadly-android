@@ -49,16 +49,22 @@ class ChatFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         db = FirebaseFirestore.getInstance()
-        user = AppState.create().getUser()!!
-        val manager = LinearLayoutManager(activity)
-        manager.reverseLayout = true
-        squads.layoutManager = manager
-        showSquads()
+        if(AppState.create().getUser() != null){
+            user = AppState.create().getUser()!!
+            val manager = LinearLayoutManager(activity)
+            manager.reverseLayout = true
+            squads.layoutManager = manager
+            showSquads()
+        }
+
     }
 
     override fun onResume() {
         super.onResume()
-        showSquads()
+        if(AppState.create().getUser() != null){
+            showSquads()
+        }
+
     }
 
 

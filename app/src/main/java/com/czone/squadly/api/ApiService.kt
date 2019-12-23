@@ -5,6 +5,7 @@ import android.util.Log
 import com.czone.squadly.MainApplication
 import com.czone.squadly.view.activities.unpaired_screen.UnPairedScreen
 import com.czone.squadly.utils.AppState
+import com.czone.squadly.view.activities.splash_activity_screen.SplashActivity
 import com.google.gson.JsonObject
 import io.reactivex.Observable
 import okhttp3.OkHttpClient
@@ -129,6 +130,8 @@ interface ApiService {
 
     companion object {
 
+        var unpaired: Boolean = false
+
         val instance by lazy {
             create("http://squadly-test.us-west-2.elasticbeanstalk.com/")
         }
@@ -166,7 +169,8 @@ interface ApiService {
 
                     var response = it.proceed(request)
                     val code = response.code()
-                    if(code == 423){
+                    if(code == 423 && !unpaired){
+                        unpaired = true
                         AppState.create().clearUser()
                         AppState.create().clearPartner()
                         val context = MainApplication.applicationContext()
