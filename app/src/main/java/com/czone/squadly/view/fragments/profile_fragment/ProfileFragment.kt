@@ -92,7 +92,7 @@ class ProfileFragment : Fragment() {
 
         self_account = view.findViewById(R.id.self_avatar);
 //        Picasso.get().load(user?.userDetails?.profile_pic).into(self_account);
-        Utils.showProfilePic(self_account, user?.userDetails?.profile_pic, user?.userDetails?.gender)
+        Utils.showProfilePic(self_account, "profile_"+user?.userDetails?._id, user?.userDetails?.gender)
         profile1_text.text = user?.userDetails?.name
         profile1_subtext.text = "${user?.userDetails?.age}, ${user?.userDetails?.gender}"
         self_account.setOnClickListener {
@@ -135,7 +135,7 @@ class ProfileFragment : Fragment() {
         partner_account = view!!.findViewById(R.id.partner_avatar);
         //Picasso.get().load(partner?.userDetails?.profile_pic).into(partner_account);
         val partner = AppState.create().getPartner()
-        Utils.showProfilePic(partner_account, partner?.userDetails?.profile_pic, partner?.userDetails?.gender)
+        Utils.showProfilePic(partner_account, "profile_"+partner?.userDetails?._id, partner?.userDetails?.gender)
         profile2_text.text = partner?.userDetails?.name
         profile2_subtext.text = "${partner?.userDetails?.age}, ${partner?.userDetails?.gender}"
         partner_account.setOnClickListener {
@@ -190,7 +190,7 @@ class ProfileFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         user = AppState.create().getUser()
-        Utils.showProfilePic(self_account, user?.userDetails?.profile_pic, user?.userDetails?.gender)
+        Utils.showProfilePic(self_account, "profile_"+user?.userDetails?._id, user?.userDetails?.gender)
     }
     private fun showResult(result: JsonObject){
         if(result["success"].asBoolean == true){

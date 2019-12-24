@@ -27,6 +27,7 @@ import android.content.res.Resources
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
+import android.os.Handler
 import android.view.View
 import androidx.annotation.RequiresApi
 import androidx.core.content.FileProvider
@@ -40,6 +41,7 @@ import com.czone.squadly.Adapters.RecyclerViewAdapter
 import com.czone.squadly.view.activities.unpair_screen.UnpairScreen
 import com.czone.squadly.view.activities.view_profile_of_partner_screen.ViewProfileOfPartnerScreen
 import com.czone.squadly.utils.Utils
+import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.activity_edit_your_profile_screen.progressBar_cyclic
 import okhttp3.MediaType
 import okhttp3.MultipartBody
@@ -103,7 +105,7 @@ class EditYourProfileScreen : AppCompatActivity() {
         partner_name = findViewById(R.id.partner_name);
 //        Picasso.get().load("http://i.imgur.com/DvpvklR.png").into(partner_image)
         val partner = AppState.create().getPartner()
-        Utils.showProfilePic(partner_image, partner?.userDetails?.profile_pic, partner?.userDetails?.gender)
+        Utils.showProfilePic(partner_image, "profile_"+partner?.userDetails?._id, partner?.userDetails?.gender)
         partner_name.text = partner?.userDetails?.name
         partner_name.setOnClickListener {
             var intent = Intent(this, ViewProfileOfPartnerScreen::class.java)
@@ -513,10 +515,12 @@ class EditYourProfileScreen : AppCompatActivity() {
         if(selectedImageIndex == 0){
             imageUploadKey = "profile_"+user?.userDetails?._id
             key = RequestBody.create(MultipartBody.FORM, "profile_"+user?.userDetails?._id)
+            Picasso.get().invalidate(Utils.getImageUrl(imageUploadKey))
         }else{
             imageUploadKey = "profile_"+user?.userDetails?._id+"_" +System.currentTimeMillis().toString()
             key = RequestBody.create(MultipartBody.FORM, imageUploadKey)
         }
+
 
         disposable =
             ApiService.upload().fileUpload(filePart, bucket, key)
@@ -537,8 +541,10 @@ class EditYourProfileScreen : AppCompatActivity() {
                 }else{
                     images[0] = imageUploadKey
                 }
+                Handler().postDelayed({
+                    Utils.showProfilePic(imageView, imageUploadKey, user!!.userDetails.gender, false)
+                }, 7000)
 
-                Utils.showProfilePic(imageView, imageUploadKey, user!!.userDetails.gender, false)
                 Toast.makeText(this, "File Uploaded", Toast.LENGTH_LONG).show()
 
             }else{
@@ -572,6 +578,8 @@ class EditYourProfileScreen : AppCompatActivity() {
             holder.imgLoader.visibility = View.GONE
             imageView.setImageBitmap(null)
             imageView.visibility = View.GONE
+        }else{
+            imgLoaderMain.visibility = View.GONE
         }
 
         Toast.makeText(this, error.toString(), Toast.LENGTH_LONG).show()

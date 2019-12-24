@@ -77,10 +77,10 @@ class ConversationScreen : AppCompatActivity() {
         conversation_user1.text = squad.user1!!.name
         conversation_user2.text = squad.user2!!.name
 
-        Utils.showProfilePic(pic1, user.userDetails.profile_pic, user.userDetails.gender)
+        Utils.showProfilePic(pic1, "profile_"+user.userDetails._id, user.userDetails.gender)
         val partner = AppState.create().getPartner()
         if(partner != null){
-            Utils.showProfilePic(pic2, partner!!.userDetails.profile_pic, partner!!.userDetails.gender)
+            Utils.showProfilePic(pic2, "profile_"+partner!!.userDetails._id, partner!!.userDetails.gender)
         }else{
             getProfile()  //load partner
         }
@@ -260,7 +260,7 @@ class ConversationScreen : AppCompatActivity() {
 //            val user: User? = Gson().fromJson(json, User::class.java)
 //            AppState.create().saveUser(user!!)
             val partner = Gson().fromJson(json, User::class.java)
-            Utils.showProfilePic(pic2, partner!!.userDetails.profile_pic, partner!!.userDetails.gender)
+            Utils.showProfilePic(pic2, "profile_"+partner!!.userDetails._id, partner!!.userDetails.gender)
 
             AppState.create().savePartner(partner!!)
 
