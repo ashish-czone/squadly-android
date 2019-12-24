@@ -574,7 +574,7 @@ class EditYourProfileScreen : AppCompatActivity() {
             imageView.visibility = View.GONE
         }
 
-        Toast.makeText(this, "An error occurred while uploading your image", Toast.LENGTH_LONG).show()
+        Toast.makeText(this, error.toString(), Toast.LENGTH_LONG).show()
     }
 
     private fun showResult(json: JsonObject) {
