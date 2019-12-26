@@ -105,7 +105,7 @@ class EditYourProfileScreen : AppCompatActivity() {
         partner_name = findViewById(R.id.partner_name);
 //        Picasso.get().load("http://i.imgur.com/DvpvklR.png").into(partner_image)
 
-        ApiService.instance.onPartnerFetched { partner ->
+        AppState.create().onPartnerFetched { partner ->
             Utils.showProfilePic(partner_image, "profile_"+partner?.userDetails?._id, partner?.userDetails?.gender)
             partner_name.text = partner?.userDetails?.name
         }

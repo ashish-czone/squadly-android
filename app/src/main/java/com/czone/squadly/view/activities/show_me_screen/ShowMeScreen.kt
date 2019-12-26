@@ -60,7 +60,7 @@ class ShowMeScreen : AppCompatActivity() {
 
             }
         }else{
-            ApiService.instance.onPartnerFetched { partner ->
+            AppState.create().onPartnerFetched { partner ->
                 searchingFor = partner?.userDetails?.login_reason!!;
                 options.forEachIndexed { index, linearLayout ->
                     if (index+1 == searchingFor){

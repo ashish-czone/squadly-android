@@ -79,7 +79,7 @@ class ConversationScreen : AppCompatActivity() {
 
         Utils.showProfilePic(pic1, "profile_"+user?.userDetails?._id, user.userDetails.gender)
 
-        ApiService.instance.onPartnerFetched { partner ->
+       AppState.create().onPartnerFetched { partner ->
             Utils.showProfilePic(pic2, "profile_"+partner?.userDetails?._id, partner!!.userDetails.gender)
         }
         Utils.showProfilePic(pic3, "profile_"+ squad.user1!!.user_id, squad.user1!!.gender)

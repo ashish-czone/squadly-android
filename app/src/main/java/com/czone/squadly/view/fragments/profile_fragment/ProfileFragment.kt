@@ -64,7 +64,7 @@ class ProfileFragment : Fragment() {
 
         user = AppState.create().getUser()
 
-        ApiService.instance.onPartnerFetched { partner ->
+        AppState.create().onPartnerFetched { partner ->
             updatePartnerUI(partner);
         }
 

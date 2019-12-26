@@ -37,7 +37,7 @@ class ItsMatchScreen : AppCompatActivity() {
         val user = AppState.create().getUser()
         Utils.showProfilePic(home_squad_user1, "profile_"+user!!.userDetails._id, user!!.userDetails.gender)
 
-        ApiService.instance.onPartnerFetched { partner ->
+        AppState.create().onPartnerFetched { partner ->
             Utils.showProfilePic(home_squad_user2, "profile_"+partner!!.userDetails._id, partner!!.userDetails.gender)
         }
 

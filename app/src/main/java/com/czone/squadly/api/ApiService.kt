@@ -132,39 +132,7 @@ interface ApiService {
     fun fileUpload(@Part filePart: MultipartBody.Part, @Part("bucket") bucket:RequestBody, @Part("key") key:RequestBody): Observable<JsonObject>
 
 
-    fun onPartnerFetched(callback: (User) -> Unit){
-        val partner = AppState.create().getPartner()
-        if(partner == null){
-            val user = AppState.create().getUser()
-            val getProfileRequest:MutableMap<String, Any?> = mutableMapOf(
-                "_id" to user?.userDetails?.match_user_id
-            )
 
-            var disposable =
-                ApiService.instance.getProfile(getProfileRequest)
-                    .subscribeOn(Schedulers.io())
-                    .observeOn(AndroidSchedulers.mainThread())
-                    .subscribe(
-                        { result -> showPartnerResult(result, callback) },
-                        { error -> showPartnerError(error.message) }
-                    )
-        }
-    }
-
-    private fun showPartnerResult(json: JsonObject, callback: (User) -> Unit) {
-        if (json["success"].asBoolean == true) {
-            val partner = Gson().fromJson(json, User::class.java)
-            AppState.create().savePartner(partner!!)
-            callback(partner)
-
-        } else if(json["success"].asBoolean == false){
-            Log.d("error", json["message"].toString());
-
-        }
-    }
-    private fun showPartnerError(error:String?){
-        Log.e("error", error)
-    }
 
     companion object {
 

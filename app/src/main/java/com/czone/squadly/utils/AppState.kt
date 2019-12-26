@@ -5,10 +5,15 @@ import org.json.JSONObject
 import android.content.Context.MODE_PRIVATE
 import android.R.id.edit
 import android.content.Context
+import android.util.Log
 import com.czone.squadly.MainApplication
 import com.czone.squadly.Models.User
+import com.czone.squadly.api.ApiService
 import com.google.gson.Gson
+import com.google.gson.JsonObject
 import com.google.gson.reflect.TypeToken
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.schedulers.Schedulers
 
 
 class AppState{
@@ -121,6 +126,42 @@ class AppState{
 
     fun clearPartner(){
         clearState("partner")
+    }
+
+    fun onPartnerFetched(callback: (User) -> Unit){
+        val partner = AppState.create().getPartner()
+        if(partner == null){
+            val user = AppState.create().getUser()
+            val getProfileRequest:MutableMap<String, Any?> = mutableMapOf(
+                "_id" to user?.userDetails?.match_user_id
+            )
+
+            var disposable =
+                ApiService.instance.getProfile(getProfileRequest)
+                    .subscribeOn(Schedulers.io())
+                    .observeOn(AndroidSchedulers.mainThread())
+                    .subscribe(
+                        { result -> showPartnerResult(result, callback) },
+                        { error -> showPartnerError(error.message) }
+                    )
+        }else{
+            callback(partner)
+        }
+    }
+
+    private fun showPartnerResult(json: JsonObject, callback: (User) -> Unit) {
+        if (json["success"].asBoolean == true) {
+            val partner = Gson().fromJson(json, User::class.java)
+            AppState.create().savePartner(partner!!)
+            callback(partner)
+
+        } else if(json["success"].asBoolean == false){
+            Log.d("error", json["message"].toString());
+
+        }
+    }
+    private fun showPartnerError(error:String?){
+        Log.e("error", error)
     }
 
     companion object{

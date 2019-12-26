@@ -62,7 +62,7 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
         profile1_subtext.text = "${user?.userDetails?.age}, ${user?.userDetails?.gender}"
 
 
-        ApiService.instance.onPartnerFetched { partner ->
+        AppState.create().onPartnerFetched { partner ->
                 profile2_text.text = partner?.userDetails?.name
             profile2_subtext.text = "${partner?.userDetails?.age}, ${partner?.userDetails?.gender}"
             if(selectedUserType != "self"){
@@ -81,7 +81,7 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
             toggleHighlighted("self")
         }
         blockPartner.setOnClickListener {
-            ApiService.instance.onPartnerFetched { partner ->
+            AppState.create().onPartnerFetched { partner ->
                 viewUser(partner)
             }
 
@@ -134,7 +134,7 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
             viewUser(user!!)
 
         }else{
-            ApiService.instance.onPartnerFetched { partner ->
+            AppState.create().onPartnerFetched { partner ->
                 viewUser(partner!!)
             }
 

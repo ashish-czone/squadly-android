@@ -96,7 +96,7 @@ class PreferencesScreen : AppCompatActivity() {
             searchingFor = user!!.userDetails.login_reason!!;
             searching_for.text = options[searchingFor-1]
         }else{
-            ApiService.instance.onPartnerFetched { partner ->
+            AppState.create().onPartnerFetched { partner ->
                 searchingFor = partner?.userDetails?.login_reason!!;
                 searching_for.text = options[searchingFor!!-1]
             }
