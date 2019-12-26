@@ -51,6 +51,8 @@ class AppState{
 
     }
 
+
+
     fun saveUser(user: User){
         val storedUser: User? = AppState.create().getUser()
         if(user.authentication == null){

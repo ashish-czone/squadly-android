@@ -90,15 +90,20 @@ class PreferencesScreen : AppCompatActivity() {
         options.add("Couple Friends (Along with my Spouse/Partner)")
         options.add("Couple Friends with Kids (Along with my Spouse/Partner)")
 
-        val partner = AppState.create().getPartner()
+
         var searchingFor: Int?
         if(user != null && user!!.userDetails.is_leader){
             searchingFor = user!!.userDetails.login_reason!!;
+            searching_for.text = options[searchingFor-1]
         }else{
-            searchingFor = partner?.userDetails?.login_reason!!;
+            ApiService.instance.onPartnerFetched { partner ->
+                searchingFor = partner?.userDetails?.login_reason!!;
+                searching_for.text = options[searchingFor!!-1]
+            }
+
         }
 
-        searching_for.text = options[searchingFor-1]
+
 
 
         turnOnLocationBtn = findViewById<LinearLayout>(R.id.location_selector);

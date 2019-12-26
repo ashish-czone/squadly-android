@@ -3,11 +3,15 @@ package com.czone.squadly.api
 import android.content.Intent
 import android.util.Log
 import com.czone.squadly.MainApplication
+import com.czone.squadly.Models.User
 import com.czone.squadly.view.activities.unpaired_screen.UnPairedScreen
 import com.czone.squadly.utils.AppState
 import com.czone.squadly.view.activities.splash_activity_screen.SplashActivity
+import com.google.gson.Gson
 import com.google.gson.JsonObject
 import io.reactivex.Observable
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.schedulers.Schedulers
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
@@ -128,6 +132,40 @@ interface ApiService {
     fun fileUpload(@Part filePart: MultipartBody.Part, @Part("bucket") bucket:RequestBody, @Part("key") key:RequestBody): Observable<JsonObject>
 
 
+    fun onPartnerFetched(callback: (User) -> Unit){
+        val partner = AppState.create().getPartner()
+        if(partner == null){
+            val user = AppState.create().getUser()
+            val getProfileRequest:MutableMap<String, Any?> = mutableMapOf(
+                "_id" to user?.userDetails?.match_user_id
+            )
+
+            var disposable =
+                ApiService.instance.getProfile(getProfileRequest)
+                    .subscribeOn(Schedulers.io())
+                    .observeOn(AndroidSchedulers.mainThread())
+                    .subscribe(
+                        { result -> showPartnerResult(result, callback) },
+                        { error -> showPartnerError(error.message) }
+                    )
+        }
+    }
+
+    private fun showPartnerResult(json: JsonObject, callback: (User) -> Unit) {
+        if (json["success"].asBoolean == true) {
+            val partner = Gson().fromJson(json, User::class.java)
+            AppState.create().savePartner(partner!!)
+            callback(partner)
+
+        } else if(json["success"].asBoolean == false){
+            Log.d("error", json["message"].toString());
+
+        }
+    }
+    private fun showPartnerError(error:String?){
+        Log.e("error", error)
+    }
+
     companion object {
 
         var unpaired: Boolean = false
@@ -139,6 +177,8 @@ interface ApiService {
         fun upload(): ApiService{
             return create("https://face.neargroup.me/")
         }
+
+
 
         fun create(baseUrl: String): ApiService {
             val interceptor : HttpLoggingInterceptor = HttpLoggingInterceptor().apply {

@@ -61,16 +61,19 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
         profile1_text.text = user?.userDetails?.name
         profile1_subtext.text = "${user?.userDetails?.age}, ${user?.userDetails?.gender}"
 
-        val partner = AppState.create().getPartner()
-        profile2_text.text = partner?.userDetails?.name
-        profile2_subtext.text = "${partner?.userDetails?.age}, ${partner?.userDetails?.gender}"
+
+        ApiService.instance.onPartnerFetched { partner ->
+                profile2_text.text = partner?.userDetails?.name
+            profile2_subtext.text = "${partner?.userDetails?.age}, ${partner?.userDetails?.gender}"
+            if(selectedUserType != "self"){
+                viewUser(partner!!)
+            }
+        }
 
         selectedUserType = intent.getStringExtra("selectedUserType")
         if(selectedUserType == "self"){
             viewUser(user!!)
 
-        }else{
-            viewUser(partner!!)
         }
         toggleHighlighted(selectedUserType!!)
         blockSelf.setOnClickListener {
@@ -78,7 +81,10 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
             toggleHighlighted("self")
         }
         blockPartner.setOnClickListener {
-            viewUser(partner!!)
+            ApiService.instance.onPartnerFetched { partner ->
+                viewUser(partner)
+            }
+
             toggleHighlighted("partner")
         }
 
@@ -123,12 +129,15 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         user = AppState.create().getUser()
-        val partner = AppState.create().getPartner()
+
         if(selectedUserType == "self"){
             viewUser(user!!)
 
         }else{
-            viewUser(partner!!)
+            ApiService.instance.onPartnerFetched { partner ->
+                viewUser(partner!!)
+            }
+
         }
         toggleHighlighted(selectedUserType!!)
     }

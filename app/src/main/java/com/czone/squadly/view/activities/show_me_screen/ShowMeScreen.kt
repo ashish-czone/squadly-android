@@ -33,16 +33,6 @@ class ShowMeScreen : AppCompatActivity() {
         user = AppState.create().getUser();
 
 
-        val partner = AppState.create().getPartner()
-        if(user != null && user!!.userDetails.is_leader){
-            searchingFor = user!!.userDetails.login_reason!!;
-        }else{
-            searchingFor = partner?.userDetails?.login_reason!!;
-        }
-
-
-
-
         val option1:LinearLayout = findViewById(R.id.show_me_option_1)
 
         val option2:LinearLayout = findViewById(R.id.show_me_option_2)
@@ -56,17 +46,38 @@ class ShowMeScreen : AppCompatActivity() {
         options.add(option3)
         options.add(option4)
 
-        options.forEachIndexed { index, linearLayout ->
-            if (index+1 == searchingFor){
-                showImage(searchingFor!!)
+        if(user != null && user!!.userDetails.is_leader){
+            searchingFor = user!!.userDetails.login_reason!!;
+            options.forEachIndexed { index, linearLayout ->
+                if (index+1 == searchingFor){
+                    showImage(searchingFor!!)
+                }
+                if(user!!.userDetails.is_leader){
+                    linearLayout.setOnClickListener {
+                        onOptionClicked(it, index+1)
+                    }
+                }
+
             }
-            if(user!!.userDetails.is_leader){
-                linearLayout.setOnClickListener {
-                    onOptionClicked(it, index+1)
+        }else{
+            ApiService.instance.onPartnerFetched { partner ->
+                searchingFor = partner?.userDetails?.login_reason!!;
+                options.forEachIndexed { index, linearLayout ->
+                    if (index+1 == searchingFor){
+                        showImage(searchingFor!!)
+                    }
+                    if(user!!.userDetails.is_leader){
+                        linearLayout.setOnClickListener {
+                            onOptionClicked(it, index+1)
+                        }
+                    }
+
                 }
             }
 
         }
+
+
 
         if(!user!!.userDetails.is_leader){
             options.forEachIndexed { index, linearLayout ->

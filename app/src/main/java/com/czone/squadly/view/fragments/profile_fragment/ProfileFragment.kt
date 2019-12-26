@@ -61,10 +61,13 @@ class ProfileFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        getPartner()
+
         user = AppState.create().getUser()
 
-        updatePartnerUI();
+        ApiService.instance.onPartnerFetched { partner ->
+            updatePartnerUI(partner);
+        }
+
 
         edit_your_profile = view.findViewById(R.id.edit_your_profile);
         edit_your_profile.setOnClickListener {
@@ -108,19 +111,7 @@ class ProfileFragment : Fragment() {
 
         }
 
-        val request:MutableMap<String, Any?> = mutableMapOf(
 
-            "_id" to user?.userDetails?.match_user_id
-        )
-
-        disposable =
-            ApiService.instance.getProfile(request)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(
-                    { result -> showResult(result) },
-                    { error -> showError(error.message) }
-                )
     }
 
     override fun onDestroy() {
@@ -128,13 +119,13 @@ class ProfileFragment : Fragment() {
         super.onDestroy()
     }
 
-    private fun updatePartnerUI(){
+    private fun updatePartnerUI(partner: User){
         if(view == null){
             return
         }
         partner_account = view!!.findViewById(R.id.partner_avatar);
         //Picasso.get().load(partner?.userDetails?.profile_pic).into(partner_account);
-        val partner = AppState.create().getPartner()
+
         Utils.showProfilePic(partner_account, partner?.userDetails?.profile_pic, partner?.userDetails?.gender)
         profile2_text.text = partner?.userDetails?.name
         profile2_subtext.text = "${partner?.userDetails?.age}, ${partner?.userDetails?.gender}"
@@ -152,70 +143,13 @@ class ProfileFragment : Fragment() {
         }
     }
 
-    private fun getPartner() {
-//        val nameTxt: EditText = findViewById(R.id.input_name)
-        user = AppState.create().getUser();
-        val getProfileRequest:MutableMap<String, Any?> = mutableMapOf(
-            "_id" to user?.userDetails?.match_user_id
-        )
 
-        disposable =
-            ApiService.instance.getProfile(getProfileRequest)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(
-                    { result -> showPartnerResult(result) },
-                    { error -> showPartnerError(error.message) }
-                )
-    }
-
-    private fun showPartnerResult(json: JsonObject) {
-        if (json["success"].asBoolean == true) {
-//            val user: User? = Gson().fromJson(json, User::class.java)
-//            AppState.create().saveUser(user!!)
-            val partner = Gson().fromJson(json, User::class.java)
-            AppState.create().savePartner(partner!!)
-            updatePartnerUI();
-            Log.d("info", user.toString())
-
-        } else if(json["success"].asBoolean == false){
-            Log.d("error", json["message"].toString());
-
-        }
-    }
-    private fun showPartnerError(error:String?){
-        Log.e("error", error)
-    }
 
     override fun onResume() {
         super.onResume()
         user = AppState.create().getUser()
         Utils.showProfilePic(self_account, user?.userDetails?.profile_pic, user?.userDetails?.gender)
     }
-    private fun showResult(result: JsonObject){
-        if(result["success"].asBoolean == true){
-            val partner = Gson().fromJson(result, User::class.java)
-            AppState.create().savePartner(partner!!)
 
-
-
-//            Picasso.get().load("http://i.imgur.com/DvpvklR.png").into(partner_account);
-
-
-        }else if(result["success"].asBoolean == false){
-
-            val duration = Toast.LENGTH_SHORT
-            Toast.makeText(context, result["message"].toString(), duration)
-                .show()
-
-        }
-
-        //ApiService.authUser = user
-
-    }
-
-    private fun showError(error:String?){
-        Log.e("error", error)
-    }
 
 }

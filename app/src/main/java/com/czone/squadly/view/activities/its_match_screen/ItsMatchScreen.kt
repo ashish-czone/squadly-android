@@ -7,6 +7,7 @@ import com.czone.squadly.Models.Squad
 import com.czone.squadly.Models.SquadMessage
 import com.czone.squadly.Models.SquadMessageUser
 import com.czone.squadly.R
+import com.czone.squadly.api.ApiService
 import com.czone.squadly.view.activities.conversation.ConversationScreen
 import com.czone.squadly.view.activities.home.HomeActivity
 import com.czone.squadly.utils.AppState
@@ -35,8 +36,11 @@ class ItsMatchScreen : AppCompatActivity() {
 
         val user = AppState.create().getUser()
         Utils.showProfilePic(home_squad_user1, user!!.userDetails.profile_pic, user!!.userDetails.gender)
-        val partner = AppState.create().getPartner()
-        Utils.showProfilePic(home_squad_user2, partner!!.userDetails.profile_pic, partner!!.userDetails.gender)
+
+        ApiService.instance.onPartnerFetched { partner ->
+            Utils.showProfilePic(home_squad_user2, partner!!.userDetails.profile_pic, partner!!.userDetails.gender)
+        }
+
 
         conversation_btn.setOnClickListener {
             var squadMessage = SquadMessage(

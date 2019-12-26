@@ -78,11 +78,9 @@ class ConversationScreen : AppCompatActivity() {
         conversation_user2.text = squad.user2!!.name
 
         Utils.showProfilePic(pic1, user.userDetails.profile_pic, user.userDetails.gender)
-        val partner = AppState.create().getPartner()
-        if(partner != null){
+
+        ApiService.instance.onPartnerFetched { partner ->
             Utils.showProfilePic(pic2, partner!!.userDetails.profile_pic, partner!!.userDetails.gender)
-        }else{
-            getProfile()  //load partner
         }
         Utils.showProfilePic(pic3, "profile_"+ squad.user1!!.user_id, squad.user1!!.gender)
         Utils.showProfilePic(pic4, "profile_"+ squad.user2!!.user_id, squad.user2!!.gender)
@@ -238,42 +236,7 @@ class ConversationScreen : AppCompatActivity() {
     }
 
 
-    private fun getProfile() {
-//        val nameTxt: EditText = findViewById(R.id.input_name)
-        users = AppState.create().getUser();
-        val getProfileRequest:MutableMap<String, Any?> = mutableMapOf(
-            "_id" to user?.userDetails?.match_user_id
-        )
 
-        disposable =
-            ApiService.instance.getProfile(getProfileRequest)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(
-                    { result -> showPartnerResult(result) },
-                    { error -> showPartnerError(error.message) }
-                )
-    }
-
-    private fun showPartnerResult(json: JsonObject) {
-        if (json["success"].asBoolean == true) {
-//            val user: User? = Gson().fromJson(json, User::class.java)
-//            AppState.create().saveUser(user!!)
-            val partner = Gson().fromJson(json, User::class.java)
-            Utils.showProfilePic(pic2, partner!!.userDetails.profile_pic, partner!!.userDetails.gender)
-
-            AppState.create().savePartner(partner!!)
-
-            Log.d("info", user.toString())
-
-        } else if(json["success"].asBoolean == false){
-            Log.d("error", json["message"].toString());
-
-        }
-    }
-    private fun showPartnerError(error:String?){
-        Log.e("error", error)
-    }
 
     override fun onPause() {
         super.onPause()
