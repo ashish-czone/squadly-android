@@ -10,6 +10,7 @@ import android.widget.EditText
 import com.czone.squadly.utils.Utils
 import android.text.Editable
 import android.util.Log
+import android.view.View
 import android.widget.Toast
 import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
@@ -19,7 +20,9 @@ import com.google.gson.JsonObject
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
 import io.reactivex.disposables.Disposable
+import kotlinx.android.synthetic.main.activity_edit_your_profile_screen.*
 import kotlinx.android.synthetic.main.activity_enter_invite_code_screen.*
+import kotlinx.android.synthetic.main.activity_enter_invite_code_screen.progressBar_cyclic
 
 
 class EnterInviteCodeScreen : AppCompatActivity() {
@@ -49,6 +52,7 @@ class EnterInviteCodeScreen : AppCompatActivity() {
 
         invite_submit_btn = findViewById(R.id.invite_submit_btn);
         invite_submit_btn.setOnClickListener {
+            progressBar_cyclic.visibility = View.VISIBLE
             checkInviteCode();
 
         }
@@ -115,12 +119,14 @@ class EnterInviteCodeScreen : AppCompatActivity() {
     }
 
     private fun showResult(result: JsonObject){
+        progressBar_cyclic.visibility = View.GONE
         if(result["success"].asBoolean == true){
             val intent = Intent(this, InviteCodeValid::class.java)
             intent.putExtra("inviteCodeUser", result["name"].asString)
             intent.putExtra("inviteCode", getPinEntry())
             startActivity(intent);
         }else if(result["success"].asBoolean == false){
+            progressBar_cyclic.visibility = View.GONE
 
             val duration = Toast.LENGTH_SHORT
             //Toast.makeText(applicationContext, result["message"].toString(), duration)
