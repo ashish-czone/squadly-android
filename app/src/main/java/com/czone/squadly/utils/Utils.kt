@@ -44,10 +44,10 @@ class Utils{
 
 
         fun getImageUrl(key:String): String{
-            val user = AppState.create().getUser()
-            if(key == "profile_"+user?.userDetails?._id){
-                return "https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/"+key+"?t="+ profilePicUpdated;
-            }
+//            val user = AppState.create().getUser()
+//            if(key == "profile_"+user?.userDetails?._id){
+//                return "https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/"+key+"?t="+ profilePicUpdated;
+//            }
             return "https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/"+key;
         }
 
@@ -211,6 +211,9 @@ class Utils{
                 }
                 val newUrl = getImageUrl(url)
 
+
+                Picasso
+                    .get().isLoggingEnabled = true
                 var requestCreator = Picasso
                     .get()
 
@@ -219,7 +222,6 @@ class Utils{
                     .error(placeholder)
 
                 if(cache == false){
-                    Picasso.get().invalidate(Utils.getImageUrl(url))
 
                     requestCreator
                         .networkPolicy(NetworkPolicy.NO_CACHE)
