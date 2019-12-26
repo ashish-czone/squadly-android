@@ -77,10 +77,10 @@ class ConversationScreen : AppCompatActivity() {
         conversation_user1.text = squad.user1!!.name
         conversation_user2.text = squad.user2!!.name
 
-        Utils.showProfilePic(pic1, user.userDetails.profile_pic, user.userDetails.gender)
+        Utils.showProfilePic(pic1, "profile_"+user?.userDetails?._id, user.userDetails.gender)
 
         ApiService.instance.onPartnerFetched { partner ->
-            Utils.showProfilePic(pic2, partner!!.userDetails.profile_pic, partner!!.userDetails.gender)
+            Utils.showProfilePic(pic2, "profile_"+partner?.userDetails?._id, partner!!.userDetails.gender)
         }
         Utils.showProfilePic(pic3, "profile_"+ squad.user1!!.user_id, squad.user1!!.gender)
         Utils.showProfilePic(pic4, "profile_"+ squad.user2!!.user_id, squad.user2!!.gender)
