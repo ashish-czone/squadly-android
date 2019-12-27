@@ -1,5 +1,6 @@
 package com.czone.squadly.view.activities.home
 
+import android.graphics.Color
 import android.os.Bundle
 import com.google.android.material.tabs.TabLayout
 import androidx.viewpager.widget.ViewPager
@@ -8,6 +9,7 @@ import com.czone.squadly.Adapters.SectionsPagerAdapter
 import android.view.ViewGroup
 import android.graphics.Point
 import com.czone.squadly.R
+import kotlinx.android.synthetic.main.activity_home.*
 
 
 class HomeActivity : AppCompatActivity() {
@@ -57,10 +59,13 @@ class HomeActivity : AppCompatActivity() {
             override fun onTabSelected(tab: TabLayout.Tab) {
                 viewPager.currentItem = tab.position
                 if(tab.position == 0){
+                    home_activity_bg.setBackgroundColor(Color.parseColor("#E5E5E5"))
                     tab.setIcon(R.drawable.profile_tab_icon)
                 }else if(tab.position == 1){
+                    home_activity_bg.setBackgroundColor(Color.parseColor("#E5E5E5"))
                     tab.setIcon(R.drawable.home_tab_icon)
                 }else if(tab.position == 2){
+                    home_activity_bg.setBackgroundColor(Color.parseColor("#ffffff"))
                     tab.setIcon(R.drawable.chat_tab_icon)
                 }
 
