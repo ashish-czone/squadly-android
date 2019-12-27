@@ -587,10 +587,8 @@ class HomeFragment() : Fragment() {
     public fun replaceFragment(){
 
         //transaction?.addToBackStack(null)
-        if(currentIndex < (squads.size -1)){
-            currentIndex++
-        }
 
+        currentIndex++
         val host = parentFragment as HomeHostFragment
         host.replaceFragment(HomeFragment())
     }
