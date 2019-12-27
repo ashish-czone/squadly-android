@@ -231,12 +231,18 @@ class ViewProfileOfPartnerScreen : AppCompatActivity() {
         education.text = "${displayUser?.userDetails?.college?.college_name}"
 
         edit_your_profile_text1.text = displayUser?.userDetails?.name
-        location.text = Utils.calculateDistance(
-            displayUser.userDetails.location1.coordinates[1],
-            displayUser.userDetails.location1.coordinates[0],
-            user!!.userDetails.location1.coordinates[1],
-            user!!.userDetails.location1.coordinates[0]
-        ).toString() + " Kms away"
+
+        if(displayUser.userDetails.location1 != null && user!!.userDetails.location1 != null){
+            location.text = Utils.calculateDistance(
+                displayUser.userDetails.location1.coordinates[1],
+                displayUser.userDetails.location1.coordinates[0],
+                user!!.userDetails.location1.coordinates[1],
+                user!!.userDetails.location1.coordinates[0]
+            ).toString() + " Kms away"
+        }else{
+            location.text = "0 Kms away"
+        }
+
 
         if(displayUser?.userDetails?.about_me == null){
             profile1_description1.text = ""
