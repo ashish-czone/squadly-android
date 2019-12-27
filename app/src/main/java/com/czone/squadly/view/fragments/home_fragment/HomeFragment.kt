@@ -104,6 +104,8 @@ class HomeFragment() : Fragment() {
             }
             likeBtn.isEnabled = false
             unlikeBtn.isEnabled = false
+            reportButton.isEnabled= false
+            shareButton.isEnabled= false
             likebackground.setBackgroundResource(R.drawable.liked)
             likebackground.visibility = View.VISIBLE
             seenSquad()
@@ -118,6 +120,8 @@ class HomeFragment() : Fragment() {
             }
             likeBtn.isEnabled = false
             unlikeBtn.isEnabled = false
+            reportButton.isEnabled= false
+            shareButton.isEnabled= false
             unlikebackground.setBackgroundResource(R.drawable.disliked)
             unlikebackground.visibility = View.VISIBLE
             uneenSquad()
@@ -504,6 +508,8 @@ class HomeFragment() : Fragment() {
     private fun seenResult(json: JsonObject) {
         likeBtn.isEnabled = true
         unlikeBtn.isEnabled = true
+        reportButton.isEnabled= true
+        shareButton.isEnabled= true
         progressBar_cyclic.visibility = View.GONE
         if (json["success"].asBoolean == true) {
             if(json["is_squad_group"].asBoolean == true){
@@ -529,6 +535,8 @@ class HomeFragment() : Fragment() {
     private fun seenError(error:String?){
         likeBtn.isEnabled = true
         unlikeBtn.isEnabled = true
+        reportButton.isEnabled= true
+        shareButton.isEnabled= true
         Log.e("error", error)
     }
 
@@ -560,6 +568,8 @@ class HomeFragment() : Fragment() {
     private fun unseenResult(json: JsonObject) {
         likeBtn.isEnabled = true
         unlikeBtn.isEnabled = true
+        reportButton.isEnabled= true
+        shareButton.isEnabled= true
         progressBar_cyclic.visibility = View.GONE
         if (json["success"].asBoolean == true) {
             replaceFragment()
@@ -576,6 +586,8 @@ class HomeFragment() : Fragment() {
     private fun unseenError(error:String?){
         likeBtn.isEnabled = true
         unlikeBtn.isEnabled = true
+        reportButton.isEnabled= true
+        shareButton.isEnabled= true
         Log.e("error", error)
     }
 
