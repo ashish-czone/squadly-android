@@ -190,6 +190,7 @@ class LoginActivity : AppCompatActivity() {
 
             Log.d("info", user.toString())
         } else {
+            LoginManager.getInstance().logOut();
             Toast.makeText(applicationContext, json["message"].toString(), Toast.LENGTH_SHORT)
                 .show()
         }
