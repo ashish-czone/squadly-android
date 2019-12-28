@@ -297,7 +297,7 @@ class HomeFragment() : Fragment() {
 
     private fun showSquad(){
 
-        if(squads.count() == 0 || currentIndex > (squads.count() - 1)){
+        if(squads.count() == 0){
             squads_container.visibility = View.GONE
             likeBtn.hide()
             unlikeBtn.hide()
@@ -481,11 +481,12 @@ class HomeFragment() : Fragment() {
     }
 
      private fun seenSquad() {
-        if(squads.isEmpty()){
+        if(squads.isEmpty() || currentIndex > (squads.count() - 1)){
             Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
                 .show()
             return
         }
+
 //        val nameTxt: EditText = findViewById(R.id.input_name)
         val user = AppState.create().getUser();
         val seenSquadRequest:MutableMap<String, Any?> = mutableMapOf(
