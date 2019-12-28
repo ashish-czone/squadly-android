@@ -297,7 +297,7 @@ class HomeFragment() : Fragment() {
 
     private fun showSquad(){
 
-        if(squads.count() == 0){
+        if(squads.count() == 0 || currentIndex > (squads.count() - 1)){
             squads_container.visibility = View.GONE
             likeBtn.hide()
             unlikeBtn.hide()
