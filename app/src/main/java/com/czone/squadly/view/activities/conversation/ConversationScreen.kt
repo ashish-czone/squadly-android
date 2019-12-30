@@ -72,6 +72,8 @@ class ConversationScreen : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_conversation_screen)
         setSupportActionBar(findViewById(R.id.toolbar))
+
+
         user = AppState.create().getUser()!!
 
         conversation_user1.text = squad.user1!!.name
@@ -98,6 +100,8 @@ class ConversationScreen : AppCompatActivity() {
 
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        toolbar.navigationIcon = getDrawable(R.drawable.back_icon)
+
         //supportActionBar?.setDisplayOptions()
         // set a LinearLayoutManager with default orientation
         val manager = LinearLayoutManager(this)
