@@ -16,40 +16,40 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
 
 
-class AppState{
-
+class AppState {
 
 
     var gson = Gson()
 
-    lateinit var sharedPrefs:SharedPreferences;
+    lateinit var sharedPrefs: SharedPreferences;
 
 
-    fun saveState(key:String, value: String){
+    fun saveState(key: String, value: String) {
         val editor = sharedPrefs.edit()
         editor.putString(key, value)
         editor.apply()
     }
 
-    fun getState(key: String): String?{
+    fun getState(key: String): String? {
         return sharedPrefs.getString(key, "")
     }
 
-    fun clearState(key: String){
+
+    fun clearState(key: String) {
         val editor = sharedPrefs.edit()
         editor.remove(key)
         editor.apply()
     }
 
-    fun savePartner(partner: User){
+    fun savePartner(partner: User) {
 
         val jsonString = gson.toJson(partner)
         saveState("partner", jsonString)
     }
 
-    fun getPartner():User?{
+    fun getPartner(): User? {
         val json = getState("partner")
-        if(json == null){
+        if (json == null) {
             return null
         }
         return gson.fromJson(json, User::class.java)
@@ -57,10 +57,9 @@ class AppState{
     }
 
 
-
-    fun saveUser(user: User){
+    fun saveUser(user: User) {
         val storedUser: User? = AppState.create().getUser()
-        if(user.authentication == null){
+        if (user.authentication == null) {
             user.authentication = storedUser?.authentication
         }
 
@@ -68,18 +67,18 @@ class AppState{
         saveState("user", jsonString)
     }
 
-    fun getUser():User?{
+    fun getUser(): User? {
         val json = getState("user")
-        if(json == null){
+        if (json == null) {
             return null
         }
         return gson.fromJson(json, User::class.java)
 
     }
 
-    fun saveMessage(roomId:String, time: Long){
+    fun saveMessage(roomId: String, time: Long) {
         var messages = getMessages()
-        if(messages == null){
+        if (messages == null) {
             messages = mutableMapOf()
         }
         messages[roomId] = time
@@ -87,22 +86,22 @@ class AppState{
         saveState("chatMessages", jsonString)
     }
 
-    fun getMessages(): MutableMap<String, Long>?{
+    fun getMessages(): MutableMap<String, Long>? {
         val json = getState("chatMessages")
-        if(json == null){
+        if (json == null) {
             return mutableMapOf()
         }
         val mapType = object : TypeToken<MutableMap<String, Long>>() {}.getType()
         return gson.fromJson(json, mapType)
     }
 
-    fun clearMessages(){
+    fun clearMessages() {
         clearState("chatMessages")
     }
 
-    fun saveClearChat(roomId:String, time: Long){
+    fun saveClearChat(roomId: String, time: Long) {
         var messages = getClearChats()
-        if(messages == null){
+        if (messages == null) {
             messages = mutableMapOf()
         }
         messages[roomId] = time
@@ -110,9 +109,9 @@ class AppState{
         saveState("clearChats", jsonString)
     }
 
-    fun getClearChats(): MutableMap<String, Long>{
+    fun getClearChats(): MutableMap<String, Long> {
         val json = getState("clearChats")
-        if(json == null){
+        if (json == null) {
             return mutableMapOf()
         }
         val mapType = object : TypeToken<MutableMap<String, Long>>() {}.getType()
@@ -120,19 +119,19 @@ class AppState{
     }
 
 
-    fun clearUser(){
+    fun clearUser() {
         clearState("user")
     }
 
-    fun clearPartner(){
+    fun clearPartner() {
         clearState("partner")
     }
 
-    fun onPartnerFetched(callback: (User) -> Unit){
+    fun onPartnerFetched(callback: (User) -> Unit) {
         val partner = AppState.create().getPartner()
-        if(partner == null){
+        if (partner == null) {
             val user = AppState.create().getUser()
-            val getProfileRequest:MutableMap<String, Any?> = mutableMapOf(
+            val getProfileRequest: MutableMap<String, Any?> = mutableMapOf(
                 "_id" to user?.userDetails?.match_user_id
             )
 
@@ -144,7 +143,7 @@ class AppState{
                         { result -> showPartnerResult(result, callback) },
                         { error -> showPartnerError(error.message) }
                     )
-        }else{
+        } else {
             callback(partner)
         }
     }
@@ -155,24 +154,26 @@ class AppState{
             AppState.create().savePartner(partner!!)
             callback(partner)
 
-        } else if(json["success"].asBoolean == false){
+        } else if (json["success"].asBoolean == false) {
             Log.d("error", json["message"].toString());
 
         }
     }
-    private fun showPartnerError(error:String?){
+
+    private fun showPartnerError(error: String?) {
         Log.e("error", error)
     }
 
-    companion object{
+    companion object {
 
         val prefs: SharedPreferences by lazy {
-            AppState.create().sharedPrefs
+            create().sharedPrefs
         }
 
-        fun create(): AppState{
+        fun create(): AppState {
             val inst = AppState()
-            inst.sharedPrefs = MainApplication.applicationContext().getSharedPreferences("com.squadly", 0);
+            inst.sharedPrefs =
+                MainApplication.applicationContext().getSharedPreferences("com.squadly", 0)
             return inst
         }
     }

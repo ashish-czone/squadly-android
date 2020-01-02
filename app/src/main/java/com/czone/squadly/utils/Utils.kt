@@ -36,19 +36,19 @@ import java.text.SimpleDateFormat
 import java.util.*
 import kotlin.math.round
 
-class Utils{
+class Utils {
 
-    companion object{
+    companion object {
 
         var profilePicUpdated = System.currentTimeMillis()
 
 
-        fun getImageUrl(key:String): String{
+        fun getImageUrl(key: String): String {
 //            val user = AppState.create().getUser()
 //            if(key == "profile_"+user?.userDetails?._id){
 //                return "https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/"+key+"?t="+ profilePicUpdated;
 //            }
-            return "https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/"+key;
+            return "https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/" + key;
         }
 
         fun showCustomDialog(context: AppCompatActivity, title: String, description: String) {
@@ -56,8 +56,8 @@ class Utils{
             val viewGroup = context.findViewById<ViewGroup>(android.R.id.content)
 
             //then we will inflate the custom alert dialog xml that we created
-            val dialogView = LayoutInflater.from(context).inflate(R.layout.custom_dialog, viewGroup, false)
-
+            val dialogView =
+                LayoutInflater.from(context).inflate(R.layout.custom_dialog, viewGroup, false)
 
 
             //Now we need an AlertDialog.Builder object
@@ -100,22 +100,24 @@ class Utils{
                 }
 
                 val startIndexOfLink = txtView.text.toString().indexOf(link.first)
-                spannableString.setSpan(clickableSpan, startIndexOfLink, startIndexOfLink + link.first.length,
-                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                spannableString.setSpan(
+                    clickableSpan, startIndexOfLink, startIndexOfLink + link.first.length,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
             }
-            txtView.movementMethod = LinkMovementMethod.getInstance() // without LinkMovementMethod, link can not click
+            txtView.movementMethod =
+                LinkMovementMethod.getInstance() // without LinkMovementMethod, link can not click
             txtView.setText(spannableString, TextView.BufferType.SPANNABLE)
         }
 
 
-
-        public fun sendFCMTokenToServer(token: String){
+        public fun sendFCMTokenToServer(token: String) {
             val user = AppState.create().getUser()
-            if(user == null){
+            if (user == null) {
                 return
             }
-            val tokenRequest:MutableMap<String, Any?> = mutableMapOf(
-                "_id" to user?.userDetails._id,//is this FB userID or application's user ID
+            val tokenRequest: MutableMap<String, Any?> = mutableMapOf(
+                "_id" to user.userDetails._id,//is this FB userID or application's user ID
                 "user_type" to "android",
                 "access_token" to token
             )
@@ -131,7 +133,9 @@ class Utils{
         }
 
         private fun showResult(result: JsonObject?) {
-           // Log.i("success")
+            // Log.i("success")
+            AppState.create()
+                .saveState("old_firebase_token", AppState.create().getState("firebase_token")!!)
         }
 
         private fun showError(error: String?) {
@@ -160,26 +164,26 @@ class Utils{
         }
 
         fun redirectAfterLogin(user: User, context: Context) {
-            if(user?.userDetails?.Onboarded == true){
-                if(user?.userDetails?.squad_id == null){
+            if (user?.userDetails?.Onboarded == true) {
+                if (user?.userDetails?.squad_id == null) {
                     //This screen requires the name of the match_user_id to be displayed, will need to fetch
                     val intent = Intent(context, InviteYourFriendScreen::class.java)
                     // set the new task and clear flags
                     intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                     context.startActivity(intent);
-                }else{
+                } else {
                     val intent = Intent(context, HomeActivity::class.java)
                     // set the new task and clear flags
                     intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                     context.startActivity(intent);
                 }
-            }else{
-                if(user?.userDetails?.squad_id == null){
+            } else {
+                if (user?.userDetails?.squad_id == null) {
                     val intent = Intent(context, SelectGenderScreen::class.java)
                     // set the new task and clear flags
                     intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                     context.startActivity(intent);
-                }else{
+                } else {
                     //This screen requires the name of the match_user_id to be displayed, will need to fetch
                     val intent = Intent(context, SelectGenderScreen::class.java)
                     // set the new task and clear flags
@@ -190,23 +194,28 @@ class Utils{
             }
         }
 
-        fun showProfilePic(imageView: ImageView, url: String?, gender: String?, cache: Boolean = true){
-            if(url == null){
-                if(gender == "MALE"){
+        fun showProfilePic(
+            imageView: ImageView,
+            url: String?,
+            gender: String?,
+            cache: Boolean = true
+        ) {
+            if (url == null) {
+                if (gender == "MALE") {
                     imageView.setImageResource(R.drawable.boy)
-                }else{
+                } else {
                     imageView.setImageResource(R.drawable.girl)
                 }
 
-            }else{
-                var placeholder:Int
-                if(gender == "MALE"){
+            } else {
+                var placeholder: Int
+                if (gender == "MALE") {
                     placeholder = R.drawable.boy
-                }else{
+                } else {
                     placeholder = R.drawable.girl
                 }
 
-                if(cache == false) {
+                if (cache == false) {
                     profilePicUpdated = System.currentTimeMillis()
                 }
                 val newUrl = getImageUrl(url)
@@ -221,15 +230,15 @@ class Utils{
                     .placeholder(placeholder)
                     .error(placeholder)
 
-                if(cache == false){
+                if (cache == false) {
 
                     requestCreator
                         .networkPolicy(NetworkPolicy.NO_CACHE)
                         .memoryPolicy(MemoryPolicy.NO_CACHE)
                 }
-                    //.networkPolicy(NetworkPolicy.NO_STORE)
-                    //.memoryPolicy(MemoryPolicy.NO_CACHE, MemoryPolicy.NO_STORE)
-                    requestCreator.into(imageView);
+                //.networkPolicy(NetworkPolicy.NO_STORE)
+                //.memoryPolicy(MemoryPolicy.NO_CACHE, MemoryPolicy.NO_STORE)
+                requestCreator.into(imageView);
             }
         }
 
@@ -239,7 +248,7 @@ class Utils{
             return format.format(date)
         }
 
-        fun dpToPixels(dp: Float): Float{
+        fun dpToPixels(dp: Float): Float {
             // Converts 14 dip into its equivalent px
             val dip = dp
 

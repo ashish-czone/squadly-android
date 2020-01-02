@@ -1,8 +1,10 @@
 package com.czone.squadly.view.activities.login_activity
 
 import android.content.Intent
+import android.content.pm.PackageManager
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.util.Base64
 import android.util.Log
 import android.view.View
 import android.widget.Button
@@ -29,14 +31,15 @@ import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 import kotlinx.android.synthetic.main.activity_login.*
 import org.json.JSONObject
+import java.security.MessageDigest
 import java.util.*
 
 class LoginActivity : AppCompatActivity() {
 
-    private lateinit var my_text_view:TextView;
+    private lateinit var my_text_view: TextView;
     private lateinit var help_btn: Button;
-    private lateinit var loginBtn:Button;
-    private lateinit var invite_code_btn:Button;
+    private lateinit var loginBtn: Button;
+    private lateinit var invite_code_btn: Button;
 
     private var callbackManager: CallbackManager? = null
     private val EMAIL = "email"
@@ -52,31 +55,44 @@ class LoginActivity : AppCompatActivity() {
         Utils.makeLinks(
             my_text_view,
             Pair("Terms of Service", View.OnClickListener {
-                Toast.makeText(applicationContext, "Terms of Service Clicked", Toast.LENGTH_SHORT).show()
+                Toast.makeText(applicationContext, "Terms of Service Clicked", Toast.LENGTH_SHORT)
+                    .show()
             }),
             Pair("Privacy Policy", View.OnClickListener {
-                Toast.makeText(applicationContext, "Privacy Policy Clicked", Toast.LENGTH_SHORT).show()
-            }))
+                Toast.makeText(applicationContext, "Privacy Policy Clicked", Toast.LENGTH_SHORT)
+                    .show()
+            })
+        )
 
         val noSpamTxtView = findViewById<TextView>(R.id.no_spam)
         Utils.makeLinks(
             noSpamTxtView,
             Pair("Why only FB Login?", View.OnClickListener {
-                Utils.showCustomDialog(this, "Why only Facebook Login?", "Using Facebook login, we ensure that all users in a squad are genuine. We also fetch photos," +
-                        " and basic details to create your profile. \n\nWe will never write on your wall!");
-            }))
+                Utils.showCustomDialog(
+                    this,
+                    "Why only Facebook Login?",
+                    "Using Facebook login, we ensure that all users in a squad are genuine. We also fetch photos," +
+                            " and basic details to create your profile. \n\nWe will never write on your wall!"
+                );
+            })
+        )
 
         help_btn = findViewById<Button>(R.id.help_btn);
         help_btn.setOnClickListener {
-            Utils.showCustomDialog(this, "What is Invite Code?", "Every person gets a unique invite code which can be used to add their partner in the profile. " +
-                    "\n\nIf you don’t have a invite code, then Log in with facebook.");
+            Utils.showCustomDialog(
+                this,
+                "What is Invite Code?",
+                "Every person gets a unique invite code which can be used to add their partner in the profile. " +
+                        "\n\nIf you don’t have a invite code, then Log in with facebook."
+            );
         }
 
         loginBtn = findViewById(R.id.login_with_facebook);
         loginBtn.setOnClickListener {
 
 
-            LoginManager.getInstance().logInWithReadPermissions(this, Arrays.asList("public_profile", "email"));
+            LoginManager.getInstance()
+                .logInWithReadPermissions(this, Arrays.asList("public_profile", "email"));
             //startActivity(Intent(this, SearchingForScreen::class.java));
         }
         invite_code_btn = findViewById(R.id.invite_code_btn);
@@ -95,23 +111,24 @@ class LoginActivity : AppCompatActivity() {
                 Log.d("FBLOGIN", loginResult.recentlyGrantedPermissions.toString())
 
 
-                val request = GraphRequest.newMeRequest(loginResult.accessToken) { `object`, response ->
-                    try {
-                        //here is the data that you want
-                        Log.d("FBLOGIN_JSON_RES", `object`.toString())
+                val request =
+                    GraphRequest.newMeRequest(loginResult.accessToken) { `object`, response ->
+                        try {
+                            //here is the data that you want
+                            Log.d("FBLOGIN_JSON_RES", `object`.toString())
 
-                        if (`object`.has("id")) {
-                           // handleSignInResultFacebook(`object`)
-                            login(`object`)
-                        } else {
-                            Log.e("FBLOGIN_FAILD", `object`.toString())
+                            if (`object`.has("id")) {
+                                // handleSignInResultFacebook(`object`)
+                                login(`object`)
+                            } else {
+                                Log.e("FBLOGIN_FAILD", `object`.toString())
+                            }
+
+                        } catch (e: Exception) {
+                            e.printStackTrace()
+                            //dismissDialogLogin()
                         }
-
-                    } catch (e: Exception) {
-                        e.printStackTrace()
-                        //dismissDialogLogin()
                     }
-                }
 
                 val parameters = Bundle()
                 parameters.putString("fields", "name,email,id,picture.type(large),gender,age_range")
@@ -132,7 +149,7 @@ class LoginActivity : AppCompatActivity() {
 
     private fun login(fbUser: JSONObject) {
         progressBar_cyclic.visibility = View.VISIBLE
-        val loginRequest:MutableMap<String, Any?> = mutableMapOf(
+        val loginRequest: MutableMap<String, Any?> = mutableMapOf(
             "name" to fbUser["name"],
             "profile_pic" to ((fbUser["picture"] as JSONObject)["data"] as JSONObject)["url"],
             "_id" to fbUser["id"],
@@ -142,10 +159,10 @@ class LoginActivity : AppCompatActivity() {
             "login_type" to "facebook"
         )
 
-        if(fbUser.optString("gender") != null && fbUser.optString("gender") != ""){
+        if (fbUser.optString("gender") != null && fbUser.optString("gender") != "") {
             loginRequest["gender"] = fbUser.optString("gender").toUpperCase()
         }
-        if(fbUser.optString("email") != null && fbUser.optString("email") != ""){
+        if (fbUser.optString("email") != null && fbUser.optString("email") != "") {
             loginRequest["emailId"] = fbUser.optString("email")
         }
 
@@ -186,7 +203,7 @@ class LoginActivity : AppCompatActivity() {
                 })
 
 
-                Utils.redirectAfterLogin(user, this)
+            Utils.redirectAfterLogin(user, this)
 
             Log.d("info", user.toString())
         } else {
@@ -196,7 +213,8 @@ class LoginActivity : AppCompatActivity() {
         }
     }
 
-    private fun showError(error:String?){
+    private fun showError(error: String?) {
+        progressBar_cyclic.visibility = View.GONE
         Log.e("error", error)
         Toast.makeText(applicationContext, error, Toast.LENGTH_SHORT)
             .show()
