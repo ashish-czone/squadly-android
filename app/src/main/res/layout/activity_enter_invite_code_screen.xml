@@ -59,7 +59,7 @@
         </LinearLayout>
     </LinearLayout>
 
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
             android:fitsSystemWindows="true"
             android:text="@string/back_btn_text"
             android:id="@+id/invite_back_btn"
@@ -73,7 +73,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             />
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
             android:fitsSystemWindows="true"
             android:text="@string/help_btn"
             android:id="@+id/invite_help_btn"
@@ -86,7 +86,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"/>
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
             android:fitsSystemWindows="true"
             android:text="@string/submit_btn_text"
             android:id="@+id/invite_submit_btn"

@@ -109,7 +109,7 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
     </LinearLayout>
 
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
             android:text="@string/send_msg_btn"
             android:textAllCaps="false"
             android:layout_width="match_parent"
@@ -123,7 +123,7 @@
             android:background="@drawable/shape"
             android:textColor="@color/colorAccent"
             android:textSize="16sp"/>
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
             android:text="@string/keep_playing_btn"
             android:textAllCaps="false"
             android:layout_width="match_parent"

@@ -22,7 +22,7 @@ class FirestoreViewModel : ViewModel(){
 
     fun getSquads(userId: String): LiveData<List<SquadMessage>> {
         squadsListener?.remove()
-        squadsListener = db!!.collection("squad").document(userId).collection("chat_threads")
+        squadsListener = db.collection("squad").document(userId).collection("chat_threads")
             //.whereEqualTo("user_id", userId)
             .addSnapshotListener(EventListener<QuerySnapshot> { value, e ->
 
@@ -32,29 +32,32 @@ class FirestoreViewModel : ViewModel(){
                     return@EventListener
                 }
 
-                var savedAddressList : MutableList<SquadMessage> = mutableListOf()
+                val savedAddressList : MutableList<SquadMessage> = mutableListOf()
                 for (doc in value!!) {
                     //var addressItem = doc.toObject(SquadMessage::class.java)
-                    var user1 = doc.get("user1") as MutableMap<String, String>
-                    var user2 = doc.get("user2") as MutableMap<String, String>
-                    var addressItem = SquadMessage(
-                        doc.id,
-                        doc.getString("match_id"),
-                        doc.getString("match_squad_id"),
-                        SquadMessageUser(
-                            user1["gender"]!!,
-                            user1["name"]!!,
-                            user1["user_id"]!!
-                        ),
-                        SquadMessageUser(
-                            user2["gender"]!!,
-                            user2["name"]!!,
-                            user2["user_id"]!!
-                        ),
-                        doc.getLong("create_time")
-                    )
-                    savedAddressList.add(addressItem)
-                    getChats(addressItem.match_id!!)
+                    val user1 = doc.get("user1") as? MutableMap<String, String>
+                    val user2 = doc.get("user2") as? MutableMap<String, String>
+                    user1?.apply {
+                        val addressItem = SquadMessage(
+                            doc.id,
+                            doc.getString("match_id"),
+                            doc.getString("match_squad_id"),
+                            SquadMessageUser(
+                                user1["gender"]!!,
+                                user1["name"]!!,
+                                user1["user_id"]!!
+                            ),
+                            SquadMessageUser(
+                                user2?.get("gender")!!,
+                                user2["name"]!!,
+                                user2["user_id"]!!
+                            ),
+                            doc.getLong("create_time")
+                        )
+                        savedAddressList.add(addressItem)
+                        getChats(addressItem.match_id!!)
+                    }
+
                 }
                 savedSquads.value = savedAddressList
 
@@ -65,7 +68,7 @@ class FirestoreViewModel : ViewModel(){
 
     fun getChats(squadId: String) : LiveData<List<ChatMessage>>{
 
-            var query = db!!.collection("chat_new").document(squadId).collection("msg_list")
+            var query = db.collection("chat_new").document(squadId).collection("msg_list")
                 .orderBy("date", Query.Direction.DESCENDING)
 
             val clearChatStamps = AppState.create().getClearChats()

@@ -152,7 +152,7 @@
                             android:textColor="#333"/>
                 </LinearLayout>
             </LinearLayout>
-            <Button
+            <androidx.appcompat.widget.AppCompatButton
                     android:text="@string/submit_btn_text"
                     android:textAllCaps="false"
                     android:layout_marginTop="30dp"

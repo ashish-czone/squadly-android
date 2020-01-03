@@ -59,7 +59,7 @@
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
             android:text="@string/ok"
             android:textAllCaps="false"
             android:layout_width="match_parent"
@@ -73,7 +73,7 @@
             android:background="@drawable/inverted_shape"
             android:textColor="@color/white"
             android:textSize="16sp"/>
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
             android:text="@string/no"
             android:textAllCaps="false"
             android:layout_width="match_parent"

@@ -1,4 +1,6 @@
 package com.czone.squadly.view.activities.splash_activity_screen
+
+import android.annotation.SuppressLint
 import android.content.pm.PackageManager
 import android.util.Base64
 import android.util.Log
@@ -10,6 +12,7 @@ import android.os.Handler
 import com.czone.squadly.Models.User
 import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
+import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view.activities.main_activity.MainActivity
 import com.czone.squadly.utils.AppState
 import com.czone.squadly.utils.Utils
@@ -20,23 +23,26 @@ import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 
 
+@Suppress("DEPRECATION")
 class SplashActivity : AppCompatActivity() {
 
 
     var disposable: Disposable? = null
     private var user: User? = null
 
-
-
-
+    @SuppressLint("PackageManagerGetSignatures")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_splash_screen)
 
         val handler = Handler()
-        val info = packageManager.getPackageInfo(
-            "com.czone.squadly",
-            PackageManager.GET_SIGNATURES)
+        // key hash code is available here
+        val info =
+            packageManager.getPackageInfo(
+                applicationContext.packageName,
+                PackageManager.GET_SIGNATURES
+            )
+
         for (signature in info.signatures) {
             val md = MessageDigest.getInstance("SHA")
             md.update(signature.toByteArray())
@@ -44,16 +50,16 @@ class SplashActivity : AppCompatActivity() {
         }
 
         val user: User? = AppState.create().getUser()
-        if(user?.userDetails?._id != null){
+        if (user?.userDetails?._id != null) {
             getUpdatedUserDetails()
             appConstants()
         }
         handler.postDelayed({
-            if(!ApiService.unpaired){
-                if(user?.userDetails?._id == null){
+            if (!ApiService.unpaired) {
+                if (user?.userDetails?._id == null) {
                     val intent = Intent(this, MainActivity::class.java)
                     startActivity(intent)
-                }else{
+                } else {
                     Utils.redirectAfterLogin(user, this)
                 }
 
@@ -67,11 +73,9 @@ class SplashActivity : AppCompatActivity() {
 
 
     private fun getUpdatedUserDetails() {
-        val user = AppState.create().getUser();
-        val getUpdatedUserDetailsRequest:MutableMap<String, Any?> = mutableMapOf(
-
+        val user = AppPreferences.getUser()
+        val getUpdatedUserDetailsRequest: MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id
-
         )
 
         disposable =
@@ -97,40 +101,34 @@ class SplashActivity : AppCompatActivity() {
     }
 
     private fun contentResult(json: JsonObject) {
-        if (json["success"].asBoolean == true) {
+        if (json["success"].asBoolean) {
             //Decode result to user and save in state
-
-
-        } else if (json["success"].asBoolean == false) {
-            Log.d("error", json["message"].toString());
+            Log.d("success", json["message"].toString())
+        } else if (!json["success"].asBoolean) {
+            Log.d("error", json["message"].toString())
 
         }
-
         //ApiService.authUser = user
-
     }
-    private fun contentError(error:String?){
+
+    private fun contentError(error: String?) {
         Log.e("error", error)
     }
 
 
     private fun showResult(json: JsonObject) {
-        if (json["success"].asBoolean == true) {
+        if (json["success"].asBoolean) {
             //Decode result to user and save in state
             val user: User? = Gson().fromJson(json, User::class.java)
-            AppState.create().saveUser(user!!)
+            AppPreferences.saveUser(user!!)
 
-
-        } else if (json["success"].asBoolean == false) {
-            Log.d("error", json["message"].toString());
-
+        } else if (!json["success"].asBoolean) {
+            Log.d("error", json["message"].toString())
         }
-
         //ApiService.authUser = user
-
     }
 
-    private fun showError(error:String?){
+    private fun showError(error: String?) {
         Log.e("error", error)
     }
 

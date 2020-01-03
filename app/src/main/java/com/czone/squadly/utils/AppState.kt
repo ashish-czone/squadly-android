@@ -128,9 +128,9 @@ class AppState {
     }
 
     fun onPartnerFetched(callback: (User) -> Unit) {
-        val partner = AppState.create().getPartner()
+        val partner = create().getPartner()
         if (partner == null) {
-            val user = AppState.create().getUser()
+            val user = create().getUser()
             val getProfileRequest: MutableMap<String, Any?> = mutableMapOf(
                 "_id" to user?.userDetails?.match_user_id
             )

@@ -1,20 +1,16 @@
 package com.czone.squadly.view.activities.login_activity
 
 import android.content.Intent
-import android.content.pm.PackageManager
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.util.Base64
 import android.util.Log
 import android.view.View
-import android.widget.Button
-import android.widget.TextView
 import android.widget.Toast
 import com.czone.squadly.Models.User
 import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
+import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view.activities.enter_invite_code.EnterInviteCodeScreen
-import com.czone.squadly.utils.AppState
 import com.czone.squadly.utils.Utils
 import com.facebook.CallbackManager
 import com.facebook.FacebookCallback
@@ -31,19 +27,11 @@ import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 import kotlinx.android.synthetic.main.activity_login.*
 import org.json.JSONObject
-import java.security.MessageDigest
 import java.util.*
 
 class LoginActivity : AppCompatActivity() {
 
-    private lateinit var my_text_view: TextView;
-    private lateinit var help_btn: Button;
-    private lateinit var loginBtn: Button;
-    private lateinit var invite_code_btn: Button;
-
     private var callbackManager: CallbackManager? = null
-    private val EMAIL = "email"
-
 
     var disposable: Disposable? = null
 
@@ -51,7 +39,7 @@ class LoginActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
-        my_text_view = findViewById<TextView>(R.id.my_text_view)
+
         Utils.makeLinks(
             my_text_view,
             Pair("Terms of Service", View.OnClickListener {
@@ -63,45 +51,38 @@ class LoginActivity : AppCompatActivity() {
                     .show()
             })
         )
-
-        val noSpamTxtView = findViewById<TextView>(R.id.no_spam)
         Utils.makeLinks(
-            noSpamTxtView,
+            no_spam,
             Pair("Why only FB Login?", View.OnClickListener {
                 Utils.showCustomDialog(
                     this,
                     "Why only Facebook Login?",
                     "Using Facebook login, we ensure that all users in a squad are genuine. We also fetch photos," +
                             " and basic details to create your profile. \n\nWe will never write on your wall!"
-                );
+                )
             })
         )
 
-        help_btn = findViewById<Button>(R.id.help_btn);
         help_btn.setOnClickListener {
             Utils.showCustomDialog(
                 this,
                 "What is Invite Code?",
                 "Every person gets a unique invite code which can be used to add their partner in the profile. " +
                         "\n\nIf you don’t have a invite code, then Log in with facebook."
-            );
+            )
         }
 
-        loginBtn = findViewById(R.id.login_with_facebook);
-        loginBtn.setOnClickListener {
-
-
+        login_with_facebook.setOnClickListener {
             LoginManager.getInstance()
-                .logInWithReadPermissions(this, Arrays.asList("public_profile", "email"));
-            //startActivity(Intent(this, SearchingForScreen::class.java));
+                .logInWithReadPermissions(this, mutableListOf("public_profile", "email"))
+            //startActivity(Intent(this, SearchingForScreen::class.java))
         }
-        invite_code_btn = findViewById(R.id.invite_code_btn);
         invite_code_btn.setOnClickListener {
-            startActivity(Intent(this, EnterInviteCodeScreen::class.java));
+            startActivity(Intent(this, EnterInviteCodeScreen::class.java))
         }
 
-        //loginBtn.setReadPermissions(Arrays.asList(EMAIL));
-        callbackManager = CallbackManager.Factory.create();
+        //loginBtn.setReadPermissions(Arrays.asList(EMAIL))
+        callbackManager = CallbackManager.Factory.create()
         //FB LOGIN
         LoginManager.getInstance().registerCallback(callbackManager, object :
             FacebookCallback<LoginResult> {
@@ -109,20 +90,18 @@ class LoginActivity : AppCompatActivity() {
                 Log.d("FBLOGIN", loginResult.accessToken.token.toString())
                 Log.d("FBLOGIN", loginResult.recentlyDeniedPermissions.toString())
                 Log.d("FBLOGIN", loginResult.recentlyGrantedPermissions.toString())
-
-
+                
                 val request =
-                    GraphRequest.newMeRequest(loginResult.accessToken) { `object`, response ->
+                    GraphRequest.newMeRequest(loginResult.accessToken) { resObject, _ ->
                         try {
                             //here is the data that you want
-                            Log.d("FBLOGIN_JSON_RES", `object`.toString())
+                            Log.d("FBLOGIN_JSON_RES", resObject.toString())
 
-                            if (`object`.has("id")) {
-                                // handleSignInResultFacebook(`object`)
-                                login(`object`)
-                            } else {
-                                Log.e("FBLOGIN_FAILD", `object`.toString())
-                            }
+                            if (resObject.has("id"))
+                                // handleSignInResultFacebook(resObject)
+                                login(resObject)
+                            else Log.e("FBLOGIN_FAILD", resObject.toString())
+
 
                         } catch (e: Exception) {
                             e.printStackTrace()
@@ -160,7 +139,7 @@ class LoginActivity : AppCompatActivity() {
         )
 
         if (fbUser.optString("gender") != null && fbUser.optString("gender") != "") {
-            loginRequest["gender"] = fbUser.optString("gender").toUpperCase()
+            loginRequest["gender"] = fbUser.optString("gender").toUpperCase(Locale.UK)
         }
         if (fbUser.optString("email") != null && fbUser.optString("email") != "") {
             loginRequest["emailId"] = fbUser.optString("email")
@@ -183,9 +162,9 @@ class LoginActivity : AppCompatActivity() {
 
     private fun showResult(json: JsonObject) {
         progressBar_cyclic.visibility = View.GONE
-        if (json["success"].asBoolean == true) {
+        if (json["success"].asBoolean) {
             val user: User? = Gson().fromJson(json, User::class.java)
-            AppState.create().saveUser(user!!)
+            AppPreferences.saveUser(user!!)
             FirebaseInstanceId.getInstance().instanceId
                 .addOnCompleteListener(OnCompleteListener { task ->
                     if (!task.isSuccessful) {
@@ -198,8 +177,6 @@ class LoginActivity : AppCompatActivity() {
                     if (token != null) {
                         Utils.sendFCMTokenToServer(token)
                     }
-
-
                 })
 
 
@@ -207,7 +184,7 @@ class LoginActivity : AppCompatActivity() {
 
             Log.d("info", user.toString())
         } else {
-            LoginManager.getInstance().logOut();
+            LoginManager.getInstance().logOut()
             Toast.makeText(applicationContext, json["message"].toString(), Toast.LENGTH_SHORT)
                 .show()
         }

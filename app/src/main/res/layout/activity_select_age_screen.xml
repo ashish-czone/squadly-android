@@ -6,55 +6,51 @@
         android:layout_height="match_parent"
         tools:context=".view.activities.select_age_screen.SelectAgeScreen">
 
+
         <TextView
                 android:id="@+id/title"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/select_age"
+                android:layout_marginStart="@dimen/_15sdp"
+                android:layout_marginTop="@dimen/_30sdp"
                 android:fontFamily="@font/notosans_bold"
-                android:textSize="24sp"
+                android:text="@string/select_age"
                 android:textColor="@color/colorAccent"
-                android:layout_marginTop="40dp"
-                android:layout_marginStart="20dp"
-                android:layout_marginEnd="20dp"
-                />
+                android:textSize="@dimen/_18sdp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
         <com.super_rabbit.wheel_picker.WheelPicker
-                android:layout_marginTop="120dp"
                 android:id="@+id/select_age_picker"
                 android:layout_width="match_parent"
-                android:layout_height="320dp"
-                android:layout_centerInParent="true"
-                app:layout_constraintTop_toBottomOf="@id/title"
-                app:layout_constraintStart_toStartOf="parent"
+                android:layout_height="@dimen/_250sdp"
                 app:align="CENTER"
                 app:fadingEdgeEnabled="true"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
                 app:max="80"
                 app:min="16"
-                app:wheelItemCount="5"
-                app:textColor="#66333333"
                 app:selectedTextColor="#333333"
-                app:wrapSelectorWheel="true"
-                app:textSize="30sp"
-                />
+                app:textColor="#66333333"
+                app:textSize="@dimen/_22sdp"
+                app:wheelItemCount="5"
+                app:wrapSelectorWheel="true" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
+                android:id="@+id/age_submit_btn"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_48sdp"
+                android:layout_margin="@dimen/_12sdp"
+                android:backgroundTint="@color/colorAccent"
+                android:fontFamily="@font/notosans_medium"
                 android:text="@string/submit_btn_text"
                 android:textAllCaps="false"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:id="@+id/age_submit_btn"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent"
-                android:layout_marginBottom="20dp"
-                android:layout_marginStart="16dp"
-                android:layout_marginEnd="16dp"
-                android:background="@drawable/faded_shape"
                 android:textColor="@color/white"
-                android:fontFamily="@font/notosans_medium"
-                android:textSize="16sp" />
+                android:textSize="@dimen/_14sdp"
+                app:cornerRadius="@dimen/_24sdp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -60,7 +60,7 @@
 <!--                    android:layout_marginBottom="30dp" />-->
         </LinearLayout>
     </LinearLayout>
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
             android:text="@string/fb_btn_text"
             android:textAllCaps="false"
             android:layout_width="match_parent"

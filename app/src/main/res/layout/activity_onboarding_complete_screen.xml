@@ -57,7 +57,7 @@
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
             android:text="@string/got_it"
             android:textAllCaps="false"
             android:layout_width="match_parent"

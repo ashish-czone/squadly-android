@@ -9,7 +9,9 @@ import com.czone.squadly.Adapters.SectionsPagerAdapter
 import android.view.ViewGroup
 import android.graphics.Point
 import com.czone.squadly.R
-import com.czone.squadly.utils.AppState
+import com.czone.squadly.utils.AppConstants.firebaseToken
+import com.czone.squadly.utils.AppConstants.oldFirebaseToken
+import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.Utils
 import kotlinx.android.synthetic.main.activity_home.*
 
@@ -20,8 +22,8 @@ class HomeActivity : AppCompatActivity() {
 
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
-        if(AppState.create().getState("firebase_token")!=AppState.create().getState("old_firebase_token"))
-            Utils.sendFCMTokenToServer(AppState.create().getState("firebase_token")!!)
+        if(AppPreferences.getState(firebaseToken)!=AppPreferences.getState(oldFirebaseToken))
+            Utils.sendFCMTokenToServer(AppPreferences.getState(firebaseToken)!!)
         val sectionsPagerAdapter =
             SectionsPagerAdapter(
                 this,

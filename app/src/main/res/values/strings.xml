@@ -6,14 +6,13 @@
 
 
     <string name="intro1_text1">Create a Joint Profile with your partner/Friend</string>
-    <string name='intro1_subtext1'>Create a joint profile with your partner &amp; find people nearby.</string>
+    <string name='intro1_subtext1'>"Create a joint profile with your\npartner &amp; find people nearby."</string>
 
     <string name="intro2_text1">Like Joint Profiles to create a squad</string>
-    <string name="intro2_subtext1">A squad is created when one person from either side likes the profile.</string>
+    <string name="intro2_subtext1">"A squad is created when one person \nfrom either side likes the profile."</string>
 
     <string name="intro3_text1">Make plans in the group chat</string>
-    <string name="intro3_subtext1">Start chatting with your squad in the group chat &amp; discover each other’s
-        interests.
+    <string name="intro3_subtext1">"Start chatting with your squad in\nthe group chat &amp; discover each\nother’s interests."
     </string>
 
     <string name="fb_btn_text">Log In with Facebook</string>
@@ -199,4 +198,5 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
 
     <string name="yesterday">yesterday</string>
+    <string name="app_id">App ID</string>
 </resources>

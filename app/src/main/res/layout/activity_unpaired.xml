@@ -60,7 +60,7 @@
         </LinearLayout>
     </LinearLayout>
 
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
             app:layout_constraintBottom_toTopOf="@id/have_invite_btn_wrap"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -81,7 +81,7 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:weightSum="1">
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -94,7 +94,7 @@
                 android:textSize="16sp"
                 android:layout_marginStart="16dp"
                 android:layout_marginBottom="20dp"/>
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/help_btn_unpaired"
                 android:layout_width="50dp"
                 android:layout_height="50dp"

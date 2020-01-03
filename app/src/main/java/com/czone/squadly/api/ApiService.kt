@@ -3,15 +3,10 @@ package com.czone.squadly.api
 import android.content.Intent
 import android.util.Log
 import com.czone.squadly.MainApplication
-import com.czone.squadly.Models.User
 import com.czone.squadly.view.activities.unpaired_screen.UnPairedScreen
 import com.czone.squadly.utils.AppState
-import com.czone.squadly.view.activities.splash_activity_screen.SplashActivity
-import com.google.gson.Gson
 import com.google.gson.JsonObject
 import io.reactivex.Observable
-import io.reactivex.android.schedulers.AndroidSchedulers
-import io.reactivex.schedulers.Schedulers
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
@@ -139,7 +134,8 @@ interface ApiService {
         var unpaired: Boolean = false
 
         val instance by lazy {
-            create("http://squadly-test.us-west-2.elasticbeanstalk.com/")
+            create("https://80203e24.ngrok.io/")
+            //create("http://squadly-test.us-west-2.elasticbeanstalk.com/")
         }
 
         fun upload(): ApiService{
@@ -161,21 +157,19 @@ interface ApiService {
                     val builder = original.newBuilder()
                         //.header("User-Agent", "Your-App-Name")
                         .header("Content-Type", "application/json")
-
                         .method(original.method(), original.body())
 
                     val user = AppState.create().getUser()
-                    if(user != null && user.authentication != null){
+                    if(user?.authentication != null){
                         builder.header("Auth-Token", user.authentication!!.signature)
-                            .header("User-Id", user.userDetails._id.toString())
-
-                        Log.e("Auth userID", user.userDetails._id.toString())
+                            .header("User-Id", user.userDetails._id)
+                        Log.e("Auth userID", user.userDetails._id)
                         Log.e("Auth sign", user.authentication!!.signature)
                     }
 
                     val request = builder.build()
 
-                    var response = it.proceed(request)
+                    val response = it.proceed(request)
                     val code = response.code()
                     if(code == 423 && !unpaired){
                         unpaired = true
@@ -189,21 +183,15 @@ interface ApiService {
                     response
                 }
 
-            }
-
-                .build()
+            }.build()
 
 
             val retrofit = Retrofit.Builder()
-                .addCallAdapterFactory(
-                    RxJava2CallAdapterFactory.create())
-                .addConverterFactory(
-                    GsonConverterFactory.create())
+                .addCallAdapterFactory(RxJava2CallAdapterFactory.create())
+                .addConverterFactory(GsonConverterFactory.create())
                 .baseUrl(baseUrl)
                 .client(client)
                 .build()
-
-
 
             return retrofit.create(ApiService::class.java)
 

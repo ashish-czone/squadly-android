@@ -22,6 +22,8 @@ import android.widget.TextView
 import com.czone.squadly.*
 import com.czone.squadly.Models.User
 import com.czone.squadly.api.ApiService
+import com.czone.squadly.utils.AppConstants.firebaseToken
+import com.czone.squadly.utils.AppConstants.oldFirebaseToken
 import com.czone.squadly.view.activities.home.HomeActivity
 import com.czone.squadly.view.activities.invite_your_friend_screen.InviteYourFriendScreen
 import com.czone.squadly.view.activities.select_gender_screen.SelectGenderScreen
@@ -46,9 +48,9 @@ class Utils {
         fun getImageUrl(key: String): String {
 //            val user = AppState.create().getUser()
 //            if(key == "profile_"+user?.userDetails?._id){
-//                return "https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/"+key+"?t="+ profilePicUpdated;
+//                return "https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/"+key+"?t="+ profilePicUpdated
 //            }
-            return "https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/" + key;
+            return "https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/" + key
         }
 
         fun showCustomDialog(context: AppCompatActivity, title: String, description: String) {
@@ -68,15 +70,15 @@ class Utils {
 
             //finally creating the alert dialog and displaying it
             val alertDialog = builder.create()
-            alertDialog.window.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT));
-            val txtView = dialogView.findViewById<TextView>(R.id.title);
+            alertDialog.window.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            val txtView = dialogView.findViewById<TextView>(R.id.title)
             txtView?.text = title
-            val txtView1 = dialogView.findViewById<TextView>(R.id.description);
+            val txtView1 = dialogView.findViewById<TextView>(R.id.description)
             txtView1?.text = description
 
             alertDialog.show()
 
-            val okButton = dialogView.findViewById<ImageButton>(R.id.buttonOk);
+            val okButton = dialogView.findViewById<ImageButton>(R.id.buttonOk)
             okButton.setOnClickListener {
                 alertDialog.dismiss()
             }
@@ -93,9 +95,9 @@ class Utils {
                     }
 
                     override fun updateDrawState(ds: TextPaint) {
-                        //ds.color = Color.parseColor("#5252C3");
-                        ds.color = ContextCompat.getColor(txtView.context, R.color.subheading);
-                        ds.isUnderlineText = false;
+                        //ds.color = Color.parseColor("#5252C3")
+                        ds.color = ContextCompat.getColor(txtView.context, R.color.subheading)
+                        ds.isUnderlineText = false
                     }
                 }
 
@@ -111,11 +113,8 @@ class Utils {
         }
 
 
-        public fun sendFCMTokenToServer(token: String) {
-            val user = AppState.create().getUser()
-            if (user == null) {
-                return
-            }
+        fun sendFCMTokenToServer(token: String) {
+            val user = AppState.create().getUser() ?: return
             val tokenRequest: MutableMap<String, Any?> = mutableMapOf(
                 "_id" to user.userDetails._id,//is this FB userID or application's user ID
                 "user_type" to "android",
@@ -134,8 +133,8 @@ class Utils {
 
         private fun showResult(result: JsonObject?) {
             // Log.i("success")
-            AppState.create()
-                .saveState("old_firebase_token", AppState.create().getState("firebase_token")!!)
+           AppPreferences
+                .saveState(oldFirebaseToken, AppPreferences.getState(firebaseToken)!!)
         }
 
         private fun showError(error: String?) {
@@ -164,31 +163,31 @@ class Utils {
         }
 
         fun redirectAfterLogin(user: User, context: Context) {
-            if (user?.userDetails?.Onboarded == true) {
-                if (user?.userDetails?.squad_id == null) {
+            if (user.userDetails.Onboarded) {
+                if (user.userDetails.squad_id == null) {
                     //This screen requires the name of the match_user_id to be displayed, will need to fetch
                     val intent = Intent(context, InviteYourFriendScreen::class.java)
                     // set the new task and clear flags
                     intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                    context.startActivity(intent);
+                    context.startActivity(intent)
                 } else {
                     val intent = Intent(context, HomeActivity::class.java)
                     // set the new task and clear flags
                     intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                    context.startActivity(intent);
+                    context.startActivity(intent)
                 }
             } else {
-                if (user?.userDetails?.squad_id == null) {
+                if (user.userDetails.squad_id == null) {
                     val intent = Intent(context, SelectGenderScreen::class.java)
                     // set the new task and clear flags
                     intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                    context.startActivity(intent);
+                    context.startActivity(intent)
                 } else {
                     //This screen requires the name of the match_user_id to be displayed, will need to fetch
                     val intent = Intent(context, SelectGenderScreen::class.java)
                     // set the new task and clear flags
                     intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                    context.startActivity(intent);
+                    context.startActivity(intent)
                 }
 
             }
@@ -215,7 +214,7 @@ class Utils {
                     placeholder = R.drawable.girl
                 }
 
-                if (cache == false) {
+                if (!cache) {
                     profilePicUpdated = System.currentTimeMillis()
                 }
                 val newUrl = getImageUrl(url)
@@ -223,22 +222,20 @@ class Utils {
 
                 Picasso
                     .get().isLoggingEnabled = true
-                var requestCreator = Picasso
+                val requestCreator = Picasso
                     .get()
-
                     .load(newUrl)
                     .placeholder(placeholder)
                     .error(placeholder)
 
-                if (cache == false) {
-
+                if (!cache) {
                     requestCreator
                         .networkPolicy(NetworkPolicy.NO_CACHE)
                         .memoryPolicy(MemoryPolicy.NO_CACHE)
                 }
                 //.networkPolicy(NetworkPolicy.NO_STORE)
                 //.memoryPolicy(MemoryPolicy.NO_CACHE, MemoryPolicy.NO_STORE)
-                requestCreator.into(imageView);
+                requestCreator.into(imageView)
             }
         }
 

@@ -54,7 +54,7 @@
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
             android:text="@string/turn_on_location_btn"
             android:textAllCaps="false"
             android:layout_width="match_parent"
