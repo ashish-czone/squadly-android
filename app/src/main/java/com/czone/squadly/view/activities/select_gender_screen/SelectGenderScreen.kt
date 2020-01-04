@@ -51,16 +51,16 @@ class SelectGenderScreen : AppCompatActivity() {
             male_text.setTextColor(Color.parseColor("#FFFFFF"))
             female_block.setBackgroundResource(R.drawable.lightbg_br25)
             female_text.setTextColor(Color.parseColor("#333333"))
-            male_icon.setImageResource(R.drawable.active_male_icon)
-            female_icon.setImageResource(R.drawable.female_icon)
+            male_icon.setImageResource(R.drawable.ic_male_active)
+            female_icon.setImageResource(R.drawable.ic_female)
             gender = value
         } else {
             male_block.setBackgroundResource(R.drawable.lightbg_br25)
             male_text.setTextColor(Color.parseColor("#333333"))
             female_block.setBackgroundResource(R.drawable.accentbg_br25)
             female_text.setTextColor(Color.parseColor("#FFFFFF"))
-            male_icon.setImageResource(R.drawable.male_icon)
-            female_icon.setImageResource(R.drawable.active_female_icon)
+            male_icon.setImageResource(R.drawable.ic_male)
+            female_icon.setImageResource(R.drawable.ic_female_active)
             gender = value
         }
         submit_btn.isEnabled = true

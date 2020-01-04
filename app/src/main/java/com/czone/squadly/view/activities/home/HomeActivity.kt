@@ -5,7 +5,7 @@ import android.os.Bundle
 import com.google.android.material.tabs.TabLayout
 import androidx.viewpager.widget.ViewPager
 import androidx.appcompat.app.AppCompatActivity
-import com.czone.squadly.Adapters.SectionsPagerAdapter
+import com.czone.squadly.adapters.SectionsPagerAdapter
 import android.view.ViewGroup
 import android.graphics.Point
 import com.czone.squadly.R

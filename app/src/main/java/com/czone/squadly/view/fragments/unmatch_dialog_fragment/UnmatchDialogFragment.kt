@@ -8,8 +8,8 @@ import androidx.appcompat.app.AlertDialog
 import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
-import com.czone.squadly.Models.SquadMessage
-import com.czone.squadly.Models.User
+import com.czone.squadly.models.SquadMessage
+import com.czone.squadly.models.User
 import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
 import com.czone.squadly.utils.AppState

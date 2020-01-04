@@ -8,7 +8,7 @@ import android.os.Bundle
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import android.util.Log
 import android.widget.*
-import com.czone.squadly.Models.User
+import com.czone.squadly.models.User
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
 import com.czone.squadly.api.ApiService
@@ -37,7 +37,7 @@ import com.czone.squadly.BuildConfig
 import com.czone.squadly.R
 import com.czone.squadly.utils.GridSpacingItemDecoration
 import com.czone.squadly.utils.ItemMoveCallback
-import com.czone.squadly.Adapters.RecyclerViewAdapter
+import com.czone.squadly.adapters.RecyclerViewAdapter
 import com.czone.squadly.view.activities.unpair_screen.UnpairScreen
 import com.czone.squadly.view.activities.view_profile_of_partner_screen.ViewProfileOfPartnerScreen
 import com.czone.squadly.utils.Utils

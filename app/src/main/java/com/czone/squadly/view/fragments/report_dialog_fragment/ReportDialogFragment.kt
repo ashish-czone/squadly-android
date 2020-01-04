@@ -8,7 +8,7 @@ import androidx.appcompat.app.AlertDialog
 import android.view.View
 import android.widget.*
 import com.czone.squadly.*
-import com.czone.squadly.Models.User
+import com.czone.squadly.models.User
 import com.czone.squadly.api.ApiService
 import com.czone.squadly.view.fragments.home_fragment.HomeFragment
 import com.czone.squadly.utils.AppState

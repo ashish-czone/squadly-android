@@ -10,10 +10,10 @@ import androidx.lifecycle.ViewModelProviders
 import android.util.Log
 import android.widget.LinearLayout
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.czone.squadly.Models.User
+import com.czone.squadly.models.User
 import com.czone.squadly.R
-import com.czone.squadly.viewModel.FirestoreViewModel
-import com.czone.squadly.Adapters.SquadsAdapter
+import com.czone.squadly.view_model.FirestoreViewModel
+import com.czone.squadly.adapters.SquadsAdapter
 import com.czone.squadly.utils.AppState
 import com.google.firebase.firestore.*
 import kotlinx.android.synthetic.main.fragment_chat.*

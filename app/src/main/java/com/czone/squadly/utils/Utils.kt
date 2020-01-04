@@ -20,7 +20,7 @@ import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
 import com.czone.squadly.*
-import com.czone.squadly.Models.User
+import com.czone.squadly.models.User
 import com.czone.squadly.api.ApiService
 import com.czone.squadly.utils.AppConstants.firebaseToken
 import com.czone.squadly.utils.AppConstants.oldFirebaseToken
@@ -83,6 +83,7 @@ class Utils {
                 alertDialog.dismiss()
             }
         }
+
 
         fun makeLinks(txtView: TextView, vararg links: Pair<String, View.OnClickListener>) {
             val spannableString = SpannableString(txtView.text)

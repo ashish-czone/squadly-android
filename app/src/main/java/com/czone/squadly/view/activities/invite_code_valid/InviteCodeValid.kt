@@ -8,11 +8,11 @@ import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
 import com.czone.squadly.utils.AppState
-import com.czone.squadly.Models.User
+import com.czone.squadly.models.User
 import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
 import com.czone.squadly.view.activities.login_for_invite.LoginForInvite
-import com.czone.squadly.view.activities.on_boarding_complete_screen.OnboardingCompleteScreen
+import com.czone.squadly.view.activities.on_boarding_complete_screen.OnBoardingCompleteScreen
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import io.reactivex.android.schedulers.AndroidSchedulers
@@ -87,7 +87,7 @@ class InviteCodeValid : AppCompatActivity() {
         if(json["success"].asBoolean == true){
             val user: User? = Gson().fromJson(json, User::class.java)
             AppState.create().saveUser(user!!)
-            val intent = Intent(this, OnboardingCompleteScreen::class.java)
+            val intent = Intent(this, OnBoardingCompleteScreen::class.java)
             // set the new task and clear flags
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             intent.putExtra("inviteCodeUser", codeName)

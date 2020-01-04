@@ -26,9 +26,9 @@
         <ImageView
                 android:id="@+id/imageView"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="@dimen/_204sdp"
                 android:layout_gravity="center"
-                android:src="@drawable/login"
+                android:src="@drawable/ic_login_intro"
                 app:layout_constraintBottom_toBottomOf="@+id/view"
                 app:layout_constraintTop_toTopOf="@+id/view" />
 
@@ -103,7 +103,7 @@
                     android:textSize="@dimen/_18sdp" />
         </LinearLayout>
 
-        <ProgressBar
+        <!--<ProgressBar
                 android:id="@+id/progressBar_cyclic"
                 android:layout_width="50dp"
                 android:layout_height="50dp"
@@ -113,7 +113,7 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                app:layout_constraintTop_toTopOf="parent" />-->
 
         <TextView
                 android:id="@+id/my_text_view"

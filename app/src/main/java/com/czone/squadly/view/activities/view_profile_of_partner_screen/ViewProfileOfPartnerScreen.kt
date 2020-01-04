@@ -13,10 +13,10 @@ import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.viewpager2.widget.ViewPager2
 import com.czone.squadly.utils.AppState
-import com.czone.squadly.Models.User
+import com.czone.squadly.models.User
 import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
-import com.czone.squadly.Adapters.SliderAdapter
+import com.czone.squadly.adapters.SliderAdapter
 import com.czone.squadly.view.activities.edit_your_profile.EditYourProfileScreen
 import com.czone.squadly.utils.Utils
 import com.google.gson.Gson

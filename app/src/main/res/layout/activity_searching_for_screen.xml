@@ -1,173 +1,179 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-        xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:tools="http://schemas.android.com/tools"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         tools:context=".view.activities.searching_for_screen.SearchingForScreen">
 
-        <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="16dp"
-        android:weightSum="5"
-        android:clickable="true"
-        android:focusable="true"
-        >
-            <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/searching_for_heading"
-                    android:layout_marginTop="24dp"
-                    android:textSize="24sp"
-                    android:textColor="@color/colorAccent"
-                    android:layout_marginBottom="20dp"
-                    android:fontFamily="@font/notosans_bold"
 
-            />
-            <LinearLayout
-            android:layout_height="0dp"
+    <LinearLayout
             android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/_15sdp"
+            android:layout_marginEnd="@dimen/_15sdp"
+            android:clickable="true"
+            android:focusable="true"
             android:orientation="vertical"
-            android:weightSum="4"
-            android:layout_weight="5">
-                <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:background="@drawable/card"
-                        android:gravity="center_vertical"
-                        android:padding="20dp"
-                        android:layout_marginTop="5dp"
-                        android:layout_marginBottom="5dp"
-                        android:layout_weight="1"
-                        android:focusable="true"
-                        android:clickable="true"
-                        android:id="@+id/option_date"
-                >
-                    <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/option1a"
-                            android:textSize="16sp"
-                            android:textStyle="bold"
-                            android:textColor="#333"
-                    />
-                    <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/option1b"
-                            android:layout_marginTop="8dp"
-                            android:textColor="#333"
-                            android:textSize="12sp"/>
-                </LinearLayout>
-                <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:background="@drawable/card"
-                        android:gravity="center_vertical"
-                        android:padding="20dp"
-                        android:layout_marginTop="5dp"
-                        android:layout_marginBottom="5dp"
-                        android:layout_weight="1"
-                        android:focusable="true"
-                        android:clickable="true"
-                        android:id="@+id/option_platonic"
-                >
-                    <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/option2a"
-                            android:textSize="16sp"
-                            android:textStyle="bold"
-                            android:textColor="#333"/>
-                    <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/option2b"
-                            android:layout_marginTop="8dp"
-                            android:textSize="12sp"
-                            android:textColor="#333"/>
-                </LinearLayout>
-                <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:background="@drawable/card"
-                        android:gravity="center_vertical"
-                        android:padding="20dp"
-                        android:layout_marginTop="5dp"
-                        android:layout_marginBottom="5dp"
-                        android:layout_weight="1"
-                        android:focusable="true"
-                        android:clickable="true"
-                        android:id="@+id/option_couple_friends"
-                >
-                    <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/option3a"
-                            android:textSize="16sp"
-                            android:textStyle="bold"
-                            android:textColor="#333"/>
-                    <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/option3b"
-                            android:layout_marginTop="8dp"
-                            android:textSize="12sp"
-                            android:textColor="#333"/>
-                </LinearLayout>
-                <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:background="@drawable/card"
-                        android:gravity="center_vertical"
-                        android:padding="20dp"
-                        android:layout_marginTop="5dp"
-                        android:layout_marginBottom="5dp"
-                        android:layout_weight="1"
-                        android:focusable="true"
-                        android:clickable="true"
-                        android:id="@+id/option_couple_kids"
-                >
-                    <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/option4a"
-                            android:textSize="16sp"
-                            android:textStyle="bold"
-                            android:textColor="#333"/>
-                    <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/option4b"
-                            android:layout_marginTop="8dp"
-                            android:textSize="12sp"
-                            android:textColor="#333"/>
-                </LinearLayout>
-            </LinearLayout>
-            <androidx.appcompat.widget.AppCompatButton
-                    android:text="@string/submit_btn_text"
-                    android:textAllCaps="false"
-                    android:layout_marginTop="30dp"
-                    android:layout_marginBottom="30dp"
+            android:weightSum="5">
+
+        <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:layout_marginBottom="@dimen/_12sdp"
+                android:fontFamily="@font/notosans_bold"
+                android:text="@string/searching_for_heading"
+                android:textColor="@color/colorAccent"
+                android:textSize="@dimen/_18sdp" />
+
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="5"
+                android:orientation="vertical"
+                android:weightSum="4">
+
+            <LinearLayout
+                    android:id="@+id/option_date"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:id="@+id/searching_for_submit"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    android:background="@drawable/faded_shape"
-                    android:textColor="@color/white"
-                    android:enabled="false"
-                    android:fontFamily="@font/notosans_medium"
-                    android:textSize="16sp"/>
+                    android:layout_marginTop="@dimen/_3sdp"
+                    android:layout_marginBottom="@dimen/_3sdp"
+                    android:layout_weight="1"
+                    android:background="@drawable/card"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="vertical"
+                    android:padding="@dimen/_10sdp">
+
+                <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/option1a"
+                        android:textColor="#333"
+                        android:textSize="@dimen/_14sdp"
+                        android:textStyle="bold" />
+
+                <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:text="@string/option1b"
+                        android:textColor="#333"
+                        android:textSize="@dimen/_10sdp" />
+            </LinearLayout>
+
+            <LinearLayout
+                    android:id="@+id/option_platonic"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_3sdp"
+                    android:layout_marginBottom="@dimen/_3sdp"
+                    android:layout_weight="1"
+                    android:background="@drawable/card"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="vertical"
+                    android:padding="@dimen/_10sdp">
+
+                <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/option2a"
+                        android:textColor="#333"
+                        android:textSize="@dimen/_14sdp"
+                        android:textStyle="bold" />
+
+                <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:text="@string/option2b"
+                        android:textColor="#333"
+                        android:textSize="@dimen/_10sdp" />
+            </LinearLayout>
+
+            <LinearLayout
+                    android:id="@+id/option_couple_friends"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_3sdp"
+                    android:layout_marginBottom="@dimen/_3sdp"
+                    android:layout_weight="1"
+                    android:background="@drawable/card"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="vertical"
+                    android:padding="@dimen/_10sdp">
+
+                <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/option3a"
+                        android:textColor="#333"
+                        android:textSize="@dimen/_14sdp"
+                        android:textStyle="bold" />
+
+                <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:text="@string/option3b"
+                        android:textColor="#333"
+                        android:textSize="@dimen/_10sdp" />
+            </LinearLayout>
+
+            <LinearLayout
+                    android:id="@+id/option_couple_kids"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_3sdp"
+                    android:layout_marginBottom="@dimen/_3sdp"
+                    android:layout_weight="1"
+                    android:background="@drawable/card"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="vertical"
+                    android:padding="@dimen/_10sdp">
+
+                <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/option4a"
+                        android:textColor="#333"
+                        android:textSize="@dimen/_14sdp"
+                        android:textStyle="bold" />
+
+                <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:text="@string/option4b"
+                        android:textColor="#333"
+                        android:textSize="@dimen/_10sdp" />
+            </LinearLayout>
         </LinearLayout>
+
+
+        <com.google.android.material.button.MaterialButton
+                android:id="@+id/searching_for_submit"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_46sdp"
+                android:layout_margin="@dimen/_5sdp"
+                android:backgroundTint="@color/colorAccent"
+                android:enabled="false"
+                android:fontFamily="@font/notosans_medium"
+                android:text="@string/submit_btn_text"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_14sdp"
+                app:cornerRadius="@dimen/_24sdp" />
+    </LinearLayout>
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

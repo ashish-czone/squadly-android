@@ -24,9 +24,9 @@
     <ImageView
             android:id="@+id/imageView"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="@dimen/_210sdp"
             android:layout_gravity="center"
-            android:src="@drawable/intro3"
+            android:src="@drawable/ic_intro_3"
             app:layout_constraintBottom_toBottomOf="@+id/view"
             app:layout_constraintTop_toTopOf="@+id/view" />
 

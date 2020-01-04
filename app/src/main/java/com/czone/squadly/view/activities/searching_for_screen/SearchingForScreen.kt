@@ -7,89 +7,80 @@ import android.os.Bundle
 import android.view.View
 import android.widget.*
 import com.czone.squadly.R
+import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view.activities.select_age_screen.SelectAgeScreen
-import com.czone.squadly.utils.AppState
+import kotlinx.android.synthetic.main.activity_searching_for_screen.*
 
 class SearchingForScreen : AppCompatActivity() {
 
-    private lateinit var searchingForBtn: Button;
 
-    private var options: ArrayList<LinearLayout> = ArrayList();
+    private var options: ArrayList<LinearLayout> = ArrayList()
 
 //    var disposable: Disposable? = null
 
-    var searchingFor:Int? = null;
+    private var searchingFor: Int? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_searching_for_screen)
 
-        var user = AppState.create().getUser();
+        val user = AppPreferences.getUser()
 //        if(user != null){
-//            searchingFor = user.userDetails.login_reason!!;
+//            searchingFor = user.userDetails.login_reason!!
 //        }
-
-
-
-        searchingForBtn = findViewById<Button>(R.id.searching_for_submit);
-        searchingForBtn.setOnClickListener {
+        searching_for_submit.setOnClickListener {
             user!!.userDetails.login_reason = searchingFor
-            AppState.create().saveUser(user!!);
-            startActivity(Intent(this, SelectAgeScreen::class.java));
+            AppPreferences.saveUser(user)
+            startActivity(Intent(this, SelectAgeScreen::class.java))
         }
 
-        val option1:LinearLayout = findViewById(R.id.option_date)
-        option1.setOnClickListener {
+        option_date.setOnClickListener {
             onOptionClicked(it, 1)
         }
 
-        options.add(option1)
+        options.add(option_date)
 
-        val option2:LinearLayout = findViewById(R.id.option_platonic)
-        option2.setOnClickListener {
+        option_platonic.setOnClickListener {
             onOptionClicked(it, 2)
         }
 
-        options.add(option2)
+        options.add(option_platonic)
 
-        val option3:LinearLayout = findViewById(R.id.option_couple_friends)
-        option3.setOnClickListener {
+        option_couple_friends.setOnClickListener {
             onOptionClicked(it, 3)
         }
 
-        options.add(option3)
+        options.add(option_couple_friends)
 
-        val option4:LinearLayout = findViewById(R.id.option_couple_kids)
-        option4.setOnClickListener {
+        option_couple_kids.setOnClickListener {
             onOptionClicked(it, 4)
         }
 
-        options.add(option4)
+        options.add(option_couple_kids)
 
         options.forEachIndexed { index, linearLayout ->
-            if (index+1 == searchingFor){
+            if (index + 1 == searchingFor) {
                 onOptionClicked(linearLayout, index)
             }
         }
 
     }
 
-    fun onOptionClicked(view: View, value: Int){
+    private fun onOptionClicked(view: View, value: Int) {
         options.forEach {
             it.isSelected = false
-            var txt1: TextView = it.getChildAt(0) as TextView;
+            val txt1: TextView = it.getChildAt(0) as TextView
             txt1.setTextColor(Color.parseColor("#000000"))
-            var txt2: TextView = it.getChildAt(1) as TextView;
+            val txt2: TextView = it.getChildAt(1) as TextView
             txt2.setTextColor(Color.parseColor("#000000"))
-
             searchingFor = value
         }
-        searchingForBtn.isEnabled = true
+        searching_for_submit.isEnabled = true
         view.isSelected = true
-        var lay:LinearLayout = view as LinearLayout;
-        var txt1: TextView = lay.getChildAt(0) as TextView;
+        val lay: LinearLayout = view as LinearLayout
+        val txt1: TextView = lay.getChildAt(0) as TextView
         txt1.setTextColor(Color.parseColor("#FFFFFF"))
-        var txt2: TextView = lay.getChildAt(1) as TextView;
+        val txt2: TextView = lay.getChildAt(1) as TextView
         txt2.setTextColor(Color.parseColor("#FFFFFF"))
     }
 
@@ -113,9 +104,9 @@ class SearchingForScreen : AppCompatActivity() {
 //
 //    private fun showResult(result: JSONObject){
 //        if(result["success"] == true){
-//            startActivity(Intent(this, TurnOnLocationScreen::class.java));
+//            startActivity(Intent(this, TurnOnLocationScreen::class.java))
 //        }else if(result["success"] == false){
-//            //Log.d("error", result['message']);
+//            //Log.d("error", result['message'])
 //            val text = "Hello toast!"
 //            val duration = Toast.LENGTH_SHORT
 //            Toast.makeText(applicationContext, text, duration).also(block = Toast::show)

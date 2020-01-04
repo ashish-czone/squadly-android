@@ -11,8 +11,8 @@ import android.util.Log
 import android.widget.*
 import androidx.viewpager2.widget.ViewPager2
 import com.czone.squadly.view.activities.its_match_screen.ItsMatchScreen
-import com.czone.squadly.Models.Squad
-import com.czone.squadly.Models.User
+import com.czone.squadly.models.Squad
+import com.czone.squadly.models.User
 import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
 import com.czone.squadly.utils.AppState
@@ -28,7 +28,7 @@ import kotlinx.android.synthetic.main.fragment_home.profile2_subtext
 import kotlinx.android.synthetic.main.fragment_home.profile2_text
 import kotlinx.android.synthetic.main.fragment_profile.profile1_subtext
 import kotlinx.android.synthetic.main.fragment_profile.profile1_text
-import com.czone.squadly.Adapters.SliderAdapter
+import com.czone.squadly.adapters.SliderAdapter
 import com.czone.squadly.view.fragments.home_host_fragment.HomeHostFragment
 import com.czone.squadly.view.fragments.report_dialog_fragment.ReportDialogFragment
 import com.google.android.material.floatingactionbutton.FloatingActionButton

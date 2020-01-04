@@ -1,0 +1,38 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="164dp"
+    android:height="280dp"
+    android:viewportWidth="164"
+    android:viewportHeight="280">
+  <path
+      android:pathData="M30,16L134,16A8,8 0,0 1,142 24L142,248A8,8 0,0 1,134 256L30,256A8,8 0,0 1,22 248L22,24A8,8 0,0 1,30 16z"
+      android:fillColor="#4A4AAF"/>
+  <path
+      android:pathData="M30,14L134,14A10,10 0,0 1,144 24L144,248A10,10 0,0 1,134 258L30,258A10,10 0,0 1,20 248L20,24A10,10 0,0 1,30 14z"
+      android:strokeWidth="4"
+      android:fillColor="#00000000"
+      android:strokeColor="#6363C9"/>
+  <path
+      android:pathData="M58,42m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0"
+      android:fillColor="#ffffff"/>
+  <path
+      android:pathData="M74,42m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0"
+      android:fillColor="#ffffff"/>
+  <path
+      android:pathData="M90,42m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0"
+      android:fillColor="#ffffff"/>
+  <path
+      android:pathData="M106,42m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0"
+      android:fillColor="#ffffff"/>
+  <path
+      android:pathData="M159.498,68C159.931,68 160.154,68.755 159.88,69.209C158.828,70.953 158.124,72.499 158.122,74.923V90.154C158.122,91.556 157.353,92 156.315,92H53.88C52.841,92 52,91.556 52,90.154V69.846C52,68.444 52.841,68 53.88,68H159.498Z"
+      android:fillColor="#ffffff"/>
+  <path
+      android:pathData="M4.502,112C4.069,112 3.846,112.755 4.12,113.209C5.172,114.953 5.876,116.499 5.878,118.923V134.154C5.878,135.556 6.647,136 7.685,136H110.12C111.158,136 112,135.556 112,134.154V113.846C112,112.444 111.158,112 110.12,112H4.502Z"
+      android:fillColor="#ffffff"/>
+  <path
+      android:pathData="M159.498,156C159.931,156 160.154,156.755 159.88,157.209C158.828,158.953 158.124,160.499 158.122,162.923V178.154C158.122,179.556 157.353,180 156.315,180H53.88C52.841,180 52,179.556 52,178.154V157.846C52,156.444 52.841,156 53.88,156H159.498Z"
+      android:fillColor="#ffffff"/>
+  <path
+      android:pathData="M4.502,200C4.069,200 3.846,200.755 4.12,201.209C5.172,202.953 5.876,204.499 5.878,206.923V222.154C5.878,223.556 6.647,224 7.685,224H110.12C111.158,224 112,223.556 112,222.154V201.846C112,200.444 111.158,200 110.12,200H4.502Z"
+      android:fillColor="#ffffff"/>
+</vector>

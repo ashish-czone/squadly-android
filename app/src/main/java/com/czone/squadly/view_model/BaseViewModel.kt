@@ -1,0 +1,125 @@
+package com.czone.squadly.view_model
+
+import android.app.Dialog
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
+import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
+import com.czone.squadly.R
+import com.czone.squadly.api.ApiService
+import com.czone.squadly.utils.ResponseStatus
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.schedulers.Schedulers
+
+class BaseViewModel : ViewModel() {
+
+    private val compositeDisposable = CompositeDisposable()
+    private val response = MutableLiveData<ResponseStatus>()
+    private var dialog: Dialog? = null
+
+
+    fun login(loginRequest: MutableMap<String, Any?>) {
+
+        val disposable = ApiService.instance.login(loginRequest)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe(
+                { result ->
+                    response.value = ResponseStatus(
+                        success = true,
+                        data = result
+                    )
+                },
+                { error ->
+                    response.value = ResponseStatus(
+                        error = true,
+                        errorMessage = error.message
+                    )
+                }
+            )
+        compositeDisposable.add(disposable)
+    }
+
+    fun onBoarding(request: MutableMap<String, Any?>){
+        val disposable = ApiService.instance.onboarding(request)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe(
+                { result ->
+                    response.value = ResponseStatus(
+                        success = true,
+                        data = result
+                    )
+                },
+                { error ->
+                    response.value = ResponseStatus(
+                        error = true,
+                        errorMessage = error.message
+                    )
+                }
+            )
+
+        compositeDisposable.add(disposable)
+    }
+
+    fun getUpdatedDetails(requestId:MutableMap<String,Any?>){
+
+        ApiService.instance.getUpdatedUserDetails(requestId)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe(
+                { result ->
+                    response.value = ResponseStatus(
+                        success = true,
+                        data = result
+                    )
+                },
+                { error ->
+                    response.value = ResponseStatus(
+                        error = true,
+                        errorMessage = error.message
+                    )
+                }
+            )
+    }
+
+    fun getResponse() = response
+
+    fun clearDisposables() {
+        compositeDisposable.clear()
+    }
+
+    fun showProgressDialog(context: AppCompatActivity) {
+        if (dialog == null) {
+            dialog = Dialog(context)
+            dialog?.setContentView(R.layout.dialog_progress)
+            dialog?.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            dialog?.setCancelable(false)
+            dialog?.show()
+        }
+    }
+
+    fun hideProgressDialog() = dialog?.apply { dismiss() }
+    fun getProfileDetails(request: MutableMap<String, Any?>) {
+        ApiService.instance.getProfile(request)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe(
+                { result ->
+                    response.value = ResponseStatus(
+                        success = true,
+                        data = result
+                    )
+                },
+                { error ->
+                    response.value = ResponseStatus(
+                        error = true,
+                        errorMessage = error.message
+                    )
+                }
+            )
+    }
+
+}

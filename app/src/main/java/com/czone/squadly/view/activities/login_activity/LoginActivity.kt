@@ -6,12 +6,14 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.widget.Toast
-import com.czone.squadly.Models.User
+import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModelProviders
+import com.czone.squadly.models.User
 import com.czone.squadly.R
-import com.czone.squadly.api.ApiService
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view.activities.enter_invite_code.EnterInviteCodeScreen
 import com.czone.squadly.utils.Utils
+import com.czone.squadly.view_model.BaseViewModel
 import com.facebook.CallbackManager
 import com.facebook.FacebookCallback
 import com.facebook.FacebookException
@@ -22,24 +24,23 @@ import com.google.android.gms.tasks.OnCompleteListener
 import com.google.firebase.iid.FirebaseInstanceId
 import com.google.gson.Gson
 import com.google.gson.JsonObject
-import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
-import io.reactivex.schedulers.Schedulers
 import kotlinx.android.synthetic.main.activity_login.*
 import org.json.JSONObject
 import java.util.*
 
+
 class LoginActivity : AppCompatActivity() {
 
     private var callbackManager: CallbackManager? = null
-
+    private lateinit var baseViewModel: BaseViewModel
     var disposable: Disposable? = null
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
-
+        baseViewModel = ViewModelProviders.of(this).get(BaseViewModel::class.java)
         Utils.makeLinks(
             my_text_view,
             Pair("Terms of Service", View.OnClickListener {
@@ -81,6 +82,8 @@ class LoginActivity : AppCompatActivity() {
             startActivity(Intent(this, EnterInviteCodeScreen::class.java))
         }
 
+        handlingResponse()
+
         //loginBtn.setReadPermissions(Arrays.asList(EMAIL))
         callbackManager = CallbackManager.Factory.create()
         //FB LOGIN
@@ -90,7 +93,7 @@ class LoginActivity : AppCompatActivity() {
                 Log.d("FBLOGIN", loginResult.accessToken.token.toString())
                 Log.d("FBLOGIN", loginResult.recentlyDeniedPermissions.toString())
                 Log.d("FBLOGIN", loginResult.recentlyGrantedPermissions.toString())
-                
+
                 val request =
                     GraphRequest.newMeRequest(loginResult.accessToken) { resObject, _ ->
                         try {
@@ -98,7 +101,7 @@ class LoginActivity : AppCompatActivity() {
                             Log.d("FBLOGIN_JSON_RES", resObject.toString())
 
                             if (resObject.has("id"))
-                                // handleSignInResultFacebook(resObject)
+                            // handleSignInResultFacebook(resObject)
                                 login(resObject)
                             else Log.e("FBLOGIN_FAILD", resObject.toString())
 
@@ -126,8 +129,17 @@ class LoginActivity : AppCompatActivity() {
         })
     }
 
+    private fun handlingResponse() {
+        baseViewModel.getResponse().observe(this, Observer { response ->
+            baseViewModel.hideProgressDialog()
+            if (response.success) showResult(response.data!!)
+            else if (response.error) showError(response.errorMessage)
+        })
+    }
+
     private fun login(fbUser: JSONObject) {
-        progressBar_cyclic.visibility = View.VISIBLE
+
+        baseViewModel.showProgressDialog(this)
         val loginRequest: MutableMap<String, Any?> = mutableMapOf(
             "name" to fbUser["name"],
             "profile_pic" to ((fbUser["picture"] as JSONObject)["data"] as JSONObject)["url"],
@@ -145,23 +157,23 @@ class LoginActivity : AppCompatActivity() {
             loginRequest["emailId"] = fbUser.optString("email")
         }
 
-        disposable =
+        /*disposable =
             ApiService.instance.login(loginRequest)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
                     { result -> showResult(result) },
                     { error -> showError(error.message) }
-                )
+                )*/
+        baseViewModel.login(loginRequest)
     }
 
     override fun onPause() {
         super.onPause()
-        disposable?.dispose()
+        baseViewModel.clearDisposables()
     }
 
     private fun showResult(json: JsonObject) {
-        progressBar_cyclic.visibility = View.GONE
         if (json["success"].asBoolean) {
             val user: User? = Gson().fromJson(json, User::class.java)
             AppPreferences.saveUser(user!!)
@@ -191,7 +203,6 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun showError(error: String?) {
-        progressBar_cyclic.visibility = View.GONE
         Log.e("error", error)
         Toast.makeText(applicationContext, error, Toast.LENGTH_SHORT)
             .show()

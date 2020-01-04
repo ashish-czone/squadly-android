@@ -23,7 +23,7 @@ import android.os.Looper
 import android.provider.Settings
 import android.util.Log
 import androidx.appcompat.app.AlertDialog
-import com.czone.squadly.Models.User
+import com.czone.squadly.models.User
 import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
 import com.czone.squadly.view.activities.invite_your_friend_screen.InviteYourFriendScreen

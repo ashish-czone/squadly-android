@@ -80,7 +80,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                 val notification = NotificationCompat.Builder(this, "default")
                     .setContentTitle(remoteMessage.from)
                     .setContentText(it.body)
-                    .setSmallIcon(R.drawable.notification_icon)
+                    .setSmallIcon(R.mipmap.ic_launcher_round)
                     .build()
                 val manager = NotificationManagerCompat.from(applicationContext)
                 manager.notify(/*notification id*/0, notification)
@@ -96,7 +96,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 //                val notification = NotificationCompat.Builder(this)
 //                    .setContentTitle(remoteMessage.from)
 //                    .setContentText(it.body)
-//                    .setSmallIcon(R.mipmap.ic_launcher)
+//                    .setSmallIcon(R.mipmap.ic_launcher_square)
 //                    .build()
 //                val manager = NotificationManagerCompat.from(applicationContext)
 //                manager.notify(/*notification id*/0, notification)
@@ -152,7 +152,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             }
 
         val defaultSoundUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
-        notificationBuilder.setSmallIcon(R.drawable.notification_icon)
+        notificationBuilder.setSmallIcon(R.mipmap.ic_launcher_round)
             .setContentTitle(title)
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().also {

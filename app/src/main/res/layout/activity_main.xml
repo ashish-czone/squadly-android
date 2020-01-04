@@ -26,6 +26,7 @@
                 android:layout_marginEnd="@dimen/_25sdp"
                 android:layout_marginBottom="@dimen/_40sdp"
                 android:text="@string/intro_next"
+                android:textStyle="bold"
                 app:cornerRadius="@dimen/_18sdp"
                 android:backgroundTint="#F0F0FF"
                 android:textAllCaps="false"

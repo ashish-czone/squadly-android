@@ -21,7 +21,6 @@ import retrofit2.http.Multipart
 
 interface ApiService {
 
-
     @Headers("Content-Type: application/json")
     @POST("login")
     fun login(@Body fbUser:MutableMap<String, Any?>):
@@ -134,8 +133,8 @@ interface ApiService {
         var unpaired: Boolean = false
 
         val instance by lazy {
-            create("https://80203e24.ngrok.io/")
-            //create("http://squadly-test.us-west-2.elasticbeanstalk.com/")
+            //create("https://80203e24.ngrok.io/")
+            create("http://squadly-test.us-west-2.elasticbeanstalk.com/")
         }
 
         fun upload(): ApiService{

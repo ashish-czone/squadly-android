@@ -13,9 +13,9 @@
     <application
             android:name=".MainApplication"
             android:allowBackup="true"
-            android:icon="@drawable/splash_logo"
+            android:icon="@mipmap/ic_launcher_square"
             android:label="@string/app_name"
-            android:roundIcon="@drawable/app_logo_round"
+            android:roundIcon="@mipmap/ic_launcher_round"
             android:supportsRtl="true"
             android:theme="@style/AppTheme"
             android:usesCleartextTraffic="true">
@@ -117,7 +117,7 @@
                 android:theme="@style/AppTheme.NoActionBar.GreyBackground"
                 android:screenOrientation="portrait"/>
         <activity
-                android:name="com.czone.squadly.view.activities.on_boarding_complete_screen.OnboardingCompleteScreen"
+                android:name="com.czone.squadly.view.activities.on_boarding_complete_screen.OnBoardingCompleteScreen"
                 android:theme="@style/AppTheme"
                 android:screenOrientation="portrait"/>
         <activity

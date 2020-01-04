@@ -14,24 +14,19 @@ import android.widget.*
 import androidx.annotation.RequiresApi
 import androidx.emoji.text.EmojiCompat
 import kotlinx.android.synthetic.main.activity_conversation_screen.*
-import com.czone.squadly.Adapters.ChatsAdapter
+import com.czone.squadly.adapters.ChatsAdapter
 import com.google.firebase.firestore.FirebaseFirestore
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.czone.squadly.Models.User
+import com.czone.squadly.models.User
 import com.czone.squadly.utils.AppState
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
-import com.czone.squadly.Models.SquadMessage
+import com.czone.squadly.models.SquadMessage
 import com.czone.squadly.R
-import com.czone.squadly.api.ApiService
-import com.czone.squadly.viewModel.FirestoreViewModel
+import com.czone.squadly.view_model.FirestoreViewModel
 import com.czone.squadly.view.activities.home.HomeActivity
 import com.czone.squadly.utils.Utils
-import com.google.gson.Gson
-import com.google.gson.JsonObject
-import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
-import io.reactivex.schedulers.Schedulers
 
 
 class ConversationScreen : AppCompatActivity() {

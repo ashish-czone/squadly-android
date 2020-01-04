@@ -2,7 +2,7 @@ package com.czone.squadly.utils
 
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.ItemTouchHelper
-import com.czone.squadly.Adapters.RecyclerViewAdapter
+import com.czone.squadly.adapters.RecyclerViewAdapter
 import com.czone.squadly.R
 
 class ItemMoveCallback(private val mAdapter: RecyclerViewAdapter) : ItemTouchHelper.Callback() {

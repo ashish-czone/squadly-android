@@ -6,12 +6,9 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import android.content.Intent
-import android.util.Log
 import android.widget.LinearLayout
-import android.widget.Toast
 import com.czone.squadly.*
-import com.czone.squadly.Models.User
-import com.czone.squadly.api.ApiService
+import com.czone.squadly.models.User
 import com.czone.squadly.view.activities.edit_your_profile.EditYourProfileScreen
 import com.czone.squadly.view.activities.help_centre.HelpCentreScreen
 import com.czone.squadly.view.activities.preferences_screen.PreferencesScreen
@@ -19,11 +16,7 @@ import com.czone.squadly.view.activities.settings_screen.SettingsScreen
 import com.czone.squadly.view.activities.view_profile_of_partner_screen.ViewProfileOfPartnerScreen
 import com.czone.squadly.utils.AppState
 import com.czone.squadly.utils.Utils
-import com.google.gson.Gson
-import com.google.gson.JsonObject
-import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
-import io.reactivex.schedulers.Schedulers
 import kotlinx.android.synthetic.main.fragment_profile.profile1_subtext
 import kotlinx.android.synthetic.main.fragment_profile.profile1_text
 import kotlinx.android.synthetic.main.fragment_profile.profile2_subtext

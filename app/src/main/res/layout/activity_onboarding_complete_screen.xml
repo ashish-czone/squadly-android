@@ -5,72 +5,62 @@
         xmlns:app="http://schemas.android.com/apk/res-auto"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        tools:context=".view.activities.on_boarding_complete_screen.OnboardingCompleteScreen">
+        tools:context=".view.activities.on_boarding_complete_screen.OnBoardingCompleteScreen">
 
-    <LinearLayout android:layout_width="match_parent"
-                  android:layout_height="match_parent"
-                  android:weightSum="10"
-                  android:orientation="vertical">
-        <LinearLayout android:layout_width="match_parent"
-                      android:layout_height="0dp"
-                      android:layout_weight="5"
-                      android:weightSum="1"
-        >
-            <ImageView android:layout_width="match_parent"
-                       android:layout_height="wrap_content"
-                       android:layout_gravity="center"
-                       android:src="@drawable/onboarding_complete"/>
-        </LinearLayout>
-        <LinearLayout android:layout_width="match_parent"
-                      android:layout_height="wrap_content"
-                      android:orientation="vertical"
-                      android:layout_weight="5"
-                      android:layout_margin="20dp">
 
-            <TextView
-                    android:id="@+id/name"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text=""
-                    android:layout_marginTop="24dp"
-                    android:paddingEnd="50dp"
-                    android:textSize="24sp"
-                    android:textColor="@color/colorAccent"
-                    android:layout_marginBottom="10dp"
-                    android:textStyle="bold"
-                    android:lineSpacingExtra="5dp"
-            />
-            <LinearLayout android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          android:orientation="horizontal"
-                          android:weightSum="10">
-                <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="6"
-                        android:text="@string/start_liking"
-                        android:textSize="14sp"
-                        android:textColor="@color/subheading"
-                        android:layout_marginBottom="20dp"
-                        android:lineSpacingExtra="5dp"
-                />
-            </LinearLayout>
-        </LinearLayout>
-    </LinearLayout>
-    <androidx.appcompat.widget.AppCompatButton
-            android:text="@string/got_it"
-            android:textAllCaps="false"
+    <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guideline_middle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.4" />
+
+    <ImageView
+            android:id="@+id/imageView2"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_100sdp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_complete_boarding"
+            app:layout_constraintBottom_toTopOf="@+id/guideline_middle"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+            android:id="@+id/tv_name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:textColor="@color/colorAccent"
+            android:textSize="@dimen/_20sdp"
+            android:textStyle="bold"
+            android:layout_marginStart="@dimen/_15sdp"
+            app:layout_constraintTop_toTopOf="@+id/guideline_middle" />
+
+
+    <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:lineSpacingExtra="2dp"
+            android:textColor="@color/subheading"
+            android:textSize="@dimen/_12sdp"
+            android:text="@string/start_liking"
+            android:layout_marginStart="@dimen/_15sdp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tv_name" />
+
+    <com.google.android.material.button.MaterialButton
             android:id="@+id/got_it_btn"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            android:layout_marginBottom="20dp"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="16dp"
-            android:background="@drawable/inverted_shape"
-            android:textColor="@color/white"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_48sdp"
+            android:layout_margin="@dimen/_12sdp"
             android:fontFamily="@font/notosans_medium"
-            android:textSize="16sp"/>
+            android:text="@string/got_it"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_14sdp"
+            app:backgroundTint="@color/colorAccent"
+            app:cornerRadius="@dimen/_24sdp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -9,7 +9,7 @@ import android.widget.Button
 import android.widget.TextView
 import com.czone.squadly.utils.Utils
 import android.widget.Toast
-import com.czone.squadly.Models.User
+import com.czone.squadly.models.User
 import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
 import com.czone.squadly.view.activities.select_gender_screen.SelectGenderScreen

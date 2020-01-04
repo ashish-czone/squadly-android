@@ -1,13 +1,9 @@
 package com.czone.squadly.utils
 
-import android.content.SharedPreferences
-import org.json.JSONObject
 import android.content.Context.MODE_PRIVATE
-import android.R.id.edit
-import android.content.Context
 import android.util.Log
 import com.czone.squadly.MainApplication
-import com.czone.squadly.Models.User
+import com.czone.squadly.models.User
 import com.czone.squadly.api.ApiService
 import com.google.gson.Gson
 import com.google.gson.JsonObject

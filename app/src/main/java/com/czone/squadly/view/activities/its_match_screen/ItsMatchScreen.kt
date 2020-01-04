@@ -3,11 +3,10 @@ package com.czone.squadly.view.activities.its_match_screen
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import com.czone.squadly.Models.Squad
-import com.czone.squadly.Models.SquadMessage
-import com.czone.squadly.Models.SquadMessageUser
+import com.czone.squadly.models.Squad
+import com.czone.squadly.models.SquadMessage
+import com.czone.squadly.models.SquadMessageUser
 import com.czone.squadly.R
-import com.czone.squadly.api.ApiService
 import com.czone.squadly.view.activities.conversation.ConversationScreen
 import com.czone.squadly.view.activities.home.HomeActivity
 import com.czone.squadly.utils.AppState
