@@ -25,14 +25,11 @@ class SectionsPagerAdapter(private val context: Context, fm: FragmentManager) : 
     override fun getItem(position: Int): Fragment {
         // getItem is called to instantiate the fragment for the given page.
         // Return a PlaceholderFragment (defined as a static inner class below).
-        if(position == 0){
-            return ProfileFragment()
-        }else if(position == 1){
-            return HomeHostFragment()
-        }else if(position == 2){
-            return ChatFragment()
-        }else{
-            return HomeFragment()
+        when (position) {
+            0 -> return ProfileFragment()
+            1 -> return HomeHostFragment()
+            2 -> return ChatFragment()
+            else -> return HomeFragment()
         }
     }
 

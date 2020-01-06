@@ -6,21 +6,17 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import android.content.Intent
-import android.widget.LinearLayout
 import com.czone.squadly.*
 import com.czone.squadly.models.User
+import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view.activities.edit_your_profile.EditYourProfileScreen
 import com.czone.squadly.view.activities.help_centre.HelpCentreScreen
 import com.czone.squadly.view.activities.preferences_screen.PreferencesScreen
 import com.czone.squadly.view.activities.settings_screen.SettingsScreen
 import com.czone.squadly.view.activities.view_profile_of_partner_screen.ViewProfileOfPartnerScreen
-import com.czone.squadly.utils.AppState
 import com.czone.squadly.utils.Utils
-import io.reactivex.disposables.Disposable
-import kotlinx.android.synthetic.main.fragment_profile.profile1_subtext
-import kotlinx.android.synthetic.main.fragment_profile.profile1_text
-import kotlinx.android.synthetic.main.fragment_profile.profile2_subtext
-import kotlinx.android.synthetic.main.fragment_profile.profile2_text
+import com.czone.squadly.utils.capFirst
+import kotlinx.android.synthetic.main.fragment_profile.*
 
 
 /**
@@ -28,110 +24,82 @@ import kotlinx.android.synthetic.main.fragment_profile.profile2_text
  */
 class ProfileFragment : Fragment() {
 
-    private lateinit var edit_your_profile: LinearLayout;
-    private lateinit var preferences: LinearLayout;
-    private lateinit var settings: LinearLayout;
-    private lateinit var blockself: LinearLayout;
-    private lateinit var blockpartner: LinearLayout;
-    private lateinit var help_centre: LinearLayout;
-    private lateinit var partner_account: de.hdodenhof.circleimageview.CircleImageView;
-    private lateinit var self_account: de.hdodenhof.circleimageview.CircleImageView;
-//    val blockself:LinearLayout = findViewById(R.id.block_male);
-//    val blockpartner:LinearLayout = findViewById(R.id.linearLayout);
-
-    var disposable: Disposable? = null
     var user: User? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        val root = inflater.inflate(R.layout.fragment_profile, container, false)
 
-        return root
+        return inflater.inflate(R.layout.fragment_profile, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
 
-        user = AppState.create().getUser()
+        user = AppPreferences.getUser()
 
-        AppState.create().onPartnerFetched { partner ->
-            updatePartnerUI(partner);
+        AppPreferences.onPartnerFetched { partner ->
+            updatePartnerUI(partner)
         }
 
-
-        edit_your_profile = view.findViewById(R.id.edit_your_profile);
         edit_your_profile.setOnClickListener {
-            startActivity(Intent(activity, EditYourProfileScreen::class.java));
+            startActivity(Intent(activity, EditYourProfileScreen::class.java))
         }
 
-        preferences = view.findViewById(R.id.preferences);
         preferences.setOnClickListener {
-            startActivity(Intent(activity, PreferencesScreen::class.java));
+            startActivity(Intent(activity, PreferencesScreen::class.java))
         }
 
-        settings = view.findViewById(R.id.settings);
         settings.setOnClickListener {
-            startActivity(Intent(activity, SettingsScreen::class.java));
+            startActivity(Intent(activity, SettingsScreen::class.java))
         }
 
-        help_centre = view.findViewById(R.id.help_centre);
         help_centre.setOnClickListener {
-            startActivity(Intent(activity, HelpCentreScreen::class.java));
+            startActivity(Intent(activity, HelpCentreScreen::class.java))
         }
-
-
-
-
-
-        self_account = view.findViewById(R.id.self_avatar);
-//        Picasso.get().load(user?.userDetails?.profile_pic).into(self_account);
-        Utils.showProfilePic(self_account, "profile_"+user?.userDetails?._id, user?.userDetails?.gender)
+        
+//        Picasso.get().load(user?.userDetails?.profile_pic).into(self_avatar)
+        Utils.showProfilePic(self_avatar, "profile_"+user?.userDetails?._id, user?.userDetails?.gender)
         profile1_text.text = user?.userDetails?.name
-        profile1_subtext.text = "${user?.userDetails?.age}, ${user?.userDetails?.gender}"
-        self_account.setOnClickListener {
-            var intent = Intent(activity, ViewProfileOfPartnerScreen::class.java)
+        profile1_subtext.text = ("${user?.userDetails?.age}, ${user?.userDetails?.gender?.capFirst()}")
+        self_avatar.setOnClickListener {
+            val intent = Intent(activity, ViewProfileOfPartnerScreen::class.java)
             intent.putExtra("selectedUserType", "self")
-            startActivity(intent);
+            startActivity(intent)
         }
-        blockself = view.findViewById(R.id.block_male);
-        blockself.setOnClickListener {
-            var intent = Intent(activity, ViewProfileOfPartnerScreen::class.java)
+
+        block_self.setOnClickListener {
+            val intent = Intent(activity, ViewProfileOfPartnerScreen::class.java)
             intent.putExtra("selectedUserType", "self")
-            startActivity(intent);
+            startActivity(intent)
 
         }
 
 
     }
 
-    override fun onDestroy() {
-        this.disposable?.dispose()
-        super.onDestroy()
-    }
 
     private fun updatePartnerUI(partner: User){
         if(view == null){
             return
         }
-        partner_account = view!!.findViewById(R.id.partner_avatar);
-        //Picasso.get().load(partner?.userDetails?.profile_pic).into(partner_account);
+        //Picasso.get().load(partner?.userDetails?.profile_pic).into(partner_account)
 
-        Utils.showProfilePic(partner_account, "profile_"+partner?.userDetails?._id, partner?.userDetails?.gender)
-        profile2_text.text = partner?.userDetails?.name
-        profile2_subtext.text = "${partner?.userDetails?.age}, ${partner?.userDetails?.gender}"
-        partner_account.setOnClickListener {
-            var intent = Intent(activity, ViewProfileOfPartnerScreen::class.java)
+        Utils.showProfilePic(partner_avatar, "profile_"+partner.userDetails._id, partner.userDetails.gender)
+        profile2_text.text = partner.userDetails.name
+        profile2_subtext.text = ("${partner.userDetails.age}, ${partner.userDetails.gender?.capFirst()}")
+        partner_avatar.setOnClickListener {
+            val intent = Intent(activity, ViewProfileOfPartnerScreen::class.java)
             intent.putExtra("selectedUserType", "partner")
-            startActivity(intent);
+            startActivity(intent)
         }
-        blockpartner = view!!.findViewById(R.id.linearLayout);
-        blockpartner.setOnClickListener {
-            var intent = Intent(activity, ViewProfileOfPartnerScreen::class.java)
+
+        block_partner.setOnClickListener {
+            val intent = Intent(activity, ViewProfileOfPartnerScreen::class.java)
             intent.putExtra("selectedUserType", "partner")
-            startActivity(intent);
+            startActivity(intent)
 
         }
     }
@@ -140,8 +108,8 @@ class ProfileFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        user = AppState.create().getUser()
-        Utils.showProfilePic(self_account, "profile_"+user?.userDetails?._id, user?.userDetails?.gender)
+        user = AppPreferences.getUser()
+        Utils.showProfilePic(self_avatar, "profile_"+user?.userDetails?._id, user?.userDetails?.gender)
     }
 
 

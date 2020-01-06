@@ -40,6 +40,9 @@ import kotlin.math.cos
 import kotlin.math.round
 import kotlin.math.sin
 
+
+
+
 object Utils {
 
 
@@ -162,6 +165,8 @@ object Utils {
     private fun rad2deg(rad: Double): Double {
         return (rad * 180.0 / Math.PI)
     }
+
+
 
     fun redirectAfterLogin(user: User, context: Context) {
         val intent = if (user.userDetails.Onboarded) {

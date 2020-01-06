@@ -21,6 +21,7 @@ import com.czone.squadly.utils.Utils
 import com.czone.squadly.view_model.BaseViewModel
 import com.google.gson.Gson
 import com.google.gson.JsonObject
+
 /*import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers*/
@@ -56,22 +57,21 @@ class SplashActivity : AppCompatActivity() {
         if (user?.userDetails?._id != null) {
             getUpdatedUserDetails(user.userDetails._id)
             //appConstants()
-        } else {
-            handler.postDelayed({
-                if (!ApiService.unpaired) {
-                    if (user?.userDetails?._id == null) {
-                        val intent = Intent(this, MainActivity::class.java)
-                        startActivity(intent)
-                    } /*else {
-                        Utils.redirectAfterLogin(user, this)
-                    }*/
-
-                    finish()
-                }
-
-
-            }, 3000)
         }
+        handler.postDelayed({
+            if (!ApiService.unpaired) {
+                if (user?.userDetails?._id == null) {
+                    val intent = Intent(this, MainActivity::class.java)
+                    startActivity(intent)
+                } else {
+                    Utils.redirectAfterLogin(user, this)
+                }
+                finish()
+            }
+
+
+        }, 3000)
+
 
     }
 
@@ -82,7 +82,7 @@ class SplashActivity : AppCompatActivity() {
         })
     }
 
-    private fun getUpdatedUserDetails(userId:String) {
+    private fun getUpdatedUserDetails(userId: String) {
         val requestId: MutableMap<String, Any?> = mutableMapOf(
             "_id" to userId
         )
@@ -134,14 +134,14 @@ class SplashActivity : AppCompatActivity() {
             Log.d("error", json["message"].toString())
             Toast.makeText(this, json["message"].toString(), Toast.LENGTH_LONG).show()
         }
-        Utils.redirectAfterLogin(AppPreferences.getUser()!!, this)
+       // Utils.redirectAfterLogin(AppPreferences.getUser()!!, this)
         //ApiService.authUser = user
     }
 
     private fun showError(error: String?) {
         Log.e("error", error)
-        Toast.makeText(this,error, Toast.LENGTH_LONG).show()
-        Utils.redirectAfterLogin(AppPreferences.getUser()!!, this)
+        Toast.makeText(this, error, Toast.LENGTH_LONG).show()
+        //Utils.redirectAfterLogin(AppPreferences.getUser()!!, this)
     }
 
     override fun onPause() {

@@ -32,23 +32,23 @@ class HomeHostFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        HomeFragment.likeBtn = likeBtn
-        HomeFragment.unlikeBtn = unlikeBtn
+        HomeFragment.likeBtn = like_btn
+        HomeFragment.unlikeBtn = unlike_btn
         if (fragment == null) {
-            replaceFragment(HomeFragment());
+            replaceFragment(HomeFragment())
         }
     }
 
 
-    public fun replaceFragment(fragment: Fragment){
-        val transaction = childFragmentManager?.beginTransaction()
+    fun replaceFragment(fragment: Fragment){
+        val transaction = childFragmentManager.beginTransaction()
 
         //val fragment = HomeFragment()
-        transaction?.setCustomAnimations(R.anim.slide_in_bottom, R.anim.slide_out_top)
+        transaction.setCustomAnimations(R.anim.slide_in_bottom, R.anim.slide_out_top)
 
-        transaction?.replace(R.id.hosted_fragment, fragment)
+        transaction.replace(R.id.hosted_fragment, fragment)
         //transaction?.addToBackStack(null)
-        transaction?.commit()
+        transaction.commit()
 
 
     }

@@ -29,6 +29,7 @@ import kotlinx.android.synthetic.main.fragment_home.profile2_text
 import kotlinx.android.synthetic.main.fragment_profile.profile1_subtext
 import kotlinx.android.synthetic.main.fragment_profile.profile1_text
 import com.czone.squadly.adapters.SliderAdapter
+import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view.fragments.home_host_fragment.HomeHostFragment
 import com.czone.squadly.view.fragments.report_dialog_fragment.ReportDialogFragment
 import com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -40,18 +41,12 @@ import kotlinx.android.synthetic.main.fragment_home.progressBar_cyclic
 class HomeFragment() : Fragment() {
 
 
-
     var disposable: Disposable? = null
     var user: User? = null
-    private lateinit var adapter: SliderAdapter
-    private lateinit var slider1:androidx.viewpager2.widget.ViewPager2
-    private lateinit var slider2: androidx.viewpager2.widget.ViewPager2
-
-
 
     //var squads: List<Squad> = mutableListOf()
 
-    companion object{
+    companion object {
         lateinit var likeBtn: FloatingActionButton
         lateinit var unlikeBtn: FloatingActionButton
         private var squads: List<Squad> = mutableListOf()
@@ -63,82 +58,60 @@ class HomeFragment() : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        val root = inflater.inflate(R.layout.fragment_home, container, false)
-
-        return root
+        return inflater.inflate(R.layout.fragment_home, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        user = AppState.create().getUser()
-
-
-
-
-
-//        var sliderView: SliderView = view.findViewById(R.id.imageSlider);
-//
-//            var adapter:SliderAdapter = SliderAdapter(context);
-//
-//            sliderView.setSliderAdapter(adapter);
-//
-//            sliderView.setIndicatorAnimation(IndicatorAnimations.WORM); //set indicator animation by using SliderLayout.IndicatorAnimations. :WORM or THIN_WORM or COLOR or DROP or FILL or NONE or SCALE or SCALE_DOWN or SLIDE and SWAP!!
-//            sliderView.setSliderTransformAnimation(SliderAnimations.SIMPLETRANSFORMATION);
-//            sliderView.setAutoCycleDirection(SliderView.AUTO_CYCLE_DIRECTION_BACK_AND_FORTH);
-//            sliderView.setIndicatorSelectedColor(Color.WHITE);
-//            sliderView.setIndicatorUnselectedColor(Color.GRAY);
-//            sliderView.setScrollTimeInSec(4); //set scroll delay in seconds :
-//            sliderView.startAutoCycle();
-
-
+        user = AppPreferences.getUser()
 
         resume_account_btn.setOnClickListener {
             resumeAccount()
         }
 
         likeBtn.setOnClickListener {
-            if(squads.isEmpty()){
+            if (squads.isEmpty()) {
                 Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
                     .show()
                 return@setOnClickListener
             }
             likeBtn.isEnabled = false
             unlikeBtn.isEnabled = false
-            reportButton.isEnabled= false
-            shareButton.isEnabled= false
-            likebackground.setBackgroundResource(R.drawable.liked)
-            likebackground.visibility = View.VISIBLE
+            reportButton.isEnabled = false
+            shareButton.isEnabled = false
+            like_background.setBackgroundResource(R.drawable.liked)
+            like_background.visibility = View.VISIBLE
             seenSquad()
             progressBar_cyclic.visibility = View.VISIBLE
         }
 
         unlikeBtn.setOnClickListener {
-            if(squads.isEmpty()){
+            if (squads.isEmpty()) {
                 Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
                     .show()
                 return@setOnClickListener
             }
             likeBtn.isEnabled = false
             unlikeBtn.isEnabled = false
-            reportButton.isEnabled= false
-            shareButton.isEnabled= false
-            unlikebackground.setBackgroundResource(R.drawable.disliked)
-            unlikebackground.visibility = View.VISIBLE
+            reportButton.isEnabled = false
+            shareButton.isEnabled = false
+            unlike_background.setBackgroundResource(R.drawable.disliked)
+            unlike_background.visibility = View.VISIBLE
             uneenSquad()
             progressBar_cyclic.visibility = View.VISIBLE
         }
 
         block_user1.setOnClickListener {
-            onUser1ImageClick();
+            onUser1ImageClick()
         }
 
         block_user2.setOnClickListener {
             onUser2ImageClick()
         }
 
-        val reportButton:LinearLayout = view.findViewById(R.id.reportButton)
+        val reportButton: LinearLayout = view.findViewById(R.id.reportButton)
         reportButton.setOnClickListener {
-            if(squads.isEmpty()){
+            if (squads.isEmpty()) {
                 Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
                     .show()
                 return@setOnClickListener
@@ -158,15 +131,18 @@ class HomeFragment() : Fragment() {
 
 
         shareButton.setOnClickListener {
-            if(squads.isEmpty()){
+            if (squads.isEmpty()) {
                 Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
                     .show()
                 return@setOnClickListener
             }
             val sendIntent: Intent = Intent().apply {
                 action = Intent.ACTION_SEND
-                putExtra(Intent.EXTRA_TEXT, "Find ${squads[currentIndex].user1.userDetails.name} & ${squads[currentIndex].user2.userDetails.name} or other nice people to hang out with on Squadly.\n" +
-                        "Download here: <link>")
+                putExtra(
+                    Intent.EXTRA_TEXT,
+                    "Find ${squads[currentIndex].user1.userDetails.name} & ${squads[currentIndex].user2.userDetails.name} or other nice people to hang out with on Squadly.\n" +
+                            "Download here: <link>"
+                )
                 type = "text/plain"
             }
 
@@ -175,21 +151,21 @@ class HomeFragment() : Fragment() {
         }
 
 
-        var tsLong = System.currentTimeMillis()/1000;
+        var tsLong = System.currentTimeMillis() / 1000
 
-        if(user != null){
-            if(user!!.userDetails.pause != null){
+        if (user != null) {
+            if (user!!.userDetails.pause != null) {
                 val pauseTime = user!!.userDetails.pause?.get("time")!!
-                if(pauseTime > tsLong){
+                if (pauseTime > tsLong) {
                     squads_container.visibility = View.GONE
                     paused_account.visibility = View.VISIBLE
 
                     likeBtn.hide()
                     unlikeBtn.hide()
-                }else{
+                } else {
                     getNextSquads()
                 }
-            }else{
+            } else {
                 getNextSquads()
             }
         }
@@ -203,8 +179,8 @@ class HomeFragment() : Fragment() {
 
     private fun resumeAccount() {
 //        val nameTxt: EditText = findViewById(R.id.input_name)
-        user = AppState.create().getUser();
-        val pauseAccountRequest:MutableMap<String, Any?> = mutableMapOf(
+        user = AppPreferences.getUser()
+        val pauseAccountRequest: MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
             "time_sec" to "-1"
         )
@@ -220,9 +196,9 @@ class HomeFragment() : Fragment() {
     }
 
     private fun showResumeResult(json: JsonObject) {
-        if (json["success"].asBoolean == true) {
+        if (json["success"].asBoolean) {
             val user: User? = Gson().fromJson(json, User::class.java)
-            AppState.create().saveUser(user!!)
+            AppPreferences.saveUser(user!!)
             Log.d("info", user.toString())
             val duration = Toast.LENGTH_SHORT
             Toast.makeText(context, "Account Resumed", duration)
@@ -232,11 +208,8 @@ class HomeFragment() : Fragment() {
             likeBtn.show()
             unlikeBtn.show()
             getNextSquads()
-
-
-
-        } else if(json["success"].asBoolean == false){
-            Log.d("error", json["message"].toString());
+        } else if (!json["success"].asBoolean) {
+            Log.d("error", json["message"].toString())
             val duration = Toast.LENGTH_SHORT
             Toast.makeText(context, json["message"].toString(), duration)
                 .show()
@@ -245,22 +218,22 @@ class HomeFragment() : Fragment() {
         }
     }
 
-    private fun showResumeError(error:String?){
+    private fun showResumeError(error: String?) {
         Log.e("error", error)
     }
 
-    private fun showResult(result: JsonObject){
-        if(progressBar_cyclic != null){
+    private fun showResult(result: JsonObject) {
+        if (progressBar_cyclic != null) {
             progressBar_cyclic.visibility = View.GONE
         }
 
-        if(result["success"].asBoolean == true){
-            val listType = object : TypeToken<List<Squad>>() { }.type
+        if (result["success"].asBoolean == true) {
+            val listType = object : TypeToken<List<Squad>>() {}.type
             squads = Gson().fromJson(result["data"], listType)
 
             showSquad()
 
-        }else if(result["success"].asBoolean == false){
+        } else if (result["success"].asBoolean == false) {
 
             val duration = Toast.LENGTH_SHORT
             Toast.makeText(context, result["message"].toString(), duration)
@@ -273,11 +246,11 @@ class HomeFragment() : Fragment() {
     }
 
 
-    private fun getNextSquads(){
-        if(squads.isEmpty() || currentIndex >= squads.size){
+    private fun getNextSquads() {
+        if (squads.isEmpty() || currentIndex >= squads.size) {
             currentIndex = 0
             progressBar_cyclic.visibility = View.VISIBLE
-            val request:MutableMap<String, Any?> = mutableMapOf(
+            val request: MutableMap<String, Any?> = mutableMapOf(
 
                 "_id" to user?.userDetails?._id.toString()
             )
@@ -289,21 +262,21 @@ class HomeFragment() : Fragment() {
                         { result -> showResult(result) },
                         { error -> showError(error.message) }
                     )
-        }else{
+        } else {
             showSquad()
         }
 
     }
 
-    private fun showSquad(){
+    private fun showSquad() {
 
-        if(squads.count() == 0){
+        if (squads.count() == 0) {
             squads_container.visibility = View.GONE
             likeBtn.hide()
             unlikeBtn.hide()
             empty_home.visibility = View.VISIBLE
             return
-        }else{
+        } else {
             squads_container.visibility = View.VISIBLE
             likeBtn.show()
             unlikeBtn.show()
@@ -311,22 +284,23 @@ class HomeFragment() : Fragment() {
         }
 
         val squad = squads[currentIndex]
-//        Picasso.get().load("https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/profile_2130699300289688").into(profile1_pic);
-        //Picasso.get().load(squad.user1!!.userDetails.profile_pic).into(profile1_pic);
+//        Picasso.get().load("https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/profile_2130699300289688").into(profile1_pic)
+        //Picasso.get().load(squad.user1!!.userDetails.profile_pic).into(profile1_pic)
         //Utils.showProfilePic(self_pic, squad.user1!!.userDetails.profile_pic, squad.user1!!.userDetails.gender)
-        if(squad.user1!!.userDetails.images.count() > 1){
+        if (squad.user1!!.userDetails.images.count() > 1) {
 
-            for (i in 0 until user1_slider_indicator.childCount){
-                if( i < squad.user1!!.userDetails.images.count()){
+            for (i in 0 until user1_slider_indicator.childCount) {
+                if (i < squad.user1!!.userDetails.images.count()) {
                     user1_slider_indicator.getChildAt(i).visibility = View.VISIBLE
-                }else{
+                } else {
                     user1_slider_indicator.getChildAt(i).visibility = View.GONE
                 }
 
             }
-            var lastImage = (user1_slider_indicator.getChildAt(squad.user1!!.userDetails.images.count() - 1) as ImageView)
+            var lastImage =
+                (user1_slider_indicator.getChildAt(squad.user1!!.userDetails.images.count() - 1) as ImageView)
             var lp = lastImage.layoutParams as ViewGroup.MarginLayoutParams
-            lp.setMargins(0, 0, 0, 0);
+            lp.setMargins(0, 0, 0, 0)
             lastImage.layoutParams = lp
             lastImage.requestLayout()
             user1_slider_indicator.visibility = View.VISIBLE
@@ -337,17 +311,17 @@ class HomeFragment() : Fragment() {
                 squad.user1!!.userDetails.images,
                 this.onUser1ImageClick,
                 squad.user1!!.userDetails.gender!!
-            );
+            )
 
         user1_slider.adapter = adapter
-        user1_slider.registerOnPageChangeCallback(object: ViewPager2.OnPageChangeCallback() {
+        user1_slider.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             //override method(s) what you need it
             override fun onPageSelected(position: Int) {
                 super.onPageSelected(position)
-                for (i in 0 until squad.user1!!.userDetails.images.count()){
-                    if( i == position ){
+                for (i in 0 until squad.user1!!.userDetails.images.count()) {
+                    if (i == position) {
                         (user1_slider_indicator.getChildAt(i) as ImageView).setImageResource(R.drawable.white_dot)
-                    }else{
+                    } else {
                         (user1_slider_indicator.getChildAt(i) as ImageView).setImageResource(R.drawable.white_dot_25)
                     }
 
@@ -358,24 +332,25 @@ class HomeFragment() : Fragment() {
 
         profile1_text.text = squad.user1.userDetails.name
         profile1_subtext.text = "${squad.user1.userDetails.age}, ${squad.user1.userDetails.gender}"
-//        Picasso.get().load("http://i.imgur.com/DvpvklR.png").into(profile2_pic);
-        //Picasso.get().load(squad.user2!!.userDetails.profile_pic).into(profile2_pic);
+//        Picasso.get().load("http://i.imgur.com/DvpvklR.png").into(profile2_pic)
+        //Picasso.get().load(squad.user2!!.userDetails.profile_pic).into(profile2_pic)
         //Utils.showProfilePic(partner_pic, squad.user2!!.userDetails.profile_pic, squad.user2!!.userDetails.gender)
         profile2_text.text = squad.user2.userDetails.name
         profile2_subtext.text = "${squad.user2.userDetails.age}, ${squad.user2.userDetails.gender}"
-        if(squad.user2!!.userDetails.images.count() > 1){
+        if (squad.user2!!.userDetails.images.count() > 1) {
 
-            for (i in 0 until user2_slider_indicator.childCount){
-                if( i < squad.user2!!.userDetails.images.count()){
+            for (i in 0 until user2_slider_indicator.childCount) {
+                if (i < squad.user2!!.userDetails.images.count()) {
                     user2_slider_indicator.getChildAt(i).visibility = View.VISIBLE
-                }else{
+                } else {
                     user2_slider_indicator.getChildAt(i).visibility = View.GONE
                 }
 
             }
-            var lastImage = (user2_slider_indicator.getChildAt(squad.user2!!.userDetails.images.count() - 1) as ImageView)
+            var lastImage =
+                (user2_slider_indicator.getChildAt(squad.user2!!.userDetails.images.count() - 1) as ImageView)
             var lp = lastImage.layoutParams as ViewGroup.MarginLayoutParams
-            lp.setMargins(0, 0, 0, 0);
+            lp.setMargins(0, 0, 0, 0)
             lastImage.layoutParams = lp
             lastImage.requestLayout()
             user2_slider_indicator.visibility = View.VISIBLE
@@ -386,17 +361,17 @@ class HomeFragment() : Fragment() {
                 squad.user2!!.userDetails.images,
                 this.onUser2ImageClick,
                 squad.user2!!.userDetails.gender!!
-            );
+            )
         user2_slider.adapter = adapter2
 
-        user2_slider.registerOnPageChangeCallback(object: ViewPager2.OnPageChangeCallback() {
+        user2_slider.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             //override method(s) what you need it
             override fun onPageSelected(position: Int) {
                 super.onPageSelected(position)
-                for (i in 0 until squad.user2!!.userDetails.images.count()){
-                    if( i == position ){
+                for (i in 0 until squad.user2!!.userDetails.images.count()) {
+                    if (i == position) {
                         (user2_slider_indicator.getChildAt(i) as ImageView).setImageResource(R.drawable.white_dot)
-                    }else{
+                    } else {
                         (user2_slider_indicator.getChildAt(i) as ImageView).setImageResource(R.drawable.white_dot_25)
                     }
 
@@ -409,15 +384,15 @@ class HomeFragment() : Fragment() {
     }
 
     val onUser1ImageClick: () -> Unit = {
-        if(squads.isEmpty()){
+        if (squads.isEmpty()) {
             Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
                 .show()
 
-        }else{
-            val txt1 = block_user1.getChildAt(0 ) as TextView;
-            txt1.setTextColor(Color.parseColor("#333333"));
-            val txt2 = block_user1.getChildAt(1 ) as TextView;
-            txt2.setTextColor(Color.parseColor("#333333"));
+        } else {
+            val txt1 = block_user1.getChildAt(0) as TextView
+            txt1.setTextColor(Color.parseColor("#333333"))
+            val txt2 = block_user1.getChildAt(1) as TextView
+            txt2.setTextColor(Color.parseColor("#333333"))
             val txt3 = block_user2.getChildAt(0) as TextView
             txt3.setTextColor(Color.parseColor("#C8CDD2"))
             val txt4 = block_user2.getChildAt(1) as TextView
@@ -428,15 +403,15 @@ class HomeFragment() : Fragment() {
     }
 
     val onUser2ImageClick: () -> Unit = {
-        if(squads.isEmpty()){
+        if (squads.isEmpty()) {
             Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
                 .show()
 
-        }else{
-            val txt1 = block_user1.getChildAt(0 ) as TextView;
-            txt1.setTextColor(Color.parseColor("#C8CDD2"));
-            val txt2 = block_user1.getChildAt(1 ) as TextView;
-            txt2.setTextColor(Color.parseColor("#C8CDD2"));
+        } else {
+            val txt1 = block_user1.getChildAt(0) as TextView
+            txt1.setTextColor(Color.parseColor("#C8CDD2"))
+            val txt2 = block_user1.getChildAt(1) as TextView
+            txt2.setTextColor(Color.parseColor("#C8CDD2"))
             val txt3 = block_user2.getChildAt(0) as TextView
             txt3.setTextColor(Color.parseColor("#333333"))
             val txt4 = block_user2.getChildAt(1) as TextView
@@ -446,50 +421,50 @@ class HomeFragment() : Fragment() {
 
     }
 
-    private fun showUser(squadUser: User){
-        if(squadUser.userDetails.work?.job_profile == null || squadUser.userDetails.work?.job_profile == ""){
+    private fun showUser(squadUser: User) {
+        if (squadUser.userDetails.work?.job_profile == null || squadUser.userDetails.work?.job_profile == "") {
             home_work_profile_wrapper.visibility = View.GONE
-        }else{
+        } else {
             home_work_profile_wrapper.visibility = View.VISIBLE
         }
         home_work_profile.text = squadUser.userDetails.work?.job_profile
-        if(squadUser.userDetails.college?.college_name == null || squadUser.userDetails.college?.college_name == ""){
+        if (squadUser.userDetails.college?.college_name == null || squadUser.userDetails.college?.college_name == "") {
             home_education_wrapper.visibility = View.GONE
-        }else{
+        } else {
             home_education_wrapper.visibility = View.VISIBLE
         }
         home_education.text = squadUser.userDetails.college?.college_name
-        if(squadUser.userDetails.location1 != null && user!!.userDetails.location1 != null){
+        if (squadUser.userDetails.location1 != null && user!!.userDetails.location1 != null) {
             home_location.text = Utils.calculateDistance(
                 squadUser.userDetails.location1.coordinates[1],
                 squadUser.userDetails.location1.coordinates[0],
                 user!!.userDetails.location1.coordinates[1],
                 user!!.userDetails.location1.coordinates[0]
             ).toString() + " Kms away"
-        }else{
+        } else {
             home_location.text = "0 Kms away"
         }
 
         profile_description.text = squadUser.userDetails.about_me
     }
-    
-    private fun showError(error:String?){
-        if(progressBar_cyclic != null){
+
+    private fun showError(error: String?) {
+        if (progressBar_cyclic != null) {
             progressBar_cyclic.visibility = View.GONE
         }
         Log.e("error", error)
     }
 
-     private fun seenSquad() {
-        if(squads.isEmpty() || currentIndex > (squads.count() - 1)){
+    private fun seenSquad() {
+        if (squads.isEmpty() || currentIndex > (squads.count() - 1)) {
             Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
                 .show()
             return
         }
 
 //        val nameTxt: EditText = findViewById(R.id.input_name)
-        val user = AppState.create().getUser();
-        val seenSquadRequest:MutableMap<String, Any?> = mutableMapOf(
+        val user = AppPreferences.getUser()
+        val seenSquadRequest: MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
             "self_squad_id" to user?.userDetails?.squad_id.toString(),
             "squad_id" to squads[currentIndex]._id.oid,
@@ -509,11 +484,11 @@ class HomeFragment() : Fragment() {
     private fun seenResult(json: JsonObject) {
         likeBtn.isEnabled = true
         unlikeBtn.isEnabled = true
-        reportButton.isEnabled= true
-        shareButton.isEnabled= true
+        reportButton.isEnabled = true
+        shareButton.isEnabled = true
         progressBar_cyclic.visibility = View.GONE
         if (json["success"].asBoolean == true) {
-            if(json["is_squad_group"].asBoolean == true){
+            if (json["is_squad_group"].asBoolean == true) {
                 var intent = Intent(context, ItsMatchScreen::class.java)
                 ItsMatchScreen.squad = squads[currentIndex]
                 ItsMatchScreen.roomId = json["match_id"].asString
@@ -522,34 +497,33 @@ class HomeFragment() : Fragment() {
             replaceFragment()
             Log.d("info", user.toString())
 
-        } else if(json["success"].asBoolean == false){
-            Log.d("error", json["message"].toString());
+        } else if (json["success"].asBoolean == false) {
+            Log.d("error", json["message"].toString())
             val duration = Toast.LENGTH_SHORT
             Toast.makeText(context, json["message"].toString(), duration)
                 .show()
 
 
-
         }
     }
 
-    private fun seenError(error:String?){
+    private fun seenError(error: String?) {
         likeBtn.isEnabled = true
         unlikeBtn.isEnabled = true
-        reportButton.isEnabled= true
-        shareButton.isEnabled= true
+        reportButton.isEnabled = true
+        shareButton.isEnabled = true
         Log.e("error", error)
     }
 
     private fun uneenSquad() {
-        if(squads.isEmpty()){
+        if (squads.isEmpty()) {
             Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
                 .show()
             return
         }
 //        val nameTxt: EditText = findViewById(R.id.input_name)
-        val user = AppState.create().getUser();
-        val unseenSquadRequest:MutableMap<String, Any?> = mutableMapOf(
+        val user = AppPreferences.getUser()
+        val unseenSquadRequest: MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
             "self_squad_id" to user?.userDetails?.squad_id.toString(),
             "squad_id" to squads[currentIndex]._id.oid,
@@ -569,26 +543,26 @@ class HomeFragment() : Fragment() {
     private fun unseenResult(json: JsonObject) {
         likeBtn.isEnabled = true
         unlikeBtn.isEnabled = true
-        reportButton.isEnabled= true
-        shareButton.isEnabled= true
+        reportButton.isEnabled = true
+        shareButton.isEnabled = true
         progressBar_cyclic.visibility = View.GONE
         if (json["success"].asBoolean == true) {
             replaceFragment()
             Log.d("info", user.toString())
 
-        } else if(json["success"].asBoolean == false){
-            Log.d("error", json["message"].toString());
+        } else if (json["success"].asBoolean == false) {
+            Log.d("error", json["message"].toString())
             val duration = Toast.LENGTH_SHORT
             Toast.makeText(context, json["message"].toString(), duration)
                 .show()
         }
     }
 
-    private fun unseenError(error:String?){
+    private fun unseenError(error: String?) {
         likeBtn.isEnabled = true
         unlikeBtn.isEnabled = true
-        reportButton.isEnabled= true
-        shareButton.isEnabled= true
+        reportButton.isEnabled = true
+        shareButton.isEnabled = true
         Log.e("error", error)
     }
 
@@ -597,7 +571,7 @@ class HomeFragment() : Fragment() {
         disposable?.dispose()
     }
 
-    public fun replaceFragment(){
+    public fun replaceFragment() {
 
         //transaction?.addToBackStack(null)
 
@@ -605,8 +579,6 @@ class HomeFragment() : Fragment() {
         val host = parentFragment as HomeHostFragment
         host.replaceFragment(HomeFragment())
     }
-
-
 
 
 }

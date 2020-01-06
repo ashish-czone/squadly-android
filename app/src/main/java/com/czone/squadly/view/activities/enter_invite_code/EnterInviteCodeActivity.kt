@@ -30,7 +30,7 @@ class EnterInviteCodeActivity : AppCompatActivity() {
         setContentView(R.layout.activity_enter_invite_code_screen)
         baseViewModel = ViewModelProviders.of(this).get(BaseViewModel::class.java)
         handlingResponse()
-        help_btn.setOnClickListener {
+        invite_help_btn.setOnClickListener {
             Utils.showCustomDialog(this, "What is Invite Code?", "Every person gets a unique invite code which can be used to add their partner in the profile.\n\n " +
                     "If you don’t have a invite code, then Log in with facebook.")
         }
