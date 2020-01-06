@@ -54,7 +54,7 @@ class SplashActivity : AppCompatActivity() {
 
         val user: User? = AppPreferences.getUser()
         if (user?.userDetails?._id != null) {
-            getUpdatedUserDetails()
+            getUpdatedUserDetails(user.userDetails._id)
             //appConstants()
         } else {
             handler.postDelayed({
@@ -82,12 +82,10 @@ class SplashActivity : AppCompatActivity() {
         })
     }
 
-    private fun getUpdatedUserDetails() {
-        val user = AppPreferences.getUser()
+    private fun getUpdatedUserDetails(userId:String) {
         val requestId: MutableMap<String, Any?> = mutableMapOf(
-            "_id" to user?.userDetails?._id
+            "_id" to userId
         )
-
         baseViewModel.getUpdatedDetails(requestId)
         /*disposable =
             ApiService.instance.getUpdatedUserDetails(getUpdatedUserDetailsRequest)

@@ -5,15 +5,16 @@ import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
 import android.view.View
-import android.widget.Button
 import android.widget.TextView
 import com.czone.squadly.utils.Utils
 import android.widget.Toast
+import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModelProviders
 import com.czone.squadly.models.User
 import com.czone.squadly.R
-import com.czone.squadly.api.ApiService
-import com.czone.squadly.view.activities.select_gender_screen.SelectGenderScreen
-import com.czone.squadly.utils.AppState
+import com.czone.squadly.utils.AppPreferences
+import com.czone.squadly.view.activities.select_gender_screen.SelectGenderActivity
+import com.czone.squadly.view_model.BaseViewModel
 import com.facebook.CallbackManager
 import com.facebook.FacebookCallback
 import com.facebook.FacebookException
@@ -24,31 +25,23 @@ import com.google.android.gms.tasks.OnCompleteListener
 import com.google.firebase.iid.FirebaseInstanceId
 import com.google.gson.Gson
 import com.google.gson.JsonObject
-import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
-import io.reactivex.schedulers.Schedulers
 import kotlinx.android.synthetic.main.activity_login_for_invite.*
-import kotlinx.android.synthetic.main.activity_login_for_invite.progressBar_cyclic
 import org.json.JSONObject
 import java.util.*
 
-class LoginForInvite : AppCompatActivity() {
+class LoginForInviteActivity : AppCompatActivity() {
 
-    private lateinit var loginBtn:Button;
-    //private lateinit var login_with_fb_btn: Button;
     private var callbackManager: CallbackManager? = null
-    private val EMAIL = "email"
-
     var disposable: Disposable? = null
-    private var user: User? = null
-    private lateinit var codeNames:String
-    private lateinit var inviteCodeNames:String
+    private lateinit var baseViewModel: BaseViewModel
+    private var requestLogin = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login_for_invite)
-
-
+        baseViewModel = ViewModelProviders.of(this).get(BaseViewModel::class.java)
+        handlingResponse()
         val noSpamTxtView = findViewById<TextView>(R.id.no_spam_text_invite)
         Utils.makeLinks(
             noSpamTxtView,
@@ -58,16 +51,17 @@ class LoginForInvite : AppCompatActivity() {
                     "Why only Facebook Login?",
                     "Using Facebook login, we ensure that all users in a squad are genuine. We also fetch photos," +
                             "and basic details to create your profile. We will never write on your wall!"
-                );
+                )
             })
         )
 
-        //loginBtn = findViewById(R.id.login_with_facebook);
+        //loginBtn = findViewById(R.id.login_with_facebook)
         login_with_fb_btn.setOnClickListener {
-            LoginManager.getInstance().logInWithReadPermissions(this, Arrays.asList("public_profile", "email"));
-            //startActivity(Intent(this, SearchingForScreen::class.java));
+            LoginManager.getInstance()
+                .logInWithReadPermissions(this, mutableListOf("public_profile", "email"))
+            //startActivity(Intent(this, SearchingForScreen::class.java))
         }
-        callbackManager = CallbackManager.Factory.create();
+        callbackManager = CallbackManager.Factory.create()
         //FB LOGIN
         LoginManager.getInstance().registerCallback(callbackManager, object :
             FacebookCallback<LoginResult> {
@@ -77,24 +71,26 @@ class LoginForInvite : AppCompatActivity() {
                 Log.d("FBLOGIN", loginResult.recentlyGrantedPermissions.toString())
 
 
-                val request = GraphRequest.newMeRequest(loginResult.accessToken) { `object`, response ->
-                    try {
-                        //here is the data that you want
-                        Log.d("FBLOGIN_JSON_RES", `object`.toString())
+                val request =
+                    GraphRequest.newMeRequest(loginResult.accessToken) { responseObject, _ ->
+                        try {
+                            //here is the data that you want
+                            Log.d("FBLOGIN_JSON_RES", responseObject.toString())
 
-                        if (`object`.has("id")) {
-                            // handleSignInResultFacebook(`object`)
-                            login(`object`)
-                         //   linkUser()
-                        } else {
-                            Log.e("FBLOGIN_FAILD", `object`.toString())
+                            if (responseObject.has("id")) {
+                                // handleSignInResultFacebook(responseObject)
+                                login(responseObject)
+
+                                //   linkUser()
+                            } else {
+                                Log.e("FBLOGIN_FAILD", responseObject.toString())
+                            }
+
+                        } catch (e: Exception) {
+                            e.printStackTrace()
+                            //dismissDialogLogin()
                         }
-
-                    } catch (e: Exception) {
-                        e.printStackTrace()
-                        //dismissDialogLogin()
                     }
-                }
 
                 val parameters = Bundle()
                 parameters.putString("fields", "name,email,id,picture.type(large),gender,age_range")
@@ -102,6 +98,7 @@ class LoginForInvite : AppCompatActivity() {
                 request.executeAsync()
 
             }
+
             override fun onCancel() {
                 Log.e("FBLOGIN_FAILD", "Cancel")
             }
@@ -111,9 +108,27 @@ class LoginForInvite : AppCompatActivity() {
             }
         })
     }
+
+    private fun handlingResponse() {
+        baseViewModel.getResponse().observe(this, Observer { response ->
+            baseViewModel.hideProgressDialog()
+            if (response.success) {
+                if (requestLogin)
+                    loginResult(response.data!!)
+                else
+                    showResult(response.data!!)
+            } else if (response.error) {
+                if (requestLogin)
+                    loginError(response.errorMessage)
+                else
+                    showError(response.errorMessage)
+            }
+        })
+    }
+
     private fun login(fbUser: JSONObject) {
-        progressBar_cyclic.visibility = View.VISIBLE
-        val loginRequest:MutableMap<String, Any?> = mutableMapOf(
+        baseViewModel.showProgressDialog(this)
+        val loginRequest: MutableMap<String, Any?> = mutableMapOf(
             "name" to fbUser["name"],
             "profile_pic" to ((fbUser["picture"] as JSONObject)["data"] as JSONObject)["url"],
             "_id" to fbUser["id"],
@@ -123,76 +138,81 @@ class LoginForInvite : AppCompatActivity() {
             "login_type" to "facebook"
         )
 
-        if(fbUser.has("gender") && fbUser["gender"] != null){
-            loginRequest["gender"] = fbUser["gender"].toString().toUpperCase()
-        }else{
+        if (fbUser.has("gender") && fbUser["gender"] != null) {
+            loginRequest["gender"] = fbUser["gender"].toString().toUpperCase(Locale.UK)
+        } else {
             loginRequest["gender"] = "MALE"
         }
-        if(fbUser.has("email") && fbUser["email"] != null){
+        if (fbUser.has("email") && fbUser["email"] != null) {
             loginRequest["emailId"] = fbUser["email"]
         }
 
-        disposable =
+        /*disposable =
             ApiService.instance.login(loginRequest)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
                     { result -> loginResult(result) },
                     { error -> loginError(error.message) }
-                )
+                )*/
+        baseViewModel.login(loginRequest)
     }
 
     private fun loginResult(json: JsonObject) {
-        if (json["success"].asBoolean == true) {
+        if (json["success"].asBoolean) {
             val user: User? = Gson().fromJson(json, User::class.java)
-            AppState.create().saveUser(user!!)
+            AppPreferences.saveUser(user!!)
             linkUser()
-//            startActivity(Intent(this, SearchingForScreen::class.java));
+//            startActivity(Intent(this, SearchingForScreen::class.java))
             Log.d("info", user.toString())
         } else {
-
+            Log.d("info", "error_in_login")
         }
     }
-    private fun loginError(error:String?){
+
+    private fun loginError(error: String?) {
         Log.e("error", error)
     }
+
     private fun linkUser() {
         val inviteCodeNames = intent.getStringExtra("inviteCode")
         intent.putExtra("inviteCode", inviteCodeNames)
-        val user = AppState.create().getUser();
+        val user = AppPreferences.getUser()
 //        val inviteCode = intent.getStringExtra("inviteCode")
-        val linkUserRequest:MutableMap<String, Any?> = mutableMapOf(
+        val linkUserRequest: MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
             "invite_code" to inviteCodeNames
         )
-        disposable =
+        requestLogin = false
+        baseViewModel.showProgressDialog(this)
+        baseViewModel.linkUser(linkUserRequest)
+        /*disposable =
             ApiService.instance.linkUser(linkUserRequest)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
                     { result -> showResult(result) },
                     { error -> showError(error.message) }
-                )
+                )*/
 
 
     }
 
 //    private fun showResult(user: User){
-//        AppState.create().saveUser(user)
+//        AppPreferences.saveUser(user)
 //        val codeName = intent.getStringExtra("inviteCodeUser")
 //        val intent = Intent(this, TurnOnLocation2Screen::class.java)
 //        intent.putExtra("inviteCodeUser", codeName)
 //        Log.d("info", user.toString())
-//        startActivity(intent);
+//        startActivity(intent)
 //
 //    }
 
     private fun showResult(json: JsonObject) {
-        progressBar_cyclic.visibility = View.GONE
-        if (json["success"].asBoolean == true) {
+        if (json["success"].asBoolean) {
             //Decode result to user and save in state
             val user: User? = Gson().fromJson(json, User::class.java)
-            AppState.create().saveUser(user!!)
+            AppPreferences.saveUser(user!!)
 
             FirebaseInstanceId.getInstance().instanceId
                 .addOnCompleteListener(OnCompleteListener { task ->
@@ -211,41 +231,35 @@ class LoginForInvite : AppCompatActivity() {
                 })
 
 
-
             val codeName = intent.getStringExtra("inviteCodeUser")
-            val intent = Intent(this, SelectGenderScreen::class.java)
+            val intent = Intent(this, SelectGenderActivity::class.java)
 
             intent.putExtra("inviteCodeUser", codeName)
 
-            startActivity(intent);
-            user!!.userDetails.match_user_id =
+            startActivity(intent)
+            user.userDetails.match_user_id =
                 (json["userDetails"].asJsonObject)["match_user_id"].asString
-        } else if (json["success"].asBoolean == false) {
-            Log.d("error", json["message"].toString());
-            LoginManager.getInstance().logOut();
+        } else if (!json["success"].asBoolean) {
+            Log.d("error", json["message"].toString())
+            LoginManager.getInstance().logOut()
             val duration = Toast.LENGTH_SHORT
             Toast.makeText(applicationContext, json["message"].toString(), duration)
                 .show()
-
 
 
         }
     }
 
 
-
-
-
-
-
-    private fun showError(error:String?){
+    private fun showError(error: String?) {
         Log.e("error", error)
         Toast.makeText(applicationContext, error, Toast.LENGTH_SHORT)
             .show()
     }
+
     override fun onPause() {
         super.onPause()
-        disposable?.dispose()
+        baseViewModel.clearDisposables()
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

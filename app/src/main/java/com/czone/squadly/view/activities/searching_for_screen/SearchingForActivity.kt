@@ -8,10 +8,10 @@ import android.view.View
 import android.widget.*
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
-import com.czone.squadly.view.activities.select_age_screen.SelectAgeScreen
+import com.czone.squadly.view.activities.select_age_screen.SelectAgeActivity
 import kotlinx.android.synthetic.main.activity_searching_for_screen.*
 
-class SearchingForScreen : AppCompatActivity() {
+class SearchingForActivity : AppCompatActivity() {
 
 
     private var options: ArrayList<LinearLayout> = ArrayList()
@@ -25,13 +25,11 @@ class SearchingForScreen : AppCompatActivity() {
         setContentView(R.layout.activity_searching_for_screen)
 
         val user = AppPreferences.getUser()
-//        if(user != null){
-//            searchingFor = user.userDetails.login_reason!!
-//        }
+
         searching_for_submit.setOnClickListener {
             user!!.userDetails.login_reason = searchingFor
             AppPreferences.saveUser(user)
-            startActivity(Intent(this, SelectAgeScreen::class.java))
+            startActivity(Intent(this, SelectAgeActivity::class.java))
         }
 
         option_date.setOnClickListener {

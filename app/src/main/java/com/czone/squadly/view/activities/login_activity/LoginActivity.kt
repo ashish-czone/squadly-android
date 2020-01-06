@@ -11,7 +11,7 @@ import androidx.lifecycle.ViewModelProviders
 import com.czone.squadly.models.User
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
-import com.czone.squadly.view.activities.enter_invite_code.EnterInviteCodeScreen
+import com.czone.squadly.view.activities.enter_invite_code.EnterInviteCodeActivity
 import com.czone.squadly.utils.Utils
 import com.czone.squadly.view_model.BaseViewModel
 import com.facebook.CallbackManager
@@ -79,7 +79,7 @@ class LoginActivity : AppCompatActivity() {
             //startActivity(Intent(this, SearchingForScreen::class.java))
         }
         invite_code_btn.setOnClickListener {
-            startActivity(Intent(this, EnterInviteCodeScreen::class.java))
+            startActivity(Intent(this, EnterInviteCodeActivity::class.java))
         }
 
         handlingResponse()

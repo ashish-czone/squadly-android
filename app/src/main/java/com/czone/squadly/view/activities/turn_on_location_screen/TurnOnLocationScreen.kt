@@ -26,7 +26,7 @@ import androidx.appcompat.app.AlertDialog
 import com.czone.squadly.models.User
 import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
-import com.czone.squadly.view.activities.invite_your_friend_screen.InviteYourFriendScreen
+import com.czone.squadly.view.activities.invite_your_friend_screen.InviteYourFriendActivity
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import io.reactivex.android.schedulers.AndroidSchedulers
@@ -35,6 +35,8 @@ import io.reactivex.schedulers.Schedulers
 import java.io.IOException
 import java.lang.Exception
 
+
+// delete this class if not in use
 class TurnOnLocationScreen : AppCompatActivity() {
 
 
@@ -275,7 +277,7 @@ class TurnOnLocationScreen : AppCompatActivity() {
         if(json["success"].asBoolean == true){
             val user: User? = Gson().fromJson(json, User::class.java)
             AppState.create().saveUser(user!!)
-            val intent = Intent(this, InviteYourFriendScreen::class.java)
+            val intent = Intent(this, InviteYourFriendActivity::class.java)
             // set the new task and clear flags
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(intent);

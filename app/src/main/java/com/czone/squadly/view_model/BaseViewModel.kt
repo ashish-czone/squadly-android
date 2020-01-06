@@ -102,6 +102,7 @@ class BaseViewModel : ViewModel() {
     }
 
     fun hideProgressDialog() = dialog?.apply { dismiss() }
+
     fun getProfileDetails(request: MutableMap<String, Any?>) {
         ApiService.instance.getProfile(request)
             .subscribeOn(Schedulers.io())
@@ -119,6 +120,47 @@ class BaseViewModel : ViewModel() {
                         errorMessage = error.message
                     )
                 }
+            )
+    }
+
+    fun linkUser(linkUserRequest: MutableMap<String, Any?>) {
+
+        ApiService.instance.linkUser(linkUserRequest)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe(
+                { result ->
+                    response.value = ResponseStatus(
+                        success = true,
+                        data = result
+                    )
+                },
+                { error ->
+                    response.value = ResponseStatus(
+                        error = true,
+                        errorMessage = error.message
+                    )
+                }
+            )
+    }
+
+    fun checkInviteCode(checkInviteCodeRequest: MutableMap<String, Any?>){
+        ApiService.instance.checkInviteCode(checkInviteCodeRequest)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe(
+                { result ->
+                    response.value = ResponseStatus(
+                        success = true,
+                        data = result
+                    )
+                },
+                    { error ->
+                        response.value = ResponseStatus(
+                            error = true,
+                            errorMessage = error.message
+                        )
+                    }
             )
     }
 

@@ -6,11 +6,11 @@ import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
-import com.czone.squadly.view.activities.searching_for_screen.SearchingForScreen
-import com.czone.squadly.view.activities.select_age_screen.SelectAgeScreen
+import com.czone.squadly.view.activities.searching_for_screen.SearchingForActivity
+import com.czone.squadly.view.activities.select_age_screen.SelectAgeActivity
 import kotlinx.android.synthetic.main.activity_select_gender_screen.*
 
-class SelectGenderScreen : AppCompatActivity() {
+class SelectGenderActivity : AppCompatActivity() {
 
 
     var gender: String? = null
@@ -34,9 +34,9 @@ class SelectGenderScreen : AppCompatActivity() {
             user!!.userDetails.gender = gender
             AppPreferences.saveUser(user)
             if (user.userDetails.squad_id == null) {
-                startActivity(Intent(applicationContext, SearchingForScreen::class.java))
+                startActivity(Intent(applicationContext, SearchingForActivity::class.java))
             } else {
-                startActivity(Intent(applicationContext, SelectAgeScreen::class.java))
+                startActivity(Intent(applicationContext, SelectAgeActivity::class.java))
             }
 //                AppState.create().saveState("age", submitFor.toString())
 

@@ -6,7 +6,7 @@ import android.os.Bundle
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
 import androidx.databinding.DataBindingUtil
-import com.czone.squadly.view.fragments.intro_fragment.Intro1Fragment
+import com.czone.squadly.view.fragments.intro_fragment.IntroFragment
 import com.czone.squadly.R
 import com.czone.squadly.databinding.ActivityMainBinding
 import com.czone.squadly.view.activities.login_activity.LoginActivity
@@ -66,7 +66,7 @@ class DemoCollectionPagerAdapter(fm: FragmentManager) :
 
     override fun getCount(): Int = 3
 
-    override fun getItem(i: Int) = Intro1Fragment.newInstance(i+1)
+    override fun getItem(i: Int) = IntroFragment.newInstance(i+1)
 
     override fun getPageTitle(position: Int) = ""
 }

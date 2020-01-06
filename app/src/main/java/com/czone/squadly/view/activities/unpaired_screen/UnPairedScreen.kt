@@ -10,7 +10,7 @@ import android.widget.Toast
 import com.czone.squadly.models.User
 import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
-import com.czone.squadly.view.activities.enter_invite_code.EnterInviteCodeScreen
+import com.czone.squadly.view.activities.enter_invite_code.EnterInviteCodeActivity
 import com.czone.squadly.utils.AppState
 import com.czone.squadly.utils.Utils
 import com.facebook.CallbackManager
@@ -54,7 +54,7 @@ class UnPairedScreen : AppCompatActivity() {
 
         have_invite_btn = findViewById(R.id.have_invite_btn)
         have_invite_btn.setOnClickListener {
-            startActivity(Intent(this, EnterInviteCodeScreen::class.java))
+            startActivity(Intent(this, EnterInviteCodeActivity::class.java))
         }
 
         help_btn_unpaired = findViewById(R.id.help_btn_unpaired)

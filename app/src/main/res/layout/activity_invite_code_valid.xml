@@ -5,88 +5,77 @@
         xmlns:app="http://schemas.android.com/apk/res-auto"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        tools:context=".view.activities.invite_code_valid.InviteCodeValid">
+        tools:context=".view.activities.invite_code_valid.InviteCodeValidActivity">
 
 
+    <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guideline_middle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.4" />
 
-    <LinearLayout android:layout_width="match_parent"
-                  android:layout_height="match_parent"
-                  android:weightSum="10"
-                  android:orientation="vertical">
-        <LinearLayout android:layout_width="match_parent"
-                      android:layout_height="0dp"
-                      android:layout_weight="5"
-                      android:weightSum="1"
-        >
-            <ImageView android:layout_width="match_parent"
-                       android:layout_height="wrap_content"
-                       android:layout_gravity="center"
-                       android:src="@drawable/invite_code_valid"/>
-        </LinearLayout>
-        <LinearLayout android:layout_width="match_parent"
-                      android:layout_height="wrap_content"
-                      android:orientation="vertical"
-                      android:layout_weight="5"
-                      android:layout_margin="16dp">
+    <ImageView
+            android:id="@+id/imageView"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_130sdp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_invite_code_valid"
+            app:layout_constraintBottom_toTopOf="@+id/guideline_middle"
+            app:layout_constraintTop_toTopOf="parent" />
 
-            <TextView
-                    android:id="@+id/name"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/code_of_friend"
-                    android:layout_marginTop="24dp"
-                    android:textSize="24sp"
-                    android:textColor="@color/colorAccent"
-                    android:layout_marginBottom="10dp"
-                    android:textStyle="bold"
-                    android:lineSpacingExtra="5dp"
-            />
-            <LinearLayout android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          android:orientation="horizontal"
-                          android:weightSum="10">
-                <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="6"
-                        android:text="@string/after_acceptance_text"
-                        android:textSize="14sp"
-                        android:textColor="@color/subheading"
-                        android:layout_marginBottom="20dp"
-                        android:lineSpacingExtra="5dp"
-                />
-            </LinearLayout>
-        </LinearLayout>
-    </LinearLayout>
-    <androidx.appcompat.widget.AppCompatButton
+    <TextView
+            android:id="@+id/name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:lineSpacingExtra="2dp"
+            android:layout_marginStart="@dimen/_15sdp"
+            android:text="@string/code_of_friend"
+            android:textColor="@color/colorAccent"
+            android:textSize="@dimen/_20sdp"
+            android:textStyle="bold"
+            app:layout_constraintTop_toTopOf="@+id/guideline_middle" />
+
+    <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_15sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:lineSpacingExtra="3dp"
+            android:text="@string/after_acceptance_text"
+            android:textColor="@color/subheading"
+            android:textSize="@dimen/_12sdp"
+            app:layout_constraintTop_toBottomOf="@+id/name" />
+
+    <com.google.android.material.button.MaterialButton
+            android:id="@+id/correct_code_btn"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_48sdp"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginEnd="@dimen/_12sdp"
+            android:backgroundTint="@color/colorAccent"
+            android:fontFamily="@font/notosans_medium"
             android:text="@string/yes_correct"
             android:textAllCaps="false"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:id="@+id/correct_code_btn"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toTopOf="@id/incorrect_code_btn"
-            android:layout_marginBottom="20dp"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="16dp"
-            android:background="@drawable/inverted_shape"
             android:textColor="@color/white"
+            android:textSize="@dimen/_14sdp"
+            app:cornerRadius="@dimen/_24sdp"
+            app:layout_constraintBottom_toTopOf="@+id/incorrect_code_btn"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+    <com.google.android.material.button.MaterialButton
+            android:id="@+id/incorrect_code_btn"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_48sdp"
+            android:layout_margin="@dimen/_12sdp"
             android:fontFamily="@font/notosans_medium"
-            android:textSize="16sp"/>
-    <androidx.appcompat.widget.AppCompatButton
             android:text="@string/no_wrong"
             android:textAllCaps="false"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:id="@+id/incorrect_code_btn"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            android:layout_marginBottom="20dp"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="16dp"
-            android:background="@drawable/shape"
             android:textColor="@color/colorAccent"
-            android:fontFamily="@font/notosans_medium"
-            android:textSize="16sp"/>
+            android:textSize="@dimen/_14sdp"
+            app:backgroundTint="#F0F0FF"
+            app:cornerRadius="@dimen/_24sdp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -19,14 +19,14 @@
             android:supportsRtl="true"
             android:theme="@style/AppTheme"
             android:usesCleartextTraffic="true">
-        <activity android:name="com.czone.squadly.view.activities.select_age_screen.SelectAgeScreen"
+        <activity android:name="com.czone.squadly.view.activities.select_age_screen.SelectAgeActivity"
                 android:theme="@style/AppTheme"
                 android:screenOrientation="portrait"
                 >
 
         </activity>
         <activity
-                android:name="com.czone.squadly.view.activities.select_gender_screen.SelectGenderScreen"
+                android:name="com.czone.squadly.view.activities.select_gender_screen.SelectGenderActivity"
                 android:theme="@style/AppTheme"
                 android:screenOrientation="portrait">
 
@@ -117,28 +117,28 @@
                 android:theme="@style/AppTheme.NoActionBar.GreyBackground"
                 android:screenOrientation="portrait"/>
         <activity
-                android:name="com.czone.squadly.view.activities.on_boarding_complete_screen.OnBoardingCompleteScreen"
+                android:name="com.czone.squadly.view.activities.on_boarding_complete_screen.OnBoardingCompleteActivity"
                 android:theme="@style/AppTheme"
                 android:screenOrientation="portrait"/>
         <activity
-                android:name="com.czone.squadly.view.activities.turn_on_location2_screen.TurnOnLocation2Screen"
+                android:name="com.czone.squadly.view.activities.turn_on_location.TurnOnLocationActivity"
                 android:theme="@style/AppTheme"
                 android:screenOrientation="portrait"/>
         <activity
-                android:name="com.czone.squadly.view.activities.login_for_invite.LoginForInvite"
+                android:name="com.czone.squadly.view.activities.login_for_invite.LoginForInviteActivity"
                 android:theme="@style/AppTheme"
                 android:screenOrientation="portrait"/>
         <activity
-                android:name="com.czone.squadly.view.activities.invite_code_valid.InviteCodeValid"
+                android:name="com.czone.squadly.view.activities.invite_code_valid.InviteCodeValidActivity"
                 android:theme="@style/AppTheme"
                 android:screenOrientation="portrait"/>
         <activity
-                android:name="com.czone.squadly.view.activities.enter_invite_code.EnterInviteCodeScreen"
+                android:name="com.czone.squadly.view.activities.enter_invite_code.EnterInviteCodeActivity"
                 android:theme="@style/AppTheme"
                 android:windowSoftInputMode="adjustResize"
                 android:screenOrientation="portrait"/>
         <activity
-                android:name="com.czone.squadly.view.activities.invite_your_friend_screen.InviteYourFriendScreen"
+                android:name="com.czone.squadly.view.activities.invite_your_friend_screen.InviteYourFriendActivity"
                 android:theme="@style/AppTheme"
                 android:screenOrientation="portrait"/>
         <activity
@@ -146,7 +146,7 @@
                 android:theme="@style/AppTheme"
                 android:screenOrientation="portrait"/>
         <activity
-                android:name="com.czone.squadly.view.activities.searching_for_screen.SearchingForScreen"
+                android:name="com.czone.squadly.view.activities.searching_for_screen.SearchingForActivity"
                 android:theme="@style/AppTheme"
                 android:screenOrientation="portrait"/>
         <activity

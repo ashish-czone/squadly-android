@@ -54,14 +54,12 @@
     <string name="enter_invite_code">Please enter the Invite Code</string>
     <string name="dot">\u2022</string>
     <string name="code_of_friend">You entered the Invite Code of Britney</string>
-    <string name="after_acceptance_text">After accepting, both of you would be searching for people nearby. Is it
-        correct?
-    </string>
+    <string name="after_acceptance_text">"After accepting, both of you would\nbe searching for people nearby. Is it\ncorrect?"</string>
     <string name="yes_correct">Yes, It’s correct</string>
     <string name="no_wrong">No, Take me Back</string>
 
     <string name="awesome">Awesome! You are just 1-step away now</string>
-    <string name="log_in_fb_text">Log In with Facebook so that we know you are not a robot or a catfish, maybe!</string>
+    <string name="log_in_fb_text">"Log In with Facebook so that we\nknow you are not a robot or a\ncatfish, maybe!"</string>
 
     <string name="boom">BOOM! You and Britney are all set</string>
     <string name="got_it">Got it!</string>

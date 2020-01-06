@@ -10,7 +10,7 @@ import com.czone.squadly.R
 
 private const val page = "page"
 
-class Intro1Fragment : Fragment() {
+class IntroFragment : Fragment() {
 
     private var currentPageNo = 1
 
@@ -37,7 +37,7 @@ class Intro1Fragment : Fragment() {
     companion object {
         @JvmStatic
         fun newInstance(pageNo: Int) =
-            Intro1Fragment().apply {
+            IntroFragment().apply {
                 arguments = Bundle().apply {
                     putInt(page, pageNo)
                 }

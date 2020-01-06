@@ -6,14 +6,13 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
-import com.czone.squadly.view.activities.turn_on_location2_screen.TurnOnLocation2Screen
-import com.czone.squadly.view.activities.turn_on_location_screen.TurnOnLocationScreen
+import com.czone.squadly.view.activities.turn_on_location.TurnOnLocationActivity
 import kotlinx.android.synthetic.main.activity_select_age_screen.*
 import com.super_rabbit.wheel_picker.OnValueChangeListener
 import com.super_rabbit.wheel_picker.WheelPicker
 
 
-class SelectAgeScreen : AppCompatActivity() {
+class SelectAgeActivity : AppCompatActivity() {
 
     var age: Int = 24
 
@@ -33,12 +32,7 @@ class SelectAgeScreen : AppCompatActivity() {
         age_submit_btn.setOnClickListener {
             user!!.userDetails.age = age
             AppPreferences.saveUser(user)
-
-            if (user.userDetails.squad_id == null) {
-                startActivity(Intent(applicationContext, TurnOnLocationScreen::class.java))
-            } else {
-                startActivity(Intent(applicationContext, TurnOnLocation2Screen::class.java))
-            }
+            startActivity(Intent(applicationContext, TurnOnLocationActivity::class.java))
         }
     }
 }

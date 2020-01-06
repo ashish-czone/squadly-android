@@ -16,7 +16,7 @@ import com.google.gson.Gson
 import com.google.gson.JsonObject
 import kotlinx.android.synthetic.main.activity_onboarding_complete_screen.*
 
-class OnBoardingCompleteScreen : AppCompatActivity() {
+class OnBoardingCompleteActivity : AppCompatActivity() {
 
     private var submitFor:Boolean = true
     private lateinit var baseViewModel: BaseViewModel
@@ -69,7 +69,7 @@ class OnBoardingCompleteScreen : AppCompatActivity() {
             val duration = Toast.LENGTH_SHORT
             Toast.makeText(applicationContext, result["message"].toString(), duration)
                 .show()
-
+            got_it_btn.isEnabled = false
         }
     }
 

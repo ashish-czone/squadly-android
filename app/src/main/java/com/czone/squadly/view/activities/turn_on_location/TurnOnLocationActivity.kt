@@ -1,4 +1,4 @@
-package com.czone.squadly.view.activities.turn_on_location2_screen
+package com.czone.squadly.view.activities.turn_on_location
 
 import android.Manifest
 import android.content.Context
@@ -8,7 +8,6 @@ import android.location.Address
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import androidx.core.app.ActivityCompat
-import com.czone.squadly.utils.AppState
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import android.widget.Toast
@@ -25,7 +24,8 @@ import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.ViewModelProviders
 import com.czone.squadly.models.User
 import com.czone.squadly.R
-import com.czone.squadly.view.activities.on_boarding_complete_screen.OnBoardingCompleteScreen
+import com.czone.squadly.utils.AppPreferences
+import com.czone.squadly.view.activities.on_boarding_complete_screen.OnBoardingCompleteActivity
 import com.czone.squadly.view_model.BaseViewModel
 import com.google.gson.Gson
 import com.google.gson.JsonObject
@@ -35,7 +35,7 @@ import java.io.IOException
 import java.lang.Exception
 import java.util.*
 
-class TurnOnLocation2Screen : AppCompatActivity() {
+class TurnOnLocationActivity : AppCompatActivity() {
 
     private lateinit var mFusedLocationClient: FusedLocationProviderClient
     private val locationRequestCode = 1000
@@ -247,12 +247,12 @@ class TurnOnLocation2Screen : AppCompatActivity() {
             val state = addresses[0].adminArea
             val country = addresses[0].countryCode
             val postalCode = addresses[0].postalCode.toInt()
-            val user = AppState.create().getUser()
+            val user = AppPreferences.getUser()
 //        val codeName = intent.getStringExtra("inviteCodeUser")
 //        val intent = Intent(this, OnboardingCompleteScreen::class.java)
 //        intent.putExtra("inviteCodeUser", codeName)
 //        startActivity(intent)
-//        val user = AppState.create().getUser()
+//        val user = AppPreferences.getUser()
 
             baseViewModel.showProgressDialog(this)
             val request: MutableMap<String, Any?> = mutableMapOf(
@@ -292,10 +292,10 @@ class TurnOnLocation2Screen : AppCompatActivity() {
     private fun showResult(json: JsonObject) {
         if (json["success"].asBoolean) {
             val user: User? = Gson().fromJson(json, User::class.java)
-            AppState.create().saveUser(user!!)
+            AppPreferences.saveUser(user!!)
             val codeName = intent.getStringExtra("inviteCodeUser")
 //            startActivity(Intent(this, OnboardingCompleteScreen::class.java))
-            val intent = Intent(this, OnBoardingCompleteScreen::class.java)
+            val intent = Intent(this, OnBoardingCompleteActivity::class.java)
             // set the new task and clear flags
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             intent.putExtra("inviteCodeUser", codeName)

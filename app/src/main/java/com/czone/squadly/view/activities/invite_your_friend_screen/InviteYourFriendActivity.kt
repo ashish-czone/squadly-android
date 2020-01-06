@@ -6,14 +6,13 @@ import android.content.Context
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import com.czone.squadly.utils.AppState
 import android.widget.*
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
-import com.czone.squadly.view.activities.enter_invite_code.EnterInviteCodeScreen
+import com.czone.squadly.view.activities.enter_invite_code.EnterInviteCodeActivity
 import kotlinx.android.synthetic.main.activity_invite_your_friend_screen.*
 
-class InviteYourFriendScreen : AppCompatActivity() {
+class InviteYourFriendActivity : AppCompatActivity() {
 
     private var inviteCode: String = ""
 
@@ -29,8 +28,8 @@ class InviteYourFriendScreen : AppCompatActivity() {
         invite_code.text = user?.userDetails?.invite_code ?: ""
 
         already_have_code_btn.setOnClickListener {
-            AppState.create().saveState("invite_code", inviteCode)
-            startActivity(Intent(this, EnterInviteCodeScreen::class.java))
+            AppPreferences.saveState("invite_code", inviteCode)
+            startActivity(Intent(this, EnterInviteCodeActivity::class.java))
         }
 
         tap_to_copy.setOnClickListener {
