@@ -1,5 +1,6 @@
 package com.czone.squadly.models
 
+import com.czone.squadly.models.User
 import com.google.gson.annotations.SerializedName
 
 /*

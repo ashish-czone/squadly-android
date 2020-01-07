@@ -9,18 +9,17 @@ import com.czone.squadly.view.activities.main_activity.MainActivity
 import com.czone.squadly.view.activities.my_web_view.MyWebView
 import kotlinx.android.synthetic.main.activity_help_centre_screen.*
 
-class HelpCentreScreen : AppCompatActivity() {
+class HelpCentreActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_help_centre_screen)
 
-        var backBtn:LinearLayout = findViewById(R.id.HelpBackBtn)
-        backBtn.setOnClickListener {
-            finish()
+        toolbar_help.setOnClickListener {
+            onBackPressed()
         }
-        var tutorialBtn:LinearLayout = findViewById(R.id.tutorial)
-        tutorialBtn.setOnClickListener {
+
+        tutorial.setOnClickListener {
             val intent = Intent(this, MainActivity::class.java)
             intent.putExtra("via", "helpScreen")
             startActivity(intent)
@@ -44,9 +43,6 @@ class HelpCentreScreen : AppCompatActivity() {
         }
 
 
-    }
-    override fun onBackPressed() {
-       finish()
     }
 }
 

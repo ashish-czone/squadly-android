@@ -13,7 +13,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 For support, please feel free to contact me at https://www.linkedin.com/in/syedabsar */
 
 
-data class Location1 (
+data class Location (
 
     @SerializedName("coordinates") var coordinates : List<Double>,
     @SerializedName("type") var type : String = "Point"

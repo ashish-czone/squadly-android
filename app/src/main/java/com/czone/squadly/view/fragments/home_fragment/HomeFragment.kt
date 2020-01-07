@@ -15,7 +15,6 @@ import com.czone.squadly.models.Squad
 import com.czone.squadly.models.User
 import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
-import com.czone.squadly.utils.AppState
 import com.czone.squadly.utils.Utils
 import com.google.gson.Gson
 import com.google.gson.JsonObject
@@ -434,12 +433,12 @@ class HomeFragment() : Fragment() {
             home_education_wrapper.visibility = View.VISIBLE
         }
         home_education.text = squadUser.userDetails.college?.college_name
-        if (squadUser.userDetails.location1 != null && user!!.userDetails.location1 != null) {
+        if (squadUser.userDetails.location != null && user!!.userDetails.location != null) {
             home_location.text = Utils.calculateDistance(
-                squadUser.userDetails.location1.coordinates[1],
-                squadUser.userDetails.location1.coordinates[0],
-                user!!.userDetails.location1.coordinates[1],
-                user!!.userDetails.location1.coordinates[0]
+                squadUser.userDetails.location.coordinates[1],
+                squadUser.userDetails.location.coordinates[0],
+                user!!.userDetails.location.coordinates[1],
+                user!!.userDetails.location.coordinates[0]
             ).toString() + " Kms away"
         } else {
             home_location.text = "0 Kms away"

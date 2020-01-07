@@ -1,6 +1,7 @@
 package com.czone.squadly.view.activities.edit_your_profile
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.annotation.TargetApi
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
@@ -12,7 +13,6 @@ import com.czone.squadly.models.User
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
 import com.czone.squadly.api.ApiService
-import com.czone.squadly.utils.AppState
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import io.reactivex.disposables.Disposable
@@ -31,18 +31,25 @@ import android.os.Handler
 import android.view.View
 import androidx.annotation.RequiresApi
 import androidx.core.content.FileProvider
+import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.ItemTouchHelper
 import com.czone.squadly.BuildConfig
 import com.czone.squadly.R
-import com.czone.squadly.utils.GridSpacingItemDecoration
-import com.czone.squadly.utils.ItemMoveCallback
-import com.czone.squadly.adapters.RecyclerViewAdapter
+import com.czone.squadly.adapters.ProfilePicsGridAdapter
+import com.czone.squadly.listeners.OnPicUploadListener
+import com.czone.squadly.utils.*
+import com.czone.squadly.utils.AppConstants.CAMERA_PERMISSIONS_RESULT
+import com.czone.squadly.utils.AppConstants.CAMERA_REQUEST_CODE
+import com.czone.squadly.utils.AppConstants.GALLERY_PERMISSIONS_RESULT
+import com.czone.squadly.utils.AppConstants.GALLERY_REQUEST_CODE
+import com.czone.squadly.utils.AppConstants.partner
 import com.czone.squadly.view.activities.unpair_screen.UnpairScreen
-import com.czone.squadly.view.activities.view_profile_of_partner_screen.ViewProfileOfPartnerScreen
-import com.czone.squadly.utils.Utils
+import com.czone.squadly.view.activities.view_profile_of_partner_screen.ViewProfileOfPartnerActivity
+import com.czone.squadly.view_model.BaseViewModel
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.activity_edit_your_profile_screen.progressBar_cyclic
+import kotlinx.android.synthetic.main.cardview_row.*
 import okhttp3.MediaType
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
@@ -53,72 +60,65 @@ import java.util.*
 import kotlin.collections.ArrayList
 
 
+class EditYourProfileActivity : AppCompatActivity(), OnPicUploadListener {
 
 
-class EditYourProfileScreen : AppCompatActivity() {
-
-    private val CAMERA_PERMISSIONS_RESULT: Int = 101
-    private val GALLERY_PERMISSIONS_RESULT: Int = 102
-    private lateinit var imageView: ImageView
-    private val GALLERY_REQUEST_CODE: Int = 100
-    private val CAMERA_REQUEST_CODE: Int = 200
-    private lateinit var partner_name: TextView;
-
-    private lateinit var link: ImageView;
+    private lateinit var imageViewSelected: ImageView
 
     private lateinit var bottomSheetDialog: BottomSheetDialog
-    private lateinit var partner_account: de.hdodenhof.circleimageview.CircleImageView;
-
-    private lateinit var imageSelector:ImageView
 
     var disposable: Disposable? = null
 
-    var user: User? = null
+    private var user: User? = null
 
-    var images: MutableList<String> = mutableListOf()
+    private var images: MutableList<String> = mutableListOf()
 
     private var cameraFilePath: String? = null
 
-    var permissions: ArrayList<String> = arrayListOf()
+    private var permissions: ArrayList<String> = arrayListOf()
     private lateinit var permissionsToRequest: ArrayList<String>
-    var permissionsRejected: ArrayList<String> = arrayListOf()
+    private var permissionsRejected: ArrayList<String> = arrayListOf()
 
-    var selectedImageIndex: Int = 0
-    var imageUploadKey:String = "";
+    private var selectedImageIndex: Int = 0
+    private var imageUploadKey: String = ""
+    private var isEdited = false
 
+    private lateinit var mAdapter: ProfilePicsGridAdapter
+    private lateinit var baseViewModel: BaseViewModel
 
-    lateinit var mAdapter: RecyclerViewAdapter;
-
+    @SuppressLint("InflateParams")
     @RequiresApi(Build.VERSION_CODES.M)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_edit_your_profile_screen)
-        user = AppState.create().getUser()
-
+        baseViewModel = ViewModelProviders.of(this).get(BaseViewModel::class.java)
+        user = AppPreferences.getUser()
+        handlingResponse()
         input_name.setText(user!!.userDetails.name)
         input_dob.setText(user!!.userDetails.age.toString())
         input_work.setText(user!!.userDetails.work?.job_profile)
         input_company.setText(user!!.userDetails.work?.company_name)
         input_school.setText(user!!.userDetails.college?.college_name)
         input_about.setText(user!!.userDetails.about_me)
-
-        partner_name = findViewById(R.id.partner_name);
 //        Picasso.get().load("http://i.imgur.com/DvpvklR.png").into(partner_image)
 
-        AppState.create().onPartnerFetched { partner ->
-            Utils.showProfilePic(partner_image, "profile_"+partner?.userDetails?._id, partner?.userDetails?.gender)
-            partner_name.text = partner?.userDetails?.name
+        AppPreferences.onPartnerFetched { partner ->
+            Utils.showProfilePic(
+                partner_image,
+                "profile_" + partner.userDetails._id,
+                partner.userDetails.gender
+            )
+            partner_name.text = partner.userDetails.name
         }
 
         partner_name.setOnClickListener {
-            var intent = Intent(this, ViewProfileOfPartnerScreen::class.java)
-            intent.putExtra("selectedUserType", "partner")
-            startActivity(intent);
+            val intent = Intent(this, ViewProfileOfPartnerActivity::class.java)
+            intent.putExtra("selectedUserType", partner)
+            startActivity(intent)
         }
 
-        link = findViewById(R.id.link);
         link.setOnClickListener {
-            startActivity(Intent(this, UnpairScreen::class.java));
+            startActivity(Intent(this, UnpairScreen::class.java))
         }
 
         // using BottomSheetDialog
@@ -129,13 +129,13 @@ class EditYourProfileScreen : AppCompatActivity() {
         bottomSheetDialog.findViewById<LinearLayout>(R.id.open_camera_btn)!!.setOnClickListener {
             bottomSheetDialog.hide()
             permissions = arrayListOf()
-            permissions.add(Manifest.permission.CAMERA);
-            permissions.add(Manifest.permission.READ_EXTERNAL_STORAGE);
-            permissions.add(Manifest.permission.WRITE_EXTERNAL_STORAGE);
-            permissionsToRequest = findUnAskedPermissions(permissions);
-            if(permissionsToRequest.size > 0){
+            permissions.add(Manifest.permission.CAMERA)
+            permissions.add(Manifest.permission.READ_EXTERNAL_STORAGE)
+            permissions.add(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+            permissionsToRequest = findUnAskedPermissions(permissions)
+            if (permissionsToRequest.size > 0) {
                 requestPermissions(permissionsToRequest.toTypedArray(), CAMERA_PERMISSIONS_RESULT)
-            }else{
+            } else {
                 captureFromCamera()
             }
 
@@ -144,88 +144,92 @@ class EditYourProfileScreen : AppCompatActivity() {
         bottomSheetDialog.findViewById<LinearLayout>(R.id.open_gallery_button)!!.setOnClickListener {
             bottomSheetDialog.hide()
             permissions = arrayListOf()
-            permissions.add(Manifest.permission.READ_EXTERNAL_STORAGE);
-            permissionsToRequest = findUnAskedPermissions(permissions);
-            if(permissionsToRequest.size > 0){
+            permissions.add(Manifest.permission.READ_EXTERNAL_STORAGE)
+            permissionsToRequest = findUnAskedPermissions(permissions)
+            if (permissionsToRequest.size > 0) {
                 requestPermissions(permissionsToRequest.toTypedArray(), GALLERY_PERMISSIONS_RESULT)
-            }else{
+            } else {
                 pickFromGallery()
             }
         }
 
-        imageSelector = findViewById(R.id.image_selector)
-        imageSelector.setOnClickListener {
-            imageView = imageSelector
+
+        image_selector.setOnClickListener {
+            imageViewSelected = image_selector
             selectedImageIndex = 0
             bottomSheetDialog.show()
 
         }
 
 
-        var stringArrayList =  ArrayList<String>();
-        stringArrayList.add("Item 1");
-        stringArrayList.add("Item 2");
-        stringArrayList.add("Item 3");
-        stringArrayList.add("Item 4");
+        val stringArrayList = ArrayList<String>()
+        stringArrayList.add("Item 1")
+        stringArrayList.add("Item 2")
+        stringArrayList.add("Item 3")
+        stringArrayList.add("Item 4")
+        images = user!!.userDetails.images
+        mAdapter = ProfilePicsGridAdapter(this, images, this)
 
-        mAdapter = RecyclerViewAdapter(this, user!!.userDetails.images);
-
-        var callback: ItemTouchHelper.Callback = ItemMoveCallback(mAdapter);
-        var touchHelper = ItemTouchHelper(callback);
-        touchHelper.attachToRecyclerView(image_recycler_view);
+        /*val callback: ItemTouchHelper.Callback = ItemMoveCallback(mAdapter)
+        val touchHelper = ItemTouchHelper(callback)
+        touchHelper.attachToRecyclerView(image_recycler_view)*/
 
 
         image_recycler_view.adapter = mAdapter
 
         val layoutManager = GridLayoutManager(applicationContext, 2)
-        image_recycler_view.setLayoutManager(layoutManager)
+        image_recycler_view.layoutManager = layoutManager
 
-        image_recycler_view.addItemDecoration(
-            GridSpacingItemDecoration(
-                3,
-                20,
-                false
-            )
-        );
+        val width = Resources.getSystem().displayMetrics.widthPixels
+        val pixels = applicationContext.resources.getDimension(R.dimen._10sdp)
+        val x = (width - pixels) / 2
+        profilePicWrapper.layoutParams.height = x.toInt()
 
-        val width = Resources.getSystem().getDisplayMetrics().widthPixels;
-        val pixels = Utils.dpToPixels( 16f).toInt()
-        val x = (width-pixels)/2
-        profilePicWrapper.layoutParams.height = x
 
-        images = user!!.userDetails.images
-        for ((index, image) in images.withIndex()){
-            if(index == 0){
-                Utils.showProfilePic(imageSelector, image, user?.userDetails?.gender)
+        for ((index, image) in images.withIndex()) {
+            if (index == 0) {
+                Utils.showProfilePic(image_selector, image, user?.userDetails?.gender)
             }
 //            else if(index == 1){
-//                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector2);
+//                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector2)
 //            }else if(index == 2){
-//                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector3);
+//                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector3)
 //            }else if(index == 3){
-//                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector4);
+//                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector4)
 //            }else if(index == 4){
-//                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector5);
+//                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector5)
 //            }
         }
 
-        val backBtn:LinearLayout = findViewById(R.id.EditProfileBackBtn)
-        backBtn.setOnClickListener {
-
+        toolbar_edit_profile.setNavigationOnClickListener {
             //NavUtils.navigateUpFromSameTask(this)
-            editProfile()
+            onBackPressed()
             progressBar_cyclic.visibility = View.VISIBLE
-
         }
 
 
 //        editProfile()
     }
 
+    private fun checkForEdit(): Boolean {
+
+        if (isEdited)
+            return true
+        else {
+            return (!user?.userDetails?.work?.job_profile?.equals(input_work.getTrimmedText())!!
+                    || !user?.userDetails?.work?.company_name?.equals(input_company.getTrimmedText())!!
+                    || !user?.userDetails?.college?.college_name?.equals(input_school.getTrimmedText())!!
+                    || !user?.userDetails?.about_me?.equals(input_about.getTrimmedText())!!)
+
+        }
+
+
+    }
+
 //    fun updateImageRecyclerView(){
 //        val data = images
 //        for (position in 0..3){
-//            val holder = image_recycler_view.findViewHolderForAdapterPosition(position) as RecyclerViewAdapter.MyViewHolder
+//            val holder = image_recycler_view.findViewHolderForAdapterPosition(position) as ProfilePicsGridAdapter.MyViewHolder
 //            if(data.lastIndex < position){
 //                Utils.showProfilePic(holder.imageHolder, data[position+1], user!!.userDetails.gender)
 //            }else if(data.lastIndex == position){
@@ -236,19 +240,29 @@ class EditYourProfileScreen : AppCompatActivity() {
 //        }
 //    }
 
-    override fun onBackPressed() {
-        progressBar_cyclic.visibility = View.VISIBLE
-        editProfile()
+    private fun handlingResponse() {
+        baseViewModel.getResponse().observe(this, Observer { response ->
+            baseViewModel.hideProgressDialog()
+            if (response.success) showResult(response.data!!)
+            else if (response.error) showError(response.errorMessage)
+        })
     }
 
-    fun openImageSelection(imgView: ImageView, index: Int){
-        imageView = imgView
-        selectedImageIndex = index+1
+    override fun onBackPressed() {
+        if (checkForEdit())
+            editProfile()
+        else
+            super.onBackPressed()
+    }
+
+    override fun onImageSelection(imageView: ImageView, position: Int) {
+        imageViewSelected = imageView
+        selectedImageIndex = position + 1
         bottomSheetDialog.show()
     }
 
-    fun removeImage(position: Int){
-        images.removeAt(position+1)
+    override fun removeImage(position: Int) {
+        images.removeAt(position + 1)
         mAdapter.data = images
         mAdapter.notifyDataSetChanged()
     }
@@ -257,29 +271,29 @@ class EditYourProfileScreen : AppCompatActivity() {
     // Permissions
     //
 
-    private fun findUnAskedPermissions(wanted: ArrayList<String> ): ArrayList<String> {
-        val result = ArrayList<String>();
+    private fun findUnAskedPermissions(wanted: ArrayList<String>): ArrayList<String> {
+        val result = ArrayList<String>()
 
-        for (perm:String in wanted) {
+        for (perm: String in wanted) {
             if (!hasPermission(perm)) {
-                result.add(perm);
+                result.add(perm)
             }
         }
 
-        return result;
+        return result
     }
 
     private fun hasPermission(permission: String): Boolean {
         if (canAskPermission()) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                return (checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED);
+                return (checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED)
             }
         }
-        return true;
+        return true
     }
 
     private fun canAskPermission(): Boolean {
-        return (Build.VERSION.SDK_INT > Build.VERSION_CODES.LOLLIPOP_MR1);
+        return (Build.VERSION.SDK_INT > Build.VERSION_CODES.LOLLIPOP_MR1)
     }
 
     @TargetApi(Build.VERSION_CODES.M)
@@ -298,11 +312,10 @@ class EditYourProfileScreen : AppCompatActivity() {
 
                 if (permissionsRejected.size > 0) {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                        if (shouldShowRequestPermissionRationale(permissionsRejected.get(0))) {
-                            val msg =
-                                "These permissions are mandatory for the application. Please allow access."
-                            showMessageOKCancel(msg,
-                                DialogInterface.OnClickListener { dialog, which ->
+                        if (shouldShowRequestPermissionRationale(permissionsRejected[0])) {
+
+                            showMessageOKCancel(
+                                DialogInterface.OnClickListener { _, _ ->
                                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                                         requestPermissions(
                                             permissionsRejected.toArray(
@@ -328,11 +341,10 @@ class EditYourProfileScreen : AppCompatActivity() {
 
                 if (permissionsRejected.size > 0) {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                        if (shouldShowRequestPermissionRationale(permissionsRejected.get(0))) {
-                            val msg =
-                                "These permissions are mandatory for the application. Please allow access."
-                            showMessageOKCancel(msg,
-                                DialogInterface.OnClickListener { dialog, which ->
+                        if (shouldShowRequestPermissionRationale(permissionsRejected[0])) {
+
+                            showMessageOKCancel(
+                                DialogInterface.OnClickListener { _, _ ->
                                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                                         requestPermissions(
                                             permissionsRejected.toArray(
@@ -352,9 +364,9 @@ class EditYourProfileScreen : AppCompatActivity() {
         }
     }
 
-    private fun showMessageOKCancel(message: String, okListener: DialogInterface.OnClickListener) {
+    private fun showMessageOKCancel(okListener: DialogInterface.OnClickListener) {
         AlertDialog.Builder(this)
-            .setMessage(message)
+            .setMessage("These permissions are mandatory for the application. Please allow access.")
             .setPositiveButton("OK", okListener)
             .setNegativeButton("Cancel", null)
             .create()
@@ -377,7 +389,7 @@ class EditYourProfileScreen : AppCompatActivity() {
     @Throws(IOException::class)
     private fun createImageFile(): File {
         // Create an image file name
-        val timeStamp = SimpleDateFormat("yyyyMMdd_HHmmss").format(Date())
+        val timeStamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.UK).format(Date())
         val imageFileName = "JPEG_" + timeStamp + "_"
         //This is the directory in which the file will be created. This is the default location of Camera photos
         val storageDir = File(
@@ -391,22 +403,26 @@ class EditYourProfileScreen : AppCompatActivity() {
             storageDir      /* directory */
         )
         // Save a file: path for using again
-        cameraFilePath = "file://" + image.getAbsolutePath()
+        cameraFilePath = "file://" + image.absolutePath
         return image
     }
 
     private fun captureFromCamera() {
-       try {
-           val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE);
-           intent.putExtra(MediaStore.EXTRA_OUTPUT,
-               FileProvider.getUriForFile(this,
-                   BuildConfig.APPLICATION_ID + ".provider",
-                   createImageFile()));
-           startActivityForResult(intent, CAMERA_REQUEST_CODE);
-       } catch (ex: IOException) {
-           ex.printStackTrace();
-       }
-   }
+        try {
+            val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+            intent.putExtra(
+                MediaStore.EXTRA_OUTPUT,
+                FileProvider.getUriForFile(
+                    this,
+                    BuildConfig.APPLICATION_ID + ".provider",
+                    createImageFile()
+                )
+            )
+            startActivityForResult(intent, CAMERA_REQUEST_CODE)
+        } catch (ex: IOException) {
+            ex.printStackTrace()
+        }
+    }
 
 
     public override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -431,11 +447,11 @@ class EditYourProfileScreen : AppCompatActivity() {
 
                     cursor.close()
                     // Set the Image in ImageView after decoding the String
-                    imageView.setImageBitmap(BitmapFactory.decodeFile(imgDecodableString))
+                    imageViewSelected.setImageBitmap(BitmapFactory.decodeFile(imgDecodableString))
                     fileUpload(selectedImage)
                 }
                 CAMERA_REQUEST_CODE -> {
-                    imageView.setImageURI(Uri.parse(cameraFilePath));
+                    imageViewSelected.setImageURI(Uri.parse(cameraFilePath))
                     fileUpload(Uri.parse(cameraFilePath!!))
                 }
 
@@ -458,73 +474,77 @@ class EditYourProfileScreen : AppCompatActivity() {
     }
 
     private fun editProfile() {
-        if(input_name.text.toString() == ""){
+        if (input_name.getTrimmedText() == "") {
             Toast.makeText(this, "Name cannot be empty!", Toast.LENGTH_LONG).show()
             return
         }
-        if(input_dob.text.toString() == ""){
+        if (input_dob.getTrimmedText() == "") {
             Toast.makeText(this, "Age cannot be empty!", Toast.LENGTH_LONG).show()
             return
         }
 
-        val user = AppState.create().getUser();
+        val user = AppPreferences.getUser()
 
 
-
-        val editProfileRequest:MutableMap<String, Any?> = mutableMapOf(
+        val editProfileRequest: MutableMap<String, Any?> = mutableMapOf(
             "images" to images,
             "_id" to user?.userDetails?._id.toString(),
             "work" to mutableMapOf<String, Any?>(
-                "job_profile" to input_work.text.toString(),
-                "company_name" to input_company.text.toString()
+                "job_profile" to input_work.getTrimmedText(),
+                "company_name" to input_company.getTrimmedText()
             ),
-            "college" to mutableMapOf<String, Any?> (
-                "college_name" to input_school.text.toString()
+            "college" to mutableMapOf<String, Any?>(
+                "college_name" to input_school.getTrimmedText()
             ),
-            "about_me" to input_about.text.toString(),
+            "about_me" to input_about.getTrimmedText(),
             "height" to ""
         )
-
-        disposable =
+        baseViewModel.showProgressDialog(this)
+        baseViewModel.editProfile(editProfileRequest)
+        /*disposable =
             ApiService.instance.editProfile(editProfileRequest)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
                     { result -> showResult(result) },
                     { error -> showError(error.message) }
-                )
+                )*/
     }
 
     private fun fileUpload(imagePath: Uri) {
-        if(selectedImageIndex == 0){
+        if (selectedImageIndex == 0) {
             imgLoaderMain.visibility = View.VISIBLE
-        }else{
-            val holder = image_recycler_view.findViewHolderForAdapterPosition(selectedImageIndex-1) as RecyclerViewAdapter.MyViewHolder
+        } else {
+            val holder =
+                image_recycler_view.findViewHolderForAdapterPosition(selectedImageIndex - 1) as ProfilePicsGridAdapter.MyViewHolder
             holder.imgLoader.visibility = View.VISIBLE
         }
 
 
-        var realPath:String? = getRealPathFromURI(imagePath)
-        var file:File = File(realPath)// initialize file here
+        val realPath: String? = getRealPathFromURI(imagePath)
+        val file = File(realPath)// initialize file here
 
-        var filePart:MultipartBody.Part = MultipartBody.Part.createFormData("file", file.getName(), RequestBody.create(
-            MediaType.parse("*/*"), file)
-        );
+        val filePart: MultipartBody.Part = MultipartBody.Part.createFormData(
+            "file", file.name, RequestBody.create(
+                MediaType.parse("*/*"), file
+            )
+        )
 
-        val user = AppState.create().getUser();
-        val bucket:RequestBody = RequestBody.create(MultipartBody.FORM, "ng-image")
-        val key: RequestBody;
+        val user = AppPreferences.getUser()
+        val bucket: RequestBody = RequestBody.create(MultipartBody.FORM, "ng-image")
+        val key: RequestBody
 
-        if(selectedImageIndex == 0){
-            imageUploadKey = "profile_"+user?.userDetails?._id
-            key = RequestBody.create(MultipartBody.FORM, "profile_"+user?.userDetails?._id)
+        if (selectedImageIndex == 0) {
+            imageUploadKey = "profile_" + user?.userDetails?._id
+            key = RequestBody.create(MultipartBody.FORM, "profile_" + user?.userDetails?._id)
             Picasso.get().invalidate(Utils.getImageUrl(imageUploadKey))
-        }else{
-            imageUploadKey = "profile_"+user?.userDetails?._id+"_" +System.currentTimeMillis().toString()
+        } else {
+            imageUploadKey =
+                "profile_" + user?.userDetails?._id + "_" + System.currentTimeMillis().toString()
             key = RequestBody.create(MultipartBody.FORM, imageUploadKey)
         }
 
-
+        //baseViewModel.fileUpload(filePart, bucket, key)
         disposable =
             ApiService.upload().fileUpload(filePart, bucket, key)
                 .subscribeOn(Schedulers.io())
@@ -536,37 +556,44 @@ class EditYourProfileScreen : AppCompatActivity() {
     }
 
     private fun showUploadResult(json: JsonObject) {
-        if(selectedImageIndex == 0){
+        if (selectedImageIndex == 0) {
             imgLoaderMain.visibility = View.GONE
-            if (json["success"].asBoolean == true) {
-                if(images.isEmpty()){
+            if (json["success"].asBoolean) {
+                isEdited = true
+                if (images.isEmpty()) {
                     images.add(imageUploadKey)
-                }else{
+                } else {
                     images[0] = imageUploadKey
                 }
                 Handler().postDelayed({
-                    Utils.showProfilePic(imageView, imageUploadKey, user!!.userDetails.gender, false)
+                    Utils.showProfilePic(
+                        imageViewSelected,
+                        imageUploadKey,
+                        user!!.userDetails.gender,
+                        false
+                    )
                 }, 7000)
 
                 Toast.makeText(this, "File Uploaded", Toast.LENGTH_LONG).show()
 
-            }else{
+            } else {
 
                 Toast.makeText(this, json["error"].toString(), Toast.LENGTH_LONG).show()
             }
-        }else{
-            val holder = image_recycler_view.findViewHolderForAdapterPosition(selectedImageIndex-1) as RecyclerViewAdapter.MyViewHolder
+        } else {
+            val holder =
+                image_recycler_view.findViewHolderForAdapterPosition(selectedImageIndex - 1) as ProfilePicsGridAdapter.MyViewHolder
             holder.imgLoader.visibility = View.GONE
-            if (json["success"].asBoolean == true) {
-
+            if (json["success"].asBoolean) {
+                isEdited = true
                 images.add(imageUploadKey)
                 mAdapter.data = images
                 mAdapter.notifyDataSetChanged()
                 Toast.makeText(this, "File Uploaded", Toast.LENGTH_LONG).show()
 
-            }else{
-                imageView.setImageBitmap(null)
-                holder.imageHolder.visibility = View.GONE
+            } else {
+                imageViewSelected.setImageBitmap(null)
+                holder.image_holder.visibility = View.GONE
                 holder.plusBtn.visibility = View.VISIBLE
                 Toast.makeText(this, json["error"].toString(), Toast.LENGTH_LONG).show()
             }
@@ -574,14 +601,15 @@ class EditYourProfileScreen : AppCompatActivity() {
 
     }
 
-    private fun showUploadError(error:String?){
+    private fun showUploadError(error: String?) {
         Log.e("error", error)
-        if(selectedImageIndex != 0){
-            val holder = image_recycler_view.findViewHolderForAdapterPosition(selectedImageIndex-1) as RecyclerViewAdapter.MyViewHolder
+        if (selectedImageIndex != 0) {
+            val holder =
+                image_recycler_view.findViewHolderForAdapterPosition(selectedImageIndex - 1) as ProfilePicsGridAdapter.MyViewHolder
             holder.imgLoader.visibility = View.GONE
-            imageView.setImageBitmap(null)
-            imageView.visibility = View.GONE
-        }else{
+            imageViewSelected.setImageBitmap(null)
+            imageViewSelected.visibility = View.GONE
+        } else {
             imgLoaderMain.visibility = View.GONE
         }
 
@@ -590,13 +618,13 @@ class EditYourProfileScreen : AppCompatActivity() {
 
     private fun showResult(json: JsonObject) {
         progressBar_cyclic.visibility = View.GONE
-        if (json["success"].asBoolean == true) {
+        if (json["success"].asBoolean) {
             val user: User? = Gson().fromJson(json, User::class.java)
-            AppState.create().saveUser(user!!)
+            AppPreferences.saveUser(user!!)
             Log.d("info", user.toString())
             finish()
-        } else if(json["success"].asBoolean == false){
-            Log.d("error", json["message"].toString());
+        } else if (!json["success"].asBoolean) {
+            Log.d("error", json["message"].toString())
             Toast.makeText(this, json["error"].toString(), Toast.LENGTH_LONG).show()
 
         }
@@ -606,20 +634,18 @@ class EditYourProfileScreen : AppCompatActivity() {
 //        if (result["success"].asBoolean == true) {
 //
 //            val user: User? = Gson().fromJson(json, User::class.java)
-//            AppState.create().saveUser(user!!)
+//            AppPreferences.saveUser(user!!)
 //            Log.d("info", user.toString())
 //            finish()
 //        } else if (result["success"].asBoolean == false) {
-//            Log.d("error", result["message"].toString());
+//            Log.d("error", result["message"].toString())
 //
 //
 //        }
 //    }
 
 
-
-
-    private fun showError(error:String?){
+    private fun showError(error: String?) {
         Log.e("error", error)
         Toast.makeText(this, error, Toast.LENGTH_LONG).show()
     }
@@ -627,12 +653,11 @@ class EditYourProfileScreen : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        user = AppState.create().getUser()
-
-
+        user = AppPreferences.getUser()
     }
+
     override fun onPause() {
         super.onPause()
-        disposable?.dispose()
+        baseViewModel.clearDisposables()
     }
 }

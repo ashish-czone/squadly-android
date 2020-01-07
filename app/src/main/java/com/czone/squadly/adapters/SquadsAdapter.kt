@@ -21,7 +21,7 @@ import java.text.SimpleDateFormat
 import java.util.*
 
 
-class SquadsAdapter(public var squads: List<SquadMessage>, private var userId: String) :
+class SquadsAdapter(var squads: List<SquadMessage>, private var userId: String) :
     RecyclerView.Adapter<SquadsAdapter.SquadViewHolder>() {
 
 

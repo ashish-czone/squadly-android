@@ -1,20 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-        xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:tools="http://schemas.android.com/tools"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        tools:context=".view.activities.settings_screen.SettingsScreen">
+        tools:context=".view.activities.settings_screen.SettingsActivity">
 
     <com.google.android.material.appbar.AppBarLayout
-            android:layout_height="wrap_content"
-            android:layout_width="match_parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
             android:id="@+id/tabbar"
-    >
-        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+        <!--<LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
@@ -47,207 +45,247 @@
                           android:textColor="@color/subheading"/>
             </LinearLayout>
 
-        </LinearLayout>
+        </LinearLayout>-->
+        <androidx.appcompat.widget.Toolbar
+                android:id="@+id/toolbar_settings"
+                android:layout_width="match_parent"
+                android:layout_height="?actionBarSize"
+                android:background="@color/white"
+                app:contentInsetStartWithNavigation="0dp"
+                app:navigationIcon="@drawable/ic_back"
+                app:title="@string/settings" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
-    <LinearLayout android:layout_width="match_parent"
-                  android:layout_height="wrap_content"
-                  android:orientation="vertical"
-                  android:id="@+id/preferences_wrapper"
-                  app:layout_constraintTop_toBottomOf="@+id/tabbar">
-        <LinearLayout android:layout_width="match_parent"
-                      android:layout_height="wrap_content"
-                      app:layout_constraintTop_toBottomOf="@+id/preferences_wrapper"
-                      android:id="@+id/show_me"
-                      android:layout_marginTop="10dp"
-                      android:layout_marginBottom="5dp"
-                      android:orientation="vertical">
-            <TextView android:text="@string/notifications"
-                      android:layout_width="match_parent"
-                      android:layout_height="wrap_content"
-                      android:textSize="12sp"
-                      android:paddingStart="24dp"
-                      android:paddingEnd="24dp"
-                      android:textColor="@color/light_grey"
-                      android:layout_marginBottom="10dp"
-            />
+    <LinearLayout
+            android:id="@+id/preferences_wrapper"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintTop_toBottomOf="@+id/tabbar">
+
+        <LinearLayout
+                android:id="@+id/show_me"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:layout_marginBottom="@dimen/_4sdp"
+                android:orientation="vertical"
+                app:layout_constraintTop_toBottomOf="@+id/preferences_wrapper">
+
+            <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/_8sdp"
+                    android:paddingStart="@dimen/_20sdp"
+                    android:paddingEnd="@dimen/_20sdp"
+                    android:textStyle="bold"
+                    android:text="@string/notifications"
+                    android:textColor="@color/light_grey"
+                    android:textSize="@dimen/_10sdp" />
+
             <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="#DDDDDD"/>
-            <LinearLayout android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          android:orientation="horizontal"
-                          android:background="@color/white"
-                          android:paddingTop="18dp"
-                          android:paddingBottom="18dp"
-                          android:paddingStart="18dp"
-                          android:paddingEnd="18dp"
-                          android:weightSum="1"
-            >
-                <TextView android:text="@string/matches"
-                          android:layout_width="0dp"
-                          android:layout_height="wrap_content"
-                          android:textSize="14sp"
-                          android:textColor="@color/subheading"
-                          android:layout_weight="1"
-                />
+                    android:background="#DDDDDD" />
+
+            <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/white"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/_16sdp"
+                    android:paddingTop="@dimen/_16sdp"
+                    android:paddingEnd="@dimen/_16sdp"
+                    android:paddingBottom="@dimen/_16sdp"
+                    android:weightSum="1">
+
+                <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/matches"
+                        android:textColor="@color/subheading"
+                        android:textSize="@dimen/_12sdp" />
+
                 <Switch
                         android:id="@+id/matches_switch"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:switchMinWidth="50dp"
                         android:checked="true"
+                        android:switchMinWidth="@dimen/_40sdp"
                         android:thumbTint="@color/colorAccent"
-                        android:trackTint="#805252C3"
-                />
+                        android:trackTint="#805252C3" />
 
             </LinearLayout>
+
             <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="#DDDDDD"/>
-            <LinearLayout android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          android:orientation="horizontal"
-                          android:background="@color/white"
-                          android:paddingTop="18dp"
-                          android:paddingBottom="18dp"
-                          android:paddingStart="18dp"
-                          android:paddingEnd="18dp"
-                          android:weightSum="1"
-            >
-                <TextView android:text="@string/messages"
-                          android:layout_width="0dp"
-                          android:layout_height="wrap_content"
-                          android:textSize="14sp"
-                          android:textColor="@color/subheading"
-                          android:layout_weight="1"
-                />
+                    android:background="#DDDDDD" />
+
+            <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/white"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/_16sdp"
+                    android:paddingTop="@dimen/_16sdp"
+                    android:paddingEnd="@dimen/_16sdp"
+                    android:paddingBottom="@dimen/_16sdp"
+                    android:weightSum="1">
+
+                <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/messages"
+                        android:textColor="@color/subheading"
+                        android:textSize="@dimen/_12sdp" />
+
                 <Switch
                         android:id="@+id/messages_switch"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:switchMinWidth="50dp"
                         android:checked="false"
+                        android:switchMinWidth="@dimen/_40sdp"
                         android:thumbTint="@color/colorAccent"
-                        android:trackTint="#805252C3"
-                />
+                        android:trackTint="#805252C3" />
             </LinearLayout>
+
             <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="#DDDDDD"/>
-        </LinearLayout>
-        <LinearLayout android:layout_width="match_parent"
-                      android:layout_height="wrap_content"
-                      app:layout_constraintTop_toBottomOf="@+id/show_me"
-                      android:id="@+id/preferences_location"
-                      android:layout_marginTop="10dp"
-                      android:layout_marginBottom="5dp"
-                      android:orientation="vertical">
-            <TextView android:text="@string/my_account"
-                      android:layout_width="match_parent"
-                      android:layout_height="wrap_content"
-                      android:textSize="12sp"
-                      android:paddingStart="24dp"
-                      android:paddingEnd="24dp"
-                      android:textColor="@color/light_grey"
-                      android:layout_marginBottom="10dp" />
-            <FrameLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="#DDDDDD"/>
-            <LinearLayout android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          android:orientation="horizontal"
-                          android:background="@color/white"
-                          android:paddingTop="18dp"
-                          android:paddingBottom="18dp"
-                          android:paddingStart="18dp"
-                          android:paddingEnd="0dp"
-                          android:clickable="true"
-                          android:focusable="true"
-                          android:id="@+id/pause_account"
-            >
-                <TextView android:text="@string/pause_account"
-                          android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          android:textSize="14sp"
-                          android:textColor="@color/subheading"
-                />
-            </LinearLayout>
-            <FrameLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="#DDDDDD"/>
-            <LinearLayout android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          android:orientation="horizontal"
-                          android:background="@color/white"
-                          android:paddingTop="18dp"
-                          android:paddingBottom="18dp"
-                          android:paddingStart="18dp"
-                          android:paddingEnd="0dp"
-                          android:clickable="true"
-                          android:focusable="true"
-                          android:id="@+id/delete_account"
-            >
-                <TextView android:text="@string/delete_account"
-                          android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          android:textSize="14sp"
-                          android:textColor="@color/subheading"
-                />
-            </LinearLayout>
-            <FrameLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="#DDDDDD"/>
+                    android:background="#DDDDDD" />
         </LinearLayout>
 
-        <LinearLayout android:layout_width="match_parent"
+        <LinearLayout
+                android:id="@+id/preferences_location"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:layout_constraintTop_toBottomOf="@+id/show_me"
                 android:layout_marginTop="10dp"
                 android:layout_marginBottom="5dp"
-                android:orientation="vertical">
-            <TextView android:text="@string/app_id"
+                android:orientation="vertical"
+                app:layout_constraintTop_toBottomOf="@+id/show_me">
+
+            <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textSize="12sp"
-                    android:paddingStart="24dp"
-                    android:paddingEnd="24dp"
-                    android:textColor="@color/light_grey"
                     android:layout_marginBottom="10dp"
-                    />
+                    android:paddingStart="@dimen/_20sdp"
+                    android:paddingEnd="@dimen/_20sdp"
+                    android:text="@string/my_account"
+                    android:textStyle="bold"
+                    android:textColor="@color/light_grey"
+                    android:textSize="@dimen/_10sdp" />
+
             <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="#DDDDDD"/>
-            <LinearLayout android:layout_width="match_parent"
+                    android:background="#DDDDDD" />
+
+            <LinearLayout
+                    android:id="@+id/pause_account"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
                     android:background="@color/white"
-                    android:paddingTop="18dp"
-                    android:paddingBottom="18dp"
-                    android:paddingStart="18dp"
-                    android:paddingEnd="0dp"
                     android:clickable="true"
                     android:focusable="true"
-                    android:id="@+id/app_id">
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/_16sdp"
+                    android:paddingTop="@dimen/_16sdp"
+                    android:paddingEnd="0dp"
+                    android:paddingBottom="@dimen/_16sdp">
+
                 <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textSize="14sp"
+                        android:text="@string/pause_account"
                         android:textColor="@color/subheading"
-                        android:id="@+id/tv_app_id" />
+                        android:textSize="@dimen/_12sdp" />
             </LinearLayout>
+
             <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="#DDDDDD"/>
+                    android:background="#DDDDDD" />
+
+            <LinearLayout
+                    android:id="@+id/delete_account"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/white"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/_16sdp"
+                    android:paddingTop="@dimen/_16sdp"
+                    android:paddingEnd="0dp"
+                    android:paddingBottom="@dimen/_16sdp">
+
+                <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/delete_account"
+                        android:textColor="@color/subheading"
+                        android:textSize="@dimen/_12sdp" />
+            </LinearLayout>
+
+            <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#DDDDDD" />
+        </LinearLayout>
+
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:layout_marginBottom="@dimen/_4sdp"
+                android:orientation="vertical"
+                app:layout_constraintTop_toBottomOf="@+id/show_me">
+
+            <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:paddingStart="@dimen/_20sdp"
+                    android:paddingEnd="@dimen/_20sdp"
+                    android:textStyle="bold"
+                    android:text="@string/app_id"
+                    android:textColor="@color/light_grey"
+                    android:textSize="@dimen/_10sdp" />
+
+            <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#DDDDDD" />
+
+            <LinearLayout
+                    android:id="@+id/app_id"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/white"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/_16sdp"
+                    android:paddingTop="@dimen/_16sdp"
+                    android:paddingEnd="0dp"
+                    android:paddingBottom="@dimen/_16sdp">
+
+                <TextView
+                        android:id="@+id/tv_app_id"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/subheading"
+                        android:textSize="@dimen/_12sdp" />
+            </LinearLayout>
+
+            <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#DDDDDD" />
         </LinearLayout>
 
     </LinearLayout>

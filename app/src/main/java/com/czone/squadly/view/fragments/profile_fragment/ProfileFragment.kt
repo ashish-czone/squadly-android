@@ -9,11 +9,11 @@ import android.content.Intent
 import com.czone.squadly.*
 import com.czone.squadly.models.User
 import com.czone.squadly.utils.AppPreferences
-import com.czone.squadly.view.activities.edit_your_profile.EditYourProfileScreen
-import com.czone.squadly.view.activities.help_centre.HelpCentreScreen
-import com.czone.squadly.view.activities.preferences_screen.PreferencesScreen
-import com.czone.squadly.view.activities.settings_screen.SettingsScreen
-import com.czone.squadly.view.activities.view_profile_of_partner_screen.ViewProfileOfPartnerScreen
+import com.czone.squadly.view.activities.edit_your_profile.EditYourProfileActivity
+import com.czone.squadly.view.activities.help_centre.HelpCentreActivity
+import com.czone.squadly.view.activities.preferences_screen.PreferencesActivity
+import com.czone.squadly.view.activities.settings_screen.SettingsActivity
+import com.czone.squadly.view.activities.view_profile_of_partner_screen.ViewProfileOfPartnerActivity
 import com.czone.squadly.utils.Utils
 import com.czone.squadly.utils.capFirst
 import kotlinx.android.synthetic.main.fragment_profile.*
@@ -45,19 +45,19 @@ class ProfileFragment : Fragment() {
         }
 
         edit_your_profile.setOnClickListener {
-            startActivity(Intent(activity, EditYourProfileScreen::class.java))
+            startActivity(Intent(activity, EditYourProfileActivity::class.java))
         }
 
         preferences.setOnClickListener {
-            startActivity(Intent(activity, PreferencesScreen::class.java))
+            startActivity(Intent(activity, PreferencesActivity::class.java))
         }
 
         settings.setOnClickListener {
-            startActivity(Intent(activity, SettingsScreen::class.java))
+            startActivity(Intent(activity, SettingsActivity::class.java))
         }
 
         help_centre.setOnClickListener {
-            startActivity(Intent(activity, HelpCentreScreen::class.java))
+            startActivity(Intent(activity, HelpCentreActivity::class.java))
         }
         
 //        Picasso.get().load(user?.userDetails?.profile_pic).into(self_avatar)
@@ -65,13 +65,13 @@ class ProfileFragment : Fragment() {
         profile1_text.text = user?.userDetails?.name
         profile1_subtext.text = ("${user?.userDetails?.age}, ${user?.userDetails?.gender?.capFirst()}")
         self_avatar.setOnClickListener {
-            val intent = Intent(activity, ViewProfileOfPartnerScreen::class.java)
+            val intent = Intent(activity, ViewProfileOfPartnerActivity::class.java)
             intent.putExtra("selectedUserType", "self")
             startActivity(intent)
         }
 
         block_self.setOnClickListener {
-            val intent = Intent(activity, ViewProfileOfPartnerScreen::class.java)
+            val intent = Intent(activity, ViewProfileOfPartnerActivity::class.java)
             intent.putExtra("selectedUserType", "self")
             startActivity(intent)
 
@@ -91,13 +91,13 @@ class ProfileFragment : Fragment() {
         profile2_text.text = partner.userDetails.name
         profile2_subtext.text = ("${partner.userDetails.age}, ${partner.userDetails.gender?.capFirst()}")
         partner_avatar.setOnClickListener {
-            val intent = Intent(activity, ViewProfileOfPartnerScreen::class.java)
+            val intent = Intent(activity, ViewProfileOfPartnerActivity::class.java)
             intent.putExtra("selectedUserType", "partner")
             startActivity(intent)
         }
 
         block_partner.setOnClickListener {
-            val intent = Intent(activity, ViewProfileOfPartnerScreen::class.java)
+            val intent = Intent(activity, ViewProfileOfPartnerActivity::class.java)
             intent.putExtra("selectedUserType", "partner")
             startActivity(intent)
 

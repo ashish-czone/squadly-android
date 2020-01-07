@@ -3,6 +3,8 @@ package com.czone.squadly.api
 import android.content.Intent
 import android.util.Log
 import com.czone.squadly.MainApplication
+import com.czone.squadly.models.User
+import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view.activities.unpaired_screen.UnPairedScreen
 import com.czone.squadly.utils.AppState
 import com.google.gson.JsonObject
@@ -158,7 +160,7 @@ interface ApiService {
                         .header("Content-Type", "application/json")
                         .method(original.method(), original.body())
 
-                    val user = AppState.create().getUser()
+                    val user = AppPreferences.getUser()
                     if(user?.authentication != null){
                         builder.header("Auth-Token", user.authentication!!.signature)
                             .header("User-Id", user.userDetails._id)
@@ -172,8 +174,8 @@ interface ApiService {
                     val code = response.code()
                     if(code == 423 && !unpaired){
                         unpaired = true
-                        AppState.create().clearUser()
-                        AppState.create().clearPartner()
+                        AppPreferences.clearUser()
+                        AppPreferences.clearPartner()
                         val context = MainApplication.applicationContext()
                         val intent = Intent(context, UnPairedScreen::class.java)
                         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK

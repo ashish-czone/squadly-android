@@ -29,6 +29,15 @@ object AppPreferences {
         return sharedPrefs.getString(key, "")
     }
 
+    fun saveStateBoolean(key:String,value:Boolean){
+        val editor = sharedPrefs.edit()
+        editor.putBoolean(key, value)
+        editor.apply()
+    }
+
+    fun getStateBoolean(key: String): Boolean {
+        return sharedPrefs.getBoolean(key, true)
+    }
 
     fun clearState(key: String) {
         val editor = sharedPrefs.edit()

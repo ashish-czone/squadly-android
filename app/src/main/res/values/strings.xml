@@ -192,7 +192,7 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
 
     <string name="yesterday">yesterday</string>
-    <string name="app_id">App ID</string>
+    <string name="app_id">APP ID</string>
     <string name="processing_request_nplease_wait">"Processing Request…\nPlease Wait…"</string>
     <string name="invite_your_friend">"Invite your Friend/Partner &amp; ask\nthem to use this code while signing\nup. You can enter the app only after\nyour partner signs up.</string>
     <string name="boom_to_all_set">BOOM! You and Britney are all set</string>

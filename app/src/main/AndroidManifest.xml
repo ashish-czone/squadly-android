@@ -91,23 +91,23 @@
 
         </activity>
         <activity
-                android:name="com.czone.squadly.view.activities.help_centre.HelpCentreScreen"
+                android:name="com.czone.squadly.view.activities.help_centre.HelpCentreActivity"
                 android:theme="@style/AppTheme.NoActionBar.GreyBackground"
                 android:screenOrientation="portrait"/>
         <activity
-                android:name="com.czone.squadly.view.activities.settings_screen.SettingsScreen"
+                android:name="com.czone.squadly.view.activities.settings_screen.SettingsActivity"
                 android:theme="@style/AppTheme.NoActionBar.GreyBackground"
                 android:screenOrientation="portrait"/>
         <activity
-                android:name="com.czone.squadly.view.activities.preferences_screen.PreferencesScreen"
+                android:name="com.czone.squadly.view.activities.preferences_screen.PreferencesActivity"
                 android:theme="@style/AppTheme.NoActionBar.GreyBackground"
                 android:screenOrientation="portrait"/>
         <activity
-                android:name="com.czone.squadly.view.activities.view_profile_of_partner_screen.ViewProfileOfPartnerScreen"
+                android:name="com.czone.squadly.view.activities.view_profile_of_partner_screen.ViewProfileOfPartnerActivity"
                 android:theme="@style/AppTheme.NoActionBar.GreyBackground"
                 android:screenOrientation="portrait"/>
         <activity
-                android:name="com.czone.squadly.view.activities.edit_your_profile.EditYourProfileScreen"
+                android:name="com.czone.squadly.view.activities.edit_your_profile.EditYourProfileActivity"
                 android:parentActivityName="com.czone.squadly.view.activities.home.HomeActivity"
                 android:theme="@style/AppTheme.NoActionBar.GreyBackground"
                 android:screenOrientation="portrait"/>

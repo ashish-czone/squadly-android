@@ -4,7 +4,6 @@ package com.czone.squadly
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
-import com.czone.squadly.utils.AppState
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import android.app.NotificationManager
@@ -16,6 +15,8 @@ import android.content.Context
 import android.media.RingtoneManager
 import com.czone.squadly.utils.AppConstants.channelId
 import com.czone.squadly.utils.AppConstants.firebaseToken
+import com.czone.squadly.utils.AppConstants.matches
+import com.czone.squadly.utils.AppConstants.messages
 import com.czone.squadly.utils.AppConstants.oldFirebaseToken
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view.activities.main_activity.MainActivity
@@ -34,12 +35,9 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         // Check if message contains a data payload.
         remoteMessage.data.isNotEmpty().let {
             Log.d(logTag, "Message data payload: " + remoteMessage.data)
-            Log.d(logTag, "yo" + AppState.prefs.getBoolean("matches", true))
-            Log.d(logTag, "yo" + AppState.prefs.getBoolean("messages", true))
-            Log.d(logTag, "yo" + AppState.prefs.getBoolean("messages", true))
             if (remoteMessage.data["msgType"] == "messages") {
 
-                if (AppState.prefs.getBoolean("messages", true)) {
+                if (AppPreferences.getStateBoolean(messages)) {
 
                     showNotification(
                         remoteMessage.data["body"],
@@ -51,7 +49,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                     Log.d(logTag, "Message data payload: " + remoteMessage.data["msgType"])
                 }
             } else {
-                if (AppState.prefs.getBoolean("matches", true)) {
+                if (AppPreferences.getStateBoolean(matches)) {
                     Log.d(logTag, "Message data payload: " + remoteMessage.data["msgType"])
                     showNotification(
                         remoteMessage.data["body"],
@@ -72,7 +70,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         }
 
         //If this is a message of type 'matches'
-        if (AppState.prefs.getBoolean("matches", true)) {
+        if (AppPreferences.getStateBoolean(matches)) {
             // Check if message contains a notification payload.
             remoteMessage.notification?.let {
                 Log.d(logTag, "Message Notification Body: ${it.body}")
@@ -120,7 +118,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         msgType: String/*, image: Bitmap?*/
     ) {
 
-        var pendingIntent: PendingIntent?=null
+        var pendingIntent: PendingIntent? = null
         if (msgType == "messages") {
             val intent = Intent(this, MainActivity::class.java)
             // Construct the PendingIntent for your Notification

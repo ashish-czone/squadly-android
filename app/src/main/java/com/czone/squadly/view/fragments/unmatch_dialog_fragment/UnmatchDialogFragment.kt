@@ -100,7 +100,7 @@ class UnmatchDialogFragment: DialogFragment(){
             dismiss()
             activity?.finish()
 //            mContext?.replaceFragment()
-//            var intent = Intent(activity, EditYourProfileScreen::class.java)
+//            var intent = Intent(activity, EditYourProfileActivity::class.java)
 //            startActivity(intent);
 
         } else if(json["success"].asBoolean == false){

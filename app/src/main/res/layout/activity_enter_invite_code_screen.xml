@@ -35,7 +35,7 @@
             app:highlightColor="@color/subheading"
             app:highlightSingleFieldMode="true"
             app:highlightType="allFields"
-            app:isCursorEnabled="true"
+            app:isCursorEnabled="false"
             app:isCustomBackground="false"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -61,8 +61,8 @@
 
     <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/invite_help_btn"
-            android:layout_width="50dp"
-            android:layout_height="50dp"
+            android:layout_width="@dimen/_40sdp"
+            android:layout_height="@dimen/_40sdp"
             android:layout_marginBottom="24dp"
             android:background="@drawable/round_button"
             android:fitsSystemWindows="true"
@@ -73,7 +73,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent" />
 
-    <androidx.appcompat.widget.AppCompatButton
+    <com.google.android.material.button.MaterialButton
             android:id="@+id/invite_submit_btn"
             android:layout_width="wrap_content"
             android:layout_height="@dimen/_40sdp"

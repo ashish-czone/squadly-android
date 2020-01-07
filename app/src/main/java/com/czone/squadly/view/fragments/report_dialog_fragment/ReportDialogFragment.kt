@@ -134,7 +134,7 @@ class ReportDialogFragment(private val mContext: HomeFragment? = null): DialogFr
                 .show()
             dismiss()
             mContext?.replaceFragment()
-//            var intent = Intent(activity, EditYourProfileScreen::class.java)
+//            var intent = Intent(activity, EditYourProfileActivity::class.java)
 //            startActivity(intent);
 
         } else if(json["success"].asBoolean == false){

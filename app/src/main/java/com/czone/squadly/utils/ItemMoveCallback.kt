@@ -1,11 +1,12 @@
+/*
 package com.czone.squadly.utils
 
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.ItemTouchHelper
-import com.czone.squadly.adapters.RecyclerViewAdapter
+import com.czone.squadly.adapters.ProfilePicsGridAdapter
 import com.czone.squadly.R
 
-class ItemMoveCallback(private val mAdapter: RecyclerViewAdapter) : ItemTouchHelper.Callback() {
+class ItemMoveCallback(private val mAdapter: ProfilePicsGridAdapter) : ItemTouchHelper.Callback() {
 
     override fun isLongPressDragEnabled(): Boolean {
         return true
@@ -51,8 +52,8 @@ class ItemMoveCallback(private val mAdapter: RecyclerViewAdapter) : ItemTouchHel
 
 
         if (actionState != ItemTouchHelper.ACTION_STATE_IDLE) {
-            if (viewHolder is RecyclerViewAdapter.MyViewHolder) {
-                val myViewHolder = viewHolder as RecyclerViewAdapter.MyViewHolder?
+            if (viewHolder is ProfilePicsGridAdapter.MyViewHolder) {
+                val myViewHolder = viewHolder as ProfilePicsGridAdapter.MyViewHolder?
                 mAdapter.onRowSelected(myViewHolder!!)
                 viewHolder.rowView.clipToOutline = true
                 viewHolder.rowView.alpha = 0.5f
@@ -70,7 +71,7 @@ class ItemMoveCallback(private val mAdapter: RecyclerViewAdapter) : ItemTouchHel
     ) {
         super.clearView(recyclerView, viewHolder)
 
-        if (viewHolder is RecyclerViewAdapter.MyViewHolder) {
+        if (viewHolder is ProfilePicsGridAdapter.MyViewHolder) {
             mAdapter.onRowClear(viewHolder)
             viewHolder.rowView.clipToOutline = true
             viewHolder.rowView.alpha = 1.0f
@@ -81,9 +82,9 @@ class ItemMoveCallback(private val mAdapter: RecyclerViewAdapter) : ItemTouchHel
     interface ItemTouchHelperContract {
 
         fun onRowMoved(fromPosition: Int, toPosition: Int)
-        fun onRowSelected(myViewHolder: RecyclerViewAdapter.MyViewHolder)
-        fun onRowClear(myViewHolder: RecyclerViewAdapter.MyViewHolder)
+        fun onRowSelected(myViewHolder: ProfilePicsGridAdapter.MyViewHolder)
+        fun onRowClear(myViewHolder: ProfilePicsGridAdapter.MyViewHolder)
 
     }
 
-}
+}*/
