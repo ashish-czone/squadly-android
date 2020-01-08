@@ -15,7 +15,7 @@ import androidx.lifecycle.ViewModelProviders
 import com.czone.squadly.models.User
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
-import com.czone.squadly.view.activities.show_me_screen.ShowMeScreen
+import com.czone.squadly.view.activities.show_me_screen.ShowMeActivity
 import com.czone.squadly.view_model.BaseViewModel
 import com.google.android.gms.location.*
 import com.google.gson.Gson
@@ -49,7 +49,7 @@ class PreferencesActivity : AppCompatActivity() {
         searching_for.text = ("(${user!!.userDetails.login_reason}")
 
         show_me.setOnClickListener {
-            startActivity(Intent(this, ShowMeScreen::class.java))
+            startActivity(Intent(this, ShowMeActivity::class.java))
         }
 
         toolbar_preferences.setNavigationOnClickListener {

@@ -3,14 +3,10 @@
        android:shape="rectangle" >
 
     <corners
-            android:bottomLeftRadius="12dp"
-            android:bottomRightRadius="12dp"
-            android:topLeftRadius="12dp"
-            android:topRightRadius="12dp"
-            android:radius="24dp"
+            android:radius="@dimen/_15sdp"
 
     />
 
-    <solid android:color="#E5E5E5" />
+    <solid android:color="#F0F2F4" />
 
 </shape>

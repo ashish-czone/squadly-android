@@ -147,7 +147,7 @@
                 </LinearLayout>
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <androidx.constraintlayout.widget.ConstraintLayout
+            <!--<androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
@@ -240,7 +240,84 @@
                             android:textSize="@dimen/_12sdp" />
                 </LinearLayout>
 
-            </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>-->
+
+            <LinearLayout
+                    android:id="@+id/layout_names"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_60sdp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:background="@drawable/names_layout"
+                    android:orientation="horizontal"
+                    android:weightSum="2"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/textView2">
+
+                <LinearLayout
+                        android:id="@+id/block_self"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                    <TextView
+                            android:id="@+id/profile1_text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/notosans_regular"
+                            android:maxLines="1"
+                            android:paddingStart="@dimen/_20sdp"
+                            android:paddingEnd="@dimen/_20sdp"
+                            android:text="hellofhdjfdkfhdkfhkddkhfkdhf"
+                            android:textColor="@color/subheading"
+                            android:textSize="@dimen/_14sdp"
+                            android:textStyle="bold" />
+
+                    <TextView
+                            android:id="@+id/profile1_subtext"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/notosans_regular"
+                            android:text="24, Female"
+                            android:textColor="@color/subheading"
+                            android:textSize="@dimen/_12sdp" />
+                </LinearLayout>
+
+                <LinearLayout
+                        android:id="@+id/block_partner"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                    <TextView
+                            android:id="@+id/profile2_text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/notosans_regular"
+                            android:maxLines="1"
+                            android:paddingStart="@dimen/_20sdp"
+                            android:paddingEnd="@dimen/_20sdp"
+                            android:text="dkfjlajfdljlfjladjljsfkl"
+                            android:textColor="@color/light_shade"
+                            android:textSize="@dimen/_14sdp"
+                            android:textStyle="bold" />
+
+                    <TextView
+                            android:id="@+id/profile2_subtext"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/notosans_regular"
+                            android:text="25, Male"
+                            android:textColor="@color/light_shade"
+                            android:textSize="@dimen/_12sdp" />
+                </LinearLayout>
+            </LinearLayout>
 
             <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"

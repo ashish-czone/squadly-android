@@ -5,7 +5,7 @@
         xmlns:app="http://schemas.android.com/apk/res-auto"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        tools:context=".view.activities.pause_account_screen.PauseAccountScreen">
+        tools:context=".view.activities.pause_account_screen.PauseAccountActivity">
 
     <com.google.android.material.appbar.AppBarLayout
             android:layout_height="wrap_content"
@@ -14,7 +14,7 @@
             app:layout_constraintTop_toTopOf="parent"
             android:id="@+id/tabbar"
     >
-        <LinearLayout
+        <!--<LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
@@ -51,7 +51,16 @@
                           android:textColor="@color/subheading"/>
             </LinearLayout>
 
-        </LinearLayout>
+        </LinearLayout>-->
+
+        <androidx.appcompat.widget.Toolbar
+                android:id="@+id/toolbar_pause"
+                android:layout_width="match_parent"
+                android:layout_height="?actionBarSize"
+                android:background="@color/white"
+                app:contentInsetStartWithNavigation="0dp"
+                app:navigationIcon="@drawable/ic_back"
+                app:title="@string/pause_account" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -68,22 +77,22 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="20dp">
+                android:padding="@dimen/_15sdp">
 
             <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="20dp"
+                    android:layout_marginBottom="@dimen/_15sdp"
                     android:text="@string/pause_account_title1"
                     android:textColor="@color/black"
-                    android:textSize="16sp" />
+                    android:textSize="@dimen/_14sdp" />
 
             <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/pause_account_title2"
                     android:textColor="@color/black"
-                    android:textSize="16sp" />
+                    android:textSize="@dimen/_14sdp" />
         </LinearLayout>
 
 
@@ -95,29 +104,29 @@
             android:layout_height="wrap_content"
             app:layout_constraintTop_toBottomOf="@+id/pause_text_desc"
             android:orientation="vertical"
-            android:paddingStart="30dp"
-            android:paddingEnd="30dp"
+            android:paddingStart="@dimen/_20sdp"
+            android:paddingEnd="@dimen/_20sdp"
     >
         <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:weightSum="1"
-                android:layout_marginTop="10dp"
-                android:layout_marginBottom="10dp"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:layout_marginBottom="@dimen/_8sdp"
         >
             <TextView
                     android:text="@string/pause_time_1"
                     android:layout_weight="1"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:textSize="14sp"
+                    android:textSize="@dimen/_12sdp"
                     android:textColor="@color/subheading"/>
 
             <RadioButton
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:id="@+id/radioButton1"
+                    android:id="@+id/radio_button1"
                     android:buttonTint="@color/grey"
             />
         </LinearLayout>
@@ -131,21 +140,21 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:weightSum="1"
-                android:layout_marginTop="10dp"
-                android:layout_marginBottom="10dp"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:layout_marginBottom="@dimen/_8sdp"
         >
             <TextView
                     android:text="@string/pause_time_2"
                     android:layout_weight="1"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:textSize="14sp"
+                    android:textSize="@dimen/_12sdp"
                     android:textColor="@color/subheading"/>
 
             <RadioButton
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:id="@+id/radioButton2"
+                    android:id="@+id/radio_button2"
                     android:buttonTint="@color/grey"
             />
         </LinearLayout>
@@ -159,21 +168,21 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:weightSum="1"
-                android:layout_marginTop="10dp"
-                android:layout_marginBottom="10dp"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:layout_marginBottom="@dimen/_8sdp"
         >
             <TextView
                     android:text="@string/pause_time_3"
                     android:layout_weight="1"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:textSize="14sp"
+                    android:textSize="@dimen/_12sdp"
                     android:textColor="@color/subheading"/>
 
             <RadioButton
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:id="@+id/radioButton3"
+                    android:id="@+id/radio_button3"
                     android:buttonTint="@color/grey"
             />
         </LinearLayout>
@@ -187,56 +196,57 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:weightSum="1"
-                android:layout_marginTop="10dp"
-                android:layout_marginBottom="10dp"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:layout_marginBottom="@dimen/_8sdp"
         >
             <TextView
                     android:text="@string/pause_time_4"
                     android:layout_weight="1"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:textSize="14sp"
+                    android:textSize="@dimen/_12sdp"
                     android:textColor="@color/subheading"/>
 
             <RadioButton
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:id="@+id/radioButton4"
+                    android:id="@+id/radio_button4"
                     android:buttonTint="@color/grey"
             />
         </LinearLayout>
     </LinearLayout>
 
-    <androidx.appcompat.widget.AppCompatButton
+    <com.google.android.material.button.MaterialButton
             android:text="@string/pause_my_account"
             android:textAllCaps="false"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="@dimen/_44sdp"
+            app:cornerRadius="@dimen/_22sdp"
             android:id="@+id/pause_account_btn"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
-            android:layout_marginBottom="45dp"
-            android:background="@drawable/inverted_shape"
+            android:layout_marginBottom="@dimen/_40sdp"
+            android:backgroundTint="@color/colorAccent"
             android:textColor="@color/white"
-            android:textSize="14sp"/>
+            android:textSize="@dimen/_12sdp"/>
 
     <TextView
+            android:id="@+id/pause_msg"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="100dp"
-            android:layout_marginStart="50dp"
-            android:layout_marginEnd="50dp"
-            android:id="@+id/pause_msg"
+            android:layout_marginStart="@dimen/_40sdp"
+            android:layout_marginEnd="@dimen/_40sdp"
+            android:layout_marginBottom="@dimen/_10sdp"
             android:background="@drawable/floating_warning"
             android:fontFamily="@font/notosans_regular"
-            android:lineSpacingExtra="5dp"
-            android:padding="10dp"
+            android:lineSpacingExtra="@dimen/_2sdp"
+            android:padding="@dimen/_8sdp"
             android:text="@string/float_warn_pause"
             android:textAlignment="center"
             android:textColor="@color/subheading"
-            android:textSize="14sp"
-            app:layout_constraintBottom_toBottomOf="parent"
+            android:textSize="@dimen/_12sdp"
+            app:layout_constraintBottom_toTopOf="@+id/pause_account_btn"
             app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

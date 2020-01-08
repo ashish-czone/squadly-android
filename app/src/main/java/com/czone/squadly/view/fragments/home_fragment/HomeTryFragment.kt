@@ -1,0 +1,565 @@
+package com.czone.squadly.view.fragments.home_fragment
+
+
+import android.content.Intent
+import android.content.res.Resources
+import android.graphics.Color
+import android.os.Bundle
+import android.util.Log
+import androidx.fragment.app.Fragment
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.TextView
+import android.widget.Toast
+import androidx.databinding.DataBindingUtil
+import androidx.lifecycle.ViewModelProviders
+import androidx.viewpager2.widget.ViewPager2
+
+import com.czone.squadly.R
+import com.czone.squadly.adapters.SliderAdapter
+import com.czone.squadly.api.ApiService
+import com.czone.squadly.databinding.FragmentHomeTryBinding
+import com.czone.squadly.listeners.OnReportSentListener
+import com.czone.squadly.models.Squad
+import com.czone.squadly.models.SquadUsersModel
+import com.czone.squadly.models.User
+import com.czone.squadly.utils.AppPreferences
+import com.czone.squadly.utils.Utils
+import com.czone.squadly.view.activities.home.HomeActivity
+import com.czone.squadly.view.activities.its_match_screen.ItsMatchActivity
+import com.czone.squadly.view.fragments.report_dialog_fragment.ReportDialogFragment
+import com.czone.squadly.view_model.BaseViewModel
+import com.google.gson.Gson
+import com.google.gson.JsonObject
+import com.google.gson.reflect.TypeToken
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.schedulers.Schedulers
+import kotlinx.android.synthetic.main.fragment_home_try.*
+
+/**
+ * A simple [Fragment] subclass.
+ */
+class HomeTryFragment : Fragment() {
+
+
+    private var user: User? = null
+    private var squads: List<Squad> = mutableListOf()
+    private var compositeDisposable = CompositeDisposable()
+    private var currentIndex: Int = 0
+    private lateinit var baseViewModel: BaseViewModel
+    private lateinit var homeActivity: HomeActivity
+    private lateinit var binding: FragmentHomeTryBinding
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        // Inflate the layout for this fragment
+        binding = DataBindingUtil.inflate(inflater, R.layout.fragment_home_try, container, false)
+        return binding.root
+    }
+
+    override fun onActivityCreated(savedInstanceState: Bundle?) {
+        super.onActivityCreated(savedInstanceState)
+        hideSquadLayout()
+        val width = Resources.getSystem().displayMetrics.widthPixels
+        val height = width / 5
+        layout_names.layoutParams.height = height - 1
+        layout_names.layoutParams.width = width - 5
+
+        user = AppPreferences.getUser()!!
+        homeActivity = activity as HomeActivity
+        baseViewModel = ViewModelProviders.of(activity!!).get(BaseViewModel::class.java)
+
+
+        like_btn.setOnClickListener {
+            if (squads.isEmpty()) {
+                Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
+                    .show()
+                return@setOnClickListener
+            }
+            like_btn.isEnabled = false
+            unlike_btn.isEnabled = false
+            report_button.isEnabled = false
+            share_button.isEnabled = false
+            like_background.setBackgroundResource(R.drawable.liked)
+            like_background.visibility = View.VISIBLE
+            seenSquad()
+            showShimmer()
+        }
+
+        unlike_btn.setOnClickListener {
+            if (squads.isEmpty()) {
+                Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
+                    .show()
+                return@setOnClickListener
+            }
+            like_btn.isEnabled = false
+            unlike_btn.isEnabled = false
+            report_button.isEnabled = false
+            share_button.isEnabled = false
+            unlike_background.setBackgroundResource(R.drawable.disliked)
+            unlike_background.visibility = View.VISIBLE
+            uneenSquad()
+            showShimmer()
+        }
+
+        block_user1.setOnClickListener {
+            onUser1ImageClick()
+        }
+
+        block_user2.setOnClickListener {
+            onUser2ImageClick()
+        }
+
+
+        report_button.setOnClickListener {
+            if (squads.isEmpty()) {
+                Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
+                    .show()
+                return@setOnClickListener
+            }
+            val reportFragment =
+                ReportDialogFragment(object : OnReportSentListener{
+                    override fun onReportSent() {
+                        setNewData()
+                    }
+
+                })
+
+            val bundle = Bundle()
+            bundle.putString("squad_id", squads[currentIndex]._id.oid)
+            bundle.putString("squad_user1", squads[currentIndex].user1.userDetails.name)
+            bundle.putString("squad_user2", squads[currentIndex].user2.userDetails.name)
+            reportFragment.arguments = bundle
+            reportFragment.show(fragmentManager!!, "Title")
+
+        }
+
+        share_button.setOnClickListener {
+            if (squads.isEmpty()) {
+                Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
+                    .show()
+                return@setOnClickListener
+            }
+            val sendIntent: Intent = Intent().apply {
+                action = Intent.ACTION_SEND
+                putExtra(
+                    Intent.EXTRA_TEXT,
+                    "Find ${squads[currentIndex].user1.userDetails.name} & ${squads[currentIndex].user2.userDetails.name} or other nice people to hang out with on Squadly.\n" +
+                            "Download here: <link>"
+                )
+                type = "text/plain"
+            }
+
+            val shareIntent = Intent.createChooser(sendIntent, null)
+            startActivity(shareIntent)
+        }
+
+
+        val tsLong = System.currentTimeMillis() / 1000
+
+        if (user != null) {
+            if (user?.userDetails?.pause != null) {
+                val pauseTime = user?.userDetails?.pause?.get("time")!!
+                if (pauseTime > tsLong) {
+                    squads_container.visibility = View.GONE
+                    paused_account.visibility = View.VISIBLE
+
+                    like_btn.hide()
+                    unlike_btn.hide()
+                } else {
+                    getNextSquads()
+                }
+            } else {
+                getNextSquads()
+            }
+        }
+
+
+        Log.i("HomeFragment", currentIndex.toString())
+    }
+
+    private fun hideSquadLayout() {
+        squads_container.visibility = View.GONE
+        like_btn.hide()
+        unlike_btn.hide()
+    }
+
+    private fun showSquadLayout(){
+        squads_container.visibility = View.VISIBLE
+        like_btn.show()
+        unlike_btn.show()
+    }
+
+    private fun showShimmer() {
+        binding.layoutShimmer.shimmerHome.visibility = View.VISIBLE
+        binding.layoutShimmer.shimmerHome.startShimmerAnimation()
+    }
+
+    private fun hideShimmer() {
+        binding.layoutShimmer.shimmerHome.visibility = View.GONE
+        binding.layoutShimmer.shimmerHome.stopShimmerAnimation()
+        like_background.visibility = View.GONE
+        unlike_background.visibility = View.GONE
+    }
+
+    private fun getNextSquads() {
+        if (squads.isEmpty() || currentIndex >= squads.size) {
+            currentIndex = 0
+            showShimmer()
+
+            val request: MutableMap<String, Any?> = mutableMapOf(
+                "_id" to user?.userDetails?._id.toString()
+            )
+            compositeDisposable.add(
+                ApiService.instance.getSquad(request)
+                    .subscribeOn(Schedulers.io())
+                    .observeOn(AndroidSchedulers.mainThread())
+                    .subscribe(
+                        { result -> showResult(result) },
+                        { error -> showError(error.message) }
+                    ))
+        } else {
+            showSquad()
+        }
+
+    }
+
+    private fun showResult(result: JsonObject) {
+        hideShimmer()
+
+        if (result["success"].asBoolean) {
+            val listType = object : TypeToken<List<Squad>>() {}.type
+            squads = Gson().fromJson(result["data"], listType)
+
+            showSquad()
+
+        } else if (!result["success"].asBoolean) {
+
+            val duration = Toast.LENGTH_SHORT
+            Toast.makeText(context, result["message"].toString(), duration)
+                .show()
+
+        }
+
+        //ApiService.authUser = user
+
+    }
+
+    private fun showError(error: String?) {
+        hideShimmer()
+        Log.e("error", error)
+    }
+
+    private fun showSquad() {
+
+        if (squads.count() == 0) {
+            hideSquadLayout()
+            empty_home.visibility = View.VISIBLE
+            return
+        } else {
+            showSquadLayout()
+        }
+
+        val squad = squads[currentIndex]
+
+//        Picasso.get().load("https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/profile_2130699300289688").into(profile1_pic)
+        //Picasso.get().load(squad.user1!!.userDetails.profile_pic).into(profile1_pic)
+        //Utils.showProfilePic(self_pic, squad.user1!!.userDetails.profile_pic, squad.user1!!.userDetails.gender)
+        if (squad.user1.userDetails.images.count() > 1) {
+
+            for (i in 0 until user1_slider_indicator.childCount) {
+                if (i < squad.user1.userDetails.images.count()) {
+                    user1_slider_indicator.getChildAt(i).visibility = View.VISIBLE
+                } else {
+                    user1_slider_indicator.getChildAt(i).visibility = View.GONE
+                }
+
+            }
+            val lastImage =
+                (user1_slider_indicator.getChildAt(squad.user1.userDetails.images.count() - 1) as ImageView)
+            val lp = lastImage.layoutParams as ViewGroup.MarginLayoutParams
+            lp.setMargins(0, 0, 0, 0)
+            lastImage.layoutParams = lp
+            lastImage.requestLayout()
+            user1_slider_indicator.visibility = View.VISIBLE
+        }
+        val adapter =
+            SliderAdapter(
+                context,
+                squad.user1.userDetails.images,
+                this.onUser1ImageClick,
+                squad.user1.userDetails.gender!!
+            )
+
+        user1_slider.adapter = adapter
+        user1_slider.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+            //override method(s) what you need it
+            override fun onPageSelected(position: Int) {
+                super.onPageSelected(position)
+                for (i in 0 until squad.user1.userDetails.images.count()) {
+                    if (i == position) {
+                        (user1_slider_indicator.getChildAt(i) as ImageView).setImageResource(R.drawable.white_dot)
+                    } else {
+                        (user1_slider_indicator.getChildAt(i) as ImageView).setImageResource(R.drawable.white_dot_25)
+                    }
+
+                }
+            }
+
+        })
+
+        //profile1_text.text = squad.user1.userDetails.name
+        //profile1_subtext.text = ("${squad.user1.userDetails.age}, ${squad.user1.userDetails.gender?.capFirst()}")
+
+        /*Picasso.get().load("http://i.imgur.com/DvpvklR.png").into(profile2_pic)
+        Picasso.get().load(squad.user2!!.userDetails.profile_pic).into(profile2_pic)
+        Utils.showProfilePic(partner_pic, squad.user2!!.userDetails.profile_pic, squad.user2!!.userDetails.gender)*/
+
+        //profile2_text.text = squad.user2.userDetails.name
+        //profile2_subtext.text = ("${squad.user2.userDetails.age}, ${squad.user2.userDetails.gender?.capFirst()}")
+
+        if (squad.user2.userDetails.images.count() > 1) {
+
+            for (i in 0 until user2_slider_indicator.childCount) {
+                if (i < squad.user2.userDetails.images.count()) {
+                    user2_slider_indicator.getChildAt(i).visibility = View.VISIBLE
+                } else {
+                    user2_slider_indicator.getChildAt(i).visibility = View.GONE
+                }
+
+            }
+            val lastImage =
+                (user2_slider_indicator.getChildAt(squad.user2.userDetails.images.count() - 1) as ImageView)
+            val lp = lastImage.layoutParams as ViewGroup.MarginLayoutParams
+            lp.setMargins(0, 0, 0, 0)
+            lastImage.layoutParams = lp
+            lastImage.requestLayout()
+            user2_slider_indicator.visibility = View.VISIBLE
+        }
+        val adapter2 =
+            SliderAdapter(
+                context,
+                squad.user2.userDetails.images,
+                this.onUser2ImageClick,
+                squad.user2.userDetails.gender!!
+            )
+        user2_slider.adapter = adapter2
+
+        user2_slider.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+            //override method(s) what you need it
+            override fun onPageSelected(position: Int) {
+                super.onPageSelected(position)
+                for (i in 0 until squad.user2.userDetails.images.count()) {
+                    if (i == position) {
+                        (user2_slider_indicator.getChildAt(i) as ImageView).setImageResource(R.drawable.white_dot)
+                    } else {
+                        (user2_slider_indicator.getChildAt(i) as ImageView).setImageResource(R.drawable.white_dot_25)
+                    }
+
+                }
+            }
+
+        })
+
+        showUser(squad, squad.user1)
+    }
+
+    private fun seenSquad() {
+        if (squads.isEmpty() || currentIndex > (squads.count() - 1)) {
+            Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
+                .show()
+            return
+        }
+
+//        val nameTxt: EditText = findViewById(R.id.input_name)
+        val user = AppPreferences.getUser()
+        val seenSquadRequest: MutableMap<String, Any?> = mutableMapOf(
+            "_id" to user?.userDetails?._id.toString(),
+            "self_squad_id" to user?.userDetails?.squad_id.toString(),
+            "squad_id" to squads[currentIndex]._id.oid,
+            "action" to "LIKE"
+        )
+
+        compositeDisposable.add(
+            ApiService.instance.seenSquad(seenSquadRequest)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                    { result -> seenResult(result) },
+                    { error -> seenError(error.message) }
+                ))
+    }
+
+    private fun seenResult(json: JsonObject) {
+        like_btn.isEnabled = true
+        unlike_btn.isEnabled = true
+        report_button.isEnabled = true
+        share_button.isEnabled = true
+        hideShimmer()
+        if (json["success"].asBoolean) {
+            if (json["is_squad_group"].asBoolean) {
+                val intent = Intent(context, ItsMatchActivity::class.java)
+                ItsMatchActivity.squad = squads[currentIndex]
+                ItsMatchActivity.roomId = json["match_id"].asString
+                startActivity(intent)
+            }
+            //replaceFragment()
+            setNewData()
+            Log.d("info", user.toString())
+
+        } else if (!json["success"].asBoolean) {
+            Log.d("error", json["message"].toString())
+            val duration = Toast.LENGTH_SHORT
+            Toast.makeText(context, json["message"].toString(), duration)
+                .show()
+
+
+        }
+    }
+
+    private fun setNewData() {
+        currentIndex++
+        getNextSquads()
+    }
+
+    private fun seenError(error: String?) {
+        hideShimmer()
+        like_btn.isEnabled = true
+        unlike_btn.isEnabled = true
+        report_button.isEnabled = true
+        share_button.isEnabled = true
+        Log.e("error", error)
+    }
+
+    private fun uneenSquad() {
+        if (squads.isEmpty()) {
+            Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
+                .show()
+            return
+        }
+//        val nameTxt: EditText = findViewById(R.id.input_name)
+        val user = AppPreferences.getUser()
+        val unseenSquadRequest: MutableMap<String, Any?> = mutableMapOf(
+            "_id" to user?.userDetails?._id.toString(),
+            "self_squad_id" to user?.userDetails?.squad_id.toString(),
+            "squad_id" to squads[currentIndex]._id.oid,
+            "action" to "PASS"
+        )
+
+        compositeDisposable.add(
+            ApiService.instance.unseenSquad(unseenSquadRequest)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                    { result -> unseenResult(result) },
+                    { error -> unseenError(error.message) }
+                ))
+    }
+
+    private fun unseenResult(json: JsonObject) {
+        like_btn.isEnabled = true
+        unlike_btn.isEnabled = true
+        report_button.isEnabled = true
+        share_button.isEnabled = true
+        hideShimmer()
+        if (json["success"].asBoolean) {
+            //replaceFragment()
+            setNewData()
+            Log.d("info", user.toString())
+
+        } else if (!json["success"].asBoolean) {
+            Log.d("error", json["message"].toString())
+            val duration = Toast.LENGTH_SHORT
+            Toast.makeText(context, json["message"].toString(), duration)
+                .show()
+        }
+    }
+
+    private fun unseenError(error: String?) {
+        like_btn.isEnabled = true
+        unlike_btn.isEnabled = true
+        report_button.isEnabled = true
+        share_button.isEnabled = true
+        hideShimmer()
+        Log.e("error", error)
+    }
+
+    val onUser1ImageClick: () -> Unit = {
+        if (squads.isEmpty()) {
+            Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
+                .show()
+
+        } else {
+            val txt1 = block_user1.getChildAt(0) as TextView
+            txt1.setTextColor(Color.parseColor("#333333"))
+            val txt2 = block_user1.getChildAt(1) as TextView
+            txt2.setTextColor(Color.parseColor("#333333"))
+            val txt3 = block_user2.getChildAt(0) as TextView
+            txt3.setTextColor(Color.parseColor("#C8CDD2"))
+            val txt4 = block_user2.getChildAt(1) as TextView
+            txt4.setTextColor(Color.parseColor("#C8CDD2"))
+            showUser(squads[currentIndex], squads[currentIndex].user1)
+        }
+
+    }
+
+    val onUser2ImageClick: () -> Unit = {
+        if (squads.isEmpty()) {
+            Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
+                .show()
+
+        } else {
+            val txt1 = block_user1.getChildAt(0) as TextView
+            txt1.setTextColor(Color.parseColor("#C8CDD2"))
+            val txt2 = block_user1.getChildAt(1) as TextView
+            txt2.setTextColor(Color.parseColor("#C8CDD2"))
+            val txt3 = block_user2.getChildAt(0) as TextView
+            txt3.setTextColor(Color.parseColor("#333333"))
+            val txt4 = block_user2.getChildAt(1) as TextView
+            txt4.setTextColor(Color.parseColor("#333333"))
+            showUser(squads[currentIndex], squads[currentIndex].user2)
+        }
+
+    }
+
+    private fun showUser(squad: Squad, squadUser: User) {
+        binding.squadUsers = SquadUsersModel(squad.user1, squad.user2, squadUser)
+        binding.invalidateAll()
+        /*if (squadUser.userDetails.work?.job_profile == null || squadUser.userDetails.work?.job_profile == "") {
+            home_work_profile.visibility = View.GONE
+            iv_work.visibility = View.GONE
+        } else {
+            home_work_profile.visibility = View.VISIBLE
+            iv_work.visibility = View.VISIBLE
+        }*/
+        //home_work_profile.text = squadUser.userDetails.work?.job_profile
+        /*if (squadUser.userDetails.college?.college_name == null || squadUser.userDetails.college?.college_name == "") {
+            home_education.visibility = View.GONE
+            iv_education.visibility = View.GONE
+        } else {
+            home_education.visibility = View.VISIBLE
+            iv_education.visibility = View.VISIBLE
+        }*/
+        //home_education.text = squadUser.userDetails.college?.college_name
+        home_location.text = (Utils.calculateDistance(
+            squadUser.userDetails.location.coordinates[1],
+            squadUser.userDetails.location.coordinates[0],
+            user?.userDetails?.location!!.coordinates[1],
+            user?.userDetails?.location!!.coordinates[0]
+        ).toString() + " Kms away")
+
+        // profile_description.text = squadUser.userDetails.about_me
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        compositeDisposable.clear()
+    }
+
+
+}

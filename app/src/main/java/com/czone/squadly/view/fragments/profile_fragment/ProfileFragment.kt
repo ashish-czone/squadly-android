@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import android.content.Intent
+import android.content.res.Resources
 import com.czone.squadly.*
 import com.czone.squadly.models.User
 import com.czone.squadly.utils.AppPreferences
@@ -39,6 +40,11 @@ class ProfileFragment : Fragment() {
 
 
         user = AppPreferences.getUser()
+        val width = Resources.getSystem().displayMetrics.widthPixels
+        val height = width / 5
+        layout_names.layoutParams.height = height - 1
+        layout_names.layoutParams.width = width - 5
+
 
         AppPreferences.onPartnerFetched { partner ->
             updatePartnerUI(partner)
@@ -59,11 +65,16 @@ class ProfileFragment : Fragment() {
         help_centre.setOnClickListener {
             startActivity(Intent(activity, HelpCentreActivity::class.java))
         }
-        
+
 //        Picasso.get().load(user?.userDetails?.profile_pic).into(self_avatar)
-        Utils.showProfilePic(self_avatar, "profile_"+user?.userDetails?._id, user?.userDetails?.gender)
+        Utils.showProfilePic(
+            self_avatar,
+            "profile_" + user?.userDetails?._id,
+            user?.userDetails?.gender
+        )
         profile1_text.text = user?.userDetails?.name
-        profile1_subtext.text = ("${user?.userDetails?.age}, ${user?.userDetails?.gender?.capFirst()}")
+        profile1_subtext.text =
+            ("${user?.userDetails?.age}, ${user?.userDetails?.gender?.capFirst()}")
         self_avatar.setOnClickListener {
             val intent = Intent(activity, ViewProfileOfPartnerActivity::class.java)
             intent.putExtra("selectedUserType", "self")
@@ -81,15 +92,20 @@ class ProfileFragment : Fragment() {
     }
 
 
-    private fun updatePartnerUI(partner: User){
-        if(view == null){
+    private fun updatePartnerUI(partner: User) {
+        if (view == null) {
             return
         }
         //Picasso.get().load(partner?.userDetails?.profile_pic).into(partner_account)
 
-        Utils.showProfilePic(partner_avatar, "profile_"+partner.userDetails._id, partner.userDetails.gender)
+        Utils.showProfilePic(
+            partner_avatar,
+            "profile_" + partner.userDetails._id,
+            partner.userDetails.gender
+        )
         profile2_text.text = partner.userDetails.name
-        profile2_subtext.text = ("${partner.userDetails.age}, ${partner.userDetails.gender?.capFirst()}")
+        profile2_subtext.text =
+            ("${partner.userDetails.age}, ${partner.userDetails.gender?.capFirst()}")
         partner_avatar.setOnClickListener {
             val intent = Intent(activity, ViewProfileOfPartnerActivity::class.java)
             intent.putExtra("selectedUserType", "partner")
@@ -105,11 +121,14 @@ class ProfileFragment : Fragment() {
     }
 
 
-
     override fun onResume() {
         super.onResume()
         user = AppPreferences.getUser()
-        Utils.showProfilePic(self_avatar, "profile_"+user?.userDetails?._id, user?.userDetails?.gender)
+        Utils.showProfilePic(
+            self_avatar,
+            "profile_" + user?.userDetails?._id,
+            user?.userDetails?.gender
+        )
     }
 
 

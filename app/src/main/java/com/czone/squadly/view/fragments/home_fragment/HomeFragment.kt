@@ -10,7 +10,7 @@ import android.graphics.Color
 import android.util.Log
 import android.widget.*
 import androidx.viewpager2.widget.ViewPager2
-import com.czone.squadly.view.activities.its_match_screen.ItsMatchScreen
+import com.czone.squadly.view.activities.its_match_screen.ItsMatchActivity
 import com.czone.squadly.models.Squad
 import com.czone.squadly.models.User
 import com.czone.squadly.R
@@ -37,7 +37,7 @@ import kotlinx.android.synthetic.main.fragment_home.progressBar_cyclic
 /**
  * A placeholder fragment containing a simple view.
  */
-class HomeFragment() : Fragment() {
+class HomeFragment : Fragment() {
 
 
     var disposable: Disposable? = null
@@ -115,7 +115,7 @@ class HomeFragment() : Fragment() {
                     .show()
                 return@setOnClickListener
             }
-            val reportFragment =
+            /*val reportFragment =
                 ReportDialogFragment(this)
 
             val bundle = Bundle()
@@ -123,7 +123,7 @@ class HomeFragment() : Fragment() {
             bundle.putString("squad_user1", squads[currentIndex].user1.userDetails.name)
             bundle.putString("squad_user2", squads[currentIndex].user2.userDetails.name)
             reportFragment.arguments = bundle
-            reportFragment.show(fragmentManager!!, "Title")
+            reportFragment.show(fragmentManager!!, "Title")*/
 
         }
 
@@ -488,9 +488,9 @@ class HomeFragment() : Fragment() {
         progressBar_cyclic.visibility = View.GONE
         if (json["success"].asBoolean == true) {
             if (json["is_squad_group"].asBoolean == true) {
-                var intent = Intent(context, ItsMatchScreen::class.java)
-                ItsMatchScreen.squad = squads[currentIndex]
-                ItsMatchScreen.roomId = json["match_id"].asString
+                var intent = Intent(context, ItsMatchActivity::class.java)
+                ItsMatchActivity.squad = squads[currentIndex]
+                ItsMatchActivity.roomId = json["match_id"].asString
                 startActivity(intent)
             }
             replaceFragment()

@@ -38,7 +38,7 @@
                 android:theme="@style/AppTheme"
                 android:screenOrientation="portrait"/>
         <activity
-                android:name="com.czone.squadly.view.activities.conversation.ConversationScreen"
+                android:name="com.czone.squadly.view.activities.conversation.ConversationActivity"
                 android:theme="@style/AppTheme"
                 android:screenOrientation="portrait"/>
         <!--<activity
@@ -50,7 +50,7 @@
                 android:theme="@style/AppTheme"
                 android:screenOrientation="portrait"/>-->
         <activity
-                android:name="com.czone.squadly.view.activities.its_match_screen.ItsMatchScreen"
+                android:name="com.czone.squadly.view.activities.its_match_screen.ItsMatchActivity"
                 android:theme="@style/AppTheme"
                 android:screenOrientation="portrait">
 
@@ -79,13 +79,13 @@
 
         </activity>
         <activity
-                android:name="com.czone.squadly.view.activities.pause_account_screen.PauseAccountScreen"
+                android:name="com.czone.squadly.view.activities.pause_account_screen.PauseAccountActivity"
                 android:theme="@style/AppTheme"
                 android:screenOrientation="portrait">
 
         </activity>
         <activity
-                android:name="com.czone.squadly.view.activities.show_me_screen.ShowMeScreen"
+                android:name="com.czone.squadly.view.activities.show_me_screen.ShowMeActivity"
                 android:theme="@style/AppTheme"
                 android:screenOrientation="portrait">
 

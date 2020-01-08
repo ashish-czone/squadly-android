@@ -18,7 +18,7 @@ android {
         experimental = true
     }
 
-    dataBinding{
+    dataBinding {
         enabled = true
     }
     defaultConfig {
@@ -89,6 +89,7 @@ dependencies {
     // crashlytics
     implementation 'com.crashlytics.sdk.android:crashlytics:2.10.1'
 
+    // Shimmer
+    implementation 'com.facebook.shimmer:shimmer:0.1.0@aar'
+
 }
-
-

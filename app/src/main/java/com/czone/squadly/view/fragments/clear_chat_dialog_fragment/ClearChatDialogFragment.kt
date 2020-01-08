@@ -5,7 +5,7 @@ import android.os.Bundle
 import androidx.fragment.app.DialogFragment
 import androidx.appcompat.app.AlertDialog
 import android.widget.Button
-import com.czone.squadly.view.activities.conversation.ConversationScreen
+import com.czone.squadly.view.activities.conversation.ConversationActivity
 import com.czone.squadly.R
 
 
@@ -35,7 +35,7 @@ class ClearChatDialogFragment: DialogFragment(){
                 btnAdd2.setOnClickListener {
                     dismiss()
 
-                    val mContext = activity as ConversationScreen
+                    val mContext = activity as ConversationActivity
                     mContext.clearChat()
                 }
 

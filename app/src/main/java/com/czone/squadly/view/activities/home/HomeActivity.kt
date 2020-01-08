@@ -62,10 +62,10 @@ class HomeActivity : AppCompatActivity() {
             override fun onTabSelected(tab: TabLayout.Tab) {
                 view_pager.currentItem = tab.position
                 if(tab.position == 0){
-                    home_activity_bg.setBackgroundColor(Color.parseColor("#E5E5E5"))
+                    home_activity_bg.setBackgroundColor(Color.parseColor("#F0F2F4"))
                     tab.setIcon(R.drawable.profile_tab_icon)
                 }else if(tab.position == 1){
-                    home_activity_bg.setBackgroundColor(Color.parseColor("#E5E5E5"))
+                    home_activity_bg.setBackgroundColor(Color.parseColor("#F0F2F4"))
                     tab.setIcon(R.drawable.home_tab_icon)
                 }else if(tab.position == 2){
                     home_activity_bg.setBackgroundColor(Color.parseColor("#ffffff"))

@@ -7,6 +7,7 @@ import androidx.fragment.app.FragmentPagerAdapter
 import com.czone.squadly.R
 import com.czone.squadly.view.fragments.chat_fragment.ChatFragment
 import com.czone.squadly.view.fragments.home_fragment.HomeFragment
+import com.czone.squadly.view.fragments.home_fragment.HomeTryFragment
 import com.czone.squadly.view.fragments.home_host_fragment.HomeHostFragment
 import com.czone.squadly.view.fragments.profile_fragment.ProfileFragment
 
@@ -27,7 +28,7 @@ class SectionsPagerAdapter(private val context: Context, fm: FragmentManager) : 
         // Return a PlaceholderFragment (defined as a static inner class below).
         when (position) {
             0 -> return ProfileFragment()
-            1 -> return HomeHostFragment()
+            1 -> return HomeTryFragment()
             2 -> return ChatFragment()
             else -> return HomeFragment()
         }

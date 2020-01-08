@@ -218,4 +218,24 @@ class BaseViewModel : ViewModel() {
         compositeDisposable.add(disposable)
     }
 
+    fun pauseAccount(pauseAccountRequest: MutableMap<String, Any?>) {
+        val disposable = ApiService.instance.pauseAccount(pauseAccountRequest)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe(
+                { result ->
+                    response.value = ResponseStatus(
+                        success = true,
+                        data = result
+                    )
+                },
+                { error ->
+                    response.value = ResponseStatus(
+                        error = true,
+                        errorMessage = error.message
+                    )
+                })
+        compositeDisposable.add(disposable)
+    }
+
 }

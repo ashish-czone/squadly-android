@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.content.Intent
+import android.content.res.Resources
 import android.graphics.Color
 import android.util.Log
 import android.view.View
@@ -51,6 +52,12 @@ class ViewProfileOfPartnerActivity : AppCompatActivity() {
 //        self_account.setOnClickListener {
 //
 //        }
+
+
+        val width = Resources.getSystem().displayMetrics.widthPixels
+        val height = width / 5
+        layout_names.layoutParams.height = height - 1
+        layout_names.layoutParams.width = width - 5
 
         profile1_text.text = user?.userDetails?.name
         profile1_subtext.text =

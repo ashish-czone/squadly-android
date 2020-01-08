@@ -12,7 +12,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
 import androidx.core.content.ContextCompat.startActivity
-import com.czone.squadly.view.activities.conversation.ConversationScreen
+import com.czone.squadly.view.activities.conversation.ConversationActivity
 import com.czone.squadly.models.SquadMessage
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppState
@@ -126,8 +126,8 @@ class SquadsAdapter(var squads: List<SquadMessage>, private var userId: String) 
             Utils.showProfilePic(user2_pic, "profile_"+ squad.user2!!.user_id, squad.user2!!.gender)
 
             itemView.setOnClickListener {
-                val intent = Intent(itemView.context, ConversationScreen::class.java)
-                ConversationScreen.squad = squad
+                val intent = Intent(itemView.context, ConversationActivity::class.java)
+                ConversationActivity.squad = squad
                 //intent.putExtra("roomId", squad.match_id)
                 startActivity(itemView.context, intent, null)
             }

@@ -18,18 +18,18 @@ import com.czone.squadly.adapters.ChatsAdapter
 import com.google.firebase.firestore.FirebaseFirestore
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.czone.squadly.models.User
-import com.czone.squadly.utils.AppState
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import com.czone.squadly.models.SquadMessage
 import com.czone.squadly.R
+import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view_model.FirestoreViewModel
 import com.czone.squadly.view.activities.home.HomeActivity
 import com.czone.squadly.utils.Utils
 import io.reactivex.disposables.Disposable
 
 
-class ConversationScreen : AppCompatActivity() {
+class ConversationActivity : AppCompatActivity() {
 
     private lateinit var adapter: ChatsAdapter
 
@@ -37,16 +37,15 @@ class ConversationScreen : AppCompatActivity() {
     private lateinit var user: User
     var disposable: Disposable? = null
 
-    var users: User? = null
-
-    private lateinit var input_chat_btn: ImageView;
+    private lateinit var inputChatBtn: ImageView
+    private var viaItsMatchScreen:Boolean = false
 
 
 
     companion object {
 
-        public lateinit var squad: SquadMessage
-        // [U+1F469] (WOMAN) + [U+200D] (ZERO WIDTH JOINER) + [U+1F4BB] (PERSONAL COMPUTER)
+        lateinit var squad: SquadMessage
+        /*// [U+1F469] (WOMAN) + [U+200D] (ZERO WIDTH JOINER) + [U+1F4BB] (PERSONAL COMPUTER)
         private val WOMAN_TECHNOLOGIST = ""
        private val WOMAN_DANCER = EmojiCompat.get().process("")
 
@@ -55,9 +54,9 @@ class ConversationScreen : AppCompatActivity() {
         private val WOMAN_SINGER = ""
 
 
-        const val COLLECTION_KEY = "chats"
+        const val COLLECTION_KEY = "chats"*/
 
-        var viaItsMatchScreen:Boolean = false
+        
     }
 
 
@@ -66,17 +65,18 @@ class ConversationScreen : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_conversation_screen)
+        viaItsMatchScreen = intent.getBooleanExtra("via_match_screen",false)
         setSupportActionBar(findViewById(R.id.toolbar))
 
 
-        user = AppState.create().getUser()!!
+        user = AppPreferences.getUser()!!
 
         conversation_user1.text = squad.user1!!.name
         conversation_user2.text = squad.user2!!.name
 
-        Utils.showProfilePic(pic1, "profile_"+user?.userDetails?._id, user.userDetails.gender)
+        Utils.showProfilePic(pic1, "profile_"+user.userDetails._id, user.userDetails.gender)
 
-       AppState.create().onPartnerFetched { partner ->
+       AppPreferences.onPartnerFetched { partner ->
             Utils.showProfilePic(pic2, "profile_"+partner.userDetails._id, partner.userDetails.gender)
         }
         Utils.showProfilePic(pic3, "profile_"+ squad.user1!!.user_id, squad.user1!!.gender)
@@ -87,8 +87,8 @@ class ConversationScreen : AppCompatActivity() {
 
 
 
-        input_chat_btn = findViewById(R.id.input_chat_btn);
-        input_chat_btn.setOnClickListener {
+        inputChatBtn = findViewById(R.id.input_chat_btn)
+        inputChatBtn.setOnClickListener {
             sendMessage()
         }
 
@@ -117,7 +117,7 @@ class ConversationScreen : AppCompatActivity() {
     }
 
     fun clearChat(){
-        AppState.create().saveClearChat(roomId, System.currentTimeMillis())
+        AppPreferences.saveClearChat(roomId, System.currentTimeMillis())
         showChatMessages()
         if(::adapter.isInitialized){
             adapter.chats = mutableListOf()
@@ -131,7 +131,7 @@ class ConversationScreen : AppCompatActivity() {
     private fun showChatMessages() {
         val firestoreViewModel = ViewModelProviders.of(this)
             .get(FirestoreViewModel::class.java)
-        val liveData = firestoreViewModel.getChats(roomId)!!
+        val liveData = firestoreViewModel.getChats(roomId)
         liveData.removeObservers(this)
         liveData.observe(this, Observer {
             if (it != null) {
@@ -142,7 +142,7 @@ class ConversationScreen : AppCompatActivity() {
                 return@Observer
             }
 
-            AppState.create().saveMessage(roomId, it.first().date!!)
+            AppPreferences.saveMessage(roomId, it.first().date!!)
             adapter = ChatsAdapter(it, user.userDetails._id.toString())
             chats.adapter = adapter
             adapter.notifyDataSetChanged()
@@ -214,7 +214,7 @@ class ConversationScreen : AppCompatActivity() {
         chat.put("attachmentType", 6)
         chat.put("matchId", roomId)
         chat.put("sendName", user.userDetails.name)
-        chat.put("senderId", user.userDetails._id.toString())
+        chat.put("senderId", user.userDetails._id)
         chat.put("body", input_chat.text.toString())
         chat.put("date", System.currentTimeMillis())
         chat.put("msgStatus", 0)
@@ -244,14 +244,14 @@ class ConversationScreen : AppCompatActivity() {
 
 
     override fun onBackPressed() {
-        super.onBackPressed()
+       // super.onBackPressed()
         if(viaItsMatchScreen){
             viaItsMatchScreen = false
             val intent = Intent(this, HomeActivity::class.java)
             startActivity(intent)
 
         }else{
-            finish()
+            super.onBackPressed()
         }
     }
 
