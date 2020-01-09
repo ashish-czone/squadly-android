@@ -14,7 +14,6 @@ import com.czone.squadly.utils.showToastLong
 import com.czone.squadly.view_model.BaseViewModel
 import com.google.gson.Gson
 import com.google.gson.JsonObject
-import kotlinx.android.synthetic.main.activity_edit_your_profile_screen.progressBar_cyclic
 import kotlinx.android.synthetic.main.activity_show_me_screen.*
 
 class ShowMeActivity : AppCompatActivity() {
@@ -24,6 +23,7 @@ class ShowMeActivity : AppCompatActivity() {
 
     private var user: User? = null
     private lateinit var baseViewModel: BaseViewModel
+    private var isEdited = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -82,9 +82,7 @@ class ShowMeActivity : AppCompatActivity() {
         }*/
 
         toolbar_show_me.setNavigationOnClickListener {
-
-            editProfile()
-
+            onBackPressed()
         }
 
     }
@@ -100,8 +98,11 @@ class ShowMeActivity : AppCompatActivity() {
     }
 
     override fun onBackPressed() {
-        progressBar_cyclic.visibility = View.VISIBLE
-        editProfile()
+
+        if(isEdited)
+            editProfile()
+        else
+            super.onBackPressed()
     }
 
     private fun hideViews() {
@@ -131,6 +132,7 @@ class ShowMeActivity : AppCompatActivity() {
     }
 
     private fun onOptionClicked(value: Int) {
+        isEdited = true
         showImage(value)
         searchingFor = value
     }
@@ -161,7 +163,6 @@ class ShowMeActivity : AppCompatActivity() {
     }
 
     private fun showResult(json: JsonObject) {
-        progressBar_cyclic.visibility = View.GONE
         if (json["success"].asBoolean) {
             val user: User? = Gson().fromJson(json, User::class.java)
             AppPreferences.saveUser(user!!)
@@ -180,8 +181,9 @@ class ShowMeActivity : AppCompatActivity() {
         finish()
     }
 
-    override fun onPause() {
-        super.onPause()
+    override fun onDestroy() {
+        super.onDestroy()
         baseViewModel.clearDisposables()
     }
+
 }

@@ -21,12 +21,12 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                app:layout_constraintGuide_percent=".55" />
+                app:layout_constraintGuide_percent=".65" />
 
         <ImageView
                 android:id="@+id/imageView"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/_204sdp"
+                android:layout_height="@dimen/_210sdp"
                 android:layout_gravity="center"
                 android:src="@drawable/ic_login_intro"
                 app:layout_constraintBottom_toBottomOf="@+id/view"
@@ -35,19 +35,19 @@
         <com.google.android.material.button.MaterialButton
                 android:id="@+id/login_with_facebook"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/_45sdp"
+                android:layout_height="@dimen/_46sdp"
+                android:backgroundTint="@color/colorAccent"
                 android:layout_marginStart="@dimen/_10sdp"
                 android:layout_marginEnd="@dimen/_10sdp"
-                android:layout_marginTop="@dimen/_20sdp"
-                app:cornerRadius="@dimen/_20sdp"
-                android:backgroundTint="#5252C3"
                 android:fontFamily="@font/notosans_medium"
                 android:text="@string/fb_btn_text"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
                 android:textSize="@dimen/_14sdp"
+                app:cornerRadius="@dimen/_20sdp"
+                app:layout_constraintBottom_toTopOf="@+id/my_text_view"
                 app:layout_constraintTop_toBottomOf="@+id/view"
-                />
+                tools:layout_editor_absoluteX="13dp" />
 
         <TextView
                 android:id="@+id/no_spam"
@@ -60,7 +60,7 @@
                 android:textSize="@dimen/_10sdp"
                 app:layout_constraintTop_toBottomOf="@+id/login_with_facebook" />
 
-        <LinearLayout
+        <!--<LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_20sdp"
@@ -101,7 +101,7 @@
                     android:text="@string/help_btn"
                     android:textColor="@color/colorAccent"
                     android:textSize="@dimen/_18sdp" />
-        </LinearLayout>
+        </LinearLayout>-->
 
         <!--<ProgressBar
                 android:id="@+id/progressBar_cyclic"

@@ -7,18 +7,19 @@ import androidx.lifecycle.ViewModel
 import com.czone.squadly.models.ChatMessage
 import com.czone.squadly.models.SquadMessage
 import com.czone.squadly.models.SquadMessageUser
-import com.czone.squadly.utils.AppState
+import com.czone.squadly.utils.AppPreferences
 import com.google.firebase.firestore.*
 
 class FirestoreViewModel : ViewModel(){
 
-    val TAG = "FIRESTORE_VIEW_MODEL"
-    var db = FirebaseFirestore.getInstance()
+    private val TAG = "FIRESTORE_VIEW_MODEL"
+    private var db = FirebaseFirestore.getInstance()
     var savedSquads : MutableLiveData<List<SquadMessage>> = MutableLiveData()
     var savedMessages : MutableMap<String, MutableLiveData<List<ChatMessage>>> = mutableMapOf()
     var chatListener: MutableMap<String, ListenerRegistration> = mutableMapOf()
 
     var squadsListener: ListenerRegistration? = null
+    val isPaused = MutableLiveData<MutableMap<String,Any?>>()
 
     fun getSquads(userId: String): LiveData<List<SquadMessage>> {
         squadsListener?.remove()
@@ -71,7 +72,7 @@ class FirestoreViewModel : ViewModel(){
             var query = db.collection("chat_new").document(squadId).collection("msg_list")
                 .orderBy("date", Query.Direction.DESCENDING)
 
-            val clearChatStamps = AppState.create().getClearChats()
+            val clearChatStamps = AppPreferences.getClearChats()
             if(clearChatStamps[squadId] != null){
                 query = query.whereGreaterThan("date", clearChatStamps[squadId] as Long)
             }
@@ -79,7 +80,7 @@ class FirestoreViewModel : ViewModel(){
             Log.e("Query", query.toString())
             chatListener[squadId]?.remove()
             chatListener[squadId] = query
-                .addSnapshotListener(EventListener<QuerySnapshot>() { value: QuerySnapshot?, e: FirebaseFirestoreException? ->
+                .addSnapshotListener(EventListener<QuerySnapshot> { value: QuerySnapshot?, e: FirebaseFirestoreException? ->
 
                     if (e != null) {
                         Log.w(TAG, "Listen failed.", e)
@@ -129,6 +130,29 @@ class FirestoreViewModel : ViewModel(){
         }
             return savedMessages[squadId]!!
 
+
+    }
+
+    fun getCurrentStatus(userId: String?){
+        val docRef = db.collection("userdata").document(userId!!)
+        docRef.addSnapshotListener { snapshot, e ->
+            if (e != null) {
+                Log.w(TAG, "Listen failed.", e)
+                isPaused.value = mutableMapOf("paused" to false)
+                return@addSnapshotListener
+            }
+
+            if (snapshot != null && snapshot.exists()) {
+                isPaused.value = if(snapshot.data?.get("paused") as Boolean && snapshot.data?.get("pause_till") !=null)
+                    mutableMapOf("paused" to true,"pause_till" to snapshot.data?.get("pause_till") )
+                else
+                    mutableMapOf("paused" to false)
+                Log.d(TAG, "Current data: ${snapshot.data}")
+            } else {
+                Log.d(TAG, "Current data: null")
+                isPaused.value = mutableMapOf("paused" to false)
+            }
+        }
 
     }
 

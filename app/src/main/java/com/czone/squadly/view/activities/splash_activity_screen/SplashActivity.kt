@@ -144,8 +144,8 @@ class SplashActivity : AppCompatActivity() {
         //Utils.redirectAfterLogin(AppPreferences.getUser()!!, this)
     }
 
-    override fun onPause() {
-        super.onPause()
+    override fun onDestroy() {
+        super.onDestroy()
         baseViewModel.clearDisposables()
     }
 }

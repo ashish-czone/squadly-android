@@ -11,7 +11,6 @@ import androidx.lifecycle.ViewModelProviders
 import com.czone.squadly.models.User
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
-import com.czone.squadly.view.activities.enter_invite_code.EnterInviteCodeActivity
 import com.czone.squadly.utils.Utils
 import com.czone.squadly.view_model.BaseViewModel
 import com.facebook.CallbackManager
@@ -64,23 +63,24 @@ class LoginActivity : AppCompatActivity() {
             })
         )
 
-        help_btn.setOnClickListener {
+        /*help_btn.setOnClickListener {
             Utils.showCustomDialog(
                 this,
                 "What is Invite Code?",
                 "Every person gets a unique invite code which can be used to add their partner in the profile. " +
                         "\n\nIf you don’t have a invite code, then Log in with facebook."
             )
-        }
+        }*/
 
         login_with_facebook.setOnClickListener {
             LoginManager.getInstance()
                 .logInWithReadPermissions(this, mutableListOf("public_profile", "email"))
             //startActivity(Intent(this, SearchingForScreen::class.java))
         }
-        invite_code_btn.setOnClickListener {
+
+        /*invite_code_btn.setOnClickListener {
             startActivity(Intent(this, EnterInviteCodeActivity::class.java))
-        }
+        }*/
 
         handlingResponse()
 
@@ -103,7 +103,8 @@ class LoginActivity : AppCompatActivity() {
                             if (resObject.has("id"))
                             // handleSignInResultFacebook(resObject)
                                 login(resObject)
-                            else Log.e("FBLOGIN_FAILD", resObject.toString())
+                            else
+                                Log.e("FBLOGIN_FAILD", resObject.toString())
 
 
                         } catch (e: Exception) {
@@ -168,8 +169,8 @@ class LoginActivity : AppCompatActivity() {
         baseViewModel.login(loginRequest)
     }
 
-    override fun onPause() {
-        super.onPause()
+    override fun onDestroy() {
+        super.onDestroy()
         baseViewModel.clearDisposables()
     }
 

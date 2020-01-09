@@ -12,7 +12,6 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.Toast
 import androidx.viewpager2.widget.ViewPager2
-import com.czone.squadly.utils.AppState
 import com.czone.squadly.models.User
 import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
@@ -126,13 +125,13 @@ class ViewProfileOfPartnerActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        user = AppState.create().getUser()
+        user = AppPreferences.getUser()
 
         if (selectedUserType == self) {
             viewUser(user!!)
 
         } else {
-            AppState.create().onPartnerFetched { partner ->
+            AppPreferences.onPartnerFetched { partner ->
                 viewUser(partner)
             }
 
@@ -250,7 +249,7 @@ class ViewProfileOfPartnerActivity : AppCompatActivity() {
     private fun showResult(result: JsonObject) {
         if (result["success"].asBoolean) {
             val partner = Gson().fromJson(result, User::class.java)
-            AppState.create().savePartner(partner!!)
+            AppPreferences.savePartner(partner!!)
 
 
         } else if (!result["success"].asBoolean) {

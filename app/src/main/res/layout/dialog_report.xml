@@ -9,7 +9,7 @@
             android:id="@+id/reportsquadly"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_20sdp"
+            android:layout_marginTop="@dimen/_10sdp"
             android:padding="@dimen/_15sdp"
             android:text="@string/report_title"
             android:textAlignment="center"
@@ -159,7 +159,7 @@
         <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/report_cancel_btn"
                 android:layout_width="wrap_content"
-                android:layout_height="@dimen/_36sdp"
+                android:layout_height="@dimen/_32sdp"
                 android:paddingStart="@dimen/_5sdp"
                 android:paddingEnd="@dimen/_5sdp"
                 android:layout_marginEnd="@dimen/_8sdp"
@@ -172,7 +172,7 @@
         <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/report_submit_btn"
                 android:layout_width="wrap_content"
-                android:layout_height="@dimen/_36sdp"
+                android:layout_height="@dimen/_32sdp"
                 android:layout_marginStart="@dimen/_8sdp"
                 android:paddingStart="@dimen/_5sdp"
                 android:paddingEnd="@dimen/_5sdp"

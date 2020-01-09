@@ -14,7 +14,7 @@
                 android:elevation="@dimen/_4sdp"
                 android:id="@+id/tabs_home"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="?actionBarSize"
                 android:background="@drawable/tabbar_bg">
 
         </com.google.android.material.tabs.TabLayout>

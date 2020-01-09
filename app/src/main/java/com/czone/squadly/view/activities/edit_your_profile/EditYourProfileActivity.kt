@@ -656,8 +656,8 @@ class EditYourProfileActivity : AppCompatActivity(), OnPicUploadListener {
         user = AppPreferences.getUser()
     }
 
-    override fun onPause() {
-        super.onPause()
+    override fun onDestroy() {
+        super.onDestroy()
         baseViewModel.clearDisposables()
     }
 }

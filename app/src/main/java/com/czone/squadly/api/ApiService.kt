@@ -3,10 +3,8 @@ package com.czone.squadly.api
 import android.content.Intent
 import android.util.Log
 import com.czone.squadly.MainApplication
-import com.czone.squadly.models.User
 import com.czone.squadly.utils.AppPreferences
-import com.czone.squadly.view.activities.unpaired_screen.UnPairedScreen
-import com.czone.squadly.utils.AppState
+import com.czone.squadly.view.activities.unpaired_screen.UnPairedActivity
 import com.google.gson.JsonObject
 import io.reactivex.Observable
 import okhttp3.OkHttpClient
@@ -177,7 +175,7 @@ interface ApiService {
                         AppPreferences.clearUser()
                         AppPreferences.clearPartner()
                         val context = MainApplication.applicationContext()
-                        val intent = Intent(context, UnPairedScreen::class.java)
+                        val intent = Intent(context, UnPairedActivity::class.java)
                         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                         context.startActivity(intent)
                     }

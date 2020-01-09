@@ -41,13 +41,13 @@ class InviteCodeValidActivity : AppCompatActivity() {
 
             if (user != null) {
                 linkUser()
-            } else {
+            } /*else {
                 val intent = Intent(this, LoginForInviteActivity::class.java)
                 intent.putExtra("inviteCodeUser", codeName)
                 intent.putExtra("inviteCode", inviteCodeName)
 //               intent.putExtra("inviteCode", intent.getStringExtra("inviteCode"))
                 startActivity(intent)
-            }
+            }*/
 
         }
 
@@ -89,7 +89,7 @@ class InviteCodeValidActivity : AppCompatActivity() {
             AppPreferences.saveUser(user!!)
             val intent = Intent(this, OnBoardingCompleteActivity::class.java)
             // set the new task and clear flags
-            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            //intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             intent.putExtra("inviteCodeUser", codeName)
             startActivity(intent)
             user.userDetails.match_user_id = (json["userDetails"].asJsonObject)["match_user_id"].asString
@@ -108,8 +108,8 @@ class InviteCodeValidActivity : AppCompatActivity() {
         Log.e("error", error)
     }
 
-    override fun onPause() {
-        super.onPause()
+    override fun onDestroy() {
+        super.onDestroy()
         baseViewModel.clearDisposables()
     }
 

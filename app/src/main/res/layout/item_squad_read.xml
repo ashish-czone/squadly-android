@@ -38,12 +38,14 @@
                 android:layout_height="60dp"
                 android:scaleType="centerCrop"
                 android:id="@+id/user1_pic"
+                android:src="@color/colorAccent"
                 android:layout_gravity="center"
                 />
         <ImageView android:layout_width="30dp"
                 android:layout_height="60dp"
                 android:scaleType="centerCrop"
                 android:id="@+id/user2_pic"
+                android:src="@color/windowBackground"
                 android:layout_gravity="center"
                 />
     </LinearLayout>

@@ -103,8 +103,7 @@
     <string name="no">No, Take me back</string>
 
     <string name="unpaired_title">Your last pair broke :( \nplease Log In again</string>
-    <string name="unpaired_sub">Your Friend/Partner unpaired you, log in again to create a new pair or enter the invite code of a friend
-    </string>
+    <string name="unpaired_sub">"Your Friend/Partner unpaired you,\nlog in again to create a new pair or\nenter the invite code of a friend"</string>
 
     <string name="tap_to_copy">Tap to copy</string>
     <string name="new_invite_title1">Your last squad broke :(</string>
@@ -186,6 +185,7 @@
 
     <string name="account_paused">Your account has been paused</string>
     <string name="paused_acnt_sub">Your profile won’t be visible to people around you for the next 24 hours.</string>
+    <string name="if_not_leader">If you want to resume your account, please ask your partner to do it.</string>
     <string name="resume_my_account">Resume my Account</string>
 
     <!-- TODO: Remove or change this placeholder text -->

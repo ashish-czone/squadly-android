@@ -4,19 +4,18 @@ package com.czone.squadly.adapters
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
-import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
-import android.widget.LinearLayout
 import androidx.core.content.ContextCompat.startActivity
 import com.czone.squadly.view.activities.conversation.ConversationActivity
 import com.czone.squadly.models.SquadMessage
 import com.czone.squadly.R
-import com.czone.squadly.utils.AppState
+import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.Utils
+import kotlinx.android.extensions.LayoutContainer
+import kotlinx.android.synthetic.main.item_squad_read.*
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -41,7 +40,7 @@ class SquadsAdapter(var squads: List<SquadMessage>, private var userId: String) 
 
     override fun getItemViewType(position: Int): Int {
         //To be revisited, to toggle between read and unread view
-        val messages = AppState.create().getMessages()
+        val messages = AppPreferences.getMessages()
         if(squads[position].sent == null){
             return READ
         }
@@ -59,33 +58,11 @@ class SquadsAdapter(var squads: List<SquadMessage>, private var userId: String) 
             return squads.size
     }
 
-    class SquadViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        var message: TextView
-        var squad_user :TextView
-        var sent: TextView
-        var sender_name: TextView
-        var user1_pic:ImageView
-        var user2_pic:ImageView
-        var roundedContainer: LinearLayout
-        var colonSeparator: TextView
-        var msgWrapper: LinearLayout
-        var redDot: ImageView
+    class SquadViewHolder(override val containerView: View) : RecyclerView.ViewHolder(containerView),LayoutContainer {
 
-        init {
-            message = itemView.findViewById(R.id.chat_message)
-            squad_user = itemView.findViewById(R.id.squad_user)
-            sent = itemView.findViewById(R.id.latest_message_time)
-            sender_name = itemView.findViewById(R.id.chat_sender_name)
-            user1_pic = itemView.findViewById(R.id.user1_pic)
-            user2_pic = itemView.findViewById(R.id.user2_pic)
-            roundedContainer = itemView.findViewById(R.id.test_clip)
-            colonSeparator = itemView.findViewById(R.id.colon_separator)
-            msgWrapper = itemView.findViewById(R.id.message_wrapper)
-            redDot = itemView.findViewById(R.id.red_dot)
-        }
 
         fun isRead(squad: SquadMessage): Boolean{
-            val messages = AppState.create().getMessages()
+            val messages = AppPreferences.getMessages()
             if(squad.sent == null){
                 return true
             }
@@ -100,28 +77,28 @@ class SquadsAdapter(var squads: List<SquadMessage>, private var userId: String) 
         }
 
         fun bind(squad: SquadMessage) {
-            roundedContainer.clipToOutline = true
+            test_clip.clipToOutline = true
             squad_user.setText(squad.user1!!.name + " & "+ squad.user2!!.name)
             if(squad.sent != null){
                 //sent.setText(Utils.convertLongToTime(squad.sent!!))
-                sent.text = squad.sent!!.showTime(itemView.context)
+                latest_message_time.text = squad.sent!!.showTime(itemView.context)
             }else{
-                sent.text = squad.create_time!!.showTime(itemView.context)
+                latest_message_time.text = squad.create_time!!.showTime(itemView.context)
             }
             if(squad.message == null){
                 //msgWrapper.visibility = View.GONE
-                colonSeparator.visibility = View.GONE
+                colon_separator.visibility = View.GONE
             }else{
                 //msgWrapper.visibility = View.VISIBLE
             }
             if(isRead(squad)){
-                redDot.visibility = View.GONE
+                red_dot.visibility = View.GONE
             }else{
-                redDot.visibility = View.VISIBLE
-                sent.setTextColor(Color.parseColor("#FE70A2"))
+                red_dot.visibility = View.VISIBLE
+                latest_message_time.setTextColor(Color.parseColor("#FE70A2"))
             }
-            sender_name.text = squad.sender_name
-            message.text = squad.message
+            chat_sender_name.text = squad.sender_name
+            chat_message.text = squad.message
             Utils.showProfilePic(user1_pic, "profile_"+ squad.user1!!.user_id, squad.user1!!.gender)
             Utils.showProfilePic(user2_pic, "profile_"+ squad.user2!!.user_id, squad.user2!!.gender)
 

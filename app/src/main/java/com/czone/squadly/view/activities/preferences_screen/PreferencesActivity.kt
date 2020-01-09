@@ -233,8 +233,8 @@ class PreferencesActivity : AppCompatActivity() {
             .show()
     }
 
-    override fun onPause() {
-        super.onPause()
+    override fun onDestroy() {
+        super.onDestroy()
         baseViewModel.clearDisposables()
     }
 }

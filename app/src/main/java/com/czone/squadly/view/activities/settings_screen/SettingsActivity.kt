@@ -7,7 +7,7 @@ import com.czone.squadly.R
 import com.czone.squadly.utils.AppConstants.matches
 import com.czone.squadly.utils.AppConstants.messages
 import com.czone.squadly.utils.AppPreferences
-import com.czone.squadly.view.activities.delete_account.DeleteAccountScreen
+import com.czone.squadly.view.activities.delete_account.DeleteAccountActivity
 import com.czone.squadly.view.activities.pause_account_screen.PauseAccountActivity
 import kotlinx.android.synthetic.main.activity_settings_screen.*
 
@@ -24,7 +24,7 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         delete_account.setOnClickListener {
-            startActivity(Intent(this, DeleteAccountScreen::class.java))
+            startActivity(Intent(this, DeleteAccountActivity::class.java))
         }
 
         toolbar_settings.setNavigationOnClickListener {

@@ -146,8 +146,8 @@ class PauseAccountActivity : AppCompatActivity() {
         error?.showToastLong(this)
     }
 
-    override fun onPause() {
-        super.onPause()
+    override fun onDestroy() {
+        super.onDestroy()
         baseViewModel.clearDisposables()
     }
 

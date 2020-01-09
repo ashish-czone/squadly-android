@@ -67,13 +67,13 @@
 
         </activity>
         <activity
-                android:name="com.czone.squadly.view.activities.unpaired_screen.UnPairedScreen"
+                android:name="com.czone.squadly.view.activities.unpaired_screen.UnPairedActivity"
                 android:theme="@style/AppTheme"
                 android:screenOrientation="portrait">
 
         </activity>
         <activity
-                android:name="com.czone.squadly.view.activities.delete_account.DeleteAccountScreen"
+                android:name="com.czone.squadly.view.activities.delete_account.DeleteAccountActivity"
                 android:theme="@style/AppTheme"
                 android:screenOrientation="portrait">
 

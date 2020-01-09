@@ -127,8 +127,8 @@ class EnterInviteCodeActivity : AppCompatActivity() {
         Log.e("error", error)
     }
 
-    override fun onPause() {
-        super.onPause()
+    override fun onDestroy() {
+        super.onDestroy()
         baseViewModel.clearDisposables()
     }
 }

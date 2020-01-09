@@ -1,11 +1,12 @@
 package com.czone.squadly.view.activities.home
 
-import android.graphics.Color
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.czone.squadly.adapters.SectionsPagerAdapter
 import android.view.ViewGroup
 import android.graphics.Point
+import android.graphics.PorterDuff
+import androidx.core.content.ContextCompat
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppConstants.firebaseToken
 import com.czone.squadly.utils.AppConstants.oldFirebaseToken
@@ -17,11 +18,13 @@ import kotlinx.android.synthetic.main.activity_home.*
 
 class HomeActivity : AppCompatActivity() {
 
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
 
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
-        if(AppPreferences.getState(firebaseToken)!=AppPreferences.getState(oldFirebaseToken))
+        if (AppPreferences.getState(firebaseToken) != AppPreferences.getState(oldFirebaseToken))
             Utils.sendFCMTokenToServer(AppPreferences.getState(firebaseToken)!!)
         val sectionsPagerAdapter =
             SectionsPagerAdapter(
@@ -29,20 +32,49 @@ class HomeActivity : AppCompatActivity() {
                 supportFragmentManager
             )
         view_pager.adapter = sectionsPagerAdapter
-        view_pager.currentItem = 1
         tabs_home.setupWithViewPager(view_pager)
-        tabs_home.getTabAt(0)?.setIcon(R.drawable.de_profile_tab_icon);
-        tabs_home.getTabAt(1)?.setIcon(R.drawable.home_tab_icon);
-        tabs_home.getTabAt(2)?.setIcon(R.drawable.de_chat_tab_icon);
-
+        tabs_home.getTabAt(0)?.setIcon(R.drawable.profile_selector)
+        tabs_home.getTabAt(1)?.setIcon(R.drawable.discover_selector)
+        tabs_home.getTabAt(2)?.setIcon(R.drawable.squads_selector)
 
         val display = windowManager.defaultDisplay
         val size = Point()
         display.getSize(size)
         val width = size.x
+        val selectedIndex = 1
+
+        val tabIconColor = ContextCompat.getColor(this@HomeActivity, R.color.light_shade)
+        val tabSelectedColor = ContextCompat.getColor(this@HomeActivity, R.color.colorAccent)
+
+        for(i in 0..2){
+            val tab = (tabs_home.getChildAt(0) as ViewGroup).getChildAt(i)
+            val p = tab.layoutParams as ViewGroup.MarginLayoutParams
+            p.setMargins((width * 0.1).toInt(), 0, (width * 0.05).toInt(), 0)
+            tab.requestLayout()
+            if(i==selectedIndex) tabs_home.getTabAt(i)?.icon?.setColorFilter(tabSelectedColor, PorterDuff.Mode.SRC_IN)
+            else tabs_home.getTabAt(i)?.icon?.setColorFilter(tabIconColor, PorterDuff.Mode.SRC_IN)
+        }
 
 
-        val tab1 = (tabs_home.getChildAt(0) as ViewGroup).getChildAt(0)
+        view_pager.currentItem = selectedIndex
+
+        tabs_home.addOnTabSelectedListener(object :
+            TabLayout.OnTabSelectedListener {
+            override fun onTabSelected(tab: TabLayout.Tab) {
+                tab.icon?.setColorFilter(tabSelectedColor, PorterDuff.Mode.SRC_IN)
+            }
+
+            override fun onTabUnselected(tab: TabLayout.Tab) {
+                tab.icon?.setColorFilter(tabIconColor, PorterDuff.Mode.SRC_IN)
+            }
+
+            override fun onTabReselected(tab: TabLayout.Tab) {
+            }
+
+        })
+
+
+        /*val tab1 = (tabs_home.getChildAt(0) as ViewGroup).getChildAt(0)
         val p1 = tab1.layoutParams as ViewGroup.MarginLayoutParams
         p1.setMargins((width*0.1).toInt(), 0, (width*0.05).toInt(), 0)
         tab1.requestLayout()
@@ -88,7 +120,7 @@ class HomeActivity : AppCompatActivity() {
 
             }
 
-        })
+        })*/
 
     }
 }

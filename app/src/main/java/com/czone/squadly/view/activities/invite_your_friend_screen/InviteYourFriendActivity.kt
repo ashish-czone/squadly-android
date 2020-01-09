@@ -35,7 +35,7 @@ class InviteYourFriendActivity : AppCompatActivity() {
         tap_to_copy.setOnClickListener {
             val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
             val clip: ClipData = ClipData.newPlainText("simple_text", inviteCode)
-            clipboard.primaryClip = clip
+            clipboard.setPrimaryClip(clip)
             Toast.makeText(applicationContext, "Copied!", Toast.LENGTH_SHORT)
                 .show()
         }

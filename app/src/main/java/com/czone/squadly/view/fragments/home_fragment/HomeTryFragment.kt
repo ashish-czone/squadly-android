@@ -14,6 +14,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.databinding.DataBindingUtil
+import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.viewpager2.widget.ViewPager2
 
@@ -27,10 +28,12 @@ import com.czone.squadly.models.SquadUsersModel
 import com.czone.squadly.models.User
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.Utils
+import com.czone.squadly.utils.showToastLong
 import com.czone.squadly.view.activities.home.HomeActivity
 import com.czone.squadly.view.activities.its_match_screen.ItsMatchActivity
 import com.czone.squadly.view.fragments.report_dialog_fragment.ReportDialogFragment
 import com.czone.squadly.view_model.BaseViewModel
+import com.czone.squadly.view_model.FirestoreViewModel
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.google.gson.reflect.TypeToken
@@ -38,6 +41,7 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.schedulers.Schedulers
 import kotlinx.android.synthetic.main.fragment_home_try.*
+import kotlinx.android.synthetic.main.layout_empty_home.view.*
 
 /**
  * A simple [Fragment] subclass.
@@ -52,6 +56,7 @@ class HomeTryFragment : Fragment() {
     private lateinit var baseViewModel: BaseViewModel
     private lateinit var homeActivity: HomeActivity
     private lateinit var binding: FragmentHomeTryBinding
+    private lateinit var firebaseViewModel: FirestoreViewModel
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -65,15 +70,22 @@ class HomeTryFragment : Fragment() {
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
         hideSquadLayout()
+        homeActivity = activity as HomeActivity
+        baseViewModel = ViewModelProviders.of(activity!!).get(BaseViewModel::class.java)
+        firebaseViewModel = ViewModelProviders.of(this).get(FirestoreViewModel::class.java)
+        handlingUpdatedData()
+        showShimmer()
+        user = AppPreferences.getUser()
+        firebaseViewModel.getCurrentStatus(user?.userDetails?._id)
+    }
+
+    private fun initViewsIfNotPaused() {
         val width = Resources.getSystem().displayMetrics.widthPixels
         val height = width / 5
         layout_names.layoutParams.height = height - 1
         layout_names.layoutParams.width = width - 5
 
         user = AppPreferences.getUser()!!
-        homeActivity = activity as HomeActivity
-        baseViewModel = ViewModelProviders.of(activity!!).get(BaseViewModel::class.java)
-
 
         like_btn.setOnClickListener {
             if (squads.isEmpty()) {
@@ -89,6 +101,11 @@ class HomeTryFragment : Fragment() {
             like_background.visibility = View.VISIBLE
             seenSquad()
             showShimmer()
+        }
+
+        empty_home.swipe_to_refresh.setOnRefreshListener {
+            getNextSquads()
+            empty_home.swipe_to_refresh.isRefreshing = false
         }
 
         unlike_btn.setOnClickListener {
@@ -123,7 +140,7 @@ class HomeTryFragment : Fragment() {
                 return@setOnClickListener
             }
             val reportFragment =
-                ReportDialogFragment(object : OnReportSentListener{
+                ReportDialogFragment(object : OnReportSentListener {
                     override fun onReportSent() {
                         setNewData()
                     }
@@ -159,28 +176,42 @@ class HomeTryFragment : Fragment() {
             startActivity(shareIntent)
         }
 
+        getNextSquads()
+        Log.i("HomeFragment", currentIndex.toString())
+    }
 
-        val tsLong = System.currentTimeMillis() / 1000
+    private fun handlingUpdatedData() {
+        firebaseViewModel.isPaused.observe(this, Observer {
+            hideShimmer()
+            if (it["paused"] as Boolean) {
+                Log.i("is_boarded", "if account paused")
+                paused_account.visibility = View.VISIBLE
+                hideSquadLayout()
+                val tsLong = System.currentTimeMillis() / 1000
+                val timeToResume = it["pause_till"] as Long
+                val remainingTimeInSecs = timeToResume - tsLong
+                val hrs = "${remainingTimeInSecs / 3600}:${(remainingTimeInSecs % 3600) / 60}"
+                empty_home.visibility = View.GONE
+                paused_acnt_sub.text = ("Your profile won’t be visible to people around you for the next $hrs hours.")
 
-        if (user != null) {
-            if (user?.userDetails?.pause != null) {
-                val pauseTime = user?.userDetails?.pause?.get("time")!!
-                if (pauseTime > tsLong) {
-                    squads_container.visibility = View.GONE
-                    paused_account.visibility = View.VISIBLE
-
-                    like_btn.hide()
-                    unlike_btn.hide()
+                if (user?.userDetails?.is_leader!!) {
+                    resume_account_btn.visibility = View.VISIBLE
+                    resume_account_btn.setOnClickListener {
+                        resumeAccount()
+                    }
+                    if_not_leader.visibility = View.GONE
                 } else {
-                    getNextSquads()
+                    resume_account_btn.visibility = View.GONE
+                    if_not_leader.visibility = View.VISIBLE
+
                 }
             } else {
-                getNextSquads()
+                Log.i("is_boarded", "if account not paused")
+                paused_account.visibility = View.GONE
+                resume_account_btn.setOnClickListener(null)
+                initViewsIfNotPaused()
             }
-        }
-
-
-        Log.i("HomeFragment", currentIndex.toString())
+        })
     }
 
     private fun hideSquadLayout() {
@@ -189,7 +220,7 @@ class HomeTryFragment : Fragment() {
         unlike_btn.hide()
     }
 
-    private fun showSquadLayout(){
+    private fun showSquadLayout() {
         squads_container.visibility = View.VISIBLE
         like_btn.show()
         unlike_btn.show()
@@ -235,15 +266,13 @@ class HomeTryFragment : Fragment() {
         if (result["success"].asBoolean) {
             val listType = object : TypeToken<List<Squad>>() {}.type
             squads = Gson().fromJson(result["data"], listType)
-
             showSquad()
 
         } else if (!result["success"].asBoolean) {
-
+            empty_home.visibility = View.VISIBLE
             val duration = Toast.LENGTH_SHORT
             Toast.makeText(context, result["message"].toString(), duration)
                 .show()
-
         }
 
         //ApiService.authUser = user
@@ -270,6 +299,17 @@ class HomeTryFragment : Fragment() {
 //        Picasso.get().load("https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/profile_2130699300289688").into(profile1_pic)
         //Picasso.get().load(squad.user1!!.userDetails.profile_pic).into(profile1_pic)
         //Utils.showProfilePic(self_pic, squad.user1!!.userDetails.profile_pic, squad.user1!!.userDetails.gender)
+
+        val adapter =
+            SliderAdapter(
+                context,
+                squad.user1.userDetails.images,
+                this.onUser1ImageClick,
+                squad.user1.userDetails.gender!!
+            )
+
+
+        user1_slider.adapter = adapter
         if (squad.user1.userDetails.images.count() > 1) {
 
             for (i in 0 until user1_slider_indicator.childCount) {
@@ -287,16 +327,10 @@ class HomeTryFragment : Fragment() {
             lastImage.layoutParams = lp
             lastImage.requestLayout()
             user1_slider_indicator.visibility = View.VISIBLE
-        }
-        val adapter =
-            SliderAdapter(
-                context,
-                squad.user1.userDetails.images,
-                this.onUser1ImageClick,
-                squad.user1.userDetails.gender!!
-            )
 
-        user1_slider.adapter = adapter
+        }
+
+
         user1_slider.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             //override method(s) what you need it
             override fun onPageSelected(position: Int) {
@@ -561,5 +595,40 @@ class HomeTryFragment : Fragment() {
         compositeDisposable.clear()
     }
 
+    private fun resumeAccount() {
+        user = AppPreferences.getUser()
+        val pauseAccountRequest: MutableMap<String, Any?> = mutableMapOf(
+            "_id" to user?.userDetails?._id.toString(),
+            "time_sec" to "-1"
+        )
+        showShimmer()
+        compositeDisposable.add(
+            ApiService.instance.pauseAccount(pauseAccountRequest)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                    { result -> showResumeResult(result) },
+                    { error -> showResumeError(error.message) }
+                ))
+    }
+
+    private fun showResumeResult(json: JsonObject) {
+        if (json["success"].asBoolean) {
+            val user: User? = Gson().fromJson(json, User::class.java)
+            AppPreferences.saveUser(user!!)
+            Log.d("info", user.toString())
+            hideShimmer()
+            paused_account.visibility = View.GONE
+            "Account Resumed".showToastLong(homeActivity)
+            initViewsIfNotPaused()
+        } else if (!json["success"].asBoolean) {
+            Log.d("error", json["message"].toString())
+            json["message"].toString().showToastLong(homeActivity)
+        }
+    }
+
+    private fun showResumeError(error: String?) {
+        Log.e("error", error)
+    }
 
 }

@@ -9,7 +9,7 @@ import android.widget.Toast
 import com.czone.squadly.models.User
 import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
-import com.czone.squadly.view.activities.unpaired_screen.UnPairedScreen
+import com.czone.squadly.view.activities.unpaired_screen.UnPairedActivity
 import com.czone.squadly.utils.AppState
 import com.google.gson.Gson
 import com.google.gson.JsonObject
@@ -66,7 +66,7 @@ class UnpairScreen : AppCompatActivity() {
                 .show()
             AppState.create().clearUser()
             AppState.create().clearPartner()
-            startActivity(Intent(this, UnPairedScreen::class.java))
+            startActivity(Intent(this, UnPairedActivity::class.java))
         } else if(json["success"].asBoolean == false){
             Log.d("error", json["message"].toString());
             Toast.makeText(applicationContext, json["message"].toString(), Toast.LENGTH_SHORT)

@@ -26,7 +26,7 @@ class BaseViewModel : ViewModel() {
 
     fun login(loginRequest: MutableMap<String, Any?>) {
 
-        val disposable = ApiService.instance.login(loginRequest)
+        compositeDisposable.add(ApiService.instance.login(loginRequest)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe(
@@ -45,11 +45,11 @@ class BaseViewModel : ViewModel() {
                     )
                 }
             )
-        compositeDisposable.add(disposable)
+        )
     }
 
     fun onBoarding(request: MutableMap<String, Any?>){
-        val disposable = ApiService.instance.onboarding(request)
+        compositeDisposable.add(ApiService.instance.onboarding(request)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe(
@@ -67,12 +67,12 @@ class BaseViewModel : ViewModel() {
                 }
             )
 
-        compositeDisposable.add(disposable)
+        )
     }
 
     fun getUpdatedDetails(requestId:MutableMap<String,Any?>){
 
-        val disposable = ApiService.instance.getUpdatedUserDetails(requestId)
+        compositeDisposable.add(ApiService.instance.getUpdatedUserDetails(requestId)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe(
@@ -89,7 +89,7 @@ class BaseViewModel : ViewModel() {
                     )
                 }
             )
-        compositeDisposable.add(disposable)
+        )
     }
 
     fun getResponse() = response
@@ -111,7 +111,7 @@ class BaseViewModel : ViewModel() {
     fun hideProgressDialog() = dialog?.apply { dismiss() }
 
     fun getProfileDetails(request: MutableMap<String, Any?>) {
-        val disposable = ApiService.instance.getProfile(request)
+        compositeDisposable.add(ApiService.instance.getProfile(request)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe(
@@ -128,12 +128,12 @@ class BaseViewModel : ViewModel() {
                     )
                 }
             )
-        compositeDisposable.add(disposable)
+        )
     }
 
     fun linkUser(linkUserRequest: MutableMap<String, Any?>) {
 
-        val disposable = ApiService.instance.linkUser(linkUserRequest)
+        compositeDisposable.add(ApiService.instance.linkUser(linkUserRequest)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe(
@@ -150,11 +150,11 @@ class BaseViewModel : ViewModel() {
                     )
                 }
             )
-        compositeDisposable.add(disposable)
+        )
     }
 
     fun checkInviteCode(checkInviteCodeRequest: MutableMap<String, Any?>){
-        val disposable = ApiService.instance.checkInviteCode(checkInviteCodeRequest)
+        compositeDisposable.add(ApiService.instance.checkInviteCode(checkInviteCodeRequest)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe(
@@ -171,12 +171,12 @@ class BaseViewModel : ViewModel() {
                         )
                     }
             )
-        compositeDisposable.add(disposable)
+        )
     }
 
     fun editProfile(request: MutableMap<String, Any?>) {
 
-        val disposable =
+        compositeDisposable.add(
             ApiService.instance.editProfile(request)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
@@ -194,11 +194,11 @@ class BaseViewModel : ViewModel() {
                         )
                     }
                 )
-        compositeDisposable.add(disposable)
+        )
     }
 
     fun fileUpload(@Part filePart: MultipartBody.Part, @Part("bucket") bucket: RequestBody, @Part("key") key: RequestBody){
-        val disposable = ApiService.upload().fileUpload(filePart, bucket, key)
+        compositeDisposable.add(ApiService.upload().fileUpload(filePart, bucket, key)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe(
@@ -215,11 +215,11 @@ class BaseViewModel : ViewModel() {
                     )
                 }
             )
-        compositeDisposable.add(disposable)
+        )
     }
 
     fun pauseAccount(pauseAccountRequest: MutableMap<String, Any?>) {
-        val disposable = ApiService.instance.pauseAccount(pauseAccountRequest)
+        compositeDisposable.add(ApiService.instance.pauseAccount(pauseAccountRequest)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe(
@@ -235,7 +235,28 @@ class BaseViewModel : ViewModel() {
                         errorMessage = error.message
                     )
                 })
-        compositeDisposable.add(disposable)
+        )
+    }
+    
+    fun deleteAccount(deleteAccountRequest:MutableMap<String,Any?>){
+        compositeDisposable.add(
+        ApiService.instance.deleteAccount(deleteAccountRequest)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe(
+                { result ->
+                    response.value = ResponseStatus(
+                        success = true,
+                        data = result
+                    )
+                },
+                { error ->
+                    response.value = ResponseStatus(
+                        error = true,
+                        errorMessage = error.message
+                    )
+                }
+            ))
     }
 
 }
