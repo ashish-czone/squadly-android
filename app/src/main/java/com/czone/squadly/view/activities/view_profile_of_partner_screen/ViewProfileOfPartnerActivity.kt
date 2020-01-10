@@ -1,7 +1,6 @@
 package com.czone.squadly.view.activities.view_profile_of_partner_screen
 
 import android.annotation.SuppressLint
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.content.Intent
 import android.content.res.Resources
@@ -11,10 +10,10 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.Toast
+import androidx.lifecycle.Observer
 import androidx.viewpager2.widget.ViewPager2
 import com.czone.squadly.models.User
 import com.czone.squadly.R
-import com.czone.squadly.api.ApiService
 import com.czone.squadly.adapters.SliderAdapter
 import com.czone.squadly.utils.AppConstants.partner
 import com.czone.squadly.utils.AppConstants.self
@@ -22,17 +21,14 @@ import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view.activities.edit_your_profile.EditYourProfileActivity
 import com.czone.squadly.utils.Utils
 import com.czone.squadly.utils.capFirst
+import com.czone.squadly.utils.showToastLong
+import com.czone.squadly.view.activities.BaseActivity
 import com.google.gson.Gson
 import com.google.gson.JsonObject
-import io.reactivex.android.schedulers.AndroidSchedulers
-import io.reactivex.disposables.Disposable
-import io.reactivex.schedulers.Schedulers
 import kotlinx.android.synthetic.main.activity_view_profile_of_partner_screen.*
 
-class ViewProfileOfPartnerActivity : AppCompatActivity() {
+class ViewProfileOfPartnerActivity : BaseActivity() {
 
-
-    var disposable: Disposable? = null
     var user: User? = null
 
     private var selectedUserType: String? = null
@@ -41,7 +37,7 @@ class ViewProfileOfPartnerActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_view_profile_of_partner_screen)
         user = AppPreferences.getUser()
-
+        handlingResponse()
 //        setContentView(R.layout.activity_view_profile_of_partner_screen)
 
 //        self_account = findViewById(R.id.self_avatar)
@@ -94,15 +90,15 @@ class ViewProfileOfPartnerActivity : AppCompatActivity() {
             "_id" to user?.userDetails?.match_user_id
         )
 
-        disposable =
+        /*disposable =
             ApiService.instance.getProfile(request)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
                     { result -> showResult(result) },
                     { error -> showError(error.message) }
-                )
-
+                )*/
+        baseViewModel?.getProfileDetails(request)
         toolbar_profile_partner.setNavigationOnClickListener {
             onBackPressed()
         }
@@ -121,6 +117,14 @@ class ViewProfileOfPartnerActivity : AppCompatActivity() {
 //        self_account.setOnClickListener {
 //
 //        }
+    }
+
+    private fun handlingResponse() {
+        baseViewModel?.getResponse()?.observe(this, Observer { response ->
+            baseViewModel?.hideProgressDialog()
+            if (response.success) showResult(response.data!!)
+            else if (response.error) showError(response.errorMessage!!)
+        })
     }
 
     override fun onResume() {
@@ -266,7 +270,8 @@ class ViewProfileOfPartnerActivity : AppCompatActivity() {
     }
 
     private fun showError(error: String?) {
-        Log.e("error", error)
+        Log.e("error", error!!)
+        error.showToastLong(this)
     }
 
 }

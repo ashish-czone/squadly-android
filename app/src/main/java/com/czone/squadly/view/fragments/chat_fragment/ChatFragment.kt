@@ -4,24 +4,21 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
 import android.util.Log
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.czone.squadly.models.User
 import com.czone.squadly.R
-import com.czone.squadly.view_model.FirestoreViewModel
 import com.czone.squadly.adapters.SquadsAdapter
 import com.czone.squadly.utils.AppPreferences
+import com.czone.squadly.view.fragments.BaseFragment
 import kotlinx.android.synthetic.main.fragment_chat.*
 
 /**
  * A placeholder fragment containing a simple view.
  */
-class ChatFragment : Fragment() {
+class ChatFragment : BaseFragment() {
 
-    private lateinit var firestoreViewModel: FirestoreViewModel
     private lateinit var user: User
     private lateinit var adapter: SquadsAdapter
 
@@ -42,8 +39,6 @@ class ChatFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        firestoreViewModel = ViewModelProviders.of(this)
-            .get(FirestoreViewModel::class.java)
         if(AppPreferences.getUser() != null){
             user = AppPreferences.getUser()!!
             val manager = LinearLayoutManager(activity)
@@ -64,9 +59,9 @@ class ChatFragment : Fragment() {
 
 
     private fun showSquads() {
-        val liveData = firestoreViewModel.getSquads(user.userDetails._id)
-        liveData.removeObservers(this)
-        liveData.observe(this, Observer { it_val ->
+        val liveData = fireStoreViewModel?.getSquads(user.userDetails._id)
+        liveData?.removeObservers(this)
+        liveData?.observe(this, Observer { it_val ->
             var it = it_val
             if(it == null){
                 rv_squads.visibility = View.GONE
@@ -90,7 +85,7 @@ class ChatFragment : Fragment() {
             adapter.notifyDataSetChanged()
 
             it.forEach { it1 ->
-                firestoreViewModel.getChats(it1.match_id!!).observe(this, Observer { it2 ->
+                fireStoreViewModel?.getChats(it1.match_id!!)?.observe(this, Observer { it2 ->
                     if (it2 != null) {
                         Log.e("ChatRoomActivity", "Listen failed.")
 

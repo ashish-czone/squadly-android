@@ -1,44 +1,47 @@
-
-
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-              android:orientation="vertical"
-              android:layout_width="wrap_content"
-              android:layout_height="wrap_content"
-              android:gravity="center">
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:background="@drawable/bg_progress_dialog"
+        android:orientation="vertical">
 
-        <TextView
-                android:id="@+id/unmatchsquad"
+    <TextView
+            android:id="@+id/unmatchsquad"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/_20sdp"
+            android:text="@string/unmatch"
+            android:textAlignment="center"
+            android:textColor="@color/subheading"
+            android:textSize="@dimen/_14sdp" />
+
+    <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/_20sdp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+        <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/cancel_btn"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/unmatch"
-                android:textSize="16sp"
-                android:textColor="@color/subheading"
-                android:layout_marginTop="30dp"
-                android:layout_marginBottom="40dp"
-                android:paddingStart="20dp"
-                android:paddingEnd="20dp"
-                android:textAlignment="center"
-        />
-        <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginBottom="30dp"
-                android:gravity="center"
-        >
-            <androidx.appcompat.widget.AppCompatButton android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/cancel"
-                    android:id="@+id/cancel_btn"
-                    android:background="@drawable/whitebg_blackborder"
-                    android:layout_marginEnd="10dp"
-            />
-            <androidx.appcompat.widget.AppCompatButton android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Yes"
-                    android:id="@+id/report_btn"
-                    android:background="@drawable/whitebg_blackborder"
-                    android:layout_marginStart="10dp"
-            />
-        </LinearLayout>
+                android:layout_height="@dimen/_32sdp"
+                android:paddingStart="@dimen/_5sdp"
+                android:paddingEnd="@dimen/_5sdp"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:background="@drawable/whitebg_blackborder"
+                android:text="@string/cancel"
+                android:textSize="@dimen/_12sdp"
+                android:textAllCaps="false" />
+
+        <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/report_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_32sdp"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:background="@drawable/whitebg_blackborder"
+                android:text="@string/yes"
+                android:textSize="@dimen/_12sdp"
+                android:textAllCaps="false"/>
+    </LinearLayout>
 </LinearLayout>

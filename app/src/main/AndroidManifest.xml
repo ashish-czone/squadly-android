@@ -61,7 +61,7 @@
                 android:theme="@style/AppTheme"
                 android:screenOrientation="portrait"/>
         <activity
-                android:name="com.czone.squadly.view.activities.unpair_screen.UnpairScreen"
+                android:name="com.czone.squadly.view.activities.unpair_screen.UnPairActivity"
                 android:theme="@style/AppTheme"
                 android:screenOrientation="portrait">
 
@@ -198,7 +198,7 @@
                 <data android:scheme="@string/fb_login_protocol_scheme" />
             </intent-filter>
         </activity>
-        <activity android:name="com.czone.squadly.view.activities.my_web_view.MyWebView"
+        <activity android:name="com.czone.squadly.view.activities.my_web_view.MyWebViewActivity"
                 android:screenOrientation="portrait"/>
 
         <service

@@ -1,7 +1,6 @@
 package com.czone.squadly.view.activities.login_activity
 
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
 import android.view.View
@@ -12,6 +11,8 @@ import com.czone.squadly.models.User
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.Utils
+import com.czone.squadly.utils.showToastLong
+import com.czone.squadly.view.activities.BaseActivity
 import com.czone.squadly.view_model.BaseViewModel
 import com.facebook.CallbackManager
 import com.facebook.FacebookCallback
@@ -23,23 +24,20 @@ import com.google.android.gms.tasks.OnCompleteListener
 import com.google.firebase.iid.FirebaseInstanceId
 import com.google.gson.Gson
 import com.google.gson.JsonObject
-import io.reactivex.disposables.Disposable
 import kotlinx.android.synthetic.main.activity_login.*
 import org.json.JSONObject
+import java.lang.Exception
 import java.util.*
 
 
-class LoginActivity : AppCompatActivity() {
+class LoginActivity : BaseActivity() {
 
     private var callbackManager: CallbackManager? = null
-    private lateinit var baseViewModel: BaseViewModel
-    var disposable: Disposable? = null
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
-        baseViewModel = ViewModelProviders.of(this).get(BaseViewModel::class.java)
+        handlingResponse()
         Utils.makeLinks(
             my_text_view,
             Pair("Terms of Service", View.OnClickListener {
@@ -82,7 +80,7 @@ class LoginActivity : AppCompatActivity() {
             startActivity(Intent(this, EnterInviteCodeActivity::class.java))
         }*/
 
-        handlingResponse()
+
 
         //loginBtn.setReadPermissions(Arrays.asList(EMAIL))
         callbackManager = CallbackManager.Factory.create()
@@ -131,8 +129,8 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun handlingResponse() {
-        baseViewModel.getResponse().observe(this, Observer { response ->
-            baseViewModel.hideProgressDialog()
+        baseViewModel?.getResponse()?.observe(this, Observer { response ->
+            baseViewModel?.hideProgressDialog()
             if (response.success) showResult(response.data!!)
             else if (response.error) showError(response.errorMessage)
         })
@@ -140,7 +138,7 @@ class LoginActivity : AppCompatActivity() {
 
     private fun login(fbUser: JSONObject) {
 
-        baseViewModel.showProgressDialog(this)
+        baseViewModel?.showProgressDialog(this)
         val loginRequest: MutableMap<String, Any?> = mutableMapOf(
             "name" to fbUser["name"],
             "profile_pic" to ((fbUser["picture"] as JSONObject)["data"] as JSONObject)["url"],
@@ -166,18 +164,19 @@ class LoginActivity : AppCompatActivity() {
                     { result -> showResult(result) },
                     { error -> showError(error.message) }
                 )*/
-        baseViewModel.login(loginRequest)
+        baseViewModel?.login(loginRequest)
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        baseViewModel.clearDisposables()
+        baseViewModel?.clearDisposables()
     }
 
     private fun showResult(json: JsonObject) {
         if (json["success"].asBoolean) {
             val user: User? = Gson().fromJson(json, User::class.java)
             AppPreferences.saveUser(user!!)
+            fireStoreViewModel?.registerWithFireStore(user.userDetails._id)
             FirebaseInstanceId.getInstance().instanceId
                 .addOnCompleteListener(OnCompleteListener { task ->
                     if (!task.isSuccessful) {
@@ -188,7 +187,7 @@ class LoginActivity : AppCompatActivity() {
                     // Get new Instance ID token
                     val token = task.result?.token
                     if (token != null) {
-                        Utils.sendFCMTokenToServer(token)
+                        baseViewModel?.sendFCMTokenToServer(token)
                     }
                 })
 
@@ -204,9 +203,8 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun showError(error: String?) {
-        Log.e("error", error)
-        Toast.makeText(applicationContext, error, Toast.LENGTH_SHORT)
-            .show()
+        Log.e("error", error!!)
+        error.showToastLong(this)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

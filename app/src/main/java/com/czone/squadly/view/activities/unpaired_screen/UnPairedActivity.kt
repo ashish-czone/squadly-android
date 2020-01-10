@@ -1,16 +1,17 @@
 package com.czone.squadly.view.activities.unpaired_screen
 
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.widget.Toast
+import androidx.lifecycle.Observer
 import com.czone.squadly.models.User
 import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
 import com.czone.squadly.utils.AppState
 import com.czone.squadly.utils.Utils
+import com.czone.squadly.view.activities.BaseActivity
 import com.facebook.CallbackManager
 import com.facebook.FacebookCallback
 import com.facebook.FacebookException
@@ -21,24 +22,21 @@ import com.google.android.gms.tasks.OnCompleteListener
 import com.google.firebase.iid.FirebaseInstanceId
 import com.google.gson.Gson
 import com.google.gson.JsonObject
-import io.reactivex.android.schedulers.AndroidSchedulers
-import io.reactivex.disposables.Disposable
-import io.reactivex.schedulers.Schedulers
 import kotlinx.android.synthetic.main.activity_unpaired.*
 import org.json.JSONObject
 import java.util.*
 
-class UnPairedActivity : AppCompatActivity() {
+class UnPairedActivity : BaseActivity() {
 
     
     private var callbackManager: CallbackManager? = null
-    var disposable: Disposable? = null
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_unpaired)
-
-
+        handlingFireStoreUpdate(this@UnPairedActivity)
+        handlingResponse()
         Utils.makeLinks(
             no_spam,
             Pair("Why only FB Login?", View.OnClickListener {
@@ -114,6 +112,14 @@ class UnPairedActivity : AppCompatActivity() {
     })
 }
 
+    private fun handlingResponse() {
+        baseViewModel?.getResponse()?.observe(this, Observer { response ->
+            baseViewModel?.hideProgressDialog()
+            if (response.success) showResult(response.data!!)
+            else if (response.error) showError(response.errorMessage!!)
+        })
+    }
+
     private fun login(fbUser: JSONObject) {
         
         val loginRequest:MutableMap<String, Any?> = mutableMapOf(
@@ -133,24 +139,29 @@ class UnPairedActivity : AppCompatActivity() {
             loginRequest["emailId"] = fbUser.optString("email")
         }
 
-        disposable =
+        baseViewModel?.login(loginRequest)
+
+        /*disposable =
             ApiService.instance.login(loginRequest)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
                     { result -> showResult(result) },
                     { error -> showError(error.message!!) }
-                )
+                )*/
     }
-    override fun onPause() {
-        super.onPause()
-        disposable?.dispose()
+
+    override fun onDestroy() {
+        super.onDestroy()
+        baseViewModel?.clearDisposables()
     }
+
 
     private fun showResult(json: JsonObject) {
         if (json["success"].asBoolean) {
             val user: User? = Gson().fromJson(json, User::class.java)
             AppState.create().saveUser(user!!)
+            fireStoreViewModel?.registerWithFireStore(user.userDetails._id)
             FirebaseInstanceId.getInstance().instanceId
                 .addOnCompleteListener(OnCompleteListener { task ->
                     if (!task.isSuccessful) {
@@ -161,7 +172,7 @@ class UnPairedActivity : AppCompatActivity() {
                     // Get new Instance ID token
                     val token = task.result?.token
                     if (token != null) {
-                        Utils.sendFCMTokenToServer(token)
+                        baseViewModel?.sendFCMTokenToServer(token)
                     }
 
 

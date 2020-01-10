@@ -3,10 +3,9 @@ package com.czone.squadly.view.activities.help_centre
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.widget.LinearLayout
 import com.czone.squadly.R
 import com.czone.squadly.view.activities.main_activity.MainActivity
-import com.czone.squadly.view.activities.my_web_view.MyWebView
+import com.czone.squadly.view.activities.my_web_view.MyWebViewActivity
 import kotlinx.android.synthetic.main.activity_help_centre_screen.*
 
 class HelpCentreActivity : AppCompatActivity() {
@@ -26,18 +25,18 @@ class HelpCentreActivity : AppCompatActivity() {
         }
 
         terms.setOnClickListener {
-            val intent = Intent(this, MyWebView::class.java)
+            val intent = Intent(this, MyWebViewActivity::class.java)
             intent.putExtra("url", "http://google.com")
             startActivity(intent)
         }
         privacy_policy.setOnClickListener {
-            val intent = Intent(this, MyWebView::class.java)
+            val intent = Intent(this, MyWebViewActivity::class.java)
             intent.putExtra("url", "http://google.com")
             startActivity(intent)
         }
 
         about_us.setOnClickListener {
-            val intent = Intent(this, MyWebView::class.java)
+            val intent = Intent(this, MyWebViewActivity::class.java)
             intent.putExtra("url", "http://google.com")
             startActivity(intent)
         }

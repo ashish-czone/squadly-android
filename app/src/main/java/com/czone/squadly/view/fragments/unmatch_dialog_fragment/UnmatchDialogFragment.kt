@@ -8,7 +8,7 @@ import androidx.appcompat.app.AlertDialog
 import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
-import com.czone.squadly.models.SquadMessage
+import com.czone.squadly.models.SquadThread
 import com.czone.squadly.models.User
 import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
@@ -25,7 +25,7 @@ class UnmatchDialogFragment: DialogFragment(){
 
     companion object{
         lateinit var roomId:String
-        lateinit var squad:SquadMessage
+        lateinit var squad:SquadThread
     }
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
@@ -33,7 +33,7 @@ class UnmatchDialogFragment: DialogFragment(){
         return activity?.let {
             val builder = AlertDialog.Builder(it)
             // Get the layout inflater
-            val inflater = requireActivity().layoutInflater;
+            val inflater = requireActivity().layoutInflater
 
             // Inflate and set the layout for the dialog
             // Pass null as the parent view because its going in the dialog layout
@@ -68,7 +68,7 @@ class UnmatchDialogFragment: DialogFragment(){
 
     private fun leaveSquad() {
 //        val nameTxt: EditText = findViewById(R.id.input_name)
-        val user = AppState.create().getUser();
+        val user = AppState.create().getUser()
 
 
         val leaveSquadRequest:MutableMap<String, Any?> = mutableMapOf(
@@ -100,10 +100,10 @@ class UnmatchDialogFragment: DialogFragment(){
             activity?.finish()
 //            mContext?.replaceFragment()
 //            var intent = Intent(activity, EditYourProfileActivity::class.java)
-//            startActivity(intent);
+//            startActivity(intent)
 
         } else if(json["success"].asBoolean == false){
-            Log.d("error", json["message"].toString());
+            Log.d("error", json["message"].toString())
             val duration = Toast.LENGTH_SHORT
             Toast.makeText(context, json["message"].toString(), duration)
                 .show()

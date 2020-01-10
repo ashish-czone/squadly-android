@@ -38,7 +38,7 @@ class ReportDialogFragment(/*private val mContext: HomeFragment? = null*/
         val squad_user1 = arguments?.getString("squad_user1")!!
         val squad_user2 = arguments?.getString("squad_user2")!!
 
-        return activity?.let {
+        return activity?.let { it ->
             val builder = AlertDialog.Builder(it)
             // Get the layout inflater
             val inflater = requireActivity().layoutInflater

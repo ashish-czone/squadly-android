@@ -10,7 +10,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat.startActivity
 import com.czone.squadly.view.activities.conversation.ConversationActivity
-import com.czone.squadly.models.SquadMessage
+import com.czone.squadly.models.SquadThread
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.Utils
@@ -20,10 +20,8 @@ import java.text.SimpleDateFormat
 import java.util.*
 
 
-class SquadsAdapter(var squads: List<SquadMessage>, private var userId: String) :
+class SquadsAdapter(var squads: List<SquadThread>, private var userId: String) :
     RecyclerView.Adapter<SquadsAdapter.SquadViewHolder>() {
-
-
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SquadViewHolder {
         val view: View = LayoutInflater.from(parent.context).inflate(
@@ -41,10 +39,10 @@ class SquadsAdapter(var squads: List<SquadMessage>, private var userId: String) 
     override fun getItemViewType(position: Int): Int {
         //To be revisited, to toggle between read and unread view
         val messages = AppPreferences.getMessages()
-        if(squads[position].sent == null){
+        if (squads[position].sent == null) {
             return READ
         }
-        if(messages?.get(squads[position].match_id) == null){
+        if (messages?.get(squads[position].match_id) == null) {
             return UNREAD
         }
         return if (squads[position].sent!! > messages[squads[position].match_id]!!) {
@@ -55,18 +53,19 @@ class SquadsAdapter(var squads: List<SquadMessage>, private var userId: String) 
     }
 
     override fun getItemCount(): Int {
-            return squads.size
+        return squads.size
     }
 
-    class SquadViewHolder(override val containerView: View) : RecyclerView.ViewHolder(containerView),LayoutContainer {
+    class SquadViewHolder(override val containerView: View) :
+        RecyclerView.ViewHolder(containerView), LayoutContainer {
 
 
-        fun isRead(squad: SquadMessage): Boolean{
+        fun isRead(squad: SquadThread): Boolean {
             val messages = AppPreferences.getMessages()
-            if(squad.sent == null){
+            if (squad.sent == null) {
                 return true
             }
-            if(messages?.get(squad.match_id) == null){
+            if (messages?.get(squad.match_id) == null) {
                 return false
             }
             return if (squad.sent!! > messages[squad.match_id]!!) {
@@ -76,31 +75,39 @@ class SquadsAdapter(var squads: List<SquadMessage>, private var userId: String) 
             }
         }
 
-        fun bind(squad: SquadMessage) {
+        fun bind(squad: SquadThread) {
             test_clip.clipToOutline = true
-            squad_user.setText(squad.user1!!.name + " & "+ squad.user2!!.name)
-            if(squad.sent != null){
+            squad_user.setText(squad.user1!!.name + " & " + squad.user2!!.name)
+            if (squad.sent != null) {
                 //sent.setText(Utils.convertLongToTime(squad.sent!!))
                 latest_message_time.text = squad.sent!!.showTime(itemView.context)
-            }else{
+            } else {
                 latest_message_time.text = squad.create_time!!.showTime(itemView.context)
             }
-            if(squad.message == null){
+            if (squad.message == null) {
                 //msgWrapper.visibility = View.GONE
                 colon_separator.visibility = View.GONE
-            }else{
+            } else {
                 //msgWrapper.visibility = View.VISIBLE
             }
-            if(isRead(squad)){
+            if (isRead(squad)) {
                 red_dot.visibility = View.GONE
-            }else{
+            } else {
                 red_dot.visibility = View.VISIBLE
                 latest_message_time.setTextColor(Color.parseColor("#FE70A2"))
             }
             chat_sender_name.text = squad.sender_name
             chat_message.text = squad.message
-            Utils.showProfilePic(user1_pic, "profile_"+ squad.user1!!.user_id, squad.user1!!.gender)
-            Utils.showProfilePic(user2_pic, "profile_"+ squad.user2!!.user_id, squad.user2!!.gender)
+            Utils.showProfilePic(
+                user1_pic,
+                "profile_" + squad.user1!!.user_id,
+                squad.user1!!.gender
+            )
+            Utils.showProfilePic(
+                user2_pic,
+                "profile_" + squad.user2!!.user_id,
+                squad.user2!!.gender
+            )
 
             itemView.setOnClickListener {
                 val intent = Intent(itemView.context, ConversationActivity::class.java)
@@ -112,32 +119,31 @@ class SquadsAdapter(var squads: List<SquadMessage>, private var userId: String) 
     }
 
     companion object {
-        private val READ =  0
+        private val READ = 0
         private val UNREAD = 1
     }
 }
 
 fun Long.showTime(context: Context): String {
-    val calender = Calendar.getInstance()
-    val calendarNow = Calendar.getInstance()
-    calendarNow.time = Date()
-    calender.time = Date(this)
-    val year = calender.get(Calendar.YEAR)
-    val month = calender.get(Calendar.MONTH)
-    val day = calender.get(Calendar.DAY_OF_MONTH)
-    val yearNow = calendarNow.get(Calendar.YEAR)
-    val monthNow = calendarNow.get(Calendar.MONTH)
-    val dayNow = calendarNow.get(Calendar.DAY_OF_MONTH)
+    val messageTime = Calendar.getInstance()
+    val currentTime = Calendar.getInstance()
+    currentTime.time = Date()
+    messageTime.time = Date(this)  // message time "this"
+    val year = messageTime.get(Calendar.YEAR)
+    val yearNow = currentTime.get(Calendar.YEAR)
     val yearDiff = yearNow - year
-    val monthDiff = monthNow - month
-    val dayDiff = dayNow - day
-    return if (yearDiff != 0) {
+    return if (yearDiff != 0) { // if year is not 0 then show full date
         SimpleDateFormat("dd MMM yyyy", Locale.getDefault()).format(Date(this))
     } else {
-        if (monthDiff != 0) {
+        val monthNow = currentTime.get(Calendar.MONTH)
+        val month = messageTime.get(Calendar.MONTH)
+        val monthDiff = monthNow - month
+        if (monthDiff != 0) {  // if month is not 0 then show day and month
             SimpleDateFormat("dd MMM", Locale.getDefault()).format(Date(this))
-        } else {
-            when (dayDiff) {
+        } else { // other wise show today time, yesterday and day/month
+            val dayNow = currentTime.get(Calendar.DAY_OF_MONTH)
+            val day = messageTime.get(Calendar.DAY_OF_MONTH)
+            when (dayNow - day) {
                 0 -> SimpleDateFormat("hh:mm a", Locale.getDefault()).format(Date(this))
                 1 -> context.resources.getString(R.string.yesterday)
                 else -> SimpleDateFormat("dd MMM", Locale.getDefault()).format(Date(this))

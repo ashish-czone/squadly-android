@@ -4,12 +4,11 @@ import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import com.czone.squadly.models.Squad
-import com.czone.squadly.models.SquadMessage
-import com.czone.squadly.models.SquadMessageUser
+import com.czone.squadly.models.SquadThread
+import com.czone.squadly.models.SquadThreadUser
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view.activities.conversation.ConversationActivity
-import com.czone.squadly.view.activities.home.HomeActivity
 import com.czone.squadly.utils.Utils
 import kotlinx.android.synthetic.main.activity_its_match_screen.*
 
@@ -42,16 +41,16 @@ class ItsMatchActivity : AppCompatActivity() {
 
 
         conversation_btn.setOnClickListener {
-            val squadMessage = SquadMessage(
+            val squadMessage = SquadThread(
                 "",
                 roomId,
                 squad._id.oid,
-                SquadMessageUser(
+                SquadThreadUser(
                     squad.user1.userDetails.gender!!,
                     squad.user1.userDetails.name,
                     squad.user1.userDetails._id
                 ),
-                SquadMessageUser(
+                SquadThreadUser(
                     squad.user2.userDetails.gender!!,
                     squad.user2.userDetails.name,
                     squad.user2.userDetails._id
@@ -68,12 +67,12 @@ class ItsMatchActivity : AppCompatActivity() {
         }
     }
 
-    override fun onBackPressed() {
+    /*override fun onBackPressed() {
         super.onBackPressed()
-        /*val intent = Intent(this,HomeActivity::class.java)
+        *//*val intent = Intent(this,HomeActivity::class.java)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         startActivity(intent)
-        finish()*/
-    }
+        finish()*//*
+    }*/
 
 }

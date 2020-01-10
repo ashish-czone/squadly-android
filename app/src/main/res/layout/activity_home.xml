@@ -13,6 +13,7 @@
                 app:layout_constraintTop_toTopOf="parent"
                 android:elevation="@dimen/_4sdp"
                 android:id="@+id/tabs_home"
+                app:tabIndicatorHeight="@dimen/_2sdp"
                 android:layout_width="match_parent"
                 android:layout_height="?actionBarSize"
                 android:background="@drawable/tabbar_bg">

@@ -8,9 +8,9 @@
         tools:context=".view.fragments.home_fragment.HomeFragment">
 
     <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/empty_home"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:id="@+id/empty_home"
             android:visibility="gone">
 
         <ImageView
@@ -27,11 +27,11 @@
                 android:id="@+id/empty_home_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
                 android:fontFamily="@font/notosans_semibold"
                 android:text="@string/empty_home_title"
                 android:textColor="@color/subheading"
                 android:textSize="18sp"
-                android:layout_marginTop="@dimen/_5sdp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/cactus" />
@@ -52,25 +52,26 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/empty_home_title" />
     </androidx.constraintlayout.widget.ConstraintLayout>
+
     <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/paused_account"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            android:visibility="gone">
+            app:layout_constraintTop_toTopOf="parent">
 
 
         <TextView
                 android:id="@+id/paused_acnt_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_15sdp"
                 android:fontFamily="@font/notosans_semibold"
                 android:text="@string/account_paused"
                 android:textColor="@color/subheading"
                 android:textSize="@dimen/_16sdp"
-                android:layout_marginBottom="@dimen/_15sdp"
                 app:layout_constraintBottom_toTopOf="@+id/paused_acnt_sub"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent" />
@@ -80,10 +81,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/notosans_regular"
-                android:text="@string/paused_acnt_sub"
-                android:textAlignment="center"
                 android:paddingStart="@dimen/_10sdp"
                 android:paddingEnd="@dimen/_10sdp"
+                android:text="@string/paused_acnt_sub"
+                android:textAlignment="center"
                 android:textColor="@color/subheading"
                 android:textSize="@dimen/_12sdp"
                 app:layout_constraintBottom_toBottomOf="parent"
@@ -93,16 +94,16 @@
                 android:id="@+id/resume_account_btn"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/_42sdp"
-                app:cornerRadius="@dimen/_21sdp"
                 android:layout_marginTop="@dimen/_35sdp"
                 android:background="@drawable/inverted_shape"
+                android:backgroundTint="@color/colorAccent"
                 android:fontFamily="@font/notosans_regular"
                 android:gravity="center"
-                android:backgroundTint="@color/colorAccent"
                 android:text="@string/resume_my_account"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
                 android:textSize="@dimen/_12sdp"
+                app:cornerRadius="@dimen/_21sdp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/paused_acnt_sub" />
@@ -117,18 +118,18 @@
             android:layout_height="match_parent">
 
         <LinearLayout
+                android:id="@+id/linearLayout2"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:id="@+id/linearLayout2">
+                android:orientation="vertical">
 
             <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
-                    android:orientation="vertical"
                     android:layout_weight="1"
                     android:clickable="true"
-                    android:focusable="true">
+                    android:focusable="true"
+                    android:orientation="vertical">
 
                 <androidx.cardview.widget.CardView
                         android:id="@+id/slider1_card"
@@ -154,52 +155,52 @@
                 </androidx.cardview.widget.CardView>
 
                 <LinearLayout
-                        android:elevation="12dp"
-                        android:visibility="gone"
                         android:id="@+id/user1_slider_indicator"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        app:layout_constraintEnd_toEndOf="@id/slider1_card"
-                        app:layout_constraintBottom_toBottomOf="@id/slider1_card"
-                        android:background="@drawable/dot_indicator_bg"
-                        android:padding="6dp"
+                        android:layout_marginEnd="8dp"
                         android:layout_marginBottom="8dp"
-                        android:layout_marginEnd="8dp">
+                        android:background="@drawable/dot_indicator_bg"
+                        android:elevation="12dp"
+                        android:orientation="vertical"
+                        android:padding="6dp"
+                        android:visibility="gone"
+                        app:layout_constraintBottom_toBottomOf="@id/slider1_card"
+                        app:layout_constraintEnd_toEndOf="@id/slider1_card">
 
                     <ImageView
 
-                            android:layout_marginBottom="8dp"
-                            android:layout_gravity="top|end"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_gravity="top|end"
+                            android:layout_marginBottom="8dp"
                             android:src="@drawable/white_dot" />
 
                     <ImageView
-                            android:layout_marginBottom="8dp"
-                            android:layout_gravity="top|end"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_gravity="top|end"
+                            android:layout_marginBottom="8dp"
                             android:src="@drawable/white_dot" />
 
                     <ImageView
-                            android:layout_marginBottom="8dp"
-                            android:layout_gravity="top|end"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_gravity="top|end"
+                            android:layout_marginBottom="8dp"
                             android:src="@drawable/white_dot" />
 
                     <ImageView
-                            android:layout_marginBottom="8dp"
-                            android:layout_gravity="top|end"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_gravity="top|end"
+                            android:layout_marginBottom="8dp"
                             android:src="@drawable/white_dot" />
 
                     <ImageView
-                            android:layout_gravity="top|end"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_gravity="top|end"
                             android:src="@drawable/white_dot" />
 
                 </LinearLayout>
@@ -230,52 +231,52 @@
                 </androidx.cardview.widget.CardView>
 
                 <LinearLayout
-                        android:elevation="12dp"
-                        android:visibility="gone"
                         android:id="@+id/user2_slider_indicator"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        app:layout_constraintEnd_toEndOf="@id/slider2_card"
-                        app:layout_constraintBottom_toBottomOf="@id/slider2_card"
-                        android:background="@drawable/dot_indicator_bg"
-                        android:padding="6dp"
+                        android:layout_marginEnd="8dp"
                         android:layout_marginBottom="8dp"
-                        android:layout_marginEnd="8dp">
+                        android:background="@drawable/dot_indicator_bg"
+                        android:elevation="12dp"
+                        android:orientation="vertical"
+                        android:padding="6dp"
+                        android:visibility="gone"
+                        app:layout_constraintBottom_toBottomOf="@id/slider2_card"
+                        app:layout_constraintEnd_toEndOf="@id/slider2_card">
 
                     <ImageView
 
-                            android:layout_marginBottom="8dp"
-                            android:layout_gravity="top|end"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_gravity="top|end"
+                            android:layout_marginBottom="8dp"
                             android:src="@drawable/white_dot" />
 
                     <ImageView
-                            android:layout_marginBottom="8dp"
-                            android:layout_gravity="top|end"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_gravity="top|end"
+                            android:layout_marginBottom="8dp"
                             android:src="@drawable/white_dot" />
 
                     <ImageView
-                            android:layout_marginBottom="8dp"
-                            android:layout_gravity="top|end"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_gravity="top|end"
+                            android:layout_marginBottom="8dp"
                             android:src="@drawable/white_dot" />
 
                     <ImageView
-                            android:layout_marginBottom="8dp"
-                            android:layout_gravity="top|end"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_gravity="top|end"
+                            android:layout_marginBottom="8dp"
                             android:src="@drawable/white_dot" />
 
                     <ImageView
-                            android:layout_gravity="top|end"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_gravity="top|end"
                             android:src="@drawable/white_dot" />
 
                 </LinearLayout>
@@ -288,63 +289,63 @@
                     android:weightSum="2">
 
                 <LinearLayout
+                        android:id="@+id/block_user1"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:background="@drawable/profile1"
-                        android:orientation="vertical"
                         android:gravity="center"
-                        app:layout_constraintWidth_percent="0.5"
+                        android:orientation="vertical"
+                        android:paddingStart="20dp"
+                        android:paddingEnd="30dp"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
-                        android:id="@+id/block_user1"
-                        android:paddingStart="20dp"
-                        android:paddingEnd="30dp">
+                        app:layout_constraintWidth_percent="0.5">
 
                     <TextView
                             android:id="@+id/profile1_text"
-                            android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
-                            android:textSize="18sp"
-                            android:maxLines="1"
+                            android:layout_height="wrap_content"
                             android:ellipsize="end"
-                            android:textStyle="bold"
                             android:fontFamily="@font/notosans_regular"
-                            android:textColor="@color/subheading" />
+                            android:maxLines="1"
+                            android:textColor="@color/subheading"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
 
                     <TextView
                             android:id="@+id/profile1_subtext"
-                            android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
-                            android:textSize="12sp"
+                            android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:fontFamily="@font/notosans_regular"
-                            android:textColor="@color/subheading" />
+                            android:textColor="@color/subheading"
+                            android:textSize="12sp" />
                 </LinearLayout>
 
                 <LinearLayout
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="3dp">
+                        android:layout_marginTop="3dp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
 
                     <ImageView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:src="@drawable/and"
-                            android:scaleType="center" />
+                            android:scaleType="center"
+                            android:src="@drawable/and" />
                 </LinearLayout>
 
                 <LinearLayout
+                        android:id="@+id/block_user2"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/profile2"
-                        android:orientation="vertical"
-                        android:gravity="center"
                         android:layout_weight="1"
-                        android:id="@+id/block_user2"
+                        android:background="@drawable/profile2"
+                        android:gravity="center"
+                        android:orientation="vertical"
                         android:paddingStart="30dp"
                         android:paddingEnd="20dp"
                         app:layout_constraintEnd_toEndOf="parent"
@@ -355,23 +356,23 @@
 
                     <TextView
                             android:id="@+id/profile2_text"
-                            android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
-                            android:textSize="18sp"
-                            android:maxLines="1"
+                            android:layout_height="wrap_content"
                             android:ellipsize="end"
-                            android:textStyle="bold"
                             android:fontFamily="@font/notosans_regular"
-                            android:textColor="@color/light_shade" />
+                            android:maxLines="1"
+                            android:textColor="@color/light_shade"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
 
                     <TextView
                             android:id="@+id/profile2_subtext"
-                            android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
-                            android:textSize="12sp"
+                            android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:fontFamily="@font/notosans_regular"
-                            android:textColor="@color/light_shade" />
+                            android:textColor="@color/light_shade"
+                            android:textSize="12sp" />
                 </LinearLayout>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
@@ -379,10 +380,10 @@
             <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:cardElevation="4dp"
-                    app:cardCornerRadius="4dp"
                     android:layout_marginStart="8dp"
                     android:layout_marginEnd="8dp"
+                    app:cardCornerRadius="4dp"
+                    app:cardElevation="4dp"
 
                     >
 
@@ -396,16 +397,16 @@
                     <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:orientation="vertical"
                             android:layout_marginTop="24dp"
-                            android:layout_marginBottom="16dp">
+                            android:layout_marginBottom="16dp"
+                            android:orientation="vertical">
 
                         <LinearLayout
+                                android:id="@+id/home_work_profile_wrapper"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:orientation="horizontal"
                                 android:layout_marginBottom="10dp"
-                                android:id="@+id/home_work_profile_wrapper">
+                                android:orientation="horizontal">
 
                             <LinearLayout
                                     android:layout_width="40dp"
@@ -415,25 +416,25 @@
                                 <ImageView
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:src="@drawable/work_profile"
-                                        android:layout_marginEnd="8dp" />
+                                        android:layout_marginEnd="8dp"
+                                        android:src="@drawable/work_profile" />
                             </LinearLayout>
 
                             <TextView
                                     android:id="@+id/home_work_profile"
-                                    android:layout_height="wrap_content"
                                     android:layout_width="wrap_content"
-                                    android:textSize="14sp"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/notosans_regular"
                                     android:textColor="#787878"
-                                    android:fontFamily="@font/notosans_regular" />
+                                    android:textSize="14sp" />
                         </LinearLayout>
 
                         <LinearLayout
+                                android:id="@+id/home_education_wrapper"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:orientation="horizontal"
                                 android:layout_marginBottom="10dp"
-                                android:id="@+id/home_education_wrapper">
+                                android:orientation="horizontal">
 
                             <LinearLayout
                                     android:layout_width="40dp"
@@ -443,17 +444,17 @@
                                 <ImageView
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:src="@drawable/education"
-                                        android:layout_marginEnd="8dp" />
+                                        android:layout_marginEnd="8dp"
+                                        android:src="@drawable/education" />
                             </LinearLayout>
 
                             <TextView
                                     android:id="@+id/home_education"
-                                    android:layout_height="wrap_content"
                                     android:layout_width="wrap_content"
-                                    android:textSize="14sp"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/notosans_regular"
                                     android:textColor="#787878"
-                                    android:fontFamily="@font/notosans_regular"></TextView>
+                                    android:textSize="@dimen/_12sdp"/>
 
                         </LinearLayout>
 
@@ -470,19 +471,19 @@
                                 <ImageView
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:src="@drawable/location_icon"
                                         android:layout_marginEnd="8dp"
+                                        android:src="@drawable/location_icon"
 
                                         />
                             </LinearLayout>
 
                             <TextView
                                     android:id="@+id/home_location"
-                                    android:layout_height="wrap_content"
                                     android:layout_width="wrap_content"
-                                    android:textSize="14sp"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/notosans_regular"
                                     android:textColor="#787878"
-                                    android:fontFamily="@font/notosans_regular"></TextView>
+                                    android:textSize="14sp"></TextView>
                         </LinearLayout>
                     </LinearLayout>
 
@@ -492,10 +493,10 @@
                             android:layout_marginTop="24dp"
                             android:layout_marginBottom="24dp">
 
-                        <ImageView
+                        <View
                                 android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:background="@drawable/divider" />
+                                android:layout_height="1dp"
+                                android:background="#F5F5F5" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -506,13 +507,13 @@
 
                         <TextView
                                 android:id="@+id/profile_description"
-                                android:layout_height="wrap_content"
                                 android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
                                 android:layout_marginBottom="16dp"
-                                android:textSize="14sp"
-                                android:textColor="@color/subheading"
                                 android:fontFamily="@font/notosans_regular"
-                                android:lineSpacingExtra="5dp" />
+                                android:lineSpacingExtra="5dp"
+                                android:textColor="@color/subheading"
+                                android:textSize="14sp" />
                     </LinearLayout>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
@@ -520,9 +521,9 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:clipChildren="false"
                     android:orientation="horizontal"
-                    android:weightSum="2"
-                    android:clipChildren="false">
+                    android:weightSum="2">
 
                 <androidx.cardview.widget.CardView
                         android:id="@+id/cardView2"
@@ -554,7 +555,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginEnd="16dp"
-                                android:src="@drawable/report_icon" />
+                                android:src="@drawable/ic_report" />
 
                         <TextView
                                 android:layout_width="wrap_content"
@@ -594,7 +595,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginEnd="16dp"
-                                android:src="@drawable/share_icon" />
+                                android:src="@drawable/ic_share" />
 
                         <TextView
                                 android:layout_width="wrap_content"
@@ -612,36 +613,35 @@
     </ScrollView>
 
 
-
     <ProgressBar
-            android:visibility="gone"
             android:id="@+id/progressBar_cyclic"
             android:layout_width="50dp"
             android:layout_height="50dp"
             android:indeterminate="true"
             android:indeterminateTint="@color/dull_red"
+            android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
     <ImageView
-            android:visibility="gone"
             android:id="@+id/like_background"
             android:layout_width="@dimen/_80sdp"
             android:layout_height="@dimen/_80sdp"
             android:src="@drawable/liked"
+            android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
     <ImageView
-            android:visibility="gone"
             android:id="@+id/unlike_background"
             android:layout_width="@dimen/_80sdp"
             android:layout_height="@dimen/_80sdp"
             android:src="@drawable/disliked"
+            android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"

@@ -9,7 +9,11 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
+import com.czone.squadly.utils.AppConstants
+import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.ResponseStatus
+import com.czone.squadly.utils.Utils
+import com.google.gson.JsonObject
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.schedulers.Schedulers
@@ -30,12 +34,14 @@ class BaseViewModel : ViewModel() {
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe(
-                { result ->run {
-                    Log.d("Login response",result.toString())
-                    response.value = ResponseStatus(
-                        success = true,
-                        data = result)
-                }
+                { result ->
+                    run {
+                        Log.d("Login response", result.toString())
+                        response.value = ResponseStatus(
+                            success = true,
+                            data = result
+                        )
+                    }
 
                 },
                 { error ->
@@ -48,7 +54,7 @@ class BaseViewModel : ViewModel() {
         )
     }
 
-    fun onBoarding(request: MutableMap<String, Any?>){
+    fun onBoarding(request: MutableMap<String, Any?>) {
         compositeDisposable.add(ApiService.instance.onboarding(request)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
@@ -70,7 +76,7 @@ class BaseViewModel : ViewModel() {
         )
     }
 
-    fun getUpdatedDetails(requestId:MutableMap<String,Any?>){
+    fun getUpdatedDetails(requestId: MutableMap<String, Any?>) {
 
         compositeDisposable.add(ApiService.instance.getUpdatedUserDetails(requestId)
             .subscribeOn(Schedulers.io())
@@ -153,7 +159,7 @@ class BaseViewModel : ViewModel() {
         )
     }
 
-    fun checkInviteCode(checkInviteCodeRequest: MutableMap<String, Any?>){
+    fun checkInviteCode(checkInviteCodeRequest: MutableMap<String, Any?>) {
         compositeDisposable.add(ApiService.instance.checkInviteCode(checkInviteCodeRequest)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
@@ -164,12 +170,12 @@ class BaseViewModel : ViewModel() {
                         data = result
                     )
                 },
-                    { error ->
-                        response.value = ResponseStatus(
-                            error = true,
-                            errorMessage = error.message
-                        )
-                    }
+                { error ->
+                    response.value = ResponseStatus(
+                        error = true,
+                        errorMessage = error.message
+                    )
+                }
             )
         )
     }
@@ -197,7 +203,7 @@ class BaseViewModel : ViewModel() {
         )
     }
 
-    fun fileUpload(@Part filePart: MultipartBody.Part, @Part("bucket") bucket: RequestBody, @Part("key") key: RequestBody){
+    fun fileUpload(@Part filePart: MultipartBody.Part, @Part("bucket") bucket: RequestBody, @Part("key") key: RequestBody) {
         compositeDisposable.add(ApiService.upload().fileUpload(filePart, bucket, key)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
@@ -219,28 +225,50 @@ class BaseViewModel : ViewModel() {
     }
 
     fun pauseAccount(pauseAccountRequest: MutableMap<String, Any?>) {
-        compositeDisposable.add(ApiService.instance.pauseAccount(pauseAccountRequest)
-            .subscribeOn(Schedulers.io())
-            .observeOn(AndroidSchedulers.mainThread())
-            .subscribe(
-                { result ->
-                    response.value = ResponseStatus(
-                        success = true,
-                        data = result
-                    )
-                },
-                { error ->
-                    response.value = ResponseStatus(
-                        error = true,
-                        errorMessage = error.message
-                    )
-                })
+        compositeDisposable.add(
+            ApiService.instance.pauseAccount(pauseAccountRequest)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                    { result ->
+                        response.value = ResponseStatus(
+                            success = true,
+                            data = result
+                        )
+                    },
+                    { error ->
+                        response.value = ResponseStatus(
+                            error = true,
+                            errorMessage = error.message
+                        )
+                    })
         )
     }
-    
-    fun deleteAccount(deleteAccountRequest:MutableMap<String,Any?>){
+
+    fun deleteAccount(deleteAccountRequest: MutableMap<String, Any?>) {
         compositeDisposable.add(
-        ApiService.instance.deleteAccount(deleteAccountRequest)
+            ApiService.instance.deleteAccount(deleteAccountRequest)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                    { result ->
+                        response.value = ResponseStatus(
+                            success = true,
+                            data = result
+                        )
+                    },
+                    { error ->
+                        response.value = ResponseStatus(
+                            error = true,
+                            errorMessage = error.message
+                        )
+                    }
+                ))
+    }
+
+    fun unlinkPair(unLinkUserRequest:MutableMap<String,Any?>) {
+        compositeDisposable.add(
+        ApiService.instance.unLinkUser(unLinkUserRequest)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe(
@@ -256,7 +284,37 @@ class BaseViewModel : ViewModel() {
                         errorMessage = error.message
                     )
                 }
+            )
+        )
+    }
+
+
+    fun sendFCMTokenToServer(token: String) {
+        val user = AppPreferences.getUser() ?: return
+        val tokenRequest: MutableMap<String, Any?> = mutableMapOf(
+            "_id" to user.userDetails._id,//is this FB userID or application's user ID
+            "user_type" to "android",
+            "access_token" to token
+        )
+        compositeDisposable.add(
+        ApiService.instance.saveFcmAccessToken(tokenRequest)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe(
+                { result -> showResult(result, token) },
+                { error -> showError(error.message!!) }
             ))
+    }
+
+    private fun showResult(result: JsonObject?, token: String) {
+        // Log.i("success")
+        // check success condition here
+        AppPreferences.saveState(AppConstants.oldFirebaseToken, token)
+        AppPreferences.saveState(AppConstants.firebaseToken, token)
+    }
+
+    private fun showError(error: String) {
+        Log.e("error", error)
     }
 
 }

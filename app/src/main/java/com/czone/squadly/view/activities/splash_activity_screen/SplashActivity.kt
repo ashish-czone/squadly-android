@@ -6,38 +6,30 @@ import android.util.Base64
 import android.util.Log
 import java.security.MessageDigest
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.os.Handler
 import android.widget.Toast
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
 import com.czone.squadly.models.User
 import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view.activities.main_activity.MainActivity
 import com.czone.squadly.utils.Utils
-import com.czone.squadly.view_model.BaseViewModel
+import com.czone.squadly.view.activities.BaseActivity
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 
-/*import io.reactivex.android.schedulers.AndroidSchedulers
-import io.reactivex.disposables.Disposable
-import io.reactivex.schedulers.Schedulers*/
 
 
 @Suppress("DEPRECATION")
-class SplashActivity : AppCompatActivity() {
-
-    private lateinit var baseViewModel: BaseViewModel
+class SplashActivity : BaseActivity() {
+    
 
     @SuppressLint("PackageManagerGetSignatures")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_splash_screen)
-
-        baseViewModel = ViewModelProviders.of(this).get(BaseViewModel::class.java)
         handlingResponse()
         val handler = Handler()
         // key hash code is available here
@@ -55,28 +47,35 @@ class SplashActivity : AppCompatActivity() {
 
         val user: User? = AppPreferences.getUser()
         if (user?.userDetails?._id != null) {
-            getUpdatedUserDetails(user.userDetails._id)
+            getUserDetailsFromBase()
             //appConstants()
-        }
-        handler.postDelayed({
-            if (!ApiService.unpaired) {
-                if (user?.userDetails?._id == null) {
-                    val intent = Intent(this, MainActivity::class.java)
-                    startActivity(intent)
-                } else {
+            handler.postDelayed({
+                if(!isFinishing) {
                     Utils.redirectAfterLogin(user, this)
+                    finish()
                 }
-                finish()
-            }
+            },3000)
+        }
+        else {
+            handler.postDelayed({
+                //if (!ApiService.unpaired) {
+                    if (user?.userDetails?._id == null) {
+                        val intent = Intent(this, MainActivity::class.java)
+                        startActivity(intent)
+                    } /*else {
+                        Utils.redirectAfterLogin(user, this)
+                    }
+                    finish()*/
+              //  }
 
-
-        }, 3000)
+            }, 2000)
+        }
 
 
     }
 
     private fun handlingResponse() {
-        baseViewModel.getResponse().observe(this, Observer { response ->
+        baseViewModel?.getResponse()?.observe(this, Observer { response ->
             if (response.success) showResult(response.data!!)
             else if (response.error) showError(response.errorMessage)
         })
@@ -86,7 +85,7 @@ class SplashActivity : AppCompatActivity() {
         val requestId: MutableMap<String, Any?> = mutableMapOf(
             "_id" to userId
         )
-        baseViewModel.getUpdatedDetails(requestId)
+        baseViewModel?.getUpdatedDetails(requestId)
         /*disposable =
             ApiService.instance.getUpdatedUserDetails(getUpdatedUserDetailsRequest)
                 .subscribeOn(Schedulers.io())
@@ -146,6 +145,6 @@ class SplashActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        baseViewModel.clearDisposables()
+        baseViewModel?.clearDisposables()
     }
 }

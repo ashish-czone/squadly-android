@@ -1,38 +1,34 @@
 package com.czone.squadly.view.activities.delete_account
 
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.widget.RadioButton
 import android.widget.Toast
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
 import com.czone.squadly.models.User
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view.activities.login_activity.LoginActivity
 import com.czone.squadly.utils.getTrimmedText
 import com.czone.squadly.utils.showToastLong
-import com.czone.squadly.view_model.BaseViewModel
+import com.czone.squadly.view.activities.BaseActivity
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import kotlinx.android.synthetic.main.activity_delete_account_screen.*
 
-class DeleteAccountActivity : AppCompatActivity() {
+class DeleteAccountActivity : BaseActivity() {
 
     //var disposable: Disposable? = null
     private var user: User? = null
     private var options: ArrayList<RadioButton> = ArrayList()
 
     private var reason: String? = null
-    private lateinit var baseViewModel:BaseViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_delete_account_screen)
-        baseViewModel = ViewModelProviders.of(this).get(BaseViewModel::class.java)
         handlingResponse()
         user = AppPreferences.getUser()
         options.add(rb_delete_1)
@@ -110,8 +106,8 @@ class DeleteAccountActivity : AppCompatActivity() {
 
 
     private fun handlingResponse() {
-        baseViewModel.getResponse().observe(this, Observer {response->
-            baseViewModel.hideProgressDialog()
+        baseViewModel?.getResponse()?.observe(this, Observer {response->
+            baseViewModel?.hideProgressDialog()
             if(response.success)
                 showResult(response.data!!)
             else
@@ -126,8 +122,8 @@ class DeleteAccountActivity : AppCompatActivity() {
             "_id" to user?.userDetails?._id.toString(),
             "reason" to reason
         )
-        baseViewModel.showProgressDialog(this)
-        baseViewModel.deleteAccount(deleteAccountRequest)
+        baseViewModel?.showProgressDialog(this)
+        baseViewModel?.deleteAccount(deleteAccountRequest)
     }
 
     private fun showResult(json: JsonObject) {
@@ -153,12 +149,12 @@ class DeleteAccountActivity : AppCompatActivity() {
     }
 
     private fun showError(error: String?) {
-        Log.e("error", error)
-        error?.showToastLong(this)
+        Log.e("error", error!!)
+        error.showToastLong(this)
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        baseViewModel.clearDisposables()
+        baseViewModel?.clearDisposables()
     }
 }

@@ -2,7 +2,6 @@ package com.czone.squadly.view.activities.enter_invite_code
 
 import android.content.Intent
 import android.graphics.Color
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.text.TextWatcher
 import android.widget.EditText
@@ -10,25 +9,20 @@ import com.czone.squadly.utils.Utils
 import android.text.Editable
 import android.util.Log
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
+import com.czone.squadly.view.activities.BaseActivity
 import com.czone.squadly.view.activities.invite_code_valid.InviteCodeValidActivity
-import com.czone.squadly.view_model.BaseViewModel
 import com.google.gson.JsonObject
 import kotlinx.android.synthetic.main.activity_enter_invite_code_screen.*
-import kotlinx.android.synthetic.main.activity_login.*
 
 
-class EnterInviteCodeActivity : AppCompatActivity() {
-
-    private lateinit var baseViewModel:BaseViewModel
+class EnterInviteCodeActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
 
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_enter_invite_code_screen)
-        baseViewModel = ViewModelProviders.of(this).get(BaseViewModel::class.java)
         handlingResponse()
         invite_help_btn.setOnClickListener {
             Utils.showCustomDialog(this, "What is Invite Code?", "Every person gets a unique invite code which can be used to add their partner in the profile.\n\n " +
@@ -48,8 +42,8 @@ class EnterInviteCodeActivity : AppCompatActivity() {
     }
 
     private fun handlingResponse() {
-        baseViewModel.getResponse().observe(this, Observer { response ->
-            baseViewModel.hideProgressDialog()
+        baseViewModel?.getResponse()?.observe(this, Observer { response ->
+            baseViewModel?.hideProgressDialog()
             if (response.success) showResult(response.data!!)
             else if (response.error) showError(response.errorMessage)
         })
@@ -94,8 +88,8 @@ class EnterInviteCodeActivity : AppCompatActivity() {
             "_id" to user?.userDetails?._id,
             "invite_code" to getPinEntry()
         )
-        baseViewModel.showProgressDialog(this)
-        baseViewModel.checkInviteCode(checkInviteCodeRequest)
+        baseViewModel?.showProgressDialog(this)
+        baseViewModel?.checkInviteCode(checkInviteCodeRequest)
 
         /*disposable =
             ApiService.instance.checkInviteCode(checkInviteCodeRequest)
@@ -124,12 +118,12 @@ class EnterInviteCodeActivity : AppCompatActivity() {
     }
 
     private fun showError(error:String?){
-        Log.e("error", error)
+        Log.e("error", error!!)
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        baseViewModel.clearDisposables()
+        baseViewModel?.clearDisposables()
     }
 }
 

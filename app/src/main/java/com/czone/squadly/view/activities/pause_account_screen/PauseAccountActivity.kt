@@ -1,14 +1,12 @@
 package com.czone.squadly.view.activities.pause_account_screen
 
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.widget.RadioButton
 import android.widget.Toast
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
 import com.czone.squadly.models.User
 import com.google.gson.Gson
 import com.google.gson.JsonObject
@@ -16,22 +14,20 @@ import kotlinx.android.synthetic.main.activity_pause_account_screen.*
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.showToastLong
+import com.czone.squadly.view.activities.BaseActivity
 import com.czone.squadly.view.activities.home.HomeActivity
-import com.czone.squadly.view_model.BaseViewModel
 
 
-class PauseAccountActivity : AppCompatActivity() {
+class PauseAccountActivity : BaseActivity() {
 
     private var options: ArrayList<RadioButton> = ArrayList()
     private var timeSec: Long? = null
-    private lateinit var baseViewModel: BaseViewModel
     private var user: User? = null
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pause_account_screen)
-        baseViewModel = ViewModelProviders.of(this).get(BaseViewModel::class.java)
         handlingResponse()
 
         user = AppPreferences.getUser()
@@ -83,8 +79,8 @@ class PauseAccountActivity : AppCompatActivity() {
     }
 
     private fun handlingResponse() {
-        baseViewModel.getResponse().observe(this, Observer { response ->
-            baseViewModel.hideProgressDialog()
+        baseViewModel?.getResponse()?.observe(this, Observer { response ->
+            baseViewModel?.hideProgressDialog()
             if (response.success)
                 showResult(response.data!!)
             else
@@ -108,8 +104,8 @@ class PauseAccountActivity : AppCompatActivity() {
             "_id" to user?.userDetails?._id.toString(),
             "time_sec" to timeSec.toString()
         )
-        baseViewModel.showProgressDialog(this)
-        baseViewModel.pauseAccount(pauseAccountRequest)
+        baseViewModel?.showProgressDialog(this)
+        baseViewModel?.pauseAccount(pauseAccountRequest)
 
         /*disposable =
             ApiService.instance.pauseAccount(pauseAccountRequest)
@@ -142,13 +138,13 @@ class PauseAccountActivity : AppCompatActivity() {
     }
 
     private fun showError(error: String?) {
-        Log.e("error", error)
-        error?.showToastLong(this)
+        Log.e("error", error!!)
+        error.showToastLong(this)
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        baseViewModel.clearDisposables()
+        baseViewModel?.clearDisposables()
     }
 
 }

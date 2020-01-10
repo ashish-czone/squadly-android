@@ -30,6 +30,7 @@ import kotlinx.android.synthetic.main.activity_login_for_invite.*
 import org.json.JSONObject
 import java.util.*
 
+// this screen is descarded for now
 class LoginForInviteActivity : AppCompatActivity() {
 
     private var callbackManager: CallbackManager? = null
@@ -224,7 +225,7 @@ class LoginForInviteActivity : AppCompatActivity() {
                     // Get new Instance ID token
                     val token = task.result?.token
                     if (token != null) {
-                        Utils.sendFCMTokenToServer(token)
+                        //Utils.sendFCMTokenToServer(token)
                     }
 
 

@@ -9,10 +9,13 @@ import android.os.Bundle
 import android.widget.*
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
+import com.czone.squadly.view.activities.BaseActivity
 import com.czone.squadly.view.activities.enter_invite_code.EnterInviteCodeActivity
 import kotlinx.android.synthetic.main.activity_invite_your_friend_screen.*
 
-class InviteYourFriendActivity : AppCompatActivity() {
+
+// this screen is discarded for now
+class InviteYourFriendActivity : BaseActivity() {
 
     private var inviteCode: String = ""
 
@@ -20,9 +23,11 @@ class InviteYourFriendActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_invite_your_friend_screen)
+        handlingFireStoreUpdate(this@InviteYourFriendActivity)
         val user = AppPreferences.getUser()
         if (user != null) {
             inviteCode = user.userDetails.invite_code
+            fireStoreViewModel?.registerWithFireStore(user.userDetails._id)
         }
 
         invite_code.text = user?.userDetails?.invite_code ?: ""

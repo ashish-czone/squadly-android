@@ -1,29 +1,25 @@
 package com.czone.squadly.view.activities.invite_code_valid
 
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
 import com.czone.squadly.models.User
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
-import com.czone.squadly.view.activities.login_for_invite.LoginForInviteActivity
+import com.czone.squadly.view.activities.BaseActivity
 import com.czone.squadly.view.activities.on_boarding_complete_screen.OnBoardingCompleteActivity
-import com.czone.squadly.view_model.BaseViewModel
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import io.reactivex.disposables.Disposable
 import kotlinx.android.synthetic.main.activity_invite_code_valid.*
 
 
-class InviteCodeValidActivity : AppCompatActivity() {
+class InviteCodeValidActivity : BaseActivity() {
 
     var disposable: Disposable? = null
-
-    private lateinit var baseViewModel: BaseViewModel
+    
     private lateinit var codeName:String
     private lateinit var inviteCodeName:String
     private var user: User? = null
@@ -31,11 +27,10 @@ class InviteCodeValidActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_invite_code_valid)
-        baseViewModel = ViewModelProviders.of(this).get(BaseViewModel::class.java)
         user = AppPreferences.getUser()
         handlingResponse()
-        codeName = intent.getStringExtra("inviteCodeUser")
-        inviteCodeName = intent.getStringExtra("inviteCode")
+        codeName = intent.getStringExtra("inviteCodeUser")!!
+        inviteCodeName = intent.getStringExtra("inviteCode")!!
 
         correct_code_btn.setOnClickListener {
 
@@ -58,8 +53,8 @@ class InviteCodeValidActivity : AppCompatActivity() {
     }
 
     private fun handlingResponse() {
-        baseViewModel.getResponse().observe(this, Observer { response ->
-            baseViewModel.hideProgressDialog()
+        baseViewModel?.getResponse()?.observe(this, Observer { response ->
+            baseViewModel?.hideProgressDialog()
             if (response.success) showResult(response.data!!)
             else if (response.error) showError(response.errorMessage)
         })
@@ -71,7 +66,7 @@ class InviteCodeValidActivity : AppCompatActivity() {
             "_id" to user?.userDetails?._id.toString(),
             "invite_code" to intent.getStringExtra("inviteCode")
         )
-        baseViewModel.showProgressDialog(this)
+        baseViewModel?.showProgressDialog(this)
         /*disposable =
             ApiService.instance.linkUser(linkUserRequest)
                 .subscribeOn(Schedulers.io())
@@ -80,7 +75,7 @@ class InviteCodeValidActivity : AppCompatActivity() {
                     { result -> showResult(result) },
                     { error -> showError(error.message) }
                 )*/
-        baseViewModel.linkUser(linkUserRequest)
+        baseViewModel?.linkUser(linkUserRequest)
     }
 
     private fun showResult(json: JsonObject){
@@ -105,12 +100,12 @@ class InviteCodeValidActivity : AppCompatActivity() {
 //
     }
     private fun showError(error:String?){
-        Log.e("error", error)
+        Log.e("error", error!!)
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        baseViewModel.clearDisposables()
+        baseViewModel?.clearDisposables()
     }
 
 

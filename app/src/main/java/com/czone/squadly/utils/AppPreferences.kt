@@ -5,6 +5,7 @@ import android.util.Log
 import com.czone.squadly.MainApplication
 import com.czone.squadly.models.User
 import com.czone.squadly.api.ApiService
+import com.czone.squadly.utils.AppConstants.sharedPrefName
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.google.gson.reflect.TypeToken
@@ -17,7 +18,10 @@ object AppPreferences {
     var gson = Gson()
 
     private val sharedPrefs =
-        MainApplication.applicationContext().getSharedPreferences("com.squadly", MODE_PRIVATE)
+        MainApplication.applicationContext().getSharedPreferences(sharedPrefName, MODE_PRIVATE)
+
+    fun clearSharedPreferences()= sharedPrefs.edit().clear().apply()
+
 
     fun saveState(key: String, value: String) {
         val editor = sharedPrefs.edit()

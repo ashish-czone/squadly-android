@@ -20,7 +20,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.czone.squadly.models.User
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
-import com.czone.squadly.models.SquadMessage
+import com.czone.squadly.models.SquadThread
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view_model.FirestoreViewModel
@@ -44,7 +44,7 @@ class ConversationActivity : AppCompatActivity() {
 
     companion object {
 
-        lateinit var squad: SquadMessage
+        lateinit var squad: SquadThread
         /*// [U+1F469] (WOMAN) + [U+200D] (ZERO WIDTH JOINER) + [U+1F4BB] (PERSONAL COMPUTER)
         private val WOMAN_TECHNOLOGIST = ""
        private val WOMAN_DANCER = EmojiCompat.get().process("")
@@ -95,7 +95,7 @@ class ConversationActivity : AppCompatActivity() {
 
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        toolbar.navigationIcon = getDrawable(R.drawable.back_icon)
+        toolbar.navigationIcon = getDrawable(R.drawable.ic_back)
 
         //supportActionBar?.setDisplayOptions()
         // set a LinearLayoutManager with default orientation

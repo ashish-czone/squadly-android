@@ -83,7 +83,7 @@ class TurnOnLocationScreen : AppCompatActivity() {
             }
         }
 
-        turnOnLocationBtn = findViewById<Button>(R.id.turn_on_location_btn);
+        turnOnLocationBtn = findViewById(R.id.turn_on_location_btn);
 
 
 
@@ -280,7 +280,7 @@ class TurnOnLocationScreen : AppCompatActivity() {
             val intent = Intent(this, InviteYourFriendActivity::class.java)
             // set the new task and clear flags
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-            startActivity(intent);
+            startActivity(intent)
             Log.d("info", user.toString())
         }else{
             Toast.makeText(applicationContext, json["error"].toString(), Toast.LENGTH_SHORT)

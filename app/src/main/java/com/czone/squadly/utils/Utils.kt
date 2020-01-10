@@ -11,7 +11,6 @@ import androidx.appcompat.app.AppCompatActivity
 import android.text.*
 import android.text.method.LinkMovementMethod
 import android.text.style.ClickableSpan
-import android.util.Log
 import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
@@ -21,18 +20,12 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.czone.squadly.*
 import com.czone.squadly.models.User
-import com.czone.squadly.api.ApiService
-import com.czone.squadly.utils.AppConstants.firebaseToken
-import com.czone.squadly.utils.AppConstants.oldFirebaseToken
 import com.czone.squadly.view.activities.home.HomeActivity
 import com.czone.squadly.view.activities.invite_your_friend_screen.InviteYourFriendActivity
 import com.czone.squadly.view.activities.select_gender_screen.SelectGenderActivity
-import com.google.gson.JsonObject
 import com.squareup.picasso.MemoryPolicy
 import com.squareup.picasso.NetworkPolicy
 import com.squareup.picasso.Picasso
-import io.reactivex.android.schedulers.AndroidSchedulers
-import io.reactivex.schedulers.Schedulers
 import java.text.SimpleDateFormat
 import java.util.*
 import kotlin.math.acos
@@ -41,12 +34,10 @@ import kotlin.math.round
 import kotlin.math.sin
 
 
-
-
 object Utils {
 
 
-    var profilePicUpdated = System.currentTimeMillis()
+    private var profilePicUpdated = System.currentTimeMillis()
 
 
     fun getImageUrl(key: String): String {
@@ -54,7 +45,7 @@ object Utils {
 //            if(key == "profile_"+user?.userDetails?._id){
 //                return "https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/"+key+"?t="+ profilePicUpdated
 //            }
-        return "https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/" + key
+        return "https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/$key"
     }
 
     fun showCustomDialog(context: AppCompatActivity, title: String, description: String) {
@@ -118,7 +109,7 @@ object Utils {
     }
 
 
-    fun sendFCMTokenToServer(token: String) {
+    /*fun sendFCMTokenToServer(token: String) {
         val user = AppPreferences.getUser() ?: return
         val tokenRequest: MutableMap<String, Any?> = mutableMapOf(
             "_id" to user.userDetails._id,//is this FB userID or application's user ID
@@ -133,17 +124,9 @@ object Utils {
                 { result -> showResult(result, token) },
                 { error -> showError(error.message) }
             )
-    }
+    }*/
 
-    private fun showResult(result: JsonObject?, token: String) {
-        // Log.i("success")
-        AppPreferences.saveState(oldFirebaseToken, token)
-        AppPreferences.saveState(firebaseToken, token)
-    }
 
-    private fun showError(error: String?) {
-        Log.e("error", error)
-    }
 
     fun calculateDistance(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
         val theta = lon1 - lon2
@@ -228,21 +211,19 @@ object Utils {
         }
     }
 
-    fun convertLongToTime(time: Long, format: String = "dd/MM/yyyy hh:mm a"): String {
+    fun convertLongToTime(time: Long, formatString: String = "dd/MM/yyyy hh:mm a"): String {
         val date = Date(time)
-        val format = SimpleDateFormat(format, Locale.UK)
+        val format = SimpleDateFormat(formatString, Locale.UK)
         return format.format(date)
     }
 
     fun dpToPixels(dp: Float): Float {
         // Converts 14 dip into its equivalent px
-        val dip = dp
 
-        val px = TypedValue.applyDimension(
+        return TypedValue.applyDimension(
             TypedValue.COMPLEX_UNIT_DIP,
-            dip,
-            Resources.getSystem().getDisplayMetrics()
+            dp,
+            Resources.getSystem().displayMetrics
         )
-        return px
     }
 }

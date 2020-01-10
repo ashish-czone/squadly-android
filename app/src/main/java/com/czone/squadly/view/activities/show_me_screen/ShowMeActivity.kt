@@ -1,34 +1,30 @@
 package com.czone.squadly.view.activities.show_me_screen
 
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.widget.*
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
 import com.czone.squadly.models.User
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.showToastLong
-import com.czone.squadly.view_model.BaseViewModel
+import com.czone.squadly.view.activities.BaseActivity
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import kotlinx.android.synthetic.main.activity_show_me_screen.*
 
-class ShowMeActivity : AppCompatActivity() {
+class ShowMeActivity : BaseActivity() {
 
     private var options: ArrayList<LinearLayout> = ArrayList()
     private var searchingFor: Int? = null
 
     private var user: User? = null
-    private lateinit var baseViewModel: BaseViewModel
     private var isEdited = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_show_me_screen)
-        baseViewModel = ViewModelProviders.of(this).get(BaseViewModel::class.java)
         user = AppPreferences.getUser()
         handlingResponse()
 
@@ -88,8 +84,8 @@ class ShowMeActivity : AppCompatActivity() {
     }
 
     private fun handlingResponse() {
-        baseViewModel.getResponse().observe(this, Observer {response->
-            baseViewModel.hideProgressDialog()
+        baseViewModel?.getResponse()?.observe(this, Observer {response->
+            baseViewModel?.hideProgressDialog()
             if(response.success)
                 showResult(response.data!!)
             else
@@ -150,8 +146,8 @@ class ShowMeActivity : AppCompatActivity() {
             "login_reason" to searchingFor
         )
 
-        baseViewModel.showProgressDialog(this)
-        baseViewModel.editProfile(editProfileRequest)
+        baseViewModel?.showProgressDialog(this)
+        baseViewModel?.editProfile(editProfileRequest)
         /*disposable =
             ApiService.instance.editProfile(editProfileRequest)
                 .subscribeOn(Schedulers.io())
@@ -176,14 +172,14 @@ class ShowMeActivity : AppCompatActivity() {
     }
 
     private fun showError(error: String?) {
-        Log.e("error", error)
+        Log.e("error", error!!)
         error?.showToastLong(this)
         finish()
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        baseViewModel.clearDisposables()
+        baseViewModel?.clearDisposables()
     }
 
 }

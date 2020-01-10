@@ -11,7 +11,6 @@ import androidx.core.content.ContextCompat.getSystemService
 import android.icu.lang.UCharacter.GraphemeClusterBreak.T
 
 
-
 // Not object class. AndroidManifest.xml error happen.
 class MainApplication : Application() {
 
@@ -27,7 +26,7 @@ class MainApplication : Application() {
 
         private var instance: MainApplication? = null
 
-        fun applicationContext() : Context {
+        fun applicationContext(): Context {
             return instance!!.applicationContext
         }
     }
@@ -49,7 +48,8 @@ class MainApplication : Application() {
                 "com.google.android.gms.fonts",
                 "com.google.android.gms",
                 "Noto Color Emoji Compat",
-                R.array.com_google_android_gms_fonts_certs)
+                R.array.com_google_android_gms_fonts_certs
+            )
             config = FontRequestEmojiCompatConfig(applicationContext, fontRequest)
                 .setReplaceAll(true)
                 .registerInitCallback(object : EmojiCompat.InitCallback() {

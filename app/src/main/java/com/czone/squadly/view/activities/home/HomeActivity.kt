@@ -1,31 +1,30 @@
 package com.czone.squadly.view.activities.home
 
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
 import com.czone.squadly.adapters.SectionsPagerAdapter
 import android.view.ViewGroup
 import android.graphics.Point
-import android.graphics.PorterDuff
 import androidx.core.content.ContextCompat
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppConstants.firebaseToken
 import com.czone.squadly.utils.AppConstants.oldFirebaseToken
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.Utils
+import com.czone.squadly.utils.setColorFilter
+import com.czone.squadly.view.activities.BaseActivity
 import com.google.android.material.tabs.TabLayout
 import kotlinx.android.synthetic.main.activity_home.*
 
 
-class HomeActivity : AppCompatActivity() {
-
+class HomeActivity : BaseActivity() {
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
-
         super.onCreate(savedInstanceState)
+        handlingFireStoreUpdate(this@HomeActivity)
         setContentView(R.layout.activity_home)
         if (AppPreferences.getState(firebaseToken) != AppPreferences.getState(oldFirebaseToken))
-            Utils.sendFCMTokenToServer(AppPreferences.getState(firebaseToken)!!)
+            baseViewModel?.sendFCMTokenToServer(AppPreferences.getState(firebaseToken)!!)
         val sectionsPagerAdapter =
             SectionsPagerAdapter(
                 this,
@@ -51,8 +50,8 @@ class HomeActivity : AppCompatActivity() {
             val p = tab.layoutParams as ViewGroup.MarginLayoutParams
             p.setMargins((width * 0.1).toInt(), 0, (width * 0.05).toInt(), 0)
             tab.requestLayout()
-            if(i==selectedIndex) tabs_home.getTabAt(i)?.icon?.setColorFilter(tabSelectedColor, PorterDuff.Mode.SRC_IN)
-            else tabs_home.getTabAt(i)?.icon?.setColorFilter(tabIconColor, PorterDuff.Mode.SRC_IN)
+            if(i==selectedIndex) tabs_home.getTabAt(i)?.icon?.setColorFilter(tabSelectedColor)
+            else tabs_home.getTabAt(i)?.icon?.setColorFilter(tabIconColor)
         }
 
 
@@ -61,11 +60,11 @@ class HomeActivity : AppCompatActivity() {
         tabs_home.addOnTabSelectedListener(object :
             TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab) {
-                tab.icon?.setColorFilter(tabSelectedColor, PorterDuff.Mode.SRC_IN)
+                tab.icon?.setColorFilter(tabSelectedColor)
             }
 
             override fun onTabUnselected(tab: TabLayout.Tab) {
-                tab.icon?.setColorFilter(tabIconColor, PorterDuff.Mode.SRC_IN)
+                tab.icon?.setColorFilter(tabIconColor)
             }
 
             override fun onTabReselected(tab: TabLayout.Tab) {
@@ -122,5 +121,7 @@ class HomeActivity : AppCompatActivity() {
 
         })*/
 
+
+        fireStoreViewModel?.registerWithFireStore(AppPreferences.getUser()?.userDetails?._id!!)
     }
 }

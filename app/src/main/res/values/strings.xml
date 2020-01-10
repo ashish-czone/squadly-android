@@ -93,11 +93,11 @@
     <string name="gallery">Gallery</string>
 
 
-    <string name="brag">Brag about yourself here...</string>
+    <string name="brag">Brag about yourself here…</string>
     <string name="my_pair">MY PAIR</string>
 
     <string name="unpair_title">Do you really want to unpair?</string>
-    <string name="unpair_sub">All your past matches/conversations would be deleted. You would start from beginning.
+    <string name="unpair_sub">"All your past matches/conversations\nwould be deleted. You would start\nfrom beginning."
     </string>
     <string name="ok">Okay!</string>
     <string name="no">No, Take me back</string>
@@ -141,7 +141,7 @@
     <string name="delete_option_4">I get a lot of abusive messages</string>
     <string name="delete_option_5">I received too many notifications</string>
     <string name="delete_option_6">Other</string>
-    <string name="input_report">Input report reason...</string>
+    <string name="input_report">Input report reason…</string>
     <string name="delete_my_account">Delete My Account</string>
 
     <string name="empty_home_title">There’s no one new nearby!</string>
@@ -149,7 +149,7 @@
     <string name="empty_chat_title">Keep Liking</string>
     <string name="empty_chat_sub">Your squads will appear here when someone likes you back.</string>
 
-    <string name="type_a_message">Type a message...</string>
+    <string name="type_a_message">Type a message…</string>
     <string name="and">&amp;</string>
 
     <string name="clear_chat">Are you sure you want to clear the chat history?</string>
@@ -162,7 +162,7 @@
 
     <string name="report_option_1">Sexual Content</string>
     <string name="report_option_2">Abusive Language</string>
-    <string name="report_option_3">Harrasment</string>
+    <string name="report_option_3">Harassment</string>
     <string name="facebook_app_id">379419242997333</string>
     <string name="fb_login_protocol_scheme">fb379419242997333</string>
 
@@ -197,5 +197,6 @@
     <string name="invite_your_friend">"Invite your Friend/Partner &amp; ask\nthem to use this code while signing\nup. You can enter the app only after\nyour partner signs up.</string>
     <string name="boom_to_all_set">BOOM! You and Britney are all set</string>
     <string name="start_liking">"Start liking profiles now. A squad is\ncreated when a person from either\nside likes the profile."</string>
+    <string name="yes">Yes</string>
 
 </resources>

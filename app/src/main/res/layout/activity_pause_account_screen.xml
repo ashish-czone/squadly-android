@@ -132,10 +132,10 @@
                     android:buttonTint="@color/grey"
             />
         </LinearLayout>
-        <ImageView
+        <View
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="@drawable/divider"/>
+                android:layout_height="1dp"
+                android:background="#F5F5F5" />
         <LinearLayout
                 android:id="@+id/pause_account_option_2"
                 android:layout_width="match_parent"
@@ -160,10 +160,10 @@
                     android:buttonTint="@color/grey"
             />
         </LinearLayout>
-        <ImageView
+        <View
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="@drawable/divider" />
+                android:layout_height="1dp"
+                android:background="#F5F5F5" />
         <LinearLayout
                 android:id="@+id/pause_account_option_3"
                 android:layout_width="match_parent"
@@ -188,10 +188,10 @@
                     android:buttonTint="@color/grey"
             />
         </LinearLayout>
-        <ImageView
+        <View
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="@drawable/divider" />
+                android:layout_height="1dp"
+                android:background="#F5F5F5" />
         <LinearLayout
                 android:id="@+id/pause_account_option_4"
                 android:layout_width="match_parent"

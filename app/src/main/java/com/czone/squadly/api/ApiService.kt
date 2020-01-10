@@ -172,8 +172,7 @@ interface ApiService {
                     val code = response.code()
                     if(code == 423 && !unpaired){
                         unpaired = true
-                        AppPreferences.clearUser()
-                        AppPreferences.clearPartner()
+                        AppPreferences.clearSharedPreferences()
                         val context = MainApplication.applicationContext()
                         val intent = Intent(context, UnPairedActivity::class.java)
                         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK

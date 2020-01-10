@@ -5,42 +5,51 @@
         xmlns:app="http://schemas.android.com/apk/res-auto"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        tools:context=".view.activities.unpair_screen.UnpairScreen">
+        tools:context=".view.activities.unpair_screen.UnPairActivity">
 
 
-    <LinearLayout android:layout_width="match_parent"
-                  android:layout_height="match_parent"
-                  android:weightSum="10"
-                  android:orientation="vertical">
-        <LinearLayout android:layout_width="match_parent"
-                      android:layout_height="0dp"
-                      android:layout_weight="5"
-                      android:weightSum="1"
-        >
-            <ImageView android:layout_width="match_parent"
-                       android:layout_height="wrap_content"
-                       android:layout_gravity="center"
-                       android:src="@drawable/unpair"/>
-        </LinearLayout>
-        <LinearLayout android:layout_width="match_parent"
-                      android:layout_height="wrap_content"
-                      android:orientation="vertical"
-                      android:layout_weight="5"
-                      android:layout_margin="16dp">
+    <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guideline3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.3" />
 
-            <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/unpair_title"
-                    android:layout_marginTop="24dp"
-                    android:textSize="24sp"
-                    android:textColor="@color/colorAccent"
-                    android:layout_marginBottom="10dp"
-                    android:textStyle="bold"
-                    android:lineSpacingExtra="5dp"
+    <ImageView
+            android:id="@+id/imageView3"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_120sdp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_unpair"
+            app:layout_constraintBottom_toTopOf="@+id/guideline3"
+            app:layout_constraintTop_toTopOf="parent" />
 
-            />
-            <LinearLayout android:layout_width="match_parent"
+
+    <TextView
+            android:id="@+id/tv_unpair"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:lineSpacingExtra="@dimen/_2sdp"
+            android:layout_marginStart="@dimen/_15sdp"
+            android:text="@string/unpair_title"
+            android:textColor="@color/colorAccent"
+            android:textSize="@dimen/_20sdp"
+            android:textStyle="bold"
+            app:layout_constraintTop_toTopOf="@+id/guideline3" />
+
+    <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/unpair_sub"
+            android:layout_marginTop="@dimen/_15sdp"
+            android:textSize="@dimen/_12sdp"
+            android:layout_marginStart="@dimen/_15sdp"
+            android:textColor="@color/subheading"
+            android:layout_marginBottom="20dp"
+            android:fontFamily="@font/notosans_medium"
+            android:lineSpacingExtra="@dimen/_2sdp"
+            app:layout_constraintTop_toBottomOf="@id/tv_unpair"/>
+            <!--<LinearLayout android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:orientation="horizontal"
                           android:weightSum="10"
@@ -58,34 +67,34 @@
                 />
             </LinearLayout>
         </LinearLayout>
-    </LinearLayout>
-    <androidx.appcompat.widget.AppCompatButton
+    </LinearLayout>-->
+    <com.google.android.material.button.MaterialButton
             android:text="@string/ok"
             android:textAllCaps="false"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="@dimen/_46sdp"
+            app:cornerRadius="@dimen/_23sdp"
             android:id="@+id/correct_code_btn"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toTopOf="@id/take_me_back_btn"
-            android:layout_marginBottom="20dp"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="16dp"
-            android:background="@drawable/inverted_shape"
+            android:layout_margin="@dimen/_10sdp"
+            android:backgroundTint="@color/colorAccent"
             android:textColor="@color/white"
-            android:textSize="16sp"/>
-    <androidx.appcompat.widget.AppCompatButton
+            android:textSize="@dimen/_14sdp"/>
+    <com.google.android.material.button.MaterialButton
             android:text="@string/no"
             android:textAllCaps="false"
+            android:layout_height="@dimen/_46sdp"
+            app:cornerRadius="@dimen/_23sdp"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
             android:id="@+id/take_me_back_btn"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
-            android:layout_marginBottom="20dp"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="16dp"
-            android:background="@drawable/shape"
+            android:layout_marginBottom="@dimen/_15sdp"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:backgroundTint="#F0F0FF"
             android:textColor="@color/colorAccent"
-            android:textSize="16sp"/>
+            android:textSize="@dimen/_14sdp"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

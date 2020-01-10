@@ -1,74 +1,83 @@
 package com.czone.squadly.view.activities.unpair_screen
 
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
-import android.widget.Button
 import android.widget.Toast
+import androidx.lifecycle.Observer
 import com.czone.squadly.models.User
 import com.czone.squadly.R
-import com.czone.squadly.api.ApiService
+import com.czone.squadly.utils.AppPreferences
+import com.czone.squadly.utils.showToastLong
 import com.czone.squadly.view.activities.unpaired_screen.UnPairedActivity
-import com.czone.squadly.utils.AppState
+import com.czone.squadly.view.activities.BaseActivity
 import com.google.gson.Gson
 import com.google.gson.JsonObject
-import io.reactivex.android.schedulers.AndroidSchedulers
-import io.reactivex.disposables.Disposable
-import io.reactivex.schedulers.Schedulers
+import kotlinx.android.synthetic.main.activity_unpair_screen.*
 
-class UnpairScreen : AppCompatActivity() {
+class UnPairActivity : BaseActivity() {
 
 
-    private lateinit var take_me_back_btn: Button;
-    private lateinit var correct_code_btn: Button;
-    var disposable: Disposable? = null
     var user: User? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_unpair_screen)
-        correct_code_btn = findViewById(R.id.correct_code_btn);
+        handlingResponse()
         correct_code_btn.setOnClickListener {
             unLinkUser()
         }
-
-        take_me_back_btn = findViewById(R.id.take_me_back_btn);
+        
         take_me_back_btn.setOnClickListener {
-            finish()
+            onBackPressed()
+        }
+    }
+
+    private fun handlingResponse() {
+        baseViewModel?.apply {
+            getResponse().observe (this@UnPairActivity, Observer { response ->
+            hideProgressDialog()
+                if(response.success)
+                    showResult(response.data!!)
+                else
+                    showError(response.errorMessage)
+
+        })
         }
     }
 
 
     private fun unLinkUser() {
 //        val nameTxt: EditText = findViewById(R.id.input_name)
-        val user = AppState.create().getUser();
+        val user = AppPreferences.getUser()
         val unLinkUserRequest:MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString()
 
         )
-
-        disposable =
-            ApiService.instance.unLinkUser(unLinkUserRequest)
+        baseViewModel?.unlinkPair(unLinkUserRequest)
+            /*ApiService.instance.unLinkUser(unLinkUserRequest)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
                     { result -> showResult(result) },
                     { error -> showError(error.message) }
-                )
+                )*/
     }
     private fun showResult(json: JsonObject) {
-        if (json["success"].asBoolean == true) {
+        if (json["success"].asBoolean) {
             val user: User? = Gson().fromJson(json, User::class.java)
-            AppState.create().saveUser(user!!)
+            AppPreferences.saveUser(user!!)
             Log.d("info", user.toString())
             Toast.makeText(applicationContext, json["message"].toString(), Toast.LENGTH_SHORT)
                 .show()
-            AppState.create().clearUser()
-            AppState.create().clearPartner()
-            startActivity(Intent(this, UnPairedActivity::class.java))
-        } else if(json["success"].asBoolean == false){
-            Log.d("error", json["message"].toString());
+            AppPreferences.clearUser()
+            AppPreferences.clearPartner()
+            val intent = Intent(this, UnPairedActivity::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            startActivity(intent)
+
+        } else if(!json["success"].asBoolean){
+            Log.d("error", json["message"].toString())
             Toast.makeText(applicationContext, json["message"].toString(), Toast.LENGTH_SHORT)
                 .show()
 
@@ -77,13 +86,12 @@ class UnpairScreen : AppCompatActivity() {
     }
 
     private fun showError(error:String?){
-        Log.e("error", error)
-        Toast.makeText(applicationContext, error, Toast.LENGTH_SHORT)
-            .show()
+        Log.e("error", error!!)
+        error.showToastLong(this)
     }
 
-    override fun onPause() {
-        super.onPause()
-        disposable?.dispose()
+    override fun onDestroy() {
+        super.onDestroy()
+        baseViewModel?.clearDisposables()
     }
 }

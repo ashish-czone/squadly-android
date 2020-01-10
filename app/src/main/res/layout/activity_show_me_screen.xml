@@ -3,9 +3,9 @@
         xmlns:app="http://schemas.android.com/apk/res-auto"
         xmlns:tools="http://schemas.android.com/tools"
 
-        android:background="@color/white"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:background="@color/white">
 
     <com.google.android.material.appbar.AppBarLayout
             android:id="@+id/tabbar"
@@ -120,12 +120,12 @@
                         android:visibility="invisible" />
             </LinearLayout>
 
-            <ImageView
+            <View
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="1dp"
                     android:layout_marginStart="@dimen/_15sdp"
                     android:layout_marginEnd="@dimen/_15sdp"
-                    android:background="@drawable/divider" />
+                    android:background="#F5F5F5" />
 
             <LinearLayout
                     android:id="@+id/sm_option_2"
@@ -174,12 +174,12 @@
                         android:visibility="invisible" />
             </LinearLayout>
 
-            <ImageView
+            <View
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="1dp"
                     android:layout_marginStart="@dimen/_15sdp"
                     android:layout_marginEnd="@dimen/_15sdp"
-                    android:background="@drawable/divider" />
+                    android:background="#F5F5F5" />
 
             <LinearLayout
                     android:id="@+id/sm_option_3"
@@ -227,12 +227,12 @@
                         android:background="@drawable/tick_icon" />
             </LinearLayout>
 
-            <ImageView
+            <View
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="1dp"
                     android:layout_marginStart="@dimen/_15sdp"
                     android:layout_marginEnd="@dimen/_15sdp"
-                    android:background="@drawable/divider" />
+                    android:background="#F5F5F5" />
 
             <LinearLayout
                     android:id="@+id/sm_option_4"
@@ -281,12 +281,12 @@
                         android:visibility="invisible" />
             </LinearLayout>
 
-            <ImageView
+            <View
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="1dp"
                     android:layout_marginStart="@dimen/_15sdp"
                     android:layout_marginEnd="@dimen/_15sdp"
-                    android:background="@drawable/divider" />
+                    android:background="#F5F5F5" />
         </LinearLayout>
 
 

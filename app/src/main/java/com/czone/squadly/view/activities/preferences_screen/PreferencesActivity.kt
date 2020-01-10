@@ -5,18 +5,17 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.location.Address
 import android.location.Geocoder
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
 import androidx.core.app.ActivityCompat
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
 import com.czone.squadly.models.User
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
+import com.czone.squadly.utils.showToastLong
+import com.czone.squadly.view.activities.BaseActivity
 import com.czone.squadly.view.activities.show_me_screen.ShowMeActivity
-import com.czone.squadly.view_model.BaseViewModel
 import com.google.android.gms.location.*
 import com.google.gson.Gson
 import com.google.gson.JsonObject
@@ -24,7 +23,7 @@ import kotlinx.android.synthetic.main.activity_preferences_screen.*
 import java.util.*
 import kotlin.collections.ArrayList
 
-class PreferencesActivity : AppCompatActivity() {
+class PreferencesActivity : BaseActivity() {
 
     private var options: ArrayList<String> = ArrayList()
 
@@ -36,12 +35,10 @@ class PreferencesActivity : AppCompatActivity() {
 
     private val locationRequest: LocationRequest = LocationRequest.create()
     private var locationCallback: LocationCallback? = null
-    private lateinit var baseViewModel:BaseViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_preferences_screen)
-        baseViewModel = ViewModelProviders.of(this).get(BaseViewModel::class.java)
         user = AppPreferences.getUser()
         handlingResponse()
         my_location_text.text =
@@ -147,8 +144,8 @@ class PreferencesActivity : AppCompatActivity() {
     }
 
     private fun handlingResponse() {
-        baseViewModel.getResponse().observe(this, Observer { response ->
-            baseViewModel.hideProgressDialog()
+        baseViewModel?.getResponse()?.observe(this, Observer { response ->
+            baseViewModel?.hideProgressDialog()
             if (response.success) showResult(response.data!!)
             else if (response.error) showError(response.errorMessage)
         })
@@ -202,8 +199,8 @@ class PreferencesActivity : AppCompatActivity() {
             "areaCode" to postalCode
         )
         my_location_text.text = ("Current Location (${city}, ${country})")
-        baseViewModel.showProgressDialog(this)
-        baseViewModel.editProfile(request)
+        baseViewModel?.showProgressDialog(this)
+        baseViewModel?.editProfile(request)
     }
 
 
@@ -228,13 +225,12 @@ class PreferencesActivity : AppCompatActivity() {
     }
 
     private fun showError(error: String?) {
-        Log.e("error", error)
-        Toast.makeText(applicationContext, error, Toast.LENGTH_SHORT)
-            .show()
+        Log.e("error", error!!)
+        error.showToastLong(this)
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        baseViewModel.clearDisposables()
+        baseViewModel?.clearDisposables()
     }
 }

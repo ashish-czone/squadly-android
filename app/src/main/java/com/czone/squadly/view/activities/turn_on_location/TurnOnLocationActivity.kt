@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.location.Address
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import androidx.core.app.ActivityCompat
 import com.google.android.gms.location.FusedLocationProviderClient
@@ -21,36 +20,33 @@ import android.os.Looper
 import android.provider.Settings
 import android.util.Log
 import androidx.appcompat.app.AlertDialog
-import androidx.lifecycle.ViewModelProviders
 import com.czone.squadly.models.User
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
+import com.czone.squadly.utils.showToastLong
+import com.czone.squadly.view.activities.BaseActivity
+import com.czone.squadly.view.activities.invite_your_friend_screen.InviteYourFriendActivity
 import com.czone.squadly.view.activities.on_boarding_complete_screen.OnBoardingCompleteActivity
-import com.czone.squadly.view_model.BaseViewModel
 import com.google.gson.Gson
 import com.google.gson.JsonObject
-import io.reactivex.disposables.Disposable
 import kotlinx.android.synthetic.main.activity_turn_on_location_screen.*
 import java.io.IOException
 import java.lang.Exception
 import java.util.*
 
-class TurnOnLocationActivity : AppCompatActivity() {
+class TurnOnLocationActivity : BaseActivity() {
 
     private lateinit var mFusedLocationClient: FusedLocationProviderClient
     private val locationRequestCode = 1000
     private var wayLatitude = 0.0
     private var wayLongitude = 0.0
-    private lateinit var baseViewModel  : BaseViewModel
 
     private val locationRequest: LocationRequest = LocationRequest.create()
     private var locationCallback: LocationCallback? = null
-    var disposable: Disposable? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_turn_on_location_screen)
-        baseViewModel = ViewModelProviders.of(this).get(BaseViewModel::class.java)
         mFusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
         handlingResponse()
 
@@ -130,8 +126,8 @@ class TurnOnLocationActivity : AppCompatActivity() {
     }
 
     private fun handlingResponse() {
-        baseViewModel.getResponse().observe(this, Observer { response ->
-            baseViewModel.hideProgressDialog()
+        baseViewModel?.getResponse()?.observe(this, Observer { response ->
+            baseViewModel?.hideProgressDialog()
             if (response.success) showResult(response.data!!)
             else if (response.error) showError(response.errorMessage)
         })
@@ -254,10 +250,10 @@ class TurnOnLocationActivity : AppCompatActivity() {
 //        startActivity(intent)
 //        val user = AppPreferences.getUser()
 
-            baseViewModel.showProgressDialog(this)
+            baseViewModel?.showProgressDialog(this)
             val request: MutableMap<String, Any?> = mutableMapOf(
                 "_id" to user!!.userDetails._id,
-                //"login_reason" to user.userDetails.login_reason,
+                "login_reason" to user.userDetails.login_reason,
                 "age" to user.userDetails.age,
                 "gender" to user.userDetails.gender,
                 "location" to mutableMapOf(
@@ -273,7 +269,7 @@ class TurnOnLocationActivity : AppCompatActivity() {
                 "country" to country,
                 "areaCode" to postalCode
             )
-            baseViewModel.onBoarding(request)
+            baseViewModel?.onBoarding(request)
         }
     }
 
@@ -295,7 +291,7 @@ class TurnOnLocationActivity : AppCompatActivity() {
             AppPreferences.saveUser(user!!)
             val codeName = intent.getStringExtra("inviteCodeUser")
 //            startActivity(Intent(this, OnboardingCompleteScreen::class.java))
-            val intent = Intent(this, OnBoardingCompleteActivity::class.java)
+            val intent = Intent(this, InviteYourFriendActivity::class.java)
             // set the new task and clear flags
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             intent.putExtra("inviteCodeUser", codeName)
@@ -309,14 +305,13 @@ class TurnOnLocationActivity : AppCompatActivity() {
     }
 
     private fun showError(error: String?) {
-        Log.e("error", error)
-        Toast.makeText(applicationContext, error, Toast.LENGTH_SHORT)
-            .show()
+        Log.e("error", error!!)
+        error.showToastLong(this)
     }
 
-    override fun onPause() {
-        super.onPause()
-        disposable?.dispose()
+    override fun onDestroy() {
+        super.onDestroy()
+        baseViewModel?.clearDisposables()
     }
 
 

@@ -2,6 +2,9 @@ package com.czone.squadly.utils
 
 object AppConstants {
 
+    // shared preferences name
+    const val sharedPrefName = "com.squadly"
+
     // constant keys for shared preferences
     const val oldFirebaseToken = "old_firebase_token"
     const val firebaseToken = "firebase_token"
@@ -18,5 +21,23 @@ object AppConstants {
     const val GALLERY_PERMISSIONS_RESULT: Int = 102
     const val GALLERY_REQUEST_CODE: Int = 100
     const val CAMERA_REQUEST_CODE: Int = 200
+
+    //fireStore keys to be fetched
+    const val userData = "userdata"
+    const val paused = "paused"
+    const val pauseTill = "pause_till"
+    const val squadId = "squad_id"
+    const val squad = "squad"
+    const val chatThreads = "chat_threads"
+
+    const val user1 = "user1"
+    const val user2 = "user2"
+    const val matchSquadId = ""
+    const val matchId = "match_id"
+
+
+    // squadly room db
+    const val squadlyDbName = "squadly_db"
+    const val dbVersion = 1
 
 }
