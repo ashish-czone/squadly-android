@@ -212,10 +212,10 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
         if (isEdited)
             return true
         else {
-            return (!user?.userDetails?.work?.job_profile?.equals(input_work.getTrimmedText())!!
-                    || !user?.userDetails?.work?.company_name?.equals(input_company.getTrimmedText())!!
-                    || !user?.userDetails?.college?.college_name?.equals(input_school.getTrimmedText())!!
-                    || !user?.userDetails?.about_me?.equals(input_about.getTrimmedText())!!)
+            return (input_work.checkWithET(user?.userDetails?.work?.job_profile)
+                    || input_company.checkWithET(user?.userDetails?.work?.company_name)
+                    || input_school.checkWithET(user?.userDetails?.college?.college_name)
+                    || input_about.checkWithET(user?.userDetails?.about_me))
 
         }
 

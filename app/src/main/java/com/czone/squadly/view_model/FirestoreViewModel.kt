@@ -7,7 +7,13 @@ import androidx.lifecycle.ViewModel
 import com.czone.squadly.models.ChatMessage
 import com.czone.squadly.models.SquadThread
 import com.czone.squadly.models.SquadThreadUser
+import com.czone.squadly.room_db.AppDatabase
+import com.czone.squadly.room_db.tables.ChatsModel
+import com.czone.squadly.room_db.tables.MessageModel
+import com.czone.squadly.utils.AppConstants.chatNew
 import com.czone.squadly.utils.AppConstants.chatThreads
+import com.czone.squadly.utils.AppConstants.date
+import com.czone.squadly.utils.AppConstants.msgList
 import com.czone.squadly.utils.AppConstants.pauseTill
 import com.czone.squadly.utils.AppConstants.paused
 import com.czone.squadly.utils.AppConstants.squad
@@ -16,6 +22,10 @@ import com.czone.squadly.utils.AppConstants.userData
 import com.czone.squadly.utils.AppPreferences
 import com.google.firebase.firestore.*
 import com.google.gson.Gson
+import io.reactivex.Completable
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.observers.DisposableCompletableObserver
+import io.reactivex.schedulers.Schedulers
 
 class FirestoreViewModel : ViewModel() {
 
@@ -26,6 +36,7 @@ class FirestoreViewModel : ViewModel() {
     var chatListener: MutableMap<String, ListenerRegistration> = mutableMapOf()
 
     var squadsListener: ListenerRegistration? = null
+    var isSquadListener: ListenerRegistration? =null
     val isPaused = MutableLiveData<MutableMap<String, Any?>>()
     val isSquad = MutableLiveData<Boolean>()
 
@@ -33,72 +44,181 @@ class FirestoreViewModel : ViewModel() {
         squadsListener?.remove()
         squadsListener =
             db.collection(squad) // squads
-            .document(userId)    // userId
-            .collection(chatThreads)  // chat list threads docs
-            //.whereEqualTo("user_id", userId)
-            .addSnapshotListener(EventListener<QuerySnapshot> { value, e ->
+                .document(userId)    // userId
+                .collection(chatThreads)  // chat list threads docs
+                //.whereEqualTo("user_id", userId)
+                .addSnapshotListener(EventListener<QuerySnapshot> { value, e ->
 
-                if (e != null) {
-                    Log.w(TAG, "Squad Listen failed.", e)
-                    savedSquads.value = null
-                    return@EventListener
-                }
-
-                val savedAddressList: MutableList<SquadThread> = mutableListOf()
-                for (doc in value!!) {
-                    //var addressItem = doc.toObject(SquadMessage::class.java)
-                    val user1 = doc.get("user1") as? MutableMap<String, String>
-                    val user2 = doc.get("user2") as? MutableMap<String, String>
-                    user1?.apply {
-                        val addressItem = SquadThread(
-                            doc.id,
-                            doc.getString("match_id"),
-                            doc.getString("match_squad_id"),
-                            SquadThreadUser(
-                                user1["gender"]!!,
-                                user1["name"]!!,
-                                user1["user_id"]!!
-                            ),
-                            SquadThreadUser(
-                                user2?.get("gender")!!,
-                                user2["name"]!!,
-                                user2["user_id"]!!
-                            ),
-                            doc.getLong("create_time")
-                        )
-                        savedAddressList.add(addressItem)
-                        getChats(addressItem.match_id!!)
+                    if (e != null) {
+                        Log.w(TAG, "Squad Listen failed.", e)
+                        savedSquads.value = null
+                        return@EventListener
                     }
 
-                }
-                savedSquads.value = savedAddressList
+                    val savedAddressList: MutableList<SquadThread> = mutableListOf()
+                    for (doc in value!!) {
+                        //var addressItem = doc.toObject(SquadMessage::class.java)
+                        val user1 = doc.get("user1") as? MutableMap<String, String>
+                        val user2 = doc.get("user2") as? MutableMap<String, String>
+                        user1?.apply {
+                            val addressItem = SquadThread(
+                                doc.id,
+                                doc.getString("match_id"),
+                                doc.getString("match_squad_id"),
+                                SquadThreadUser(
+                                    user1["gender"]!!,
+                                    user1["name"]!!,
+                                    user1["user_id"]!!
+                                ),
+                                SquadThreadUser(
+                                    user2?.get("gender")!!,
+                                    user2["name"]!!,
+                                    user2["user_id"]!!
+                                ),
+                                doc.getLong("create_time")
+                            )
+                            savedAddressList.add(addressItem)
+                            getChats(addressItem.match_id!!)
+                        }
 
-            })
+                    }
+                    savedSquads.value = savedAddressList
+
+                })
 
         return savedSquads
     }
 
 
-    fun getCurrentSquads(userId:String){
+    fun getCurrentSquads(userId: String) {
+
         val squadRef = db.collection(squad)
             .document(userId)
             .collection(chatThreads)
         squadRef.addSnapshotListener { collections, exception ->
-            if(exception!=null){
+
+
+            if (exception != null) {
                 Log.w(TAG, "Listen failed.", exception)
                 return@addSnapshotListener
             }
 
-            if(collections!=null && !collections.isEmpty){
+            Completable.fromAction {
+                if (collections != null && !collections.isEmpty) {
 
-                for(doc in collections){
-                    val docData = Gson().fromJson(doc.data.toString(),SquadThread::class.java)
-                    docData.id = doc.id
+                    for (doc in collections) {
+                        val docData = Gson().fromJson(doc.data.toString(), SquadThread::class.java)
+                        docData.id = doc.id
 
+                        val dao = AppDatabase.getInstance()?.getChatsDao()
+                        if (dao?.getChatCount(docData.match_squad_id!!) == 0) {
+                            val chat = ChatsModel(
+                                docData.match_id!!,
+                                docData.match_squad_id,
+                                docData.user1,
+                                docData.user2,
+                                docData.create_time
+                            )
+                            dao.insert(chat)
+
+                        }
+                        else{
+
+                        }
+
+                    }
+                }
+            }.subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeWith(object : DisposableCompletableObserver() {
+                    override fun onComplete() {
+                        Log.i("db_entry", "squads set")
+                    }
+
+                    override fun onError(e: Throwable) {
+                        Log.i("db_entry", "some error")
+                    }
+
+                })
+
+
+        }
+
+    }
+
+
+    fun getSquadChats(matchId: String) {
+        val messageDao = AppDatabase.getInstance()?.getMessagesDao()
+
+        val disposable = messageDao?.getDateTimeOfSquad(matchId)
+            ?.subscribeOn(Schedulers.computation())
+            ?.observeOn(AndroidSchedulers.mainThread())
+            ?.subscribe({ lastDate ->
+
+                val msgRef = db.collection(chatNew)
+                    .document(matchId)
+                    .collection(msgList)
+                    .whereGreaterThanOrEqualTo(date, lastDate ?: "-1")
+                    .orderBy(date, Query.Direction.DESCENDING)
+
+                msgRef.addSnapshotListener { messages, e ->
+
+                    if (e != null) {
+                        Log.w(TAG, "Listen failed.", e)
+                        return@addSnapshotListener
+                    }
+
+                    Completable.fromAction {
+                        val chatsDao = AppDatabase.getInstance()?.getChatsDao()
+                        if (messages != null && !messages.isEmpty) {
+                            for (msg in messages) {
+
+                                val msgData = Gson().fromJson(
+                                    msg.data.toString(),
+                                    ChatMessage::class.java
+                                )
+
+                                if (messageDao.getMessageExistOrNot(msg.id) == 0) {
+                                    val message = MessageModel(
+                                        msg.id,
+                                        msgData.matchId!!,
+                                        msgData.attachmentType,
+                                        msgData.sendName,
+                                        msgData.senderId,
+                                        msgData.body,
+                                        msgData.date,
+                                        msgData.msgStatus
+                                    )
+                                    messageDao.insert(message)
+
+                                } else {
+
+                                }
+                                val chatModel = chatsDao?.getChat(msg.id)
+                                chatModel?.sender_name = msgData.sendName
+                                chatModel?.sent = msgData.date
+                                chatModel?.message = msgData.body
+                                chatsDao?.update(chatModel!!)
+
+                            }
+                        }
+                    }.subscribeOn(Schedulers.io())
+                        .observeOn(AndroidSchedulers.mainThread())
+                        .subscribeWith(object : DisposableCompletableObserver() {
+                            override fun onComplete() {
+                                Log.i("db_entry", "messages set")
+                            }
+
+                            override fun onError(e: Throwable) {
+                                Log.i("db_entry", "some error")
+                            }
+
+                        })
 
                 }
-            }
-        }
+            }, { throwable ->
+                Log.i("db_observer", "some error ${throwable.message}")
+            })
 
 
     }
@@ -180,7 +300,10 @@ class FirestoreViewModel : ViewModel() {
 
             if (snapshot != null && snapshot.exists()) {
                 isPaused.value =
-                    if (snapshot.data?.get(paused) as Boolean && snapshot.data?.get(pauseTill) != null)
+                    if (snapshot.data?.get(paused) != null && snapshot.data?.get(paused) as Boolean && snapshot.data?.get(
+                            pauseTill
+                        ) != null
+                    )
                         mutableMapOf(paused to true, pauseTill to snapshot.data?.get(pauseTill))
                     else
                         mutableMapOf(paused to false)
@@ -196,8 +319,8 @@ class FirestoreViewModel : ViewModel() {
 
     fun registerWithFireStore(userId: String) {
 
-        val docRef = db.collection("userdata").document(userId)
-        docRef.addSnapshotListener { snapshot, e ->
+        val docRef = db.collection(userData).document(userId)
+        isSquadListener = docRef.addSnapshotListener { snapshot, e ->
             if (e != null) {
                 Log.w(TAG, "Listen failed.", e)
                 // nothing to do here

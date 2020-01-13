@@ -1,9 +1,9 @@
 package com.czone.squadly.room_db
 
-import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.TypeConverters
 import com.czone.squadly.MainApplication
 import com.czone.squadly.room_db.daos.ChatsDao
 import com.czone.squadly.room_db.daos.MessagesDao
@@ -13,6 +13,7 @@ import com.czone.squadly.utils.AppConstants.dbVersion
 import com.czone.squadly.utils.AppConstants.squadlyDbName
 
 @Database(entities = [MessageModel::class,ChatsModel::class], version = dbVersion, exportSchema = false)
+@TypeConverters(Converters::class)
 abstract class AppDatabase : RoomDatabase() {
 
 

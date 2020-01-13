@@ -26,6 +26,8 @@ import com.czone.squadly.listeners.OnReportSentListener
 import com.czone.squadly.models.Squad
 import com.czone.squadly.models.SquadUsersModel
 import com.czone.squadly.models.User
+import com.czone.squadly.utils.AppConstants.pauseTill
+import com.czone.squadly.utils.AppConstants.paused
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.Utils
 import com.czone.squadly.utils.showToastLong
@@ -183,12 +185,12 @@ class HomeTryFragment : Fragment() {
     private fun handlingUpdatedData() {
         firebaseViewModel.isPaused.observe(this, Observer {
             hideShimmer()
-            if (it["paused"] as Boolean) {
+            if (it[paused] as Boolean) {
                 Log.i("is_boarded", "if account paused")
                 paused_account.visibility = View.VISIBLE
                 hideSquadLayout()
                 val tsLong = System.currentTimeMillis() / 1000
-                val timeToResume = it["pause_till"] as Long
+                val timeToResume = it[pauseTill] as Long
                 val remainingTimeInSecs = timeToResume - tsLong
                 val hrs = "${remainingTimeInSecs / 3600}:${(remainingTimeInSecs % 3600) / 60}"
                 empty_home.visibility = View.GONE
@@ -266,6 +268,7 @@ class HomeTryFragment : Fragment() {
         if (result["success"].asBoolean) {
             val listType = object : TypeToken<List<Squad>>() {}.type
             squads = Gson().fromJson(result["data"], listType)
+            empty_home.visibility = View.GONE
             showSquad()
 
         } else if (!result["success"].asBoolean) {
@@ -281,7 +284,9 @@ class HomeTryFragment : Fragment() {
 
     private fun showError(error: String?) {
         hideShimmer()
-        Log.e("error", error)
+        empty_home.visibility = View.VISIBLE
+        Log.e("error", error!!)
+        error.showToastLong(homeActivity)
     }
 
     private fun showSquad() {
@@ -467,7 +472,7 @@ class HomeTryFragment : Fragment() {
         unlike_btn.isEnabled = true
         report_button.isEnabled = true
         share_button.isEnabled = true
-        Log.e("error", error)
+        Log.e("error", error!!)
     }
 
     private fun uneenSquad() {
@@ -520,7 +525,7 @@ class HomeTryFragment : Fragment() {
         report_button.isEnabled = true
         share_button.isEnabled = true
         hideShimmer()
-        Log.e("error", error)
+        Log.e("error", error!!)
     }
 
     val onUser1ImageClick: () -> Unit = {

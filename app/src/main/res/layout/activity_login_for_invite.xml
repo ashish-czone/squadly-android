@@ -26,6 +26,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_15sdp"
+            android:layout_marginEnd="@dimen/_15sdp"
             android:lineSpacingExtra="3dp"
             android:text="@string/awesome"
             android:textColor="@color/colorAccent"

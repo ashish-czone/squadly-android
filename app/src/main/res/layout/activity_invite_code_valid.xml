@@ -30,6 +30,7 @@
             android:layout_height="wrap_content"
             android:lineSpacingExtra="2dp"
             android:layout_marginStart="@dimen/_15sdp"
+            android:layout_marginEnd="@dimen/_15sdp"
             android:text="@string/code_of_friend"
             android:textColor="@color/colorAccent"
             android:textSize="@dimen/_20sdp"

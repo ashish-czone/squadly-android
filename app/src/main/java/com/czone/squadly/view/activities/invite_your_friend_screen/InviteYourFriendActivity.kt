@@ -27,7 +27,7 @@ class InviteYourFriendActivity : BaseActivity() {
         val user = AppPreferences.getUser()
         if (user != null) {
             inviteCode = user.userDetails.invite_code
-            fireStoreViewModel?.registerWithFireStore(user.userDetails._id)
+           // fireStoreViewModel?.registerWithFireStore(user.userDetails._id)
         }
 
         invite_code.text = user?.userDetails?.invite_code ?: ""
@@ -60,5 +60,17 @@ class InviteYourFriendActivity : BaseActivity() {
             startActivity(shareIntent)
         }
 
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (AppPreferences.getUser() != null) {
+            fireStoreViewModel?.registerWithFireStore(AppPreferences.getUser()?.userDetails?._id!!)
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        fireStoreViewModel?.isSquadListener?.remove()
     }
 }

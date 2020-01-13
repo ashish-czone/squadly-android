@@ -19,6 +19,14 @@ fun String.showToastLong(context:AppCompatActivity){
     Toast.makeText(context,this,Toast.LENGTH_LONG).show()
 }
 
+fun EditText.checkWithET(checkValue:String?):Boolean{
+
+    return if(checkValue!=null && checkValue != this.getTrimmedText())
+        true
+    else checkValue == null && this.getTrimmedText() != ""
+
+}
+
 fun Drawable.setColorFilter(color: Int) {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
         this.colorFilter = BlendModeColorFilter(color, BlendMode.SRC_IN)

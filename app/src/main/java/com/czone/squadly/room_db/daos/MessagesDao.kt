@@ -1,16 +1,15 @@
 package com.czone.squadly.room_db.daos
 
-import androidx.room.Dao
-import androidx.room.Delete
-import androidx.room.Insert
-import androidx.room.Update
+import androidx.lifecycle.LiveData
+import androidx.room.*
 import com.czone.squadly.room_db.tables.MessageModel
+import io.reactivex.Flowable
 
 @Dao
 interface MessagesDao {
 
     @Insert
-    fun insert(vararg messages:MessageModel)
+    fun insert(vararg messages: MessageModel)
 
     @Update
     fun update(message: MessageModel)
@@ -18,6 +17,16 @@ interface MessagesDao {
     @Delete
     fun delete(message: MessageModel)
 
+    @Query("Select * from Messages where match_id = :matchId")
+    fun getMessagesOfSquad(matchId: String): Flowable<List<MessageModel>>
 
+    @Query("Select * from Messages where match_id= :matchId order by date desc limit 1")
+    fun getLastMessageOfSquad(matchId: String): LiveData<MessageModel>
+
+    @Query("Select Count(*) from Messages where messageId= :messageId")
+    fun getMessageExistOrNot(messageId: String): Int
+
+    @Query("Select Max(date) from Messages where match_id = :matchId")
+    fun getDateTimeOfSquad(matchId: String): Flowable<Long?>
 
 }

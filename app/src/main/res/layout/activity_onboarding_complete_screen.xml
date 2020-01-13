@@ -32,6 +32,7 @@
             android:textSize="@dimen/_20sdp"
             android:textStyle="bold"
             android:layout_marginStart="@dimen/_15sdp"
+            android:layout_marginEnd="@dimen/_15sdp"
             app:layout_constraintTop_toTopOf="@+id/guideline_middle" />
 
 

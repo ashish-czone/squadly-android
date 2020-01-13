@@ -13,6 +13,5 @@ class SquadThread(
     var message: String? = null,
     var sent: Long? = null,
     var sender_name: String? = null
-
 )
 

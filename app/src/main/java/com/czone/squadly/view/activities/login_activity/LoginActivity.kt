@@ -176,7 +176,7 @@ class LoginActivity : BaseActivity() {
         if (json["success"].asBoolean) {
             val user: User? = Gson().fromJson(json, User::class.java)
             AppPreferences.saveUser(user!!)
-            fireStoreViewModel?.registerWithFireStore(user.userDetails._id)
+            //fireStoreViewModel?.registerWithFireStore(user.userDetails._id)
             FirebaseInstanceId.getInstance().instanceId
                 .addOnCompleteListener(OnCompleteListener { task ->
                     if (!task.isSuccessful) {

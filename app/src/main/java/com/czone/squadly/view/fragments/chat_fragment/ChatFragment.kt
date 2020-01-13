@@ -5,11 +5,11 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.lifecycle.Observer
-import android.util.Log
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.czone.squadly.models.User
 import com.czone.squadly.R
 import com.czone.squadly.adapters.SquadsAdapter
+import com.czone.squadly.room_db.tables.ChatsModel
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view.fragments.BaseFragment
 import kotlinx.android.synthetic.main.fragment_chat.*
@@ -21,6 +21,7 @@ class ChatFragment : BaseFragment() {
 
     private lateinit var user: User
     private lateinit var adapter: SquadsAdapter
+    private val squadsList: ArrayList<ChatsModel> = ArrayList()
 
     //private var squadsList: MutableList<String> = mutableListOf<String>()
 
@@ -39,36 +40,63 @@ class ChatFragment : BaseFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        if(AppPreferences.getUser() != null){
+        if (AppPreferences.getUser() != null) {
             user = AppPreferences.getUser()!!
             val manager = LinearLayoutManager(activity)
             manager.reverseLayout = true
             rv_squads.layoutManager = manager
-            showSquads()
+            adapter = SquadsAdapter(squadsList)
+            //showSquads()
+            //showCurrentSquads()
         }
+
+    }
+
+    private fun showCurrentSquads() {
+        fireStoreViewModel?.getCurrentSquads(user.userDetails._id)
+        databaseViewModel?.setChatListObservable()?.observe(this, Observer { chatList ->
+
+            if (chatList == null) {
+                rv_squads.visibility = View.GONE
+                empty_chat.visibility = View.VISIBLE
+                return@Observer
+            }
+            if (chatList.isEmpty()) {
+                rv_squads.visibility = View.GONE
+                empty_chat.visibility = View.VISIBLE
+                return@Observer
+            }
+
+            rv_squads.visibility = View.VISIBLE
+            empty_chat.visibility = View.GONE
+            squadsList.clear()
+            squadsList.addAll(chatList)
+            adapter.notifyDataSetChanged()
+        })
 
     }
 
     override fun onResume() {
         super.onResume()
-        if(AppPreferences.getUser() != null){
-            showSquads()
+        if (AppPreferences.getUser() != null) {
+            //showSquads()
+            showCurrentSquads()
         }
 
     }
 
 
-    private fun showSquads() {
+    /*private fun showSquads() {
         val liveData = fireStoreViewModel?.getSquads(user.userDetails._id)
         liveData?.removeObservers(this)
         liveData?.observe(this, Observer { it_val ->
             var it = it_val
-            if(it == null){
+            if (it == null) {
                 rv_squads.visibility = View.GONE
                 empty_chat.visibility = View.VISIBLE
                 return@Observer
             }
-            if(it.count() == 0){
+            if (it.count() == 0) {
                 rv_squads.visibility = View.GONE
                 empty_chat.visibility = View.VISIBLE
                 return@Observer
@@ -90,19 +118,19 @@ class ChatFragment : BaseFragment() {
                         Log.e("ChatRoomActivity", "Listen failed.")
 
                     }
-                    if(it2 != null && it2.isNotEmpty()){
+                    if (it2 != null && it2.isNotEmpty()) {
                         var newSquads = adapter.squads
                         newSquads.forEach { squad ->
-                            if(squad.match_id == it1.match_id){
+                            if (squad.match_id == it1.match_id) {
                                 squad.message = it2.first().body
                                 squad.sent = it2.first().date
                                 squad.sender_name = it2.first().sendName
                             }
                         }
                         newSquads = newSquads.sortedBy {
-                            if(it.sent != null){
+                            if (it.sent != null) {
                                 it.sent
-                            }else{
+                            } else {
                                 it.create_time
                             }
                         }
@@ -121,6 +149,6 @@ class ChatFragment : BaseFragment() {
 
         })
 
-    }
+    }*/
 
 }

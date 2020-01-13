@@ -11,20 +11,20 @@ import androidx.room.PrimaryKey
     tableName = "Messages",
     foreignKeys = [ForeignKey(
         entity = ChatsModel::class,
-        parentColumns = arrayOf("chat_id"),
-        childColumns = arrayOf("chat_id"),
+        parentColumns = arrayOf("match_id"),
+        childColumns = arrayOf("match_id"),
         onDelete = CASCADE
     )]
 )
 class MessageModel(
 
     @PrimaryKey var messageId: String,
-    @ColumnInfo(name = "chat_id") var chatId: String,
+    @ColumnInfo(name = "match_id") var matchId: String,
     var attachmentType: Long?,
-    var matchId: String?,
     var sendName: String?,
     var senderId: String?,
     var body: String?,
     var date: Long?,
     var msgStatus: Long?
+
 )

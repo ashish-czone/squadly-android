@@ -9,7 +9,6 @@ import com.czone.squadly.R
 import com.czone.squadly.utils.AppConstants.firebaseToken
 import com.czone.squadly.utils.AppConstants.oldFirebaseToken
 import com.czone.squadly.utils.AppPreferences
-import com.czone.squadly.utils.Utils
 import com.czone.squadly.utils.setColorFilter
 import com.czone.squadly.view.activities.BaseActivity
 import com.google.android.material.tabs.TabLayout
@@ -45,12 +44,12 @@ class HomeActivity : BaseActivity() {
         val tabIconColor = ContextCompat.getColor(this@HomeActivity, R.color.light_shade)
         val tabSelectedColor = ContextCompat.getColor(this@HomeActivity, R.color.colorAccent)
 
-        for(i in 0..2){
+        for (i in 0..2) {
             val tab = (tabs_home.getChildAt(0) as ViewGroup).getChildAt(i)
             val p = tab.layoutParams as ViewGroup.MarginLayoutParams
             p.setMargins((width * 0.1).toInt(), 0, (width * 0.05).toInt(), 0)
             tab.requestLayout()
-            if(i==selectedIndex) tabs_home.getTabAt(i)?.icon?.setColorFilter(tabSelectedColor)
+            if (i == selectedIndex) tabs_home.getTabAt(i)?.icon?.setColorFilter(tabSelectedColor)
             else tabs_home.getTabAt(i)?.icon?.setColorFilter(tabIconColor)
         }
 
@@ -121,7 +120,16 @@ class HomeActivity : BaseActivity() {
 
         })*/
 
+    }
 
-        fireStoreViewModel?.registerWithFireStore(AppPreferences.getUser()?.userDetails?._id!!)
+    override fun onResume() {
+        super.onResume()
+        if (AppPreferences.getUser() != null)
+            fireStoreViewModel?.registerWithFireStore(AppPreferences.getUser()?.userDetails?._id!!)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        fireStoreViewModel?.isSquadListener?.remove()
     }
 }

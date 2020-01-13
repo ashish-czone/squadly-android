@@ -19,7 +19,8 @@ import com.czone.squadly.utils.AppConstants.matches
 import com.czone.squadly.utils.AppConstants.messages
 import com.czone.squadly.utils.AppConstants.oldFirebaseToken
 import com.czone.squadly.utils.AppPreferences
-import com.czone.squadly.view.activities.main_activity.MainActivity
+import com.czone.squadly.view.activities.home.HomeActivity
+import com.czone.squadly.view.activities.splash_activity_screen.SplashActivity
 import java.util.*
 
 
@@ -118,19 +119,22 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         msgType: String/*, image: Bitmap?*/
     ) {
 
-        var pendingIntent: PendingIntent? = null
+        val pendingIntent: PendingIntent
         if (msgType == "messages") {
-            val intent = Intent(this, MainActivity::class.java)
+            val intent = Intent(this, HomeActivity::class.java)
             // Construct the PendingIntent for your Notification
             val stackBuilder = TaskStackBuilder.create(this)
             // This uses android:parentActivityName and
             // android.support.PARENT_ACTIVITY meta-userData by default
 
             // add parents of MainActivity to parent stack
-            stackBuilder.addParentStack(MainActivity::class.java)
+            //stackBuilder.addParentStack(MainActivity::class.java)
             // add intent to the task stack
             stackBuilder.addNextIntent(intent)
             pendingIntent = stackBuilder.getPendingIntent(99, PendingIntent.FLAG_UPDATE_CURRENT)
+        } else {
+            val intent = Intent(this, SplashActivity::class.java)
+            pendingIntent = PendingIntent.getActivity(this, 99, intent, PendingIntent.FLAG_UPDATE_CURRENT)
         }
 
         val notificationManager =
@@ -157,11 +161,9 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                 it.setBigContentTitle(title)
                 it.bigText(body)
             })
+            .setContentIntent(pendingIntent)
             .setAutoCancel(true)
             .setSound(defaultSoundUri)
-        if (msgType == "messages")
-            notificationBuilder.setContentIntent(pendingIntent)
-
         /*try {
             if (image != null) {
                 notificationBuilder.setLargeIcon(image)

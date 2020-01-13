@@ -29,10 +29,13 @@ object AppConstants {
     const val squadId = "squad_id"
     const val squad = "squad"
     const val chatThreads = "chat_threads"
+    const val chatNew = "chat_new"
+    const val msgList = "msg_list"
+    const val date = "date"
 
     const val user1 = "user1"
     const val user2 = "user2"
-    const val matchSquadId = ""
+    //const val matchSquadId = ""
     const val matchId = "match_id"
 
 
