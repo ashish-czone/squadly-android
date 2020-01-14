@@ -466,7 +466,7 @@ class HomeFragment : Fragment() {
         val seenSquadRequest: MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
             "self_squad_id" to user?.userDetails?.squad_id.toString(),
-            "squad_id" to squads[currentIndex]._id.oid,
+            "squad_id" to squads[currentIndex]._id,
             "action" to "LIKE"
         )
 
@@ -525,7 +525,7 @@ class HomeFragment : Fragment() {
         val unseenSquadRequest: MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
             "self_squad_id" to user?.userDetails?.squad_id.toString(),
-            "squad_id" to squads[currentIndex]._id.oid,
+            "squad_id" to squads[currentIndex]._id,
             "action" to "PASS"
         )
 

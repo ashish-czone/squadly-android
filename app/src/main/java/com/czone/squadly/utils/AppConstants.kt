@@ -10,6 +10,7 @@ object AppConstants {
     const val firebaseToken = "firebase_token"
     const val messages = "messages"
     const val matches = "matches"
+    const val isSquadActive = "is_squad_active"
 
     // constant variable for application
     const val channelId = "123456789"
@@ -29,9 +30,11 @@ object AppConstants {
     const val squadId = "squad_id"
     const val squad = "squad"
     const val chatThreads = "chat_threads"
-    const val chatNew = "chat_new"
+    const val chats ="chats"
     const val msgList = "msg_list"
     const val date = "date"
+    const val chatData = "chatdata"
+    const val squads = "squads"
 
     const val user1 = "user1"
     const val user2 = "user2"

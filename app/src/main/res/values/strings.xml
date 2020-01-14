@@ -198,5 +198,8 @@
     <string name="boom_to_all_set">BOOM! You and Britney are all set</string>
     <string name="start_liking">"Start liking profiles now. A squad is\ncreated when a person from either\nside likes the profile."</string>
     <string name="yes">Yes</string>
+    <string name="clear_chat_history">Clear Chat History</string>
+    <string name="unmatch_text">Unmatch</string>
+    <string name="send">SEND</string>
 
 </resources>

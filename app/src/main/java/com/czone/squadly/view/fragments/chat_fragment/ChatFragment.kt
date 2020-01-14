@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.czone.squadly.models.User
 import com.czone.squadly.R
 import com.czone.squadly.adapters.SquadsAdapter
+import com.czone.squadly.room_db.AppDatabase
 import com.czone.squadly.room_db.tables.ChatsModel
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view.fragments.BaseFragment
@@ -43,18 +44,18 @@ class ChatFragment : BaseFragment() {
         if (AppPreferences.getUser() != null) {
             user = AppPreferences.getUser()!!
             val manager = LinearLayoutManager(activity)
-            manager.reverseLayout = true
             rv_squads.layoutManager = manager
             adapter = SquadsAdapter(squadsList)
+            rv_squads.adapter = adapter
             //showSquads()
-            //showCurrentSquads()
+            showCurrentSquads()
         }
 
     }
 
     private fun showCurrentSquads() {
-        fireStoreViewModel?.getCurrentSquads(user.userDetails._id)
-        databaseViewModel?.setChatListObservable()?.observe(this, Observer { chatList ->
+        //fireStoreViewModel?.getCurrentSquads(user.userDetails._id)
+        AppDatabase.getInstance()?.getChatsDao()?.getChats()?.observe(this, Observer { chatList ->
 
             if (chatList == null) {
                 rv_squads.visibility = View.GONE
@@ -80,7 +81,7 @@ class ChatFragment : BaseFragment() {
         super.onResume()
         if (AppPreferences.getUser() != null) {
             //showSquads()
-            showCurrentSquads()
+            //showCurrentSquads()
         }
 
     }

@@ -4,6 +4,9 @@
         xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:clickable="true"
+        android:focusable="true"
+        android:background="@drawable/bg_white_ripple"
         android:orientation="vertical">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -11,7 +14,7 @@
             android:layout_height="wrap_content"
             android:gravity="top"
             android:orientation="horizontal"
-            android:padding="@dimen/_8sdp"
+            android:padding="@dimen/_10sdp"
             android:weightSum="1">
 
         <androidx.constraintlayout.widget.Guideline
@@ -31,9 +34,8 @@
                 android:maxLines="1"
                 android:paddingStart="@dimen/_5sdp"
                 android:paddingEnd="@dimen/_5sdp"
-                android:text="dfladjlfjs"
                 android:textColor="@color/subheading"
-                android:textSize="@dimen/_12sdp"
+                android:textSize="@dimen/_14sdp"
                 app:layout_constraintBottom_toTopOf="@+id/chat_message"
                 app:layout_constraintEnd_toStartOf="@+id/latest_message_time"
                 app:layout_constraintHorizontal_bias="0.5"
@@ -51,9 +53,8 @@
                 android:maxLines="1"
                 android:paddingStart="@dimen/_5sdp"
                 android:paddingEnd="@dimen/_10sdp"
-                android:text="dlkjfalks: jflajsldjflsajfl kfdhskjhkadkfaskfhk hdfkhasdfsa"
                 android:textColor="@color/grey"
-                android:textSize="@dimen/_10sdp"
+                android:textSize="@dimen/_12sdp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHorizontal_bias="0.5"
@@ -61,39 +62,47 @@
                 app:layout_constraintTop_toBottomOf="@+id/squad_user" />
 
         <FrameLayout
-                android:id="@+id/test_clip"
-                android:layout_width="@dimen/_50sdp"
-                android:layout_height="@dimen/_50sdp"
-                android:layout_gravity="center"
-                android:background="@drawable/image_bg_circle"
-                android:clipChildren="true"
+                android:id="@+id/squad_image_container"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
+                app:layout_constraintTop_toTopOf="parent"
+                >
 
 
+
+            <FrameLayout
+                    android:id="@+id/test_clip"
+                    android:layout_width="@dimen/_50sdp"
+                    android:layout_height="@dimen/_50sdp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/image_bg_circle"
+                    android:clipChildren="true">
+
+
+                <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/user1_pic"
+                        android:layout_width="@dimen/_25sdp"
+                        android:layout_height="@dimen/_50sdp"
+                        android:layout_gravity="start"
+                        android:scaleType="centerCrop" />
+
+                <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/user2_pic"
+                        android:layout_width="@dimen/_25sdp"
+                        android:layout_height="@dimen/_50sdp"
+                        android:layout_gravity="end"
+                        android:scaleType="centerCrop" />
+            </FrameLayout>
             <androidx.appcompat.widget.AppCompatImageView
                     android:id="@+id/red_dot"
+                    android:elevation="@dimen/_3sdp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="top|end"
                     android:layout_margin="@dimen/_3sdp"
-                    android:src="@drawable/round_icon" />
-
-            <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/user1_pic"
-                    android:layout_width="@dimen/_25sdp"
-                    android:layout_height="@dimen/_50sdp"
-                    android:layout_gravity="start"
-                    android:scaleType="centerCrop" />
-
-            <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/user2_pic"
-                    android:layout_width="@dimen/_25sdp"
-                    android:layout_height="@dimen/_50sdp"
-                    android:layout_gravity="end"
-                    android:scaleType="centerCrop" />
+                    android:background="@drawable/round_icon" />
         </FrameLayout>
-
 
         <TextView
                 android:id="@+id/latest_message_time"
@@ -110,167 +119,169 @@
     <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="1dp"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:layout_marginEnd="@dimen/_8sdp"
             android:background="#F5F5F5" />
 </LinearLayout>
 
 
-<!--
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        android:orientation="vertical"
-        android:layout_marginLeft="10dp"
-        android:layout_marginRight="10dp">
-<androidx.constraintlayout.widget.ConstraintLayout
-
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:weightSum="1"
-        android:gravity="top"
-        android:paddingTop="10dp"
-        android:paddingBottom="10dp"
-        android:paddingStart="10dp"
-        android:paddingEnd="10dp"
-        android:layout_marginBottom="1dp"
-        >
-    <FrameLayout
-            android:id="@+id/squad_images_wrapper"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            android:layout_width="60dp"
-            android:layout_height="60dp"
-            android:layout_marginEnd="20dp">
-    <LinearLayout
-            android:layout_width="60dp"
-            android:layout_height="60dp"
-            android:id="@+id/test_clip"
-            android:background="@drawable/image_bg_circle"
-            android:clipChildren="true"
-            android:layout_gravity="center"
-            >
-        <ImageView android:layout_width="30dp"
-                android:layout_height="60dp"
-                android:scaleType="centerCrop"
-                android:id="@+id/user1_pic"
-                android:src="@color/colorAccent"
-                android:layout_gravity="center"
-                />
-        <ImageView android:layout_width="30dp"
-                android:layout_height="60dp"
-                android:scaleType="centerCrop"
-                android:id="@+id/user2_pic"
-                android:src="@color/windowBackground"
-                android:layout_gravity="center"
-                />
-    </LinearLayout>
-        <ImageView
-                android:id="@+id/red_dot"
-                android:layout_marginEnd="4dp"
-                android:layout_marginTop="4dp"
-                android:layout_gravity="top|end"
-                android:layout_width="wrap_content"
+        <!--
+        <?xml version="1.0" encoding="utf-8"?>
+        <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:src="@drawable/round_icon" />
-    </FrameLayout>
-    <LinearLayout
-            app:layout_constraintStart_toEndOf="@+id/squad_images_wrapper"
-            app:layout_constraintEnd_toStartOf="@+id/time_wrapper"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:layout_marginEnd="10dp"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:id="@+id/squad_author_wrapper"
-            >
+                xmlns:app="http://schemas.android.com/apk/res-auto"
+                android:orientation="vertical"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp">
+        <androidx.constraintlayout.widget.ConstraintLayout
 
-        <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-            <TextView
-                    android:maxLines="1"
-                    android:ellipsize="end"
-                    android:id="@+id/squad_user"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/notosans_semibold"
-                    android:textColor="@color/subheading"
-                    android:textSize="14sp" />
-
-        </LinearLayout>
-        <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:id="@+id/message_wrapper"
-                android:weightSum="1">
-            <TextView
-                    android:layout_width="wrap_content"
+                android:weightSum="1"
+                android:gravity="top"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:layout_marginBottom="1dp"
+                >
+            <FrameLayout
+                    android:id="@+id/squad_images_wrapper"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:layout_marginEnd="20dp">
+            <LinearLayout
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:id="@+id/test_clip"
+                    android:background="@drawable/image_bg_circle"
+                    android:clipChildren="true"
+                    android:layout_gravity="center"
+                    >
+                <ImageView android:layout_width="30dp"
+                        android:layout_height="60dp"
+                        android:scaleType="centerCrop"
+                        android:id="@+id/user1_pic"
+                        android:src="@color/colorAccent"
+                        android:layout_gravity="center"
+                        />
+                <ImageView android:layout_width="30dp"
+                        android:layout_height="60dp"
+                        android:scaleType="centerCrop"
+                        android:id="@+id/user2_pic"
+                        android:src="@color/windowBackground"
+                        android:layout_gravity="center"
+                        />
+            </LinearLayout>
+                <ImageView
+                        android:id="@+id/red_dot"
+                        android:layout_marginEnd="4dp"
+                        android:layout_marginTop="4dp"
+                        android:layout_gravity="top|end"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:src="@drawable/round_icon" />
+            </FrameLayout>
+            <LinearLayout
+                    app:layout_constraintStart_toEndOf="@+id/squad_images_wrapper"
+                    app:layout_constraintEnd_toStartOf="@+id/time_wrapper"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:id="@+id/chat_sender_name"
-                    android:textSize="12sp"
-                    android:fontFamily="@font/notosans_semibold"
-                    android:textStyle="bold"
-                    android:textColor="@color/grey"
-                    android:layout_marginTop="10dp"
-                    android:maxLines="1"
-                    android:ellipsize="end"/>
-            <TextView
-                    android:id="@+id/colon_separator"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textSize="12sp"
-                    android:fontFamily="@font/notosans_semibold"
-                    android:text=":"
-                    android:textStyle="bold"
-                    android:textColor="@color/grey"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginEnd="3dp"
-                    />
-            <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/chat_message"
-                    android:textSize="12sp"
-                    android:fontFamily="@font/notosans_regular"
-                    android:textColor="@color/grey"
-                    android:layout_marginTop="10dp"
-                    android:maxLines="1"
-                    android:ellipsize="end"
-                    />
-        </LinearLayout>
+                    android:layout_marginStart="10dp"
+                    android:layout_marginEnd="10dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:id="@+id/squad_author_wrapper"
+                    >
 
-    </LinearLayout>
-    <LinearLayout
-            android:id="@+id/time_wrapper"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/squad_author_wrapper"
-            android:layout_width="80dp"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            >
-        <androidx.emoji.widget.EmojiAppCompatTextView
-                android:layout_width="80dp"
-                android:layout_height="wrap_content"
-                android:id="@+id/latest_message_time"
-                android:textSize="12sp"
-                android:fontFamily="@font/notosans_medium"
-                android:textColor="@color/grey"
-                android:gravity="end"
+                <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                    <TextView
+                            android:maxLines="1"
+                            android:ellipsize="end"
+                            android:id="@+id/squad_user"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/notosans_semibold"
+                            android:textColor="@color/subheading"
+                            android:textSize="14sp" />
+
+                </LinearLayout>
+                <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:id="@+id/message_wrapper"
+                        android:weightSum="1">
+                    <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:id="@+id/chat_sender_name"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/notosans_semibold"
+                            android:textStyle="bold"
+                            android:textColor="@color/grey"
+                            android:layout_marginTop="10dp"
+                            android:maxLines="1"
+                            android:ellipsize="end"/>
+                    <TextView
+                            android:id="@+id/colon_separator"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/notosans_semibold"
+                            android:text=":"
+                            android:textStyle="bold"
+                            android:textColor="@color/grey"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginEnd="3dp"
+                            />
+                    <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:id="@+id/chat_message"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/notosans_regular"
+                            android:textColor="@color/grey"
+                            android:layout_marginTop="10dp"
+                            android:maxLines="1"
+                            android:ellipsize="end"
+                            />
+                </LinearLayout>
+
+            </LinearLayout>
+            <LinearLayout
+                    android:id="@+id/time_wrapper"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/squad_author_wrapper"
+                    android:layout_width="80dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    >
+                <androidx.emoji.widget.EmojiAppCompatTextView
+                        android:layout_width="80dp"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/latest_message_time"
+                        android:textSize="12sp"
+                        android:fontFamily="@font/notosans_medium"
+                        android:textColor="@color/grey"
+                        android:gravity="end"
+                        />
+
+            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+            <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#F5F5F5"
                 />
-
-    </LinearLayout>
-</androidx.constraintlayout.widget.ConstraintLayout>
-    <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="#F5F5F5"
-        />
-</LinearLayout>
--->
+        </LinearLayout>
+        -->

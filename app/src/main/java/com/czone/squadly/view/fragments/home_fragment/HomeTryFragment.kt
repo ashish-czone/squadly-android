@@ -107,6 +107,7 @@ class HomeTryFragment : Fragment() {
 
         empty_home.swipe_to_refresh.setOnRefreshListener {
             getNextSquads()
+            empty_home.visibility = View.GONE
             empty_home.swipe_to_refresh.isRefreshing = false
         }
 
@@ -150,7 +151,7 @@ class HomeTryFragment : Fragment() {
                 })
 
             val bundle = Bundle()
-            bundle.putString("squad_id", squads[currentIndex]._id.oid)
+            bundle.putString("squad_id", squads[currentIndex]._id)
             bundle.putString("squad_user1", squads[currentIndex].user1.userDetails.name)
             bundle.putString("squad_user2", squads[currentIndex].user2.userDetails.name)
             reportFragment.arguments = bundle
@@ -246,7 +247,7 @@ class HomeTryFragment : Fragment() {
             showShimmer()
 
             val request: MutableMap<String, Any?> = mutableMapOf(
-                "_id" to user?.userDetails?._id.toString()
+                "_id" to user?.userDetails?._id
             )
             compositeDisposable.add(
                 ApiService.instance.getSquad(request)
@@ -420,7 +421,7 @@ class HomeTryFragment : Fragment() {
         val seenSquadRequest: MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
             "self_squad_id" to user?.userDetails?.squad_id.toString(),
-            "squad_id" to squads[currentIndex]._id.oid,
+            "squad_id" to squads[currentIndex]._id,
             "action" to "LIKE"
         )
 
@@ -486,7 +487,7 @@ class HomeTryFragment : Fragment() {
         val unseenSquadRequest: MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
             "self_squad_id" to user?.userDetails?.squad_id.toString(),
-            "squad_id" to squads[currentIndex]._id.oid,
+            "squad_id" to squads[currentIndex]._id,
             "action" to "PASS"
         )
 

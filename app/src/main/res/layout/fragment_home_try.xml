@@ -222,7 +222,7 @@
                                 android:maxLines="1"
                                 android:paddingStart="@dimen/_20sdp"
                                 android:paddingEnd="@dimen/_20sdp"
-                                android:text="hellofhdjfdkfhdkfhkddkhfkdhf"
+                                android:text="@{squadUsers.user1.userDetails.name}"
                                 android:textColor="@color/subheading"
                                 android:textSize="@dimen/_14sdp"
                                 android:textStyle="bold" />
@@ -232,7 +232,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/notosans_regular"
-                                android:text="24, Female"
+                                android:text="@{squadUsers.user1.userDetails.age+`, `+squadUsers.user1Gender}"
                                 android:textColor="@color/subheading"
                                 android:textSize="@dimen/_12sdp" />
                     </LinearLayout>
@@ -254,7 +254,7 @@
                                 android:maxLines="1"
                                 android:paddingStart="@dimen/_20sdp"
                                 android:paddingEnd="@dimen/_20sdp"
-                                android:text="dkfjlajfdljlfjladjljsfkl"
+                                android:text="@{squadUsers.user2.userDetails.name}"
                                 android:textColor="@color/light_shade"
                                 android:textSize="@dimen/_14sdp"
                                 android:textStyle="bold" />
@@ -264,7 +264,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/notosans_regular"
-                                android:text="25, Male"
+                                android:text="@{squadUsers.user2.userDetails.age+`, `+squadUsers.user2Gender}"
                                 android:textColor="@color/light_shade"
                                 android:textSize="@dimen/_12sdp" />
                     </LinearLayout>

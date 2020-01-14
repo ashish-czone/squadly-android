@@ -16,11 +16,12 @@ class DatabaseViewModel : ViewModel() {
     private val mutableSquadsList = MutableLiveData<List<ChatsModel>>()
     val mutableMessageList = MutableLiveData<List<MessageModel>>()
     val compositeDisposable = CompositeDisposable()
+    val mutableSquadData = MutableLiveData<ChatsModel>()
 
 
     fun setChatListObservable(): MutableLiveData<List<ChatsModel>> {
 
-        compositeDisposable.add(
+        /*compositeDisposable.add(
             AppDatabase.getInstance()?.getChatsDao()?.getChats()?.subscribeOn(Schedulers.computation())
                 ?.observeOn(AndroidSchedulers.mainThread())
                 ?.subscribe({ squadsList ->
@@ -28,11 +29,11 @@ class DatabaseViewModel : ViewModel() {
                 }, { throwable ->
                     Log.i("db_observer", "some error ${throwable.message}")
                 })!!
-        )
+        )*/
         return mutableSquadsList
     }
 
-    private fun setSquadsListObservable(matchId: String) {
+    fun setSquadsListObservable(matchId: String): MutableLiveData<List<MessageModel>> {
 
         compositeDisposable.add(
             AppDatabase.getInstance()?.getMessagesDao()?.getMessagesOfSquad(matchId)
@@ -45,6 +46,23 @@ class DatabaseViewModel : ViewModel() {
                 })!!
 
         )
+        return mutableMessageList
+    }
+
+    fun getSquad(matchId: String): MutableLiveData<ChatsModel> {
+
+        compositeDisposable.add(
+            AppDatabase.getInstance()?.getChatsDao()?.getChat(matchId)
+                ?.subscribeOn(Schedulers.computation())
+                ?.observeOn(AndroidSchedulers.mainThread())
+                ?.subscribe({ chat ->
+                    mutableSquadData.value = chat
+                }, { throwable ->
+                    Log.i("db_observer", "some error ${throwable.message}")
+                })!!
+
+        )
+        return mutableSquadData
     }
 
 }

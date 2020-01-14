@@ -44,7 +44,7 @@ class ItsMatchActivity : AppCompatActivity() {
             val squadMessage = SquadThread(
                 "",
                 roomId,
-                squad._id.oid,
+                squad._id,
                 SquadThreadUser(
                     squad.user1.userDetails.gender!!,
                     squad.user1.userDetails.name,
@@ -56,9 +56,10 @@ class ItsMatchActivity : AppCompatActivity() {
                     squad.user2.userDetails._id
                 )
             )
-            ConversationActivity.squad = squadMessage
+            //ConversationActivity.squad = squadMessage
             val intent = Intent(applicationContext, ConversationActivity::class.java)
             intent.putExtra("via_match_screen",true)
+            intent.putExtra("match_id", roomId)
             startActivity(intent)
             finish()
         }

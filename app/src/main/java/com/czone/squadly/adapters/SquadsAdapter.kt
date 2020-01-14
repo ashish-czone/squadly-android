@@ -11,6 +11,7 @@ import androidx.core.content.ContextCompat.startActivity
 import com.czone.squadly.view.activities.conversation.ConversationActivity
 import com.czone.squadly.R
 import com.czone.squadly.room_db.tables.ChatsModel
+import com.czone.squadly.utils.AppConstants
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.Utils
 import kotlinx.android.extensions.LayoutContainer
@@ -35,7 +36,7 @@ class SquadsAdapter(var squads: List<ChatsModel>) :
         holder.bind(squads[position])
     }
 
-    override fun getItemViewType(position: Int): Int {
+   /* override fun getItemViewType(position: Int): Int {
         //To be revisited, to toggle between read and unread view
         val messages = AppPreferences.getMessages()
         if (squads[position].sent == null) {
@@ -49,7 +50,7 @@ class SquadsAdapter(var squads: List<ChatsModel>) :
         } else {
             READ
         }
-    }
+    }*/
 
     override fun getItemCount(): Int {
         return squads.size
@@ -77,12 +78,12 @@ class SquadsAdapter(var squads: List<ChatsModel>) :
 
         fun bind(squad: ChatsModel) {
             test_clip.clipToOutline = true
-            squad_user.text = (squad.user1!!.name + " & " + squad.user2!!.name)
+            squad_user.text = (squad.user1!!.first_name + " & " + squad.user2!!.first_name)
             if (squad.sent != null) {
                 //sent.setText(Utils.convertLongToTime(squad.sent!!))
                 latest_message_time.text = squad.sent!!.showTime()
             } else {
-                latest_message_time.text = squad.create_time!!.showTime()
+                latest_message_time.text = squad.createTime!!.showTime()
             }
             /*if (squad.message == null) {
                 //msgWrapper.visibility = View.GONE
@@ -90,15 +91,16 @@ class SquadsAdapter(var squads: List<ChatsModel>) :
             } else {
                 //msgWrapper.visibility = View.VISIBLE
             }*/
-            if (isRead(squad)) {
+            if (squad.isRead) {
                 red_dot.visibility = View.GONE
+                latest_message_time.setTextColor(Color.parseColor("#888888"))
             } else {
                 red_dot.visibility = View.VISIBLE
                 latest_message_time.setTextColor(Color.parseColor("#FE70A2"))
             }
             //chat_sender_name.text = squad.sender_name
             if(squad.message!=null)
-                chat_message.text = (squad.sender_name + ": " +squad.message)
+                chat_message.text = (squad.senderName + ": " +squad.message)
             else
                 chat_message.text = ("It’s a match! Send the first message")
 
@@ -116,8 +118,8 @@ class SquadsAdapter(var squads: List<ChatsModel>) :
             itemView.setOnClickListener {
                 val intent = Intent(itemView.context, ConversationActivity::class.java)
                 //ConversationActivity.squad = squad
-                //intent.putExtra("roomId", squad.matchId)
-                //startActivity(itemView.context, intent, null)
+                intent.putExtra("match_id", squad.matchId)
+                startActivity(itemView.context, intent, null)
             }
         }
     }

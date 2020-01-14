@@ -12,7 +12,8 @@ import com.czone.squadly.models.SquadThread
 import com.czone.squadly.models.User
 import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
-import com.czone.squadly.utils.AppState
+import com.czone.squadly.room_db.tables.ChatsModel
+import com.czone.squadly.utils.AppPreferences
 import com.google.gson.JsonObject
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
@@ -22,14 +23,25 @@ class UnmatchDialogFragment: DialogFragment(){
     private lateinit var unmatchsquad: TextView
     var disposable: Disposable? = null
     var user: User? = null
+    private lateinit var bundle: Bundle
 
     companion object{
-        lateinit var roomId:String
-        lateinit var squad:SquadThread
+        fun getInstance(chat:ChatsModel):UnmatchDialogFragment{
+            val fragment = UnmatchDialogFragment()
+            val bundle = Bundle().apply {
+                this.putString("user1",chat.user1?.first_name)
+                this.putString("user2",chat.user2?.first_name)
+                this.putString("user1_id",chat.user1?.user_id)
+                this.putString("user2_id",chat.user2?.user_id)
+                this.putString("match_id",chat.matchId)
+            }
+            fragment.arguments = bundle
+            return fragment
+        }
     }
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
-
+        bundle = arguments!!
         return activity?.let {
             val builder = AlertDialog.Builder(it)
             // Get the layout inflater
@@ -40,7 +52,7 @@ class UnmatchDialogFragment: DialogFragment(){
             val promptView = inflater.inflate(R.layout.dialog_unmatch, null)
 
             unmatchsquad = promptView.findViewById(R.id.unmatchsquad)
-            unmatchsquad.text = "Are you sure you want to unmatch ${squad.user1!!.name} & ${squad.user2!!.name}?"
+            unmatchsquad.text = ("Are you sure you want to unmatch ${bundle.get("user1")} & ${bundle.get("user2")}?")
 
             val btnAdd1 = promptView.findViewById(R.id.cancel_btn) as Button
 
@@ -68,16 +80,16 @@ class UnmatchDialogFragment: DialogFragment(){
 
     private fun leaveSquad() {
 //        val nameTxt: EditText = findViewById(R.id.input_name)
-        val user = AppState.create().getUser()
+        val user = AppPreferences.getUser()
 
 
         val leaveSquadRequest:MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
             "self_squad_id" to user?.userDetails?.squad_id.toString(),
-            "match_id" to roomId,
+            "match_id" to bundle.get("match_id"),
             "user1_id" to user?.userDetails?.match_user_id.toString(),
-            "user2_id" to squad.user1!!.user_id,
-            "user3_id" to squad.user2!!.user_id
+            "user2_id" to bundle.get("user1_id"),
+            "user3_id" to bundle.get("user2_id")
         )
 
         disposable =

@@ -1,6 +1,6 @@
-/*
-package com.czone.squadly.utils
 
+package com.czone.squadly.utils
+/*
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.ItemTouchHelper
 import com.czone.squadly.adapters.ProfilePicsGridAdapter

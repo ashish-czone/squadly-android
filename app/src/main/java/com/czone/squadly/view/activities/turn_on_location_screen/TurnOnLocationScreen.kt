@@ -9,7 +9,6 @@ import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.widget.Button
 import androidx.core.app.ActivityCompat
-import com.czone.squadly.utils.AppState
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import android.widget.Toast
@@ -26,6 +25,7 @@ import androidx.appcompat.app.AlertDialog
 import com.czone.squadly.models.User
 import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
+import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view.activities.invite_your_friend_screen.InviteYourFriendActivity
 import com.google.gson.Gson
 import com.google.gson.JsonObject
@@ -234,7 +234,7 @@ class TurnOnLocationScreen : AppCompatActivity() {
             val state = addresses[0].getAdminArea()
             val country = addresses[0].countryCode
             val postalCode = addresses[0].postalCode.toInt()
-            val user = AppState.create().getUser()
+            val user = AppPreferences.getUser()
 
             val request:MutableMap<String, Any?> = mutableMapOf(
                 "_id" to user!!.userDetails._id.toString(),
@@ -276,7 +276,7 @@ class TurnOnLocationScreen : AppCompatActivity() {
     private fun showResult(json: JsonObject){
         if(json["success"].asBoolean == true){
             val user: User? = Gson().fromJson(json, User::class.java)
-            AppState.create().saveUser(user!!)
+            AppPreferences.saveUser(user!!)
             val intent = Intent(this, InviteYourFriendActivity::class.java)
             // set the new task and clear flags
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK

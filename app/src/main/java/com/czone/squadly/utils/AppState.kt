@@ -1,6 +1,7 @@
+
 package com.czone.squadly.utils
 
-import android.content.SharedPreferences
+/*import android.content.SharedPreferences
 import android.util.Log
 import com.czone.squadly.MainApplication
 import com.czone.squadly.models.User
@@ -173,4 +174,4 @@ class AppState {
             return inst
         }
     }
-}
+}*/

@@ -9,7 +9,7 @@ import androidx.lifecycle.Observer
 import com.czone.squadly.models.User
 import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
-import com.czone.squadly.utils.AppState
+import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.Utils
 import com.czone.squadly.view.activities.BaseActivity
 import com.facebook.CallbackManager
@@ -160,7 +160,7 @@ class UnPairedActivity : BaseActivity() {
     private fun showResult(json: JsonObject) {
         if (json["success"].asBoolean) {
             val user: User? = Gson().fromJson(json, User::class.java)
-            AppState.create().saveUser(user!!)
+            AppPreferences.saveUser(user!!)
             //fireStoreViewModel?.registerWithFireStore(user.userDetails._id)
             FirebaseInstanceId.getInstance().instanceId
                 .addOnCompleteListener(OnCompleteListener { task ->

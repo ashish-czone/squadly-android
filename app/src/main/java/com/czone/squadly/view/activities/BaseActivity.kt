@@ -11,6 +11,7 @@ import com.czone.squadly.utils.Utils
 import com.czone.squadly.view.activities.home.HomeActivity
 import com.czone.squadly.view.activities.unpaired_screen.UnPairedActivity
 import com.czone.squadly.view_model.BaseViewModel
+import com.czone.squadly.view_model.DatabaseViewModel
 import com.czone.squadly.view_model.FirestoreViewModel
 import com.google.gson.Gson
 
@@ -19,12 +20,13 @@ abstract class BaseActivity: AppCompatActivity() {
 
     var baseViewModel:BaseViewModel?=null
     var fireStoreViewModel:FirestoreViewModel?=null
+    var databaseViewModel:DatabaseViewModel?=null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         baseViewModel = ViewModelProviders.of(this).get(BaseViewModel::class.java)
         fireStoreViewModel = ViewModelProviders.of(this).get(FirestoreViewModel::class.java)
-
+        databaseViewModel = ViewModelProviders.of(this).get(DatabaseViewModel::class.java)
     }
 
     fun getUserDetailsFromBase(){

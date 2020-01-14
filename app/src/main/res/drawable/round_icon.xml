@@ -6,6 +6,6 @@
             android:width="@dimen/_1sdp"
             android:color="#ffffff" />
     <size
-            android:width="@dimen/_7sdp"
-            android:height="@dimen/_7sdp" />
+            android:width="@dimen/_9sdp"
+            android:height="@dimen/_9sdp" />
 </shape>

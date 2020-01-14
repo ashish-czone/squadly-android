@@ -10,14 +10,16 @@ import com.czone.squadly.models.SquadThreadUser
 import com.czone.squadly.room_db.AppDatabase
 import com.czone.squadly.room_db.tables.ChatsModel
 import com.czone.squadly.room_db.tables.MessageModel
-import com.czone.squadly.utils.AppConstants.chatNew
+import com.czone.squadly.utils.AppConstants.chatData
 import com.czone.squadly.utils.AppConstants.chatThreads
 import com.czone.squadly.utils.AppConstants.date
+import com.czone.squadly.utils.AppConstants.isSquadActive
 import com.czone.squadly.utils.AppConstants.msgList
 import com.czone.squadly.utils.AppConstants.pauseTill
 import com.czone.squadly.utils.AppConstants.paused
 import com.czone.squadly.utils.AppConstants.squad
 import com.czone.squadly.utils.AppConstants.squadId
+import com.czone.squadly.utils.AppConstants.squads
 import com.czone.squadly.utils.AppConstants.userData
 import com.czone.squadly.utils.AppPreferences
 import com.google.firebase.firestore.*
@@ -36,7 +38,7 @@ class FirestoreViewModel : ViewModel() {
     var chatListener: MutableMap<String, ListenerRegistration> = mutableMapOf()
 
     var squadsListener: ListenerRegistration? = null
-    var isSquadListener: ListenerRegistration? =null
+    var isSquadListener: ListenerRegistration? = null
     val isPaused = MutableLiveData<MutableMap<String, Any?>>()
     val isSquad = MutableLiveData<Boolean>()
 
@@ -90,11 +92,11 @@ class FirestoreViewModel : ViewModel() {
     }
 
 
-    fun getCurrentSquads(userId: String) {
+    /*fun getCurrentSquads(userId: String) {
 
-        val squadRef = db.collection(squad)
-            .document(userId)
-            .collection(chatThreads)
+        val squadRef = db.collection(chatData)
+            .document(squads)
+            .collection(userId)
         squadRef.addSnapshotListener { collections, exception ->
 
 
@@ -107,25 +109,26 @@ class FirestoreViewModel : ViewModel() {
                 if (collections != null && !collections.isEmpty) {
 
                     for (doc in collections) {
-                        val docData = Gson().fromJson(doc.data.toString(), SquadThread::class.java)
+                        //Log.d("data: ", doc.data.toString())
+                        val docData = doc.toObject(SquadThread::class.java)
                         docData.id = doc.id
 
                         val dao = AppDatabase.getInstance()?.getChatsDao()
-                        if (dao?.getChatCount(docData.match_squad_id!!) == 0) {
+                        if (dao?.getChatCount(docData.match_id!!) == 0) {
                             val chat = ChatsModel(
                                 docData.match_id!!,
                                 docData.match_squad_id,
                                 docData.user1,
                                 docData.user2,
-                                docData.create_time
+                                docData.create_time,
+                                false
                             )
                             dao.insert(chat)
 
-                        }
-                        else{
+                        } else {
 
                         }
-
+                        getSquadChats(docData.match_id!!)
                     }
                 }
             }.subscribeOn(Schedulers.io())
@@ -136,7 +139,7 @@ class FirestoreViewModel : ViewModel() {
                     }
 
                     override fun onError(e: Throwable) {
-                        Log.i("db_entry", "some error")
+                        Log.i("db_entry", e.message)
                     }
 
                 })
@@ -155,7 +158,7 @@ class FirestoreViewModel : ViewModel() {
             ?.observeOn(AndroidSchedulers.mainThread())
             ?.subscribe({ lastDate ->
 
-                val msgRef = db.collection(chatNew)
+                val msgRef = db.collection(chatData)
                     .document(matchId)
                     .collection(msgList)
                     .whereGreaterThanOrEqualTo(date, lastDate ?: "-1")
@@ -198,6 +201,7 @@ class FirestoreViewModel : ViewModel() {
                                 chatModel?.sender_name = msgData.sendName
                                 chatModel?.sent = msgData.date
                                 chatModel?.message = msgData.body
+                                chatModel?.isRead = AppPreferences.getState(isSquadActive) == msg.id
                                 chatsDao?.update(chatModel!!)
 
                             }
@@ -221,7 +225,7 @@ class FirestoreViewModel : ViewModel() {
             })
 
 
-    }
+    }*/
 
     fun getChats(squadId: String): LiveData<List<ChatMessage>> {
 
