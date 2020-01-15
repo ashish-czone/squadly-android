@@ -9,7 +9,6 @@ import io.reactivex.Flowable
 @Dao
 interface ChatsDao {
 
-
     @Insert
     fun insert(vararg chats: ChatsModel)
 
@@ -19,6 +18,22 @@ interface ChatsDao {
     @Delete
     fun delete(message: ChatsModel)
 
+    @Query("Update chats SET isRead=:isRead Where match_id = :matchId")
+    fun updateIsRead(isRead: Boolean, matchId: String)
+
+    @Query("Update chats SET isRead=:isRead, sent= :sent , message= :clearMessage, senderId= :userId Where match_id = :matchId")
+    fun updateWhenDeleted(isRead: Boolean, sent: Long, matchId: String,clearMessage:String,userId:String)
+
+    @Query("Update chats SET isRead=:isRead , senderName=:senderName, senderId=:senderId, sent=:sent, message=:body Where match_id=:matchId")
+    fun updateChat(
+        isRead: Boolean,
+        senderName: String,
+        senderId: String,
+        sent: Long,
+        body: String,
+        matchId: String
+    )
+
     @Query("Select Count(*) from Chats where match_id = :matchId")
     fun getChatCount(matchId: String): Int
 
@@ -26,12 +41,13 @@ interface ChatsDao {
     fun getChats(): LiveData<List<ChatsModel>>
 
     @Query("Select * from Chats where match_id= :matchId")
-    fun getChat(matchId: String):Flowable<ChatsModel>
+    fun getChat(matchId: String): Flowable<ChatsModel>
 
-    @Query("Select * from Chats where match_id= :matchId")
-    fun getParticularChat(matchId: String):ChatsModel
 
-    @Query("Select Max(sent) from Chats where match_id= :matchId")
-    fun getMaxSentTime(matchId:String):Flowable<Long>
+    @Query("Select sent from Chats where match_id= :matchId")
+    fun getMaxSentTime(matchId: String): Flowable<Long>
+
+    @Query("Select * from Chats")
+    fun getSent(): LiveData<List<ChatsModel>>
 
 }

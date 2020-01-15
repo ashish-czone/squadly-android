@@ -400,11 +400,11 @@
                                 android:orientation="vertical"
                                 app:layout_constraintGuide_percent=".10" />
 
-                        <ImageView
+                        <androidx.appcompat.widget.AppCompatImageView
                                 android:id="@+id/iv_work"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:src="@drawable/work_profile"
+                                android:layout_width="@dimen/_20sdp"
+                                android:layout_height="@dimen/_20sdp"
+                                android:src="@drawable/ic_work"
                                 android:visibility="@{squadUsers.workVisibility, default=gone}"
                                 app:layout_constraintBottom_toBottomOf="@+id/home_work_profile"
                                 app:layout_constraintEnd_toStartOf="@+id/guideline_side"
@@ -423,11 +423,11 @@
                                 app:layout_constraintStart_toEndOf="@+id/guideline_side"
                                 app:layout_constraintTop_toTopOf="@+id/guideline_top" />
 
-                        <ImageView
+                        <androidx.appcompat.widget.AppCompatImageView
                                 android:id="@+id/iv_education"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:src="@drawable/education"
+                                android:layout_width="@dimen/_20sdp"
+                                android:layout_height="@dimen/_20sdp"
+                                android:src="@drawable/ic_school"
                                 android:visibility="@{squadUsers.collegeVisibility, default=gone}"
                                 app:layout_constraintBottom_toTopOf="@+id/home_location"
                                 app:layout_constraintEnd_toStartOf="@+id/guideline_side"
@@ -447,11 +447,11 @@
                                 app:layout_constraintStart_toEndOf="@+id/guideline_side"
                                 app:layout_constraintTop_toBottomOf="@+id/home_work_profile" />
 
-                        <ImageView
+                        <androidx.appcompat.widget.AppCompatImageView
                                 android:id="@+id/imageView6"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:src="@drawable/location_icon"
+                                android:layout_width="@dimen/_20sdp"
+                                android:layout_height="@dimen/_20sdp"
+                                android:src="@drawable/ic_location"
                                 app:layout_constraintBottom_toBottomOf="@+id/home_location"
                                 app:layout_constraintEnd_toStartOf="@+id/guideline_side"
                                 app:layout_constraintStart_toStartOf="parent"

@@ -58,7 +58,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                app:layout_constraintGuide_percent="0.5"/>
+                app:layout_constraintGuide_percent="0.5" />
 
         <LinearLayout
                 android:id="@+id/layout_names"
@@ -89,7 +89,6 @@
                         android:maxLines="1"
                         android:paddingStart="@dimen/_20sdp"
                         android:paddingEnd="@dimen/_20sdp"
-                        android:text="hellofhdjfdkfhdkfhkddkhfkdhf"
                         android:textColor="@color/subheading"
                         android:textSize="@dimen/_14sdp"
                         android:textStyle="bold" />
@@ -99,7 +98,6 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/notosans_regular"
-                        android:text="24, Female"
                         android:textColor="@color/subheading"
                         android:textSize="@dimen/_12sdp" />
             </LinearLayout>
@@ -121,7 +119,6 @@
                         android:maxLines="1"
                         android:paddingStart="@dimen/_20sdp"
                         android:paddingEnd="@dimen/_20sdp"
-                        android:text="dkfjlajfdljlfjladjljsfkl"
                         android:textColor="@color/light_shade"
                         android:textSize="@dimen/_14sdp"
                         android:textStyle="bold" />
@@ -131,7 +128,6 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/notosans_regular"
-                        android:text="25, Male"
                         android:textColor="@color/light_shade"
                         android:textSize="@dimen/_12sdp" />
             </LinearLayout>
@@ -246,17 +242,12 @@
                         android:orientation="horizontal"
                         android:paddingStart="@dimen/_20sdp">
 
-                    <LinearLayout
-                            android:layout_width="40dp"
-                            android:layout_height="wrap_content"
-                            android:gravity="center">
-
-                        <ImageView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginEnd="@dimen/_5sdp"
-                                android:src="@drawable/edit_profile_icon" />
-                    </LinearLayout>
+                    <ImageView
+                            android:layout_width="@dimen/_17sdp"
+                            android:layout_height="@dimen/_17sdp"
+                            android:layout_marginEnd="@dimen/_19sdp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/ic_edit" />
 
                     <TextView
                             android:id="@+id/edit_your_profile_text"
@@ -281,17 +272,11 @@
                         android:orientation="horizontal"
                         android:paddingStart="@dimen/_20sdp">
 
-                    <LinearLayout
-                            android:layout_width="40dp"
-                            android:layout_height="wrap_content"
-                            android:gravity="center">
-
-                        <ImageView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginEnd="@dimen/_5sdp"
-                                android:src="@drawable/preferences_icon" />
-                    </LinearLayout>
+                    <ImageView
+                            android:layout_width="@dimen/_21sdp"
+                            android:layout_height="@dimen/_21sdp"
+                            android:layout_marginEnd="@dimen/_16sdp"
+                            android:background="@drawable/ic_preferences" />
 
                     <TextView
                             android:id="@+id/preferences_text"
@@ -316,17 +301,11 @@
                         android:orientation="horizontal"
                         android:paddingStart="@dimen/_20sdp">
 
-                    <LinearLayout
-                            android:layout_width="40dp"
-                            android:layout_height="wrap_content"
-                            android:gravity="center">
-
-                        <ImageView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginEnd="@dimen/_5sdp"
-                                android:src="@drawable/settings_icon" />
-                    </LinearLayout>
+                    <ImageView
+                            android:layout_width="@dimen/_21sdp"
+                            android:layout_height="@dimen/_21sdp"
+                            android:layout_marginEnd="@dimen/_16sdp"
+                            android:background="@drawable/ic_settings" />
 
                     <TextView
                             android:id="@+id/settings_text"
@@ -351,17 +330,13 @@
                         android:orientation="horizontal"
                         android:paddingStart="@dimen/_20sdp">
 
-                    <LinearLayout
-                            android:layout_width="40dp"
-                            android:layout_height="wrap_content"
-                            android:gravity="center">
 
-                        <ImageView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginEnd="@dimen/_5sdp"
-                                android:src="@drawable/help_centre_icon" />
-                    </LinearLayout>
+                    <ImageView
+                            android:layout_width="@dimen/_21sdp"
+                            android:layout_height="@dimen/_21sdp"
+                            android:layout_marginEnd="@dimen/_16sdp"
+                            android:background="@drawable/ic_help_centre" />
+
 
                     <TextView
                             android:id="@+id/help_centre_text"

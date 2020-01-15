@@ -1,124 +1,132 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-        xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:tools="http://schemas.android.com/tools"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         tools:context=".view.activities.new_invite_code_screen.NewInviteCodeScreen">
 
 
-    <LinearLayout android:layout_width="match_parent"
-                  android:layout_height="match_parent"
-                  android:weightSum="10"
-                  android:orientation="vertical">
-        <LinearLayout android:layout_width="match_parent"
-                      android:layout_height="0dp"
-                      android:layout_weight="5"
-                      android:gravity="center"
-        >
-            <LinearLayout android:layout_width="wrap_content"
-                          android:layout_height="wrap_content"
-                          android:background="@drawable/invite"
-                          android:orientation="vertical"
-                          android:gravity="center"
-                          android:layout_gravity="center"
-                          android:layout_marginStart="38dp"
-                          android:layout_marginEnd="38dp"
-            >
+    <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:weightSum="10">
+
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="5"
+                android:gravity="center">
+
+            <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="38dp"
+                    android:layout_marginEnd="38dp"
+                    android:background="@drawable/ic_invite_code"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
                 <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="1 2 2 3 2 2"
+                        android:layout_marginBottom="@dimen/_7sdp"
+                        android:text="122322"
                         android:textAlignment="center"
-                        android:textSize="48sp"
                         android:textColor="@color/white"
-                        android:layout_marginBottom="10dp"
-                        android:textStyle="bold"
-                />
+                        android:textSize="48sp"
+                        android:textStyle="bold" />
+
                 <androidx.appcompat.widget.AppCompatButton
-                        android:text="@string/tap_to_copy"
-                        android:textAllCaps="false"
+                        android:id="@+id/tap_to_copy"
                         android:layout_width="wrap_content"
                         android:layout_height="30dp"
-                        android:id="@+id/tap_to_copy"
                         android:background="@drawable/tap_copy_shape"
+                        android:text="@string/tap_to_copy"
+                        android:textAllCaps="false"
                         android:textColor="@color/white"
-                        android:textSize="12sp"/>
+                        android:textSize="12sp" />
 
             </LinearLayout>
         </LinearLayout>
-        <LinearLayout android:layout_width="match_parent"
-                      android:layout_height="wrap_content"
-                      android:orientation="vertical"
-                      android:layout_weight="5"
-                      android:layout_margin="16dp">
+
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="16dp"
+                android:layout_weight="5"
+                android:orientation="vertical">
 
             <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/new_invite_title1"
                     android:layout_marginTop="24dp"
-                    android:textSize="24sp"
-                    android:textColor="@color/colorAccent"
                     android:layout_marginBottom="5dp"
-                    android:textStyle="bold"
-            />
+                    android:text="@string/new_invite_title1"
+                    android:textColor="@color/colorAccent"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
             <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/new_invite_title2"
-                    android:textSize="24sp"
-                    android:textColor="@color/colorAccent"
                     android:layout_marginBottom="10dp"
-                    android:textStyle="bold"
-            />
-            <LinearLayout android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          android:orientation="horizontal"
-                          android:weightSum="10">
+                    android:text="@string/new_invite_title2"
+                    android:textColor="@color/colorAccent"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+            <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:weightSum="10">
+
                 <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_weight="6"
-                        android:text="@string/new_invite_sub"
-                        android:textSize="14sp"
-                        android:textColor="@color/subheading"
                         android:layout_marginBottom="20dp"
+                        android:layout_weight="6"
                         android:lineSpacingExtra="5dp"
-                />
+                        android:text="@string/new_invite_sub"
+                        android:textColor="@color/subheading"
+                        android:textSize="14sp" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
+
     <androidx.appcompat.widget.AppCompatButton
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/inverted_shape"
+            android:fontFamily="@font/notosans_medium"
             android:text="@string/invite_friend_text"
             android:textAllCaps="false"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toTopOf="@id/already_have_code_btn"
-            android:layout_marginBottom="20dp"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="16dp"
-            android:background="@drawable/inverted_shape"
             android:textColor="@color/white"
-            android:fontFamily="@font/notosans_medium"
-            android:textSize="16sp"/>
+            android:textSize="16sp"
+            app:layout_constraintBottom_toTopOf="@id/already_have_code_btn"
+            app:layout_constraintEnd_toEndOf="parent" />
+
     <androidx.appcompat.widget.AppCompatButton
-            android:text="@string/already_have_code_text"
-            android:textAllCaps="false"
+            android:id="@+id/already_have_code_btn"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:id="@+id/already_have_code_btn"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            android:layout_marginBottom="20dp"
             android:layout_marginStart="16dp"
             android:layout_marginEnd="16dp"
+            android:layout_marginBottom="20dp"
             android:background="@drawable/shape"
             android:fontFamily="@font/notosans_medium"
+            android:text="@string/already_have_code_text"
+            android:textAllCaps="false"
             android:textColor="@color/colorAccent"
-            android:textSize="16sp"/>
+            android:textSize="16sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

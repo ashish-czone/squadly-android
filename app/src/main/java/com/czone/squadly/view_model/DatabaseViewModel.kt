@@ -35,7 +35,7 @@ class DatabaseViewModel : ViewModel() {
 
     fun setSquadsListObservable(matchId: String): MutableLiveData<List<MessageModel>> {
 
-        compositeDisposable.add(
+       /* compositeDisposable.add(
             AppDatabase.getInstance()?.getMessagesDao()?.getMessagesOfSquad(matchId)
                 ?.subscribeOn(Schedulers.computation())
                 ?.observeOn(AndroidSchedulers.mainThread())
@@ -45,7 +45,7 @@ class DatabaseViewModel : ViewModel() {
                     Log.i("db_observer", "some error ${throwable.message}")
                 })!!
 
-        )
+        )*/
         return mutableMessageList
     }
 

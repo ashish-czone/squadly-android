@@ -350,9 +350,9 @@
 
                     <ImageView
                             android:id="@+id/iv_work"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:src="@drawable/work_profile"
+                            android:layout_width="@dimen/_20sdp"
+                            android:layout_height="@dimen/_20sdp"
+                            android:src="@drawable/ic_work"
                             app:layout_constraintBottom_toBottomOf="@+id/work_profile"
                             app:layout_constraintEnd_toStartOf="@+id/guideline_side"
                             app:layout_constraintStart_toStartOf="parent"
@@ -371,9 +371,9 @@
 
                     <ImageView
                             android:id="@+id/iv_education"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:src="@drawable/education"
+                            android:layout_width="@dimen/_20sdp"
+                            android:layout_height="@dimen/_20sdp"
+                            android:src="@drawable/ic_school"
                             app:layout_constraintBottom_toTopOf="@+id/location"
                             app:layout_constraintEnd_toStartOf="@+id/guideline_side"
                             app:layout_constraintStart_toStartOf="parent"
@@ -393,10 +393,9 @@
 
                     <ImageView
                             android:id="@+id/imageView6"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-
-                            android:src="@drawable/location_icon"
+                            android:layout_width="@dimen/_20sdp"
+                            android:layout_height="@dimen/_20sdp"
+                            android:src="@drawable/ic_location"
                             app:layout_constraintBottom_toBottomOf="@+id/location"
                             app:layout_constraintEnd_toStartOf="@+id/guideline_side"
                             app:layout_constraintStart_toStartOf="parent"
@@ -566,6 +565,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="end|bottom"
             android:layout_margin="@dimen/_12sdp"
+            android:tint="@color/white"
             app:backgroundTint="@color/colorAccent"
             android:src="@drawable/ic_edit"
             app:borderWidth="0dp"

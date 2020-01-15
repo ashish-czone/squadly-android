@@ -8,6 +8,8 @@ import com.czone.squadly.room_db.tables.ChatsModel
 import com.czone.squadly.room_db.tables.MessageModel
 import com.czone.squadly.utils.AppConstants.chatData
 import com.czone.squadly.utils.AppConstants.chats
+import com.czone.squadly.utils.AppConstants.date
+import com.czone.squadly.utils.AppConstants.squads
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.FirebaseFirestoreSettings
 import com.google.firebase.firestore.ListenerRegistration
@@ -15,7 +17,9 @@ import com.google.firebase.firestore.Query
 import com.google.gson.Gson
 import io.reactivex.Completable
 import io.reactivex.Observable
+import io.reactivex.Observer
 import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.disposables.Disposable
 import io.reactivex.observers.DisposableCompletableObserver
 import io.reactivex.schedulers.Schedulers
 import org.json.JSONObject
@@ -30,11 +34,12 @@ object GlobalListeners {
     private val TAG = "Global Listeners"
     private var chatListener: MutableMap<String, ListenerRegistration> = mutableMapOf()
     var squadListener: ListenerRegistration? = null
+    private lateinit var squadDisposable: Disposable
 
     fun getCurrentSquads(userId: String) {
         db.firestoreSettings = settings
         val squadRef = db.collection(chatData)
-            .document(AppConstants.squads)
+            .document(squads)
             .collection(userId)
         squadListener = squadRef.addSnapshotListener { collections, exception ->
 
@@ -64,8 +69,6 @@ object GlobalListeners {
                             )
                             dao.insert(chat)
 
-                        } else {
-
                         }
                         emitter.onNext(docData.match_id!!)
 
@@ -74,13 +77,25 @@ object GlobalListeners {
                 }
             }.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({ matchId ->
-                    Log.i("db_squad", "squads set")
-                    getSquadChats(matchId)
-                },
-                    { e ->
+                .subscribe(object : Observer<String> {
+                    override fun onComplete() {
+                        Log.i("db_squad", "squads set")
+                        squadDisposable.dispose()
+                    }
+
+                    override fun onSubscribe(d: Disposable) {
+                        squadDisposable = d
+                    }
+
+                    override fun onNext(matchId: String) {
+                        //getSquadChats(matchId)
+                    }
+
+                    override fun onError(e: Throwable) {
                         Log.i("db_squad_error", e.message!!)
                     }
+
+                }
                 )
             /*.subscribeWith(object : DisposableCompletableObserver() {
                 override fun onComplete() {
@@ -99,82 +114,90 @@ object GlobalListeners {
     }
 
 
-    private fun getSquadChats(matchId: String) {
+    fun getSquadChats(matchId: String, lastDate: Long) {
         chatListener[matchId]?.remove()
         val chatsDao = AppDatabase.getInstance()?.getChatsDao()
+        val msgRef = db.collection(chatData)
+            .document(chats)
+            .collection(matchId)
+            .whereGreaterThan(date, lastDate)
+            .orderBy(date, Query.Direction.DESCENDING)
 
-        val disposable = chatsDao?.getMaxSentTime(matchId)
-            ?.subscribeOn(Schedulers.computation())
-            ?.observeOn(AndroidSchedulers.mainThread())
-            ?.subscribe({ lastDate ->
+        chatListener[matchId] = msgRef.addSnapshotListener { messages, e ->
 
-                val msgRef = db.collection(chatData)
-                    .document(chats)
-                    .collection(matchId)
-                    .whereGreaterThanOrEqualTo(AppConstants.date, lastDate!!)
-                    .orderBy(AppConstants.date, Query.Direction.DESCENDING)
+            if (e != null) {
+                Log.w(TAG, "Listen failed.", e)
+                return@addSnapshotListener
+            }
+            var messageDisposable: Disposable? = null
+            Observable.create<String> { emitter ->
+                val messageDao = AppDatabase.getInstance()?.getMessagesDao()
+                if (messages != null && !messages.isEmpty) {
+                    for (msg in messages) {
 
-                chatListener[matchId] = msgRef.addSnapshotListener { messages, e ->
+                        val msgData = msg.toObject(ChatMessage::class.java)
 
-                    if (e != null) {
-                        Log.w(TAG, "Listen failed.", e)
-                        return@addSnapshotListener
+                        if (messageDao?.getMessageExistOrNot(msg.id) == 0) {
+                            val message = MessageModel(
+                                msg.id,
+                                msgData.matchId!!,
+                                msgData.attachmentType,
+                                msgData.sendName,
+                                msgData.senderId,
+                                msgData.body,
+                                msgData.date,
+                                msgData.msgStatus
+                            )
+                            messageDao.insert(message)
+                            emitter.onNext("new_message_arrived")
+
+                        }
+                        chatsDao?.updateChat(
+                            false,
+                            msgData.sendName!!,
+                            msgData.senderId!!,
+                            msgData.date!!,
+                            msgData.body!!,
+                            matchId
+                        )
+                        emitter.onNext("chat_updated")
+
+                        /*chatModel.senderName = msgData.sendName
+                        chatModel.senderId = msgData.senderId
+                        chatModel.sent = msgData.date
+                        chatModel.message = msgData.body
+                        chatModel.isRead = false
+                        chatsDao.update(chatModel)*/
+
+
+                    }
+                    emitter.onComplete()
+                }
+            }.subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(object : Observer<String> {
+                    override fun onComplete() {
+                        Log.i("db_messages", "completed...")
+                        messageDisposable?.dispose()
                     }
 
-                    Completable.fromAction {
-                        val messageDao = AppDatabase.getInstance()?.getMessagesDao()
-                        if (messages != null && !messages.isEmpty) {
-                            for (msg in messages) {
+                    override fun onSubscribe(d: Disposable) {
+                        messageDisposable = d
+                    }
 
-                                val msgData = msg.toObject(ChatMessage::class.java)
+                    override fun onNext(t: String) {
 
-                                if (messageDao?.getMessageExistOrNot(msg.id) == 0) {
-                                    val message = MessageModel(
-                                        msg.id,
-                                        msgData.matchId!!,
-                                        msgData.attachmentType,
-                                        msgData.sendName,
-                                        msgData.senderId,
-                                        msgData.body,
-                                        msgData.date,
-                                        msgData.msgStatus
-                                    )
-                                    messageDao.insert(message)
+                        Log.i("db_messages", t)
+                    }
 
-                                } else {
+                    override fun onError(e: Throwable) {
+                        Log.i("db_messages", e.message!!)
+                    }
 
-                                }
-                                val chatModel = chatsDao.getParticularChat(matchId)
-
-                                chatModel.senderName = msgData.sendName
-                                chatModel.senderId = msgData.senderId
-                                chatModel.sent = msgData.date
-                                chatModel.message = msgData.body
-                                chatModel.isRead = false
-                                chatsDao.update(chatModel)
+                })
 
 
-                            }
-                        }
-                    }.subscribeOn(Schedulers.io())
-                        .observeOn(AndroidSchedulers.mainThread())
-                        .subscribeWith(object : DisposableCompletableObserver() {
-                            override fun onComplete() {
-                                Log.i("db_messages", "messages set")
-                            }
-
-                            override fun onError(e: Throwable) {
-                                Log.i("db_messages", e.message!!)
-                            }
-
-                        })
-
-                }
-            }, { throwable ->
-                Log.i("db_observer", "some error ${throwable.message}")
-            })
-
-
+        }
     }
 
     fun sendMessages(matchId: String, message: MutableMap<String, Any>) {

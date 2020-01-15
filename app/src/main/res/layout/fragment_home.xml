@@ -292,7 +292,7 @@
                         android:id="@+id/block_user1"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/profile1"
+                        android:background="@color/white"
                         android:gravity="center"
                         android:orientation="vertical"
                         android:paddingStart="20dp"
@@ -335,7 +335,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:scaleType="center"
-                            android:src="@drawable/and" />
+                            android:src="@drawable/ic_and" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -343,7 +343,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:background="@drawable/profile2"
+                        android:background="@color/white"
                         android:gravity="center"
                         android:orientation="vertical"
                         android:paddingStart="30dp"
@@ -417,7 +417,7 @@
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
                                         android:layout_marginEnd="8dp"
-                                        android:src="@drawable/work_profile" />
+                                        android:src="@drawable/ic_work" />
                             </LinearLayout>
 
                             <TextView
@@ -445,7 +445,7 @@
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
                                         android:layout_marginEnd="8dp"
-                                        android:src="@drawable/education" />
+                                        android:src="@drawable/ic_school" />
                             </LinearLayout>
 
                             <TextView
@@ -472,7 +472,7 @@
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
                                         android:layout_marginEnd="8dp"
-                                        android:src="@drawable/location_icon"
+                                        android:src="@drawable/ic_location"
 
                                         />
                             </LinearLayout>

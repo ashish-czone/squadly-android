@@ -1,6 +1,8 @@
 package com.czone.squadly.view.activities.conversation
 
-import android.content.Intent
+import android.app.Dialog
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Bundle
 import android.text.Editable
@@ -10,46 +12,42 @@ import android.view.Menu
 import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
-import com.czone.squadly.view.fragments.clear_chat_dialog_fragment.ClearChatDialogFragment
 import com.czone.squadly.view.fragments.unmatch_dialog_fragment.UnmatchDialogFragment
 import android.widget.*
 import androidx.annotation.RequiresApi
-import androidx.emoji.text.EmojiCompat
+import androidx.lifecycle.Observer
 import kotlinx.android.synthetic.main.activity_conversation_screen.*
-import com.czone.squadly.adapters.ChatsAdapter
+import com.czone.squadly.adapters.MessagesAdapter
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.czone.squadly.models.User
-import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
-import com.czone.squadly.models.SquadThread
 import com.czone.squadly.R
 import com.czone.squadly.room_db.AppDatabase
+import com.czone.squadly.room_db.daos.ChatsDao
+import com.czone.squadly.room_db.daos.MessagesDao
 import com.czone.squadly.room_db.tables.ChatsModel
-import com.czone.squadly.utils.AppConstants.isSquadActive
-import com.czone.squadly.utils.AppPreferences
-import com.czone.squadly.utils.GlobalListeners
-import com.czone.squadly.view_model.FirestoreViewModel
-import com.czone.squadly.view.activities.home.HomeActivity
-import com.czone.squadly.utils.Utils
-import com.czone.squadly.utils.getTrimmedText
+import com.czone.squadly.room_db.tables.MessageModel
+import com.czone.squadly.utils.*
 import com.czone.squadly.view.activities.BaseActivity
-import com.google.firebase.firestore.FieldValue
 import io.reactivex.Completable
-import io.reactivex.Scheduler
+import io.reactivex.Observable
+import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
+import io.reactivex.observers.DisposableCompletableObserver
 import io.reactivex.schedulers.Schedulers
 
 
 class ConversationActivity : BaseActivity() {
 
-    private lateinit var adapter: ChatsAdapter
+    private lateinit var chatDao: ChatsDao
+    private lateinit var messagesDao:MessagesDao
+    private lateinit var adapter: MessagesAdapter
 
     private lateinit var roomId: String
     private lateinit var user: User
-    var disposable: Disposable? = null
     private lateinit var currentChat: ChatsModel
 
     private var viaItsMatchScreen: Boolean = false
+    private val messagesList: ArrayList<MessageModel> = ArrayList()
 
 
     companion object {
@@ -74,10 +72,13 @@ class ConversationActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_conversation_screen)
+
+        chatDao = AppDatabase.getInstance()?.getChatsDao()!!
+        messagesDao = AppDatabase.getInstance()?.getMessagesDao()!!
         roomId = intent.getStringExtra("match_id")!!
 
         viaItsMatchScreen = intent.getBooleanExtra("via_match_screen", false)
-        databaseViewModel?.getSquad(roomId)?.observe(this, Observer {chat->
+        databaseViewModel?.getSquad(roomId)?.observe(this, Observer { chat ->
             currentChat = chat
             toolbar_title.text = ("${chat.user1!!.first_name} & ${chat.user2!!.first_name}")
             Utils.showProfilePic(pic3, "profile_" + chat.user1!!.user_id, chat.user1!!.gender)
@@ -125,58 +126,43 @@ class ConversationActivity : BaseActivity() {
             onBackPressed()
         }
 
-        //supportActionBar?.setDisplayOptions()
-        // set a LinearLayoutManager with default orientation
         val manager = LinearLayoutManager(this)
-        manager.reverseLayout = true
-        chats.layoutManager = manager
-        chats.addOnLayoutChangeListener { vw, left, top, right, bottom,
-                                          oldLeft, oldTop, oldRight, oldBottom ->
+        rv_messages.layoutManager = manager
+        adapter = MessagesAdapter(messagesList, user.userDetails._id)
+        rv_messages.adapter = adapter
+        rv_messages.addOnLayoutChangeListener { _, _, _, _, bottom,
+                                                _, _, _, oldBottom ->
             if (bottom < oldBottom) {
-                chats.postDelayed({
-                    chats.scrollToPosition(0)
+                rv_messages.postDelayed({
+                    rv_messages.smoothScrollToPosition(messagesList.size-1)
                 }, 50)
 
             }
-
         }
         showChatMessages()
-
-    }
-
-    fun clearChat() {
-        AppPreferences.saveClearChat(roomId, System.currentTimeMillis())
-        showChatMessages()
-        if (::adapter.isInitialized) {
-            adapter.chats = mutableListOf()
-            adapter.notifyDataSetChanged()
-        }
-
 
     }
 
 
     private fun showChatMessages() {
-        val firestoreViewModel = ViewModelProviders.of(this)
-            .get(FirestoreViewModel::class.java)
-        val liveData = firestoreViewModel.getChats(roomId)
-        liveData.removeObservers(this)
-        liveData.observe(this, Observer {
-            if (it != null) {
-                Log.e("ChatRoomActivity", "Listen failed.")
 
+        messagesDao.getMessagesOfSquad(roomId).observe(this, Observer { messageList ->
+            messagesList.clear()
+            if (messageList == null) {
+                Log.e("ChatRoomActivity", "Listen failed.")
+                adapter.notifyDataSetChanged()
+                return@Observer
             }
-            if (it == null || it.isEmpty()) {
+            if (messageList.isEmpty()) {
+                adapter.notifyDataSetChanged()
                 return@Observer
             }
 
-            AppPreferences.saveMessage(roomId, it.first().date!!)
-            adapter = ChatsAdapter(it, user.userDetails._id.toString())
-            chats.adapter = adapter
+
+            messagesList.addAll(messageList)
             adapter.notifyDataSetChanged()
+            rv_messages.smoothScrollToPosition(messagesList.size-1)
         })
-
-
     }
 
 
@@ -204,8 +190,18 @@ class ConversationActivity : BaseActivity() {
             R.id.action_clear_chat -> {
                 //newGame()
 
-                ClearChatDialogFragment()
-                    .show(supportFragmentManager, "Title")
+                val dialog = Dialog(this@ConversationActivity)
+                dialog.setContentView(R.layout.dialog_clear_chat)
+                dialog.setCancelable(true)
+                dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+                dialog.findViewById<Button>(R.id.no_btn).setOnClickListener {
+                    dialog.dismiss()
+                }
+                dialog.findViewById<Button>(R.id.yes_btn).setOnClickListener {
+                    deleteMessageOfCurrentSquad()
+                    dialog.dismiss()
+                }
+                dialog.show()
                 true
             }
             R.id.action_unmatch -> {
@@ -217,8 +213,40 @@ class ConversationActivity : BaseActivity() {
         }
     }
 
+    private fun deleteMessageOfCurrentSquad() {
 
-    private fun getEmoji() {
+        var disposable: Disposable? = null
+        Observable.create<String> { emitter ->
+            chatDao.updateWhenDeleted(true,System.currentTimeMillis(),roomId,"No messages",user.userDetails._id)
+            emitter.onNext("Chat updated")
+            messagesDao.deleteCurrentChat(roomId)
+            emitter.onNext("Messages deleted")
+            emitter.onComplete()
+        }.subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe(object : io.reactivex.Observer<String> {
+                override fun onComplete() {
+                    disposable?.dispose()
+                    "Chat is cleared".showToastLong(this@ConversationActivity)
+                }
+
+                override fun onSubscribe(d: Disposable) {
+                    disposable = d
+                }
+
+                override fun onNext(t: String) {
+                    Log.i("chats_deleted", t)
+                }
+
+                override fun onError(e: Throwable) {
+                    Log.i("chats_deleted_error", e.message!!)
+                }
+
+            })
+    }
+
+
+  /*  private fun getEmoji() {
         EmojiCompat.get().registerInitCallback(object : EmojiCompat.InitCallback() {
             override fun onInitialized() {
                 val compat = EmojiCompat.get()
@@ -227,7 +255,7 @@ class ConversationActivity : BaseActivity() {
             }
         })
 
-    }
+    }*/
 
     private fun sendMessage() {
         if (input_chat.getTrimmedText() == "") {
@@ -243,7 +271,7 @@ class ConversationActivity : BaseActivity() {
         message["date"] = System.currentTimeMillis()
         message["msgStatus"] = 0
         input_chat.setText("")
-        GlobalListeners.sendMessages(roomId,message)
+        GlobalListeners.sendMessages(roomId, message)
         /*FirebaseFirestore.getInstance()
             .collection("chat_new")
             .document(roomId)
@@ -261,24 +289,21 @@ class ConversationActivity : BaseActivity() {
 
     override fun onPause() {
         super.onPause()
-        disposable?.dispose()
-    }
-
-
-    override fun onBackPressed() {
-        super.onBackPressed()
-        val chatDao = AppDatabase.getInstance()?.getChatsDao()
         val disposable = Completable.fromAction {
-            chatDao?.getChat(roomId)?.
-                subscribeOn(Schedulers.io())
-                ?.subscribe {chatModel->
-                    chatModel.isRead = true
-                    chatDao.update(chatModel)
+            chatDao.updateIsRead(true, roomId)
+        }.subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribeWith(object : DisposableCompletableObserver() {
+                override fun onComplete() {
+                    Log.i("db_is_read", "updated")
                 }
-        }.subscribeOn(Schedulers.io()).subscribe {}
 
+                override fun onError(e: Throwable) {
+                    Log.i("db_is_read", e.message!!)
+                }
+
+            })
     }
-
 
 }
 

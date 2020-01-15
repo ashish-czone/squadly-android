@@ -8,6 +8,7 @@ import android.os.Build
 import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import java.text.SimpleDateFormat
 import java.util.*
 
 
@@ -27,10 +28,39 @@ fun EditText.checkWithET(checkValue:String?):Boolean{
 
 }
 
+@Suppress("DEPRECATION")
 fun Drawable.setColorFilter(color: Int) {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
         this.colorFilter = BlendModeColorFilter(color, BlendMode.SRC_IN)
     } else {
         this.setColorFilter(color, PorterDuff.Mode.SRC_IN)
+    }
+}
+
+fun Long.showTime(): String {
+    val messageTime = Calendar.getInstance()
+    val currentTime = Calendar.getInstance()
+    currentTime.time = Date()
+    messageTime.time = Date(this)  // message time "this"
+    val year = messageTime.get(Calendar.YEAR)
+    val yearNow = currentTime.get(Calendar.YEAR)
+    val yearDiff = yearNow - year
+    return if (yearDiff != 0) { // if year is not 0 then show full date
+        SimpleDateFormat("dd MMM yyyy", Locale.getDefault()).format(Date(this))
+    } else {
+        val monthNow = currentTime.get(Calendar.MONTH)
+        val month = messageTime.get(Calendar.MONTH)
+        val monthDiff = monthNow - month
+        if (monthDiff != 0) {  // if month is not 0 then show day and month
+            SimpleDateFormat("dd MMM", Locale.getDefault()).format(Date(this))
+        } else { // other wise show today time, yesterday and day/month
+            val dayNow = currentTime.get(Calendar.DAY_OF_MONTH)
+            val day = messageTime.get(Calendar.DAY_OF_MONTH)
+            when (dayNow - day) {
+                0 -> "Today"
+                1 -> "Yesterday"
+                else -> SimpleDateFormat("dd MMM", Locale.getDefault()).format(Date(this))
+            }
+        }
     }
 }

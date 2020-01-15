@@ -12,6 +12,7 @@ import com.czone.squadly.adapters.SquadsAdapter
 import com.czone.squadly.room_db.AppDatabase
 import com.czone.squadly.room_db.tables.ChatsModel
 import com.czone.squadly.utils.AppPreferences
+import com.czone.squadly.utils.GlobalListeners
 import com.czone.squadly.view.fragments.BaseFragment
 import kotlinx.android.synthetic.main.fragment_chat.*
 
@@ -45,7 +46,7 @@ class ChatFragment : BaseFragment() {
             user = AppPreferences.getUser()!!
             val manager = LinearLayoutManager(activity)
             rv_squads.layoutManager = manager
-            adapter = SquadsAdapter(squadsList)
+            adapter = SquadsAdapter(squadsList,user.userDetails._id)
             rv_squads.adapter = adapter
             //showSquads()
             showCurrentSquads()
@@ -75,6 +76,11 @@ class ChatFragment : BaseFragment() {
             adapter.notifyDataSetChanged()
         })
 
+
+        AppDatabase.getInstance()?.getChatsDao()?.getSent()?.observe(this, Observer { chatList->
+            for(i in chatList)
+                GlobalListeners.getSquadChats(i.matchId,i.sent!!)
+        })
     }
 
     override fun onResume() {

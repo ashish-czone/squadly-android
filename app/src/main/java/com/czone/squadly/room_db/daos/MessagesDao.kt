@@ -17,16 +17,20 @@ interface MessagesDao {
     @Delete
     fun delete(message: MessageModel)
 
-    @Query("Select * from Messages where match_id = :matchId")
-    fun getMessagesOfSquad(matchId: String): Flowable<List<MessageModel>>
+    @Query("Select * from Messages where match_id = :matchId order by date")
+    fun getMessagesOfSquad(matchId: String): LiveData<List<MessageModel>>
 
     @Query("Select * from Messages where match_id= :matchId order by date desc limit 1")
     fun getLastMessageOfSquad(matchId: String): LiveData<MessageModel>
+
 
     @Query("Select Count(*) from Messages where messageId= :messageId")
     fun getMessageExistOrNot(messageId: String): Int
 
     @Query("Select Max(date) from Messages where match_id = :matchId")
     fun getDateTimeOfSquad(matchId: String): Flowable<Long?>
+
+    @Query("Delete from Messages where match_id= :matchId")
+    fun deleteCurrentChat(matchId: String)
 
 }

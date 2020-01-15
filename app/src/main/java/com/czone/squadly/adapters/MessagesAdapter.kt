@@ -1,0 +1,110 @@
+package com.czone.squadly.adapters
+
+
+import androidx.recyclerview.widget.RecyclerView
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import com.czone.squadly.R
+import com.czone.squadly.room_db.tables.MessageModel
+import com.czone.squadly.utils.Utils
+import com.czone.squadly.utils.showTime
+import kotlinx.android.extensions.LayoutContainer
+import kotlinx.android.synthetic.main.item_chat_received.*
+import kotlinx.android.synthetic.main.item_squad_read.chat_message
+import java.text.SimpleDateFormat
+import java.util.*
+
+
+class MessagesAdapter(private var chats: List<MessageModel>, private var userId: String) :
+    RecyclerView.Adapter<MessagesAdapter.ChatViewHolder>() {
+
+
+    override fun getItemViewType(position: Int): Int {
+        return if (chats[position].senderId != null && chats[position].senderId!!.contentEquals(
+                userId
+            )
+        ) SENT
+        else RECEIVED
+
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ChatViewHolder {
+        val view: View = if (viewType == SENT) {
+            LayoutInflater.from(parent.context).inflate(
+                R.layout.item_chat_sent,
+                parent,
+                false
+            )
+        } else {
+            LayoutInflater.from(parent.context).inflate(
+                R.layout.item_chat_received,
+                parent,
+                false
+            )
+        }
+        return ChatViewHolder(view, viewType)
+    }
+
+    override fun onBindViewHolder(holder: ChatViewHolder, position: Int) {
+        holder.bind(chats, position)
+    }
+
+
+    override fun getItemCount(): Int {
+        return chats.size
+    }
+
+    class ChatViewHolder(override val containerView: View, private var viewType: Int) :
+        RecyclerView.ViewHolder(containerView), LayoutContainer {
+
+
+        fun bind(chats: List<MessageModel>, position: Int) {
+            val chat = chats[position]
+            val msgDate = Date(chat.date!!)
+            val formatter = SimpleDateFormat("MMM dd, yyyy", Locale.getDefault())
+            val msgDateCurrentString = formatter.format(msgDate)
+            var msgDatePrevious: String? = null
+
+            if (position != 0) {
+                val tempDatePrevious = Date(chats[position - 1].date!!)
+                msgDatePrevious = formatter.format(tempDatePrevious)
+            }
+
+            when {
+                position == 0 -> {
+                    current_time.visibility = View.VISIBLE
+                    current_time.text = chat.date?.showTime()
+                }
+                msgDateCurrentString != msgDatePrevious -> {
+                    current_time.visibility = View.VISIBLE
+                    current_time.text = chat.date?.showTime()
+                }
+                else -> {
+                    current_time.visibility = View.GONE
+                }
+            }
+            if (viewType == RECEIVED) {
+                if (position==0 || (position != 0 && chats[position - 1].senderId != chat.senderId)) {
+                    chat_sender_name.text = chat.sendName?.split(" ")?.get(0) ?: ""
+                    Utils.showProfilePic(chat_sender_pic, "profile_" + chat.senderId, "MALE")
+                    chat_sender_name.visibility = View.VISIBLE
+                    chat_sender_pic.visibility = View.VISIBLE
+                } else {
+                    chat_sender_name.visibility = View.GONE
+                    chat_sender_pic.visibility = View.INVISIBLE
+                }
+            }
+
+            chat_sent_time.text = Utils.convertLongToTime(chat.date!!, "h:mm a")
+            chat_message.text = chat.body
+        }
+
+
+    }
+
+    companion object {
+        private const val SENT = 0
+        private const val RECEIVED = 1
+    }
+}

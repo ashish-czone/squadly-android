@@ -36,7 +36,7 @@ class ClearChatDialogFragment: DialogFragment(){
                     dismiss()
 
                     val mContext = activity as ConversationActivity
-                    mContext.clearChat()
+                    //mContext.clearChat()
                 }
 
 

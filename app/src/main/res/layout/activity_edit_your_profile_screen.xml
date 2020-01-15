@@ -79,9 +79,9 @@
                     android:layout_marginTop="@dimen/_10sdp"
                     android:layout_marginEnd="@dimen/_5sdp"
                     android:layout_marginBottom="@dimen/_30sdp"
-                    android:paddingTop="@dimen/_30sdp"
                     android:gravity="center"
                     android:orientation="horizontal"
+                    android:paddingTop="@dimen/_30sdp"
                     android:weightSum="2">
 
                 <FrameLayout
@@ -105,7 +105,7 @@
                                 android:clickable="true"
                                 android:focusable="true"
                                 android:scaleType="centerCrop"
-                                android:src="@drawable/add" />
+                                android:src="@drawable/ic_add_photo" />
                     </androidx.cardview.widget.CardView>
 
                     <ProgressBar
@@ -129,17 +129,16 @@
                         android:layout_weight="1"
                         app:layoutManager="androidx.recyclerview.widget.GridLayoutManager" />
             </LinearLayout>
-            
-                <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:fontFamily="@font/notosans_medium"
-                        android:text="@string/drag"
-                        android:textColor="@color/light_grey"
-                        android:textSize="@dimen/_10sdp" />
 
-            
+            <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:fontFamily="@font/notosans_medium"
+                    android:text="@string/drag"
+                    android:textColor="@color/light_grey"
+                    android:textSize="@dimen/_10sdp" />
+
 
             <LinearLayout
                     android:id="@+id/input_name_wrapper"
@@ -157,9 +156,9 @@
                         android:paddingStart="@dimen/_20sdp"
                         android:paddingEnd="@dimen/_20sdp"
                         android:text="@string/name"
-                        android:textStyle="bold"
                         android:textColor="@color/light_grey"
-                        android:textSize="@dimen/_10sdp" />
+                        android:textSize="@dimen/_10sdp"
+                        android:textStyle="bold" />
 
                 <FrameLayout
                         android:layout_width="match_parent"
@@ -179,21 +178,14 @@
                             android:paddingEnd="0dp"
                             android:paddingBottom="@dimen/_15sdp">
 
-                        <LinearLayout
-                                android:layout_width="40dp"
-                                android:layout_height="wrap_content"
-                                android:gravity="center"
-                                android:orientation="horizontal">
 
-                            <ImageView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_gravity="center"
-                                    android:layout_marginEnd="@dimen/_5sdp"
-                                    android:src="@drawable/user_icon"
+                        <ImageView
+                                android:layout_width="@dimen/_21sdp"
+                                android:layout_height="@dimen/_21sdp"
+                                android:layout_gravity="center"
+                                android:layout_marginEnd="@dimen/_16sdp"
+                                android:background="@drawable/ic_name" />
 
-                                    />
-                        </LinearLayout>
 
                         <EditText
                                 android:id="@+id/input_name"
@@ -203,9 +195,9 @@
                                 android:clickable="false"
                                 android:focusable="false"
                                 android:inputType="text"
-                                android:textSize="@dimen/_14sdp"
                                 android:text="David"
-                                android:textColorHint="@color/subheading" />
+                                android:textColorHint="@color/subheading"
+                                android:textSize="@dimen/_14sdp" />
                     </LinearLayout>
                 </FrameLayout>
 
@@ -228,9 +220,9 @@
                         android:paddingStart="@dimen/_20sdp"
                         android:paddingEnd="@dimen/_20sdp"
                         android:text="@string/age"
-                        android:textStyle="bold"
                         android:textColor="@color/light_grey"
-                        android:textSize="@dimen/_10sdp" />
+                        android:textSize="@dimen/_10sdp"
+                        android:textStyle="bold" />
 
                 <FrameLayout
                         android:layout_width="match_parent"
@@ -249,21 +241,12 @@
                             android:paddingEnd="0dp"
                             android:paddingBottom="@dimen/_15sdp">
 
-                        <LinearLayout
-                                android:layout_width="40dp"
-                                android:layout_height="wrap_content"
-                                android:gravity="center"
-                                android:orientation="horizontal">
-
-                            <ImageView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_gravity="center"
-                                    android:layout_marginEnd="@dimen/_5sdp"
-                                    android:src="@drawable/calendar_icon"
-
-                                    />
-                        </LinearLayout>
+                        <ImageView
+                                android:layout_width="@dimen/_21sdp"
+                                android:layout_height="@dimen/_21sdp"
+                                android:layout_gravity="center"
+                                android:layout_marginEnd="@dimen/_16sdp"
+                                android:background="@drawable/ic_age" />
 
                         <EditText
                                 android:id="@+id/input_dob"
@@ -273,9 +256,9 @@
                                 android:clickable="false"
                                 android:focusable="false"
                                 android:hint="Your Age"
-                                android:textSize="@dimen/_14sdp"
                                 android:inputType="text"
-                                android:textColorHint="@color/light_grey" />
+                                android:textColorHint="@color/light_grey"
+                                android:textSize="@dimen/_14sdp" />
                     </LinearLayout>
                 </FrameLayout>
             </LinearLayout>
@@ -316,21 +299,12 @@
                         android:paddingEnd="0dp"
                         android:paddingBottom="@dimen/_15sdp">
 
-                    <LinearLayout
-                            android:layout_width="40dp"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:orientation="horizontal">
-
-                        <ImageView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_gravity="center"
-                                android:layout_marginEnd="@dimen/_5sdp"
-                                android:src="@drawable/work_icon"
-
-                                />
-                    </LinearLayout>
+                    <ImageView
+                            android:layout_width="@dimen/_21sdp"
+                            android:layout_height="@dimen/_21sdp"
+                            android:layout_gravity="center"
+                            android:layout_marginEnd="@dimen/_16sdp"
+                            android:background="@drawable/ic_job" />
 
                     <EditText
                             android:id="@+id/input_work"
@@ -338,9 +312,9 @@
                             android:layout_height="wrap_content"
                             android:background="@android:color/transparent"
                             android:hint="Job Profile"
-                            android:textSize="@dimen/_14sdp"
                             android:inputType="text"
-                            android:textColorHint="@color/light_grey" />
+                            android:textColorHint="@color/light_grey"
+                            android:textSize="@dimen/_14sdp" />
                 </LinearLayout>
 
                 <FrameLayout
@@ -359,21 +333,12 @@
                         android:paddingEnd="0dp"
                         android:paddingBottom="@dimen/_15sdp">
 
-                    <LinearLayout
-                            android:layout_width="40dp"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:orientation="horizontal">
-
-                        <ImageView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_gravity="center"
-                                android:layout_marginEnd="@dimen/_5sdp"
-                                android:src="@drawable/company_icon"
-
-                                />
-                    </LinearLayout>
+                    <ImageView
+                            android:layout_width="@dimen/_21sdp"
+                            android:layout_height="@dimen/_21sdp"
+                            android:layout_gravity="center"
+                            android:layout_marginEnd="@dimen/_16sdp"
+                            android:background="@drawable/ic_company" />
 
                     <EditText
                             android:id="@+id/input_company"
@@ -381,9 +346,9 @@
                             android:layout_height="wrap_content"
                             android:background="@android:color/transparent"
                             android:hint="Company/Industry"
-                            android:textSize="@dimen/_14sdp"
                             android:inputType="text"
-                            android:textColorHint="@color/light_grey" />
+                            android:textColorHint="@color/light_grey"
+                            android:textSize="@dimen/_14sdp" />
                 </LinearLayout>
 
                 <FrameLayout
@@ -409,9 +374,9 @@
                         android:paddingStart="@dimen/_20sdp"
                         android:paddingEnd="@dimen/_20sdp"
                         android:text="@string/college"
-                        android:textStyle="bold"
                         android:textColor="@color/light_grey"
-                        android:textSize="@dimen/_10sdp" />
+                        android:textSize="@dimen/_10sdp"
+                        android:textStyle="bold" />
 
                 <FrameLayout
                         android:layout_width="match_parent"
@@ -429,21 +394,12 @@
                         android:paddingEnd="0dp"
                         android:paddingBottom="@dimen/_15sdp">
 
-                    <LinearLayout
-                            android:layout_width="40dp"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:orientation="horizontal">
-
-                        <ImageView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_gravity="center"
-                                android:layout_marginEnd="@dimen/_5sdp"
-                                android:src="@drawable/school_icon"
-
-                                />
-                    </LinearLayout>
+                    <ImageView
+                            android:layout_width="@dimen/_21sdp"
+                            android:layout_height="@dimen/_21sdp"
+                            android:layout_gravity="center"
+                            android:layout_marginEnd="@dimen/_16sdp"
+                            android:background="@drawable/ic_college" />
 
                     <EditText
                             android:id="@+id/input_school"
@@ -452,8 +408,8 @@
                             android:background="@android:color/transparent"
                             android:hint="Your School/College"
                             android:inputType="text"
-                            android:textSize="@dimen/_14sdp"
-                            android:textColorHint="@color/light_grey" />
+                            android:textColorHint="@color/light_grey"
+                            android:textSize="@dimen/_14sdp" />
                 </LinearLayout>
 
                 <FrameLayout
@@ -479,9 +435,9 @@
                         android:paddingStart="@dimen/_20sdp"
                         android:paddingEnd="@dimen/_20sdp"
                         android:text="@string/about_me"
-                        android:textStyle="bold"
                         android:textColor="@color/light_grey"
-                        android:textSize="@dimen/_10sdp" />
+                        android:textSize="@dimen/_10sdp"
+                        android:textStyle="bold" />
 
                 <FrameLayout
                         android:layout_width="match_parent"
@@ -505,10 +461,10 @@
                             android:layout_height="@dimen/_120sdp"
                             android:background="@android:color/transparent"
                             android:gravity="top"
-                            android:textSize="@dimen/_14sdp"
                             android:hint="@string/brag"
                             android:inputType="text|textMultiLine"
-                            android:textColorHint="@color/light_grey" />
+                            android:textColorHint="@color/light_grey"
+                            android:textSize="@dimen/_14sdp" />
                 </LinearLayout>
 
                 <FrameLayout
@@ -534,9 +490,9 @@
                         android:paddingStart="@dimen/_20sdp"
                         android:paddingEnd="@dimen/_20sdp"
                         android:text="@string/my_pair"
-                        android:textStyle="bold"
                         android:textColor="@color/light_grey"
-                        android:textSize="@dimen/_10sdp" />
+                        android:textSize="@dimen/_10sdp"
+                        android:textStyle="bold" />
 
                 <FrameLayout
                         android:layout_width="match_parent"
@@ -579,13 +535,16 @@
                             android:textColor="@color/subheading"
                             android:textSize="@dimen/_14sdp" />
 
-                    <ImageView
+                    <androidx.appcompat.widget.AppCompatImageView
                             android:id="@+id/link"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
+                            android:layout_width="@dimen/_35sdp"
+                            android:layout_height="@dimen/_35sdp"
                             android:clickable="true"
                             android:focusable="true"
-                            android:src="@drawable/link_icon" />
+                            android:padding="@dimen/_4sdp"
+                            android:scaleType="centerInside"
+                            android:background="@drawable/bg_round_unpair"
+                            android:src="@drawable/ic_unpair" />
                 </LinearLayout>
 
                 <FrameLayout
