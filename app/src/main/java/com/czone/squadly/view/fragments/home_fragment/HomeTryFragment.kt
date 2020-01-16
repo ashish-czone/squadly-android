@@ -15,7 +15,6 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.databinding.DataBindingUtil
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
 import androidx.viewpager2.widget.ViewPager2
 
 import com.czone.squadly.R
@@ -23,9 +22,11 @@ import com.czone.squadly.adapters.SliderAdapter
 import com.czone.squadly.api.ApiService
 import com.czone.squadly.databinding.FragmentHomeTryBinding
 import com.czone.squadly.listeners.OnReportSentListener
-import com.czone.squadly.models.Squad
 import com.czone.squadly.models.SquadUsersModel
 import com.czone.squadly.models.User
+import com.czone.squadly.response_models.get_squads_response.Data
+import com.czone.squadly.response_models.get_squads_response.GetSquadsResponse
+import com.czone.squadly.response_models.get_squads_response.UserData
 import com.czone.squadly.utils.AppConstants.pauseTill
 import com.czone.squadly.utils.AppConstants.paused
 import com.czone.squadly.utils.AppPreferences
@@ -33,12 +34,10 @@ import com.czone.squadly.utils.Utils
 import com.czone.squadly.utils.showToastLong
 import com.czone.squadly.view.activities.home.HomeActivity
 import com.czone.squadly.view.activities.its_match_screen.ItsMatchActivity
+import com.czone.squadly.view.fragments.BaseFragment
 import com.czone.squadly.view.fragments.report_dialog_fragment.ReportDialogFragment
-import com.czone.squadly.view_model.BaseViewModel
-import com.czone.squadly.view_model.FirestoreViewModel
 import com.google.gson.Gson
 import com.google.gson.JsonObject
-import com.google.gson.reflect.TypeToken
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.schedulers.Schedulers
@@ -48,17 +47,15 @@ import kotlinx.android.synthetic.main.layout_empty_home.view.*
 /**
  * A simple [Fragment] subclass.
  */
-class HomeTryFragment : Fragment() {
+class HomeTryFragment : BaseFragment() {
 
 
     private var user: User? = null
-    private var squads: List<Squad> = mutableListOf()
+    private var squads: List<Data?>? = mutableListOf()
     private var compositeDisposable = CompositeDisposable()
     private var currentIndex: Int = 0
-    private lateinit var baseViewModel: BaseViewModel
     private lateinit var homeActivity: HomeActivity
     private lateinit var binding: FragmentHomeTryBinding
-    private lateinit var firebaseViewModel: FirestoreViewModel
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -73,12 +70,26 @@ class HomeTryFragment : Fragment() {
         super.onActivityCreated(savedInstanceState)
         hideSquadLayout()
         homeActivity = activity as HomeActivity
-        baseViewModel = ViewModelProviders.of(activity!!).get(BaseViewModel::class.java)
-        firebaseViewModel = ViewModelProviders.of(this).get(FirestoreViewModel::class.java)
         handlingUpdatedData()
+        handlingResponse()
         showShimmer()
         user = AppPreferences.getUser()
-        firebaseViewModel.getCurrentStatus(user?.userDetails?._id)
+        fireStoreViewModel?.getCurrentStatus(user?.userDetails?._id)
+    }
+
+    private fun handlingResponse() {
+        baseViewModel?.modelResponse?.observe(this, Observer {response ->
+
+            if(response.success){
+                if(response.data is GetSquadsResponse)
+                    showResult(response.data as GetSquadsResponse)
+            }
+            else if(response.error){
+                if(response.data is GetSquadsResponse)
+                    showResult(response.data as GetSquadsResponse)
+            }
+
+        })
     }
 
     private fun initViewsIfNotPaused() {
@@ -90,7 +101,7 @@ class HomeTryFragment : Fragment() {
         user = AppPreferences.getUser()!!
 
         like_btn.setOnClickListener {
-            if (squads.isEmpty()) {
+            if (squads?.isEmpty()!!) {
                 Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
                     .show()
                 return@setOnClickListener
@@ -99,7 +110,7 @@ class HomeTryFragment : Fragment() {
             unlike_btn.isEnabled = false
             report_button.isEnabled = false
             share_button.isEnabled = false
-            like_background.setBackgroundResource(R.drawable.liked)
+            like_background.setBackgroundResource(R.drawable.ic_like)
             like_background.visibility = View.VISIBLE
             seenSquad()
             showShimmer()
@@ -112,7 +123,7 @@ class HomeTryFragment : Fragment() {
         }
 
         unlike_btn.setOnClickListener {
-            if (squads.isEmpty()) {
+            if (squads?.isEmpty()!!) {
                 Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
                     .show()
                 return@setOnClickListener
@@ -121,7 +132,7 @@ class HomeTryFragment : Fragment() {
             unlike_btn.isEnabled = false
             report_button.isEnabled = false
             share_button.isEnabled = false
-            unlike_background.setBackgroundResource(R.drawable.disliked)
+            unlike_background.setBackgroundResource(R.drawable.ic_dislike)
             unlike_background.visibility = View.VISIBLE
             uneenSquad()
             showShimmer()
@@ -137,7 +148,7 @@ class HomeTryFragment : Fragment() {
 
 
         report_button.setOnClickListener {
-            if (squads.isEmpty()) {
+            if (squads?.isEmpty()!!) {
                 Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
                     .show()
                 return@setOnClickListener
@@ -151,16 +162,16 @@ class HomeTryFragment : Fragment() {
                 })
 
             val bundle = Bundle()
-            bundle.putString("squad_id", squads[currentIndex]._id)
-            bundle.putString("squad_user1", squads[currentIndex].user1.userDetails.name)
-            bundle.putString("squad_user2", squads[currentIndex].user2.userDetails.name)
+            bundle.putString("squad_id", squads?.get(currentIndex)?.id)
+            bundle.putString("squad_user1", squads?.get(currentIndex)?.userData1?.userDetails?.name)
+            bundle.putString("squad_user2", squads?.get(currentIndex)?.userData2?.userDetails?.name)
             reportFragment.arguments = bundle
             reportFragment.show(fragmentManager!!, "Title")
 
         }
 
         share_button.setOnClickListener {
-            if (squads.isEmpty()) {
+            if (squads?.isEmpty()!!) {
                 Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
                     .show()
                 return@setOnClickListener
@@ -169,7 +180,7 @@ class HomeTryFragment : Fragment() {
                 action = Intent.ACTION_SEND
                 putExtra(
                     Intent.EXTRA_TEXT,
-                    "Find ${squads[currentIndex].user1.userDetails.name} & ${squads[currentIndex].user2.userDetails.name} or other nice people to hang out with on Squadly.\n" +
+                    "Find ${squads?.get(currentIndex)?.userData1?.userDetails?.name} & ${squads?.get(currentIndex)?.userData2?.userDetails?.name} or other nice people to hang out with on Squadly.\n" +
                             "Download here: <link>"
                 )
                 type = "text/plain"
@@ -184,7 +195,7 @@ class HomeTryFragment : Fragment() {
     }
 
     private fun handlingUpdatedData() {
-        firebaseViewModel.isPaused.observe(this, Observer {
+        fireStoreViewModel?.isPaused?.observe(this, Observer {
             hideShimmer()
             if (it[paused] as Boolean) {
                 Log.i("is_boarded", "if account paused")
@@ -242,40 +253,33 @@ class HomeTryFragment : Fragment() {
     }
 
     private fun getNextSquads() {
-        if (squads.isEmpty() || currentIndex >= squads.size) {
+        if (squads?.isEmpty()!! || currentIndex >= squads?.size!!) {
             currentIndex = 0
             showShimmer()
 
             val request: MutableMap<String, Any?> = mutableMapOf(
                 "_id" to user?.userDetails?._id
             )
-            compositeDisposable.add(
-                ApiService.instance.getSquad(request)
-                    .subscribeOn(Schedulers.io())
-                    .observeOn(AndroidSchedulers.mainThread())
-                    .subscribe(
-                        { result -> showResult(result) },
-                        { error -> showError(error.message) }
-                    ))
+            baseViewModel?.getSquads(request)
         } else {
             showSquad()
         }
 
     }
 
-    private fun showResult(result: JsonObject) {
+    private fun showResult(result: GetSquadsResponse) {
         hideShimmer()
 
-        if (result["success"].asBoolean) {
-            val listType = object : TypeToken<List<Squad>>() {}.type
-            squads = Gson().fromJson(result["data"], listType)
+        if (result.success!!) {
+//            val listType = object : TypeToken<List<Squad>>() {}.type
+            squads = result.data
             empty_home.visibility = View.GONE
             showSquad()
 
-        } else if (!result["success"].asBoolean) {
+        } else if (!result.success!!) {
             empty_home.visibility = View.VISIBLE
             val duration = Toast.LENGTH_SHORT
-            Toast.makeText(context, result["message"].toString(), duration)
+            Toast.makeText(context, result.message, duration)
                 .show()
         }
 
@@ -283,16 +287,16 @@ class HomeTryFragment : Fragment() {
 
     }
 
-    private fun showError(error: String?) {
+  /*  private fun showError(error: String?) {
         hideShimmer()
         empty_home.visibility = View.VISIBLE
         Log.e("error", error!!)
         error.showToastLong(homeActivity)
-    }
+    }*/
 
     private fun showSquad() {
 
-        if (squads.count() == 0) {
+        if (squads?.count() == 0) {
             hideSquadLayout()
             empty_home.visibility = View.VISIBLE
             return
@@ -300,7 +304,7 @@ class HomeTryFragment : Fragment() {
             showSquadLayout()
         }
 
-        val squad = squads[currentIndex]
+        val squad = squads?.get(currentIndex)
 
 //        Picasso.get().load("https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/profile_2130699300289688").into(profile1_pic)
         //Picasso.get().load(squad.user1!!.userDetails.profile_pic).into(profile1_pic)
@@ -308,18 +312,17 @@ class HomeTryFragment : Fragment() {
 
         val adapter =
             SliderAdapter(
-                context,
-                squad.user1.userDetails.images,
+                squad?.userData1?.userDetails?.images,
                 this.onUser1ImageClick,
-                squad.user1.userDetails.gender!!
+                squad?.userData1?.userDetails?.gender!!
             )
 
 
         user1_slider.adapter = adapter
-        if (squad.user1.userDetails.images.count() > 1) {
+        if (squad.userData1?.userDetails?.images?.size!! > 1) {
 
             for (i in 0 until user1_slider_indicator.childCount) {
-                if (i < squad.user1.userDetails.images.count()) {
+                if (i < squad.userData1?.userDetails?.images?.size!!) {
                     user1_slider_indicator.getChildAt(i).visibility = View.VISIBLE
                 } else {
                     user1_slider_indicator.getChildAt(i).visibility = View.GONE
@@ -327,7 +330,7 @@ class HomeTryFragment : Fragment() {
 
             }
             val lastImage =
-                (user1_slider_indicator.getChildAt(squad.user1.userDetails.images.count() - 1) as ImageView)
+                (user1_slider_indicator.getChildAt(squad.userData1?.userDetails?.images?.size!! - 1) as ImageView)
             val lp = lastImage.layoutParams as ViewGroup.MarginLayoutParams
             lp.setMargins(0, 0, 0, 0)
             lastImage.layoutParams = lp
@@ -341,7 +344,7 @@ class HomeTryFragment : Fragment() {
             //override method(s) what you need it
             override fun onPageSelected(position: Int) {
                 super.onPageSelected(position)
-                for (i in 0 until squad.user1.userDetails.images.count()) {
+                for (i in 0 until squad.userData1?.userDetails?.images?.size!!) {
                     if (i == position) {
                         (user1_slider_indicator.getChildAt(i) as ImageView).setImageResource(R.drawable.white_dot)
                     } else {
@@ -353,8 +356,8 @@ class HomeTryFragment : Fragment() {
 
         })
 
-        //profile1_text.text = squad.user1.userDetails.name
-        //profile1_subtext.text = ("${squad.user1.userDetails.age}, ${squad.user1.userDetails.gender?.capFirst()}")
+        //profile1_text.text = squad.userData1?userDetails.name
+        //profile1_subtext.text = ("${squad.userData1?userDetails.age}, ${squad.userData1?userDetails.gender?.capFirst()}")
 
         /*Picasso.get().load("http://i.imgur.com/DvpvklR.png").into(profile2_pic)
         Picasso.get().load(squad.user2!!.userDetails.profile_pic).into(profile2_pic)
@@ -363,10 +366,10 @@ class HomeTryFragment : Fragment() {
         //profile2_text.text = squad.user2.userDetails.name
         //profile2_subtext.text = ("${squad.user2.userDetails.age}, ${squad.user2.userDetails.gender?.capFirst()}")
 
-        if (squad.user2.userDetails.images.count() > 1) {
+        if (squad.userData2?.userDetails?.images?.count()!! > 1) {
 
             for (i in 0 until user2_slider_indicator.childCount) {
-                if (i < squad.user2.userDetails.images.count()) {
+                if (i < squad.userData2?.userDetails?.images?.count()!!) {
                     user2_slider_indicator.getChildAt(i).visibility = View.VISIBLE
                 } else {
                     user2_slider_indicator.getChildAt(i).visibility = View.GONE
@@ -374,7 +377,7 @@ class HomeTryFragment : Fragment() {
 
             }
             val lastImage =
-                (user2_slider_indicator.getChildAt(squad.user2.userDetails.images.count() - 1) as ImageView)
+                (user2_slider_indicator.getChildAt(squad.userData2?.userDetails?.images?.count()!! - 1) as ImageView)
             val lp = lastImage.layoutParams as ViewGroup.MarginLayoutParams
             lp.setMargins(0, 0, 0, 0)
             lastImage.layoutParams = lp
@@ -383,10 +386,9 @@ class HomeTryFragment : Fragment() {
         }
         val adapter2 =
             SliderAdapter(
-                context,
-                squad.user2.userDetails.images,
+                squad.userData2?.userDetails?.images,
                 this.onUser2ImageClick,
-                squad.user2.userDetails.gender!!
+                squad.userData2?.userDetails?.gender!!
             )
         user2_slider.adapter = adapter2
 
@@ -394,7 +396,7 @@ class HomeTryFragment : Fragment() {
             //override method(s) what you need it
             override fun onPageSelected(position: Int) {
                 super.onPageSelected(position)
-                for (i in 0 until squad.user2.userDetails.images.count()) {
+                for (i in 0 until squad.userData2?.userDetails?.images?.count()!!) {
                     if (i == position) {
                         (user2_slider_indicator.getChildAt(i) as ImageView).setImageResource(R.drawable.white_dot)
                     } else {
@@ -406,11 +408,11 @@ class HomeTryFragment : Fragment() {
 
         })
 
-        showUser(squad, squad.user1)
+        showUser(squad, squad.userData1!!)
     }
 
     private fun seenSquad() {
-        if (squads.isEmpty() || currentIndex > (squads.count() - 1)) {
+        if (squads?.isEmpty()!! || currentIndex > (squads?.count()!! - 1)) {
             Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
                 .show()
             return
@@ -421,7 +423,7 @@ class HomeTryFragment : Fragment() {
         val seenSquadRequest: MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
             "self_squad_id" to user?.userDetails?.squad_id.toString(),
-            "squad_id" to squads[currentIndex]._id,
+            "squad_id" to squads?.get(currentIndex)?.id,
             "action" to "LIKE"
         )
 
@@ -444,7 +446,7 @@ class HomeTryFragment : Fragment() {
         if (json["success"].asBoolean) {
             if (json["is_squad_group"].asBoolean) {
                 val intent = Intent(context, ItsMatchActivity::class.java)
-                ItsMatchActivity.squad = squads[currentIndex]
+                //ItsMatchActivity.squad = squads?.get(currentIndex)
                 ItsMatchActivity.roomId = json["match_id"].asString
                 startActivity(intent)
             }
@@ -477,7 +479,7 @@ class HomeTryFragment : Fragment() {
     }
 
     private fun uneenSquad() {
-        if (squads.isEmpty()) {
+        if (squads?.isEmpty()!!) {
             Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
                 .show()
             return
@@ -487,7 +489,7 @@ class HomeTryFragment : Fragment() {
         val unseenSquadRequest: MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
             "self_squad_id" to user?.userDetails?.squad_id.toString(),
-            "squad_id" to squads[currentIndex]._id,
+            "squad_id" to squads?.get(currentIndex)?.id,
             "action" to "PASS"
         )
 
@@ -530,7 +532,7 @@ class HomeTryFragment : Fragment() {
     }
 
     val onUser1ImageClick: () -> Unit = {
-        if (squads.isEmpty()) {
+        if (squads?.isEmpty()!!) {
             Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
                 .show()
 
@@ -543,13 +545,13 @@ class HomeTryFragment : Fragment() {
             txt3.setTextColor(Color.parseColor("#C8CDD2"))
             val txt4 = block_user2.getChildAt(1) as TextView
             txt4.setTextColor(Color.parseColor("#C8CDD2"))
-            showUser(squads[currentIndex], squads[currentIndex].user1)
+            showUser(squads?.get(currentIndex), squads?.get(currentIndex)?.userData1!!)
         }
 
     }
 
     val onUser2ImageClick: () -> Unit = {
-        if (squads.isEmpty()) {
+        if (squads?.isEmpty()!!) {
             Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
                 .show()
 
@@ -562,13 +564,13 @@ class HomeTryFragment : Fragment() {
             txt3.setTextColor(Color.parseColor("#333333"))
             val txt4 = block_user2.getChildAt(1) as TextView
             txt4.setTextColor(Color.parseColor("#333333"))
-            showUser(squads[currentIndex], squads[currentIndex].user2)
+            showUser(squads?.get(currentIndex), squads?.get(currentIndex)?.userData2!!)
         }
 
     }
 
-    private fun showUser(squad: Squad, squadUser: User) {
-        binding.squadUsers = SquadUsersModel(squad.user1, squad.user2, squadUser)
+    private fun showUser(squad: Data?, squadUser: UserData) {
+        binding.squadUsers = SquadUsersModel(squad?.userData1!!, squad.userData2!!, squadUser)
         binding.invalidateAll()
         /*if (squadUser.userDetails.work?.job_profile == null || squadUser.userDetails.work?.job_profile == "") {
             home_work_profile.visibility = View.GONE
@@ -587,8 +589,8 @@ class HomeTryFragment : Fragment() {
         }*/
         //home_education.text = squadUser.userDetails.college?.college_name
         home_location.text = (Utils.calculateDistance(
-            squadUser.userDetails.location.coordinates[1],
-            squadUser.userDetails.location.coordinates[0],
+            squadUser.userDetails?.location?.coordinates?.get(1)!!,
+            squadUser.userDetails?.location?.coordinates?.get(0)!!,
             user?.userDetails?.location!!.coordinates[1],
             user?.userDetails?.location!!.coordinates[0]
         ).toString() + " Kms away")
@@ -634,7 +636,7 @@ class HomeTryFragment : Fragment() {
     }
 
     private fun showResumeError(error: String?) {
-        Log.e("error", error)
+        Log.e("error", error!!)
     }
 
 }

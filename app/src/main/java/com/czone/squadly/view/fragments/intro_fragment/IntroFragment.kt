@@ -6,9 +6,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.czone.squadly.R
+import com.czone.squadly.utils.AppConstants.page
 
-
-private const val page = "page"
 
 class IntroFragment : Fragment() {
 

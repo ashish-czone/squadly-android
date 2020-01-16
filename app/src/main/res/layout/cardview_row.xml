@@ -11,7 +11,7 @@
         android:clickable="true"
         android:focusable="true">
 
-    <ImageView
+    <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/plusBtn"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -26,24 +26,24 @@
             android:layout_height="wrap_content"
             app:cardCornerRadius="@dimen/_5sdp">
 
-        <ImageView
+        <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/image_holder"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:scaleType="centerCrop" />
     </androidx.cardview.widget.CardView>
 
-    <ImageView
+    <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/removeBtn"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="@dimen/_18sdp"
+            android:layout_height="@dimen/_18sdp"
             android:layout_gravity="top|end"
             android:layout_margin="@dimen/_6sdp"
             android:clickable="true"
             android:elevation="@dimen/_6sdp"
             android:focusable="true"
-            android:scaleType="center"
-            android:src="@drawable/remove" />
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_remove" />
 
     <ProgressBar
             android:id="@+id/imgLoader"

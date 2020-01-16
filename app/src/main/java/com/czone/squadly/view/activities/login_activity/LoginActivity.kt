@@ -131,7 +131,8 @@ class LoginActivity : BaseActivity() {
     private fun handlingResponse() {
         baseViewModel?.getResponse()?.observe(this, Observer { response ->
             baseViewModel?.hideProgressDialog()
-            if (response.success) showResult(response.data!!)
+            if (response.success)
+                showResult(response.data!!)
             else if (response.error) showError(response.errorMessage)
         })
     }

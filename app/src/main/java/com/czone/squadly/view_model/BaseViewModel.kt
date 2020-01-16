@@ -9,22 +9,21 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
-import com.czone.squadly.utils.AppConstants
-import com.czone.squadly.utils.AppPreferences
-import com.czone.squadly.utils.ResponseStatus
-import com.czone.squadly.utils.Utils
+import com.czone.squadly.response_models.FileUploadResponse
+import com.czone.squadly.response_models.get_squads_response.GetSquadsResponse
+import com.czone.squadly.utils.*
 import com.google.gson.JsonObject
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.schedulers.Schedulers
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
-import retrofit2.http.Part
 
 class BaseViewModel : ViewModel() {
 
     private val compositeDisposable = CompositeDisposable()
     private val response = MutableLiveData<ResponseStatus>()
+    val modelResponse = MutableLiveData<ResponseModelStatus>()
     private var dialog: Dialog? = null
 
 
@@ -203,20 +202,21 @@ class BaseViewModel : ViewModel() {
         )
     }
 
-    fun fileUpload(@Part filePart: MultipartBody.Part, @Part("bucket") bucket: RequestBody, @Part("key") key: RequestBody) {
+    fun fileUpload(filePart: MultipartBody.Part,bucket: RequestBody,key: RequestBody) {
         compositeDisposable.add(ApiService.upload().fileUpload(filePart, bucket, key)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe(
                 { result ->
-                    response.value = ResponseStatus(
+                    modelResponse.value = ResponseModelStatus(
                         success = true,
                         data = result
                     )
                 },
                 { error ->
-                    response.value = ResponseStatus(
+                    modelResponse.value = ResponseModelStatus(
                         error = true,
+                        data = FileUploadResponse(success = false,error = error.message!!),
                         errorMessage = error.message
                     )
                 }
@@ -288,6 +288,26 @@ class BaseViewModel : ViewModel() {
         )
     }
 
+    fun getSquads(request: MutableMap<String, Any?>){
+
+        compositeDisposable.add(ApiService.instance.getSquads(request).subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe(
+                { result ->
+                    modelResponse.value = ResponseModelStatus(
+                        success = true,
+                        data = result as GetSquadsResponse
+                    )
+                },
+                { error ->
+                    modelResponse.value = ResponseModelStatus(
+                        error = true,
+                        data = GetSquadsResponse(message = error.message,success = false),
+                        errorMessage = error.message
+                    )
+                }
+            ))
+    }
 
     fun sendFCMTokenToServer(token: String) {
         val user = AppPreferences.getUser() ?: return

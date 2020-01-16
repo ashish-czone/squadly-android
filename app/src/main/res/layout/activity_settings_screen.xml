@@ -114,8 +114,7 @@
                         android:layout_height="wrap_content"
                         android:checked="true"
                         android:switchMinWidth="@dimen/_40sdp"
-                        android:thumbTint="@color/colorAccent"
-                        android:trackTint="#805252C3" />
+                        android:thumbTint="@color/colorAccent"/>
 
             </LinearLayout>
 
@@ -149,8 +148,7 @@
                         android:layout_height="wrap_content"
                         android:checked="false"
                         android:switchMinWidth="@dimen/_40sdp"
-                        android:thumbTint="@color/colorAccent"
-                        android:trackTint="#805252C3" />
+                        android:thumbTint="@color/colorAccent" />
             </LinearLayout>
 
             <FrameLayout

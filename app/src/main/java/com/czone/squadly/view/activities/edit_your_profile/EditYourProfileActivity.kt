@@ -9,9 +9,6 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import android.util.Log
 import android.widget.*
 import com.czone.squadly.models.User
-import io.reactivex.android.schedulers.AndroidSchedulers
-import io.reactivex.schedulers.Schedulers
-import com.czone.squadly.api.ApiService
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import io.reactivex.disposables.Disposable
@@ -36,6 +33,7 @@ import com.czone.squadly.BuildConfig
 import com.czone.squadly.R
 import com.czone.squadly.adapters.ProfilePicsGridAdapter
 import com.czone.squadly.listeners.OnPicUploadListener
+import com.czone.squadly.response_models.FileUploadResponse
 import com.czone.squadly.utils.*
 import com.czone.squadly.utils.AppConstants.CAMERA_PERMISSIONS_RESULT
 import com.czone.squadly.utils.AppConstants.CAMERA_REQUEST_CODE
@@ -46,7 +44,6 @@ import com.czone.squadly.view.activities.BaseActivity
 import com.czone.squadly.view.activities.unpair_screen.UnPairActivity
 import com.czone.squadly.view.activities.view_profile_of_partner_screen.ViewProfileOfPartnerActivity
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.activity_edit_your_profile_screen.progressBar_cyclic
 import kotlinx.android.synthetic.main.cardview_row.*
 import okhttp3.MediaType
 import okhttp3.MultipartBody
@@ -200,7 +197,6 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
         toolbar_edit_profile.setNavigationOnClickListener {
             //NavUtils.navigateUpFromSameTask(this)
             onBackPressed()
-            progressBar_cyclic.visibility = View.VISIBLE
         }
 
 
@@ -242,6 +238,18 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
             if (response.success) showResult(response.data!!)
             else if (response.error) showError(response.errorMessage)
         })
+
+        baseViewModel?.modelResponse?.observe(this, Observer { modelResponse ->
+            baseViewModel?.hideProgressDialog()
+            if(modelResponse.success){
+                if(modelResponse.data is FileUploadResponse)
+                    showUploadResult(modelResponse.data as FileUploadResponse)
+            }
+            else if(modelResponse.error){
+                if(modelResponse.data is FileUploadResponse)
+                    showUploadResult(modelResponse.data as FileUploadResponse)
+            }
+        })
     }
 
     override fun onBackPressed() {
@@ -258,6 +266,7 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
     }
 
     override fun removeImage(position: Int) {
+        isEdited = true
         images.removeAt(position + 1)
         mAdapter.data = images
         mAdapter.notifyDataSetChanged()
@@ -324,7 +333,7 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
                         }
                     }
                 } else {
-                    Toast.makeText(this, "Permissions granted.", Toast.LENGTH_LONG).show()
+                    "Permission Granted".showToastLong(this)
                     captureFromCamera()
                 }
             }
@@ -353,7 +362,7 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
                         }
                     }
                 } else {
-                    Toast.makeText(this, "Permissions garanted.", Toast.LENGTH_LONG).show()
+                    "Permission Granted".showToastLong(this)
                     pickFromGallery()
                 }
             }
@@ -372,12 +381,9 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
     private fun pickFromGallery() {
         //Create an Intent with action as ACTION_PICK
         val intent = Intent(Intent.ACTION_PICK)
-        // Sets the type as image/*. This ensures only components of type image are selected
         intent.type = "image/*"
-        //We pass an extra array with the accepted mime types. This will ensure only components with these MIME types as targeted.
         val mimeTypes = arrayOf("image/jpeg", "image/png")
         intent.putExtra(Intent.EXTRA_MIME_TYPES, mimeTypes)
-        // Launching the Intent
         startActivityForResult(intent, GALLERY_REQUEST_CODE)
 
     }
@@ -424,16 +430,15 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
     public override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         // Result code is RESULT_OK only if the user selects an Image
-        if (resultCode == Activity.RESULT_OK)
+        if (data!=null && resultCode == Activity.RESULT_OK)
             when (requestCode) {
                 GALLERY_REQUEST_CODE -> {
                     //data.getData return the content URI for the selected Image
-                    val selectedImage = data!!.data
+                    val selectedImage = data.data
 
                     val filePathColumn = arrayOf(MediaStore.Images.Media.DATA)
                     // Get the cursor
-                    val cursor =
-                        contentResolver.query(selectedImage!!, filePathColumn, null, null, null)
+                    val cursor = contentResolver.query(selectedImage!!, filePathColumn, null, null, null)
                     // Move to first row
                     cursor!!.moveToFirst()
                     //Get the column index of MediaStore.Images.Media.DATA
@@ -511,8 +516,7 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
         if (selectedImageIndex == 0) {
             imgLoaderMain.visibility = View.VISIBLE
         } else {
-            val holder =
-                image_recycler_view.findViewHolderForAdapterPosition(selectedImageIndex - 1) as ProfilePicsGridAdapter.MyViewHolder
+            val holder = image_recycler_view.findViewHolderForAdapterPosition(selectedImageIndex - 1) as ProfilePicsGridAdapter.MyViewHolder
             holder.imgLoader.visibility = View.VISIBLE
         }
 
@@ -532,29 +536,29 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
 
         if (selectedImageIndex == 0) {
             imageUploadKey = "profile_" + user?.userDetails?._id
-            key = RequestBody.create(MultipartBody.FORM, "profile_" + user?.userDetails?._id)
+            key = RequestBody.create(MultipartBody.FORM, imageUploadKey)
             Picasso.get().invalidate(Utils.getImageUrl(imageUploadKey))
         } else {
-            imageUploadKey =
-                "profile_" + user?.userDetails?._id + "_" + System.currentTimeMillis().toString()
+            imageUploadKey = "profile_" + user?.userDetails?._id + "_" + System.currentTimeMillis().toString()
             key = RequestBody.create(MultipartBody.FORM, imageUploadKey)
         }
 
-        //baseViewModel?.fileUpload(filePart, bucket, key)
-        disposable =
+        baseViewModel?.fileUpload(filePart, bucket, key)
+        /*disposable =
             ApiService.upload().fileUpload(filePart, bucket, key)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
                     { result -> showUploadResult(result) },
                     { error -> showUploadError(error.message) }
-                )
+                )*/
     }
 
-    private fun showUploadResult(json: JsonObject) {
+    private fun showUploadResult(fileUploadResponse: FileUploadResponse) {
+        // Log.d("response_file_upload",json.toString())
         if (selectedImageIndex == 0) {
             imgLoaderMain.visibility = View.GONE
-            if (json["success"].asBoolean) {
+            if (fileUploadResponse.success!!) {
                 isEdited = true
                 if (images.isEmpty()) {
                     images.add(imageUploadKey)
@@ -574,13 +578,13 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
 
             } else {
 
-                Toast.makeText(this, json["error"].toString(), Toast.LENGTH_LONG).show()
+                Toast.makeText(this, fileUploadResponse.error, Toast.LENGTH_LONG).show()
             }
         } else {
             val holder =
                 image_recycler_view.findViewHolderForAdapterPosition(selectedImageIndex - 1) as ProfilePicsGridAdapter.MyViewHolder
             holder.imgLoader.visibility = View.GONE
-            if (json["success"].asBoolean) {
+            if (fileUploadResponse.success!!) {
                 isEdited = true
                 images.add(imageUploadKey)
                 mAdapter.data = images
@@ -591,13 +595,13 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
                 imageViewSelected.setImageBitmap(null)
                 holder.image_holder.visibility = View.GONE
                 holder.plusBtn.visibility = View.VISIBLE
-                Toast.makeText(this, json["error"].toString(), Toast.LENGTH_LONG).show()
+                Toast.makeText(this, fileUploadResponse.error, Toast.LENGTH_LONG).show()
             }
         }
 
     }
 
-    private fun showUploadError(error: String?) {
+    /*private fun showUploadError(error: String?) {
         Log.e("error", error!!)
         if (selectedImageIndex != 0) {
             val holder =
@@ -610,10 +614,10 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
         }
 
         Toast.makeText(this, error.toString(), Toast.LENGTH_LONG).show()
-    }
+    }*/
 
     private fun showResult(json: JsonObject) {
-        progressBar_cyclic.visibility = View.GONE
+
         if (json["success"].asBoolean) {
             val user: User? = Gson().fromJson(json, User::class.java)
             AppPreferences.saveUser(user!!)

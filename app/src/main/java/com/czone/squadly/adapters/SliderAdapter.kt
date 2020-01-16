@@ -1,8 +1,6 @@
 package com.czone.squadly.adapters
 
 
-import android.content.Context
-import android.widget.TextView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -12,18 +10,18 @@ import com.czone.squadly.R
 import com.czone.squadly.utils.Utils
 
 
-class SliderAdapter(private val context: Context?, private val data: MutableList<String>, private var callback: (() -> Unit)?, private var gender: String) :
+class SliderAdapter(
+    private val data: List<String?>?,
+    private var callback: (() -> Unit)?,
+    private var gender: String
+) :
     RecyclerView.Adapter<SliderAdapter.MyViewHolder>() {
 
-    class MyViewHolder(internal var rowView: View) : RecyclerView.ViewHolder(rowView) {
+    class MyViewHolder(rowView: View) : RecyclerView.ViewHolder(rowView) {
 
-        var imageViewBackground: ImageView
-        var textViewDescription: TextView
+        var imageViewBackground: ImageView = itemView.findViewById(R.id.iv_auto_image_slider)
+        //var textViewDescription: TextView = itemView.findViewById(R.id.tv_auto_image_slider)
 
-        init {
-            imageViewBackground = itemView.findViewById(R.id.iv_auto_image_slider)
-            textViewDescription = itemView.findViewById(R.id.tv_auto_image_slider)
-        }
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyViewHolder {
@@ -41,13 +39,12 @@ class SliderAdapter(private val context: Context?, private val data: MutableList
 
     override fun onBindViewHolder(viewHolder: MyViewHolder, position: Int) {
         //holder.mTitle.text = data[position]
-        Utils.showProfilePic(viewHolder.imageViewBackground, data[position], gender)
+        Utils.showProfilePic(viewHolder.imageViewBackground, data?.get(position), gender)
     }
 
 
-    override fun getItemCount(): Int {
-        return data.count()
-    }
+    override fun getItemCount() = data?.count()!!
+
 
 
 

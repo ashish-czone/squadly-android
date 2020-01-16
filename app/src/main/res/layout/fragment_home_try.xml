@@ -2,7 +2,6 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto">
 
-
     <data>
 
         <variable
@@ -66,55 +65,54 @@
                                 android:orientation="vertical" />
                     </androidx.cardview.widget.CardView>
 
-                     <LinearLayout
-                             android:id="@+id/user1_slider_indicator"
-                             android:layout_width="wrap_content"
-                             android:layout_height="wrap_content"
-                             android:layout_margin="@dimen/_5sdp"
-                             android:background="@drawable/dot_indicator_bg"
-                             android:elevation="@dimen/_10sdp"
-                             android:orientation="vertical"
-                             android:padding="@dimen/_5sdp"
-                             android:visibility="@{squadUsers.dotsUser1, default=gone}"
-                             app:layout_constraintBottom_toBottomOf="@id/slider1_card"
-                             app:layout_constraintEnd_toEndOf="@id/slider1_card">
+                    <LinearLayout
+                            android:id="@+id/user1_slider_indicator"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="@dimen/_5sdp"
+                            android:background="@drawable/dot_indicator_bg"
+                            android:elevation="@dimen/_10sdp"
+                            android:orientation="vertical"
+                            android:padding="@dimen/_5sdp"
+                            android:visibility="@{squadUsers.dotsUser1, default=gone}"
+                            app:layout_constraintBottom_toBottomOf="@id/slider1_card"
+                            app:layout_constraintEnd_toEndOf="@id/slider1_card">
 
-                         <ImageView
-                                 android:layout_width="wrap_content"
-                                 android:layout_height="wrap_content"
-                                 android:layout_gravity="top|end"
-                                 android:layout_marginBottom="@dimen/_5sdp"
-                                 android:src="@drawable/white_dot" />
+                        <androidx.appcompat.widget.AppCompatImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="top|end"
+                                android:layout_marginBottom="@dimen/_5sdp"
+                                android:src="@drawable/white_dot" />
 
-                         <ImageView
-                                 android:layout_width="wrap_content"
-                                 android:layout_height="wrap_content"
-                                 android:layout_gravity="top|end"
-                                 android:layout_marginBottom="@dimen/_5sdp"
-                                 android:src="@drawable/white_dot" />
+                        <androidx.appcompat.widget.AppCompatImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="top|end"
+                                android:layout_marginBottom="@dimen/_5sdp"
+                                android:src="@drawable/white_dot" />
 
-                         <ImageView
-                                 android:layout_width="wrap_content"
-                                 android:layout_height="wrap_content"
-                                 android:layout_gravity="top|end"
-                                 android:layout_marginBottom="@dimen/_5sdp"
-                                 android:src="@drawable/white_dot" />
+                        <androidx.appcompat.widget.AppCompatImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="top|end"
+                                android:layout_marginBottom="@dimen/_5sdp"
+                                android:src="@drawable/white_dot" />
 
-                         <ImageView
-                                 android:layout_width="wrap_content"
-                                 android:layout_height="wrap_content"
-                                 android:layout_gravity="top|end"
-                                 android:layout_marginBottom="@dimen/_5sdp"
-                                 android:src="@drawable/white_dot" />
+                        <androidx.appcompat.widget.AppCompatImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="top|end"
+                                android:layout_marginBottom="@dimen/_5sdp"
+                                android:src="@drawable/white_dot" />
 
-                         <ImageView
-                                 android:layout_width="wrap_content"
-                                 android:layout_height="wrap_content"
-                                 android:layout_gravity="top|end"
-                                 android:src="@drawable/white_dot" />
+                        <androidx.appcompat.widget.AppCompatImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="top|end"
+                                android:src="@drawable/white_dot" />
 
-                     </LinearLayout>
-
+                    </LinearLayout>
 
 
                     <androidx.cardview.widget.CardView
@@ -154,7 +152,7 @@
                             app:layout_constraintBottom_toBottomOf="@id/slider2_card"
                             app:layout_constraintEnd_toEndOf="@id/slider2_card">
 
-                        <ImageView
+                        <androidx.appcompat.widget.AppCompatImageView
 
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -162,28 +160,28 @@
                                 android:layout_marginBottom="@dimen/_5sdp"
                                 android:src="@drawable/white_dot" />
 
-                        <ImageView
+                        <androidx.appcompat.widget.AppCompatImageView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="top|end"
                                 android:layout_marginBottom="@dimen/_5sdp"
                                 android:src="@drawable/white_dot" />
 
-                        <ImageView
+                        <androidx.appcompat.widget.AppCompatImageView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="top|end"
                                 android:layout_marginBottom="@dimen/_5sdp"
                                 android:src="@drawable/white_dot" />
 
-                        <ImageView
+                        <androidx.appcompat.widget.AppCompatImageView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="top|end"
                                 android:layout_marginBottom="@dimen/_5sdp"
                                 android:src="@drawable/white_dot" />
 
-                        <ImageView
+                        <androidx.appcompat.widget.AppCompatImageView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="top|end"
@@ -603,7 +601,7 @@
                             app:iconGravity="textStart"
                             app:iconPadding="@dimen/_10sdp"
                             app:iconSize="@dimen/_20sdp"
-                            app:iconTint="#C8CDD2"
+                            app:iconTint="@color/light_shade"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toStartOf="@+id/button_middle"
                             app:layout_constraintStart_toStartOf="parent"
@@ -624,7 +622,7 @@
                             app:iconGravity="textStart"
                             app:iconPadding="@dimen/_10sdp"
                             app:iconSize="@dimen/_20sdp"
-                            app:iconTint="#C8CDD2"
+                            app:iconTint="@color/light_shade"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="@+id/button_middle"
@@ -640,9 +638,9 @@
                 android:id="@+id/like_background"
                 android:layout_width="@dimen/_70sdp"
                 android:layout_height="@dimen/_70sdp"
+                android:background="@drawable/ic_like"
                 android:clickable="false"
                 android:elevation="@dimen/_7sdp"
-                android:src="@drawable/liked"
                 android:visibility="@{ View.GONE,default = gone }"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -653,9 +651,9 @@
                 android:id="@+id/unlike_background"
                 android:layout_width="@dimen/_70sdp"
                 android:layout_height="@dimen/_70sdp"
+                android:background="@drawable/ic_dislike"
                 android:clickable="false"
                 android:elevation="@dimen/_7sdp"
-                android:src="@drawable/disliked"
                 android:visibility="@{ View.GONE,default = gone }"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"

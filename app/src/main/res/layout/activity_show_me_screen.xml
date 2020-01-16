@@ -113,10 +113,10 @@
 
                 <ImageView
                         android:id="@+id/sm_option_1_img"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="@dimen/_24sdp"
+                        android:layout_height="@dimen/_24sdp"
                         android:layout_marginEnd="@dimen/_15sdp"
-                        android:background="@drawable/tick_icon"
+                        android:background="@drawable/ic_tick"
                         android:visibility="invisible" />
             </LinearLayout>
 
@@ -167,10 +167,10 @@
 
                 <ImageView
                         android:id="@+id/sm_option_2_img"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="@dimen/_24sdp"
+                        android:layout_height="@dimen/_24sdp"
                         android:layout_marginEnd="@dimen/_15sdp"
-                        android:background="@drawable/tick_icon"
+                        android:background="@drawable/ic_tick"
                         android:visibility="invisible" />
             </LinearLayout>
 
@@ -221,10 +221,10 @@
 
                 <ImageView
                         android:id="@+id/sm_option_3_img"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="@dimen/_24sdp"
+                        android:layout_height="@dimen/_24sdp"
                         android:layout_marginEnd="@dimen/_15sdp"
-                        android:background="@drawable/tick_icon" />
+                        android:background="@drawable/ic_tick" />
             </LinearLayout>
 
             <View
@@ -274,10 +274,10 @@
 
                 <ImageView
                         android:id="@+id/sm_option_4_img"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="@dimen/_24sdp"
+                        android:layout_height="@dimen/_24sdp"
                         android:layout_marginEnd="@dimen/_15sdp"
-                        android:background="@drawable/tick_icon"
+                        android:background="@drawable/ic_tick"
                         android:visibility="invisible" />
             </LinearLayout>
 
@@ -298,7 +298,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_40sdp"
             android:layout_marginEnd="@dimen/_40sdp"
-            android:layout_marginBottom="@dimen/_70sdp"
+            android:layout_marginBottom="@dimen/_30sdp"
             android:background="@drawable/floating_warning"
             android:fontFamily="@font/notosans_regular"
             android:lineSpacingExtra="@dimen/_2sdp"

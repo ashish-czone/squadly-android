@@ -30,7 +30,6 @@ import kotlinx.android.synthetic.main.fragment_profile.profile1_text
 import com.czone.squadly.adapters.SliderAdapter
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view.fragments.home_host_fragment.HomeHostFragment
-import com.czone.squadly.view.fragments.report_dialog_fragment.ReportDialogFragment
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import kotlinx.android.synthetic.main.fragment_home.progressBar_cyclic
 
@@ -78,7 +77,7 @@ class HomeFragment : Fragment() {
             unlikeBtn.isEnabled = false
             reportButton.isEnabled = false
             shareButton.isEnabled = false
-            like_background.setBackgroundResource(R.drawable.liked)
+            like_background.setBackgroundResource(R.drawable.ic_like)
             like_background.visibility = View.VISIBLE
             seenSquad()
             progressBar_cyclic.visibility = View.VISIBLE
@@ -94,7 +93,7 @@ class HomeFragment : Fragment() {
             unlikeBtn.isEnabled = false
             reportButton.isEnabled = false
             shareButton.isEnabled = false
-            unlike_background.setBackgroundResource(R.drawable.disliked)
+            unlike_background.setBackgroundResource(R.drawable.ic_dislike)
             unlike_background.visibility = View.VISIBLE
             uneenSquad()
             progressBar_cyclic.visibility = View.VISIBLE
@@ -306,7 +305,6 @@ class HomeFragment : Fragment() {
         }
         var adapter: SliderAdapter =
             SliderAdapter(
-                context,
                 squad.user1!!.userDetails.images,
                 this.onUser1ImageClick,
                 squad.user1!!.userDetails.gender!!
@@ -356,7 +354,6 @@ class HomeFragment : Fragment() {
         }
         var adapter2: SliderAdapter =
             SliderAdapter(
-                context,
                 squad.user2!!.userDetails.images,
                 this.onUser2ImageClick,
                 squad.user2!!.userDetails.gender!!

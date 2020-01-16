@@ -16,11 +16,12 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent">
 
-                <ImageView
+                <androidx.appcompat.widget.AppCompatImageView
                         android:id="@+id/cactus"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/cactus"
+                        android:elevation="@dimen/_3sdp"
+                        android:layout_width="@dimen/_180sdp"
+                        android:layout_height="@dimen/_180sdp"
+                        android:background="@drawable/ic_cactus"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
@@ -30,7 +31,6 @@
                         android:id="@+id/empty_home_title"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_5sdp"
                         android:fontFamily="@font/notosans_semibold"
                         android:text="@string/empty_home_title"
                         android:textColor="@color/subheading"

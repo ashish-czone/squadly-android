@@ -188,7 +188,6 @@ class ViewProfileOfPartnerActivity : BaseActivity() {
 
         val adapter2 =
             SliderAdapter(
-                applicationContext,
                 user.userDetails.images,
                 null,
                 user.userDetails.gender!!

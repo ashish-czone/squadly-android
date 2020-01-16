@@ -97,15 +97,22 @@
                             android:layout_height="match_parent"
                             app:cardCornerRadius="@dimen/_5sdp">
 
-                        <ImageView
+                        <androidx.appcompat.widget.AppCompatImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_add_photo" />
+
+                        <androidx.appcompat.widget.AppCompatImageView
                                 android:id="@+id/image_selector"
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:layout_gravity="center_vertical|center_horizontal"
                                 android:clickable="true"
                                 android:focusable="true"
-                                android:scaleType="centerCrop"
-                                android:src="@drawable/ic_add_photo" />
+                                android:scaleType="centerCrop" />
+
+
                     </androidx.cardview.widget.CardView>
 
                     <ProgressBar
@@ -515,7 +522,7 @@
                             android:id="@+id/partner_image"
                             android:layout_width="@dimen/_40sdp"
                             android:layout_height="@dimen/_40sdp"
-                            android:src="@drawable/girl"
+                            android:src="@drawable/female_placeholder"
                             app:civ_border_color="@color/white"
                             app:civ_border_width="1dp"
                             app:layout_constraintStart_toStartOf="parent" />
@@ -539,11 +546,11 @@
                             android:id="@+id/link"
                             android:layout_width="@dimen/_35sdp"
                             android:layout_height="@dimen/_35sdp"
+                            android:background="@drawable/bg_round_unpair"
                             android:clickable="true"
                             android:focusable="true"
                             android:padding="@dimen/_4sdp"
                             android:scaleType="centerInside"
-                            android:background="@drawable/bg_round_unpair"
                             android:src="@drawable/ic_unpair" />
                 </LinearLayout>
 
@@ -556,16 +563,5 @@
 
     </androidx.core.widget.NestedScrollView>
 
-    <ProgressBar
-            android:id="@+id/progressBar_cyclic"
-            android:layout_width="50dp"
-            android:layout_height="50dp"
-            android:indeterminate="true"
-            android:indeterminateTint="@color/dull_red"
-            android:visibility="gone"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -4,7 +4,7 @@
     <solid android:color="#FE70A2" />
     <stroke
             android:width="@dimen/_1sdp"
-            android:color="#ffffff" />
+            android:color="@color/white" />
     <size
             android:width="@dimen/_9sdp"
             android:height="@dimen/_9sdp" />

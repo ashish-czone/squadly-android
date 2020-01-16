@@ -16,6 +16,7 @@ object AppConstants {
     const val channelId = "123456789"
     const val self = "self"
     const val partner = "partner"
+    const val page = "page"
 
     // request codes
     const val CAMERA_PERMISSIONS_RESULT: Int = 101

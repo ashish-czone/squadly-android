@@ -38,7 +38,7 @@
                     android:layout_width="@dimen/_120sdp"
                     android:layout_height="@dimen/_120sdp"
                     android:layout_marginStart="@dimen/_14sdp"
-                    android:src="@drawable/boy"
+                    android:src="@drawable/male_placeholder"
                     app:civ_border_color="@color/white"
                     app:civ_border_width="@dimen/_2sdp" />
 
@@ -48,7 +48,7 @@
                     android:layout_height="@dimen/_120sdp"
                     android:layout_gravity="end"
                     android:layout_marginEnd="@dimen/_14sdp"
-                    android:src="@drawable/girl"
+                    android:src="@drawable/female_placeholder"
                     app:civ_border_color="@color/white"
                     app:civ_border_width="@dimen/_2sdp" />
         </FrameLayout>
@@ -66,7 +66,7 @@
                     android:layout_width="@dimen/_120sdp"
                     android:layout_height="@dimen/_120sdp"
                     android:layout_marginStart="@dimen/_14sdp"
-                    android:src="@drawable/boy"
+                    android:src="@drawable/male_placeholder"
                     app:civ_border_color="@color/white"
                     app:civ_border_width="@dimen/_2sdp" />
 
@@ -76,7 +76,7 @@
                     android:layout_height="@dimen/_120sdp"
                     android:layout_gravity="end"
                     android:layout_marginEnd="@dimen/_14sdp"
-                    android:src="@drawable/girl"
+                    android:src="@drawable/female_placeholder"
                     app:civ_border_color="@color/white"
                     app:civ_border_width="@dimen/_2sdp" />
         </FrameLayout>

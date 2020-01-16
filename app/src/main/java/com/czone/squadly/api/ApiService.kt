@@ -3,6 +3,8 @@ package com.czone.squadly.api
 import android.content.Intent
 import android.util.Log
 import com.czone.squadly.MainApplication
+import com.czone.squadly.response_models.FileUploadResponse
+import com.czone.squadly.response_models.get_squads_response.GetSquadsResponse
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view.activities.unpaired_screen.UnPairedActivity
 import com.google.gson.JsonObject
@@ -49,6 +51,12 @@ interface ApiService {
     fun getSquad(
         @Body user:MutableMap<String, Any?>):
             Observable<JsonObject>
+
+    @Headers("Content-Type: application/json")
+    @POST("get_squad")
+    fun getSquads(
+        @Body user:MutableMap<String, Any?>):
+            Observable<GetSquadsResponse>
 
 
     @POST("getProfile")
@@ -123,7 +131,7 @@ interface ApiService {
 
     @Multipart
     @POST("fileUpload")
-    fun fileUpload(@Part filePart: MultipartBody.Part, @Part("bucket") bucket:RequestBody, @Part("key") key:RequestBody): Observable<JsonObject>
+    fun fileUpload(@Part filePart: MultipartBody.Part, @Part("bucket") bucket:RequestBody, @Part("key") key:RequestBody): Observable<FileUploadResponse>
 
 
 

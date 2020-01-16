@@ -52,7 +52,7 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/_45sdp"
             android:layout_margin="@dimen/_10sdp"
-            android:backgroundTint="#5252C3"
+            android:backgroundTint="@color/colorAccent"
             android:fontFamily="@font/notosans_medium"
             android:text="@string/fb_btn_text"
             android:textAllCaps="false"

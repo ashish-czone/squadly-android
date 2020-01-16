@@ -41,10 +41,7 @@ object Utils {
 
 
     fun getImageUrl(key: String): String {
-//            val user = AppPreferences.getUser()
-//            if(key == "profile_"+user?.userDetails?._id){
-//                return "https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/"+key+"?t="+ profilePicUpdated
-//            }
+
         return "https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/$key"
     }
 
@@ -177,13 +174,13 @@ object Utils {
     ) {
         if (url == null) {
             if (gender == "MALE") {
-                imageView.setImageResource(R.drawable.boy)
+                imageView.setImageResource(R.drawable.male_placeholder)
             } else {
-                imageView.setImageResource(R.drawable.girl)
+                imageView.setImageResource(R.drawable.female_placeholder)
             }
 
         } else {
-            val placeholder = if (gender == "MALE") R.drawable.boy else R.drawable.girl
+            val placeholder = if (gender == "MALE") R.drawable.male_placeholder else R.drawable.female_placeholder
 
 
             if (!cache) {
