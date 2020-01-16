@@ -19,7 +19,7 @@ import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
 import com.czone.squadly.*
-import com.czone.squadly.models.User
+import com.czone.squadly.response_models.user_response_model.UserResponseModel
 import com.czone.squadly.view.activities.home.HomeActivity
 import com.czone.squadly.view.activities.invite_your_friend_screen.InviteYourFriendActivity
 import com.czone.squadly.view.activities.select_gender_screen.SelectGenderActivity
@@ -148,9 +148,9 @@ object Utils {
 
 
 
-    fun redirectAfterLogin(user: User, context: Context) {
-        val intent = if (user.userDetails.Onboarded) {
-            if (user.userDetails.squad_id == null) {
+    fun redirectAfterLogin(user: UserResponseModel, context: Context) {
+        val intent = if (user.userDetails.onboarded!!) {
+            if (user.userDetails.squadId == null) {
                 //This screen requires the name of the match_user_id to be displayed, will need to fetch
                 Intent(context, InviteYourFriendActivity::class.java)
             } else {
@@ -182,7 +182,6 @@ object Utils {
         } else {
             val placeholder = if (gender == "MALE") R.drawable.male_placeholder else R.drawable.female_placeholder
 
-
             if (!cache) {
                 profilePicUpdated = System.currentTimeMillis()
             }
@@ -194,6 +193,7 @@ object Utils {
             val requestCreator = Picasso
                 .get()
                 .load(newUrl)
+                .resize(300,300) // resizing image to perticular width height 1:1
                 .placeholder(placeholder)
                 .error(placeholder)
 

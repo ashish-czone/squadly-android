@@ -29,19 +29,19 @@ data class UserDetails(
     @SerializedName("height")
     var height: String?,
     @SerializedName("_id")
-    var id: String?,
+    var _id: String,
     @SerializedName("images")
-    var images: List<String?>?,
+    var images: List<String>,
     @SerializedName("invite_code")
     var inviteCode: String?,
     @SerializedName("is_leader")
-    var isLeader: Boolean?,
+    var isLeader: Boolean,
     @SerializedName("last_pair_broken")
     var lastPairBroken: Boolean?,
     @SerializedName("locale")
     var locale: String?,
     @SerializedName("location")
-    var location: Location?,
+    var location: Location,
     @SerializedName("login_reason")
     var loginReason: Int?,
     @SerializedName("login_type")
@@ -49,9 +49,9 @@ data class UserDetails(
     @SerializedName("match_user_id")
     var matchUserId: String?,
     @SerializedName("name")
-    var name: String?,
+    var name: String,
     @SerializedName("Onboarded")
-    var onboarded: Boolean?,
+    var onboarded: Boolean,
     @SerializedName("profile_pic")
     var profilePic: String?,
     @SerializedName("squad_id")
@@ -65,5 +65,6 @@ data class UserDetails(
     @SerializedName("user_type")
     var userType: String?,
     @SerializedName("work")
-    var work: Work?
+    var work: Work?,
+    @SerializedName("pause") var pause: MutableMap<String, Int>?
 )

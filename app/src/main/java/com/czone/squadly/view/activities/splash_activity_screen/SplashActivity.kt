@@ -10,9 +10,8 @@ import android.os.Bundle
 import android.os.Handler
 import android.widget.Toast
 import androidx.lifecycle.Observer
-import com.czone.squadly.models.User
+import com.czone.squadly.response_models.user_response_model.UserResponseModel
 import com.czone.squadly.R
-import com.czone.squadly.api.ApiService
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view.activities.main_activity.MainActivity
 import com.czone.squadly.utils.Utils
@@ -30,7 +29,7 @@ class SplashActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_splash_screen)
-        handlingResponse()
+        //handlingResponse()
         val handler = Handler()
         // key hash code is available here
         val info =
@@ -45,7 +44,7 @@ class SplashActivity : BaseActivity() {
             Log.e("KeyHash:", Base64.encodeToString(md.digest(), Base64.DEFAULT))
         }
 
-        val user: User? = AppPreferences.getUser()
+        val user: UserResponseModel? = AppPreferences.getUser()
         if (user?.userDetails?._id != null) {
             getUserDetailsFromBase()
             //appConstants()
@@ -74,18 +73,18 @@ class SplashActivity : BaseActivity() {
 
     }
 
-    private fun handlingResponse() {
+    /*private fun handlingResponse() {
         baseViewModel?.getResponse()?.observe(this, Observer { response ->
             if (response.success) showResult(response.data!!)
             else if (response.error) showError(response.errorMessage)
         })
-    }
+    }*/
 
     private fun getUpdatedUserDetails(userId: String) {
         val requestId: MutableMap<String, Any?> = mutableMapOf(
             "_id" to userId
         )
-        baseViewModel?.getUpdatedDetails(requestId)
+        //baseViewModel?.getUpdatedDetails(requestId)
         /*disposable =
             ApiService.instance.getUpdatedUserDetails(getUpdatedUserDetailsRequest)
                 .subscribeOn(Schedulers.io())
@@ -127,7 +126,7 @@ class SplashActivity : BaseActivity() {
     private fun showResult(json: JsonObject) {
         if (json["success"].asBoolean) {
             //Decode result to user and save in state
-            val user: User? = Gson().fromJson(json, User::class.java)
+            val user: UserResponseModel? = Gson().fromJson(json, UserResponseModel::class.java)
             AppPreferences.saveUser(user!!)
         } else if (!json["success"].asBoolean) {
             Log.d("error", json["message"].toString())

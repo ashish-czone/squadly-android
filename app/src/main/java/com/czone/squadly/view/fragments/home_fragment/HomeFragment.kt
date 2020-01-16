@@ -12,7 +12,7 @@ import android.widget.*
 import androidx.viewpager2.widget.ViewPager2
 import com.czone.squadly.view.activities.its_match_screen.ItsMatchActivity
 import com.czone.squadly.models.Squad
-import com.czone.squadly.models.User
+import com.czone.squadly.response_models.user_response_model.UserResponseModel
 import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
 import com.czone.squadly.utils.Utils
@@ -40,7 +40,7 @@ class HomeFragment : Fragment() {
 
 
     var disposable: Disposable? = null
-    var user: User? = null
+    var user: UserResponseModel? = null
 
     //var squads: List<Squad> = mutableListOf()
 
@@ -195,7 +195,7 @@ class HomeFragment : Fragment() {
 
     private fun showResumeResult(json: JsonObject) {
         if (json["success"].asBoolean) {
-            val user: User? = Gson().fromJson(json, User::class.java)
+            val user: UserResponseModel? = Gson().fromJson(json, UserResponseModel::class.java)
             AppPreferences.saveUser(user!!)
             Log.d("info", user.toString())
             val duration = Toast.LENGTH_SHORT
@@ -417,19 +417,19 @@ class HomeFragment : Fragment() {
 
     }
 
-    private fun showUser(squadUser: User) {
-        if (squadUser.userDetails.work?.job_profile == null || squadUser.userDetails.work?.job_profile == "") {
+    private fun showUser(squadUser: UserResponseModel) {
+        if (squadUser.userDetails.work?.jobProfile == null || squadUser.userDetails.work?.jobProfile == "") {
             home_work_profile_wrapper.visibility = View.GONE
         } else {
             home_work_profile_wrapper.visibility = View.VISIBLE
         }
-        home_work_profile.text = squadUser.userDetails.work?.job_profile
-        if (squadUser.userDetails.college?.college_name == null || squadUser.userDetails.college?.college_name == "") {
+        home_work_profile.text = squadUser.userDetails.work?.jobProfile
+        if (squadUser.userDetails.college?.collegeName == null || squadUser.userDetails.college?.collegeName == "") {
             home_education_wrapper.visibility = View.GONE
         } else {
             home_education_wrapper.visibility = View.VISIBLE
         }
-        home_education.text = squadUser.userDetails.college?.college_name
+        home_education.text = squadUser.userDetails.college?.collegeName
         if (squadUser.userDetails.location != null && user!!.userDetails.location != null) {
             home_location.text = Utils.calculateDistance(
                 squadUser.userDetails.location.coordinates[1],
@@ -441,7 +441,7 @@ class HomeFragment : Fragment() {
             home_location.text = "0 Kms away"
         }
 
-        profile_description.text = squadUser.userDetails.about_me
+        profile_description.text = squadUser.userDetails.aboutMe
     }
 
     private fun showError(error: String?) {
@@ -462,7 +462,7 @@ class HomeFragment : Fragment() {
         val user = AppPreferences.getUser()
         val seenSquadRequest: MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
-            "self_squad_id" to user?.userDetails?.squad_id.toString(),
+            "self_squad_id" to user?.userDetails?.squadId.toString(),
             "squad_id" to squads[currentIndex]._id,
             "action" to "LIKE"
         )
@@ -521,7 +521,7 @@ class HomeFragment : Fragment() {
         val user = AppPreferences.getUser()
         val unseenSquadRequest: MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
-            "self_squad_id" to user?.userDetails?.squad_id.toString(),
+            "self_squad_id" to user?.userDetails?.squadId.toString(),
             "squad_id" to squads[currentIndex]._id,
             "action" to "PASS"
         )

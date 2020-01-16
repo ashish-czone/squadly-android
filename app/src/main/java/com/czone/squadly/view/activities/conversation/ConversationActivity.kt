@@ -19,7 +19,7 @@ import androidx.lifecycle.Observer
 import kotlinx.android.synthetic.main.activity_conversation_screen.*
 import com.czone.squadly.adapters.MessagesAdapter
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.czone.squadly.models.User
+import com.czone.squadly.response_models.user_response_model.UserResponseModel
 import com.czone.squadly.R
 import com.czone.squadly.room_db.AppDatabase
 import com.czone.squadly.room_db.daos.ChatsDao
@@ -38,12 +38,13 @@ import io.reactivex.schedulers.Schedulers
 
 class ConversationActivity : BaseActivity() {
 
+    private lateinit var layoutManager: LinearLayoutManager
     private lateinit var chatDao: ChatsDao
     private lateinit var messagesDao:MessagesDao
     private lateinit var adapter: MessagesAdapter
 
     private lateinit var roomId: String
-    private lateinit var user: User
+    private lateinit var user: UserResponseModel
     private lateinit var currentChat: ChatsModel
 
     private var viaItsMatchScreen: Boolean = false
@@ -126,15 +127,16 @@ class ConversationActivity : BaseActivity() {
             onBackPressed()
         }
 
-        val manager = LinearLayoutManager(this)
-        rv_messages.layoutManager = manager
+        layoutManager = LinearLayoutManager(this)
+        layoutManager.reverseLayout = true
+        rv_messages.layoutManager = layoutManager
         adapter = MessagesAdapter(messagesList, user.userDetails._id)
         rv_messages.adapter = adapter
         rv_messages.addOnLayoutChangeListener { _, _, _, _, bottom,
                                                 _, _, _, oldBottom ->
             if (bottom < oldBottom) {
                 rv_messages.postDelayed({
-                    rv_messages.smoothScrollToPosition(messagesList.size-1)
+                    layoutManager.scrollToPosition(0)
                 }, 50)
 
             }
@@ -161,7 +163,7 @@ class ConversationActivity : BaseActivity() {
 
             messagesList.addAll(messageList)
             adapter.notifyDataSetChanged()
-            rv_messages.smoothScrollToPosition(messagesList.size-1)
+            layoutManager.scrollToPosition(0)
         })
     }
 
@@ -287,22 +289,9 @@ class ConversationActivity : BaseActivity() {
     }
 
 
-    override fun onPause() {
-        super.onPause()
-        val disposable = Completable.fromAction {
-            chatDao.updateIsRead(true, roomId)
-        }.subscribeOn(Schedulers.io())
-            .observeOn(AndroidSchedulers.mainThread())
-            .subscribeWith(object : DisposableCompletableObserver() {
-                override fun onComplete() {
-                    Log.i("db_is_read", "updated")
-                }
-
-                override fun onError(e: Throwable) {
-                    Log.i("db_is_read", e.message!!)
-                }
-
-            })
+    override fun onBackPressed() {
+        GlobalListeners.setChatSeen(roomId)
+        super.onBackPressed()
     }
 
 }

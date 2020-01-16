@@ -236,4 +236,21 @@ object GlobalListeners {
             Log.e("ERROR", e.message!!)
         }*/
     }
+
+
+    fun setChatSeen(roomId:String){
+        val disposable = Completable.fromAction {
+            AppDatabase.getInstance()?.getChatsDao()!!.updateIsRead(true, roomId)
+        }.subscribeOn(Schedulers.io())
+            .subscribeWith(object : DisposableCompletableObserver() {
+                override fun onComplete() {
+                    Log.i("db_is_read", "updated")
+                }
+
+                override fun onError(e: Throwable) {
+                    Log.i("db_is_read", e.message!!)
+                }
+
+            })
+    }
 }

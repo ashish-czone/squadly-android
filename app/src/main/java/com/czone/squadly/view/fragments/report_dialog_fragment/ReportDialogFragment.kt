@@ -110,7 +110,7 @@ class ReportDialogFragment(/*private val mContext: HomeFragment? = null*/
         val user = AppPreferences.getUser()
         val reportSquadRequest: MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
-            "self_squad_id" to user?.userDetails?.squad_id.toString(),
+            "self_squad_id" to user?.userDetails?.squadId.toString(),
             "reported_squad_id" to squadId,
             "report_reason" to reason
         )

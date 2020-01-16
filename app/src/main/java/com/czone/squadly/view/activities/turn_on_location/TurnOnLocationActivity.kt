@@ -20,13 +20,12 @@ import android.os.Looper
 import android.provider.Settings
 import android.util.Log
 import androidx.appcompat.app.AlertDialog
-import com.czone.squadly.models.User
+import com.czone.squadly.response_models.user_response_model.UserResponseModel
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.showToastLong
 import com.czone.squadly.view.activities.BaseActivity
 import com.czone.squadly.view.activities.invite_your_friend_screen.InviteYourFriendActivity
-import com.czone.squadly.view.activities.on_boarding_complete_screen.OnBoardingCompleteActivity
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import kotlinx.android.synthetic.main.activity_turn_on_location_screen.*
@@ -126,9 +125,9 @@ class TurnOnLocationActivity : BaseActivity() {
     }
 
     private fun handlingResponse() {
-        baseViewModel?.getResponse()?.observe(this, Observer { response ->
+        baseViewModel?.modelResponse?.observe(this, Observer { response ->
             baseViewModel?.hideProgressDialog()
-            if (response.success) showResult(response.data!!)
+            if (response.success) showResult(response.data!! as UserResponseModel)
             else if (response.error) showError(response.errorMessage)
         })
     }
@@ -253,7 +252,7 @@ class TurnOnLocationActivity : BaseActivity() {
             baseViewModel?.showProgressDialog(this)
             val request: MutableMap<String, Any?> = mutableMapOf(
                 "_id" to user!!.userDetails._id,
-                "login_reason" to user.userDetails.login_reason,
+                "login_reason" to user.userDetails.loginReason,
                 "age" to user.userDetails.age,
                 "gender" to user.userDetails.gender,
                 "location" to mutableMapOf(
@@ -285,10 +284,9 @@ class TurnOnLocationActivity : BaseActivity() {
                 )
     }*/
 
-    private fun showResult(json: JsonObject) {
-        if (json["success"].asBoolean) {
-            val user: User? = Gson().fromJson(json, User::class.java)
-            AppPreferences.saveUser(user!!)
+    private fun showResult(userResponse: UserResponseModel) {
+        if (userResponse.success) {
+            AppPreferences.saveUser(userResponse)
             val codeName = intent.getStringExtra("inviteCodeUser")
 //            startActivity(Intent(this, OnboardingCompleteScreen::class.java))
             val intent = Intent(this, InviteYourFriendActivity::class.java)
@@ -296,9 +294,9 @@ class TurnOnLocationActivity : BaseActivity() {
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             intent.putExtra("inviteCodeUser", codeName)
             startActivity(intent)
-            Log.d("info", user.toString())
+            Log.d("info", userResponse.toString())
         } else {
-            Toast.makeText(applicationContext, json["error"].toString(), Toast.LENGTH_SHORT)
+            Toast.makeText(applicationContext, userResponse.error, Toast.LENGTH_SHORT)
                 .show()
         }
 

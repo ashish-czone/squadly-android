@@ -5,7 +5,7 @@ import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
 import androidx.lifecycle.Observer
-import com.czone.squadly.models.User
+import com.czone.squadly.response_models.user_response_model.UserResponseModel
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view.activities.BaseActivity
@@ -22,7 +22,7 @@ class InviteCodeValidActivity : BaseActivity() {
     
     private lateinit var codeName:String
     private lateinit var inviteCodeName:String
-    private var user: User? = null
+    private var user: UserResponseModel? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -80,14 +80,14 @@ class InviteCodeValidActivity : BaseActivity() {
 
     private fun showResult(json: JsonObject){
         if(json["success"].asBoolean){
-            val user: User? = Gson().fromJson(json, User::class.java)
+            val user: UserResponseModel? = Gson().fromJson(json, UserResponseModel::class.java)
             AppPreferences.saveUser(user!!)
             val intent = Intent(this, OnBoardingCompleteActivity::class.java)
             // set the new task and clear flags
             //intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             intent.putExtra("inviteCodeUser", codeName)
             startActivity(intent)
-            user.userDetails.match_user_id = (json["userDetails"].asJsonObject)["match_user_id"].asString
+            user.userDetails.matchUserId = (json["userDetails"].asJsonObject)["match_user_id"].asString
         }else if(!json["success"].asBoolean){
             Log.d("error", json["message"].toString())
             val duration = Toast.LENGTH_SHORT

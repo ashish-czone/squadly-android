@@ -23,7 +23,7 @@ import com.czone.squadly.api.ApiService
 import com.czone.squadly.databinding.FragmentHomeTryBinding
 import com.czone.squadly.listeners.OnReportSentListener
 import com.czone.squadly.models.SquadUsersModel
-import com.czone.squadly.models.User
+import com.czone.squadly.response_models.user_response_model.UserResponseModel
 import com.czone.squadly.response_models.get_squads_response.Data
 import com.czone.squadly.response_models.get_squads_response.GetSquadsResponse
 import com.czone.squadly.response_models.get_squads_response.UserData
@@ -50,7 +50,7 @@ import kotlinx.android.synthetic.main.layout_empty_home.view.*
 class HomeTryFragment : BaseFragment() {
 
 
-    private var user: User? = null
+    private var user: UserResponseModel? = null
     private var squads: List<Data?>? = mutableListOf()
     private var compositeDisposable = CompositeDisposable()
     private var currentIndex: Int = 0
@@ -208,7 +208,7 @@ class HomeTryFragment : BaseFragment() {
                 empty_home.visibility = View.GONE
                 paused_acnt_sub.text = ("Your profile won’t be visible to people around you for the next $hrs hours.")
 
-                if (user?.userDetails?.is_leader!!) {
+                if (user?.userDetails?.isLeader!!) {
                     resume_account_btn.visibility = View.VISIBLE
                     resume_account_btn.setOnClickListener {
                         resumeAccount()
@@ -422,7 +422,7 @@ class HomeTryFragment : BaseFragment() {
         val user = AppPreferences.getUser()
         val seenSquadRequest: MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
-            "self_squad_id" to user?.userDetails?.squad_id.toString(),
+            "self_squad_id" to user?.userDetails?.squadId.toString(),
             "squad_id" to squads?.get(currentIndex)?.id,
             "action" to "LIKE"
         )
@@ -488,7 +488,7 @@ class HomeTryFragment : BaseFragment() {
         val user = AppPreferences.getUser()
         val unseenSquadRequest: MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
-            "self_squad_id" to user?.userDetails?.squad_id.toString(),
+            "self_squad_id" to user?.userDetails?.squadId.toString(),
             "squad_id" to squads?.get(currentIndex)?.id,
             "action" to "PASS"
         )
@@ -622,7 +622,7 @@ class HomeTryFragment : BaseFragment() {
 
     private fun showResumeResult(json: JsonObject) {
         if (json["success"].asBoolean) {
-            val user: User? = Gson().fromJson(json, User::class.java)
+            val user: UserResponseModel? = Gson().fromJson(json, UserResponseModel::class.java)
             AppPreferences.saveUser(user!!)
             Log.d("info", user.toString())
             hideShimmer()

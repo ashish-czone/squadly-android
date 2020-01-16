@@ -1,3 +1,4 @@
+/*
 package com.czone.squadly.view.activities.login_for_invite
 
 import android.content.Intent
@@ -10,7 +11,7 @@ import com.czone.squadly.utils.Utils
 import android.widget.Toast
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
-import com.czone.squadly.models.User
+import com.czone.squadly.response_models.user_response_model.UserResponseModel
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view.activities.select_gender_screen.SelectGenderActivity
@@ -148,20 +149,22 @@ class LoginForInviteActivity : AppCompatActivity() {
             loginRequest["emailId"] = fbUser["email"]
         }
 
-        /*disposable =
+        */
+/*disposable =
             ApiService.instance.login(loginRequest)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
                     { result -> loginResult(result) },
                     { error -> loginError(error.message) }
-                )*/
+                )*//*
+
         baseViewModel.login(loginRequest)
     }
 
     private fun loginResult(json: JsonObject) {
         if (json["success"].asBoolean) {
-            val user: User? = Gson().fromJson(json, User::class.java)
+            val user: UserResponseModel? = Gson().fromJson(json, UserResponseModel::class.java)
             AppPreferences.saveUser(user!!)
             linkUser()
 //            startActivity(Intent(this, SearchingForScreen::class.java))
@@ -187,14 +190,16 @@ class LoginForInviteActivity : AppCompatActivity() {
         requestLogin = false
         baseViewModel.showProgressDialog(this)
         baseViewModel.linkUser(linkUserRequest)
-        /*disposable =
+        */
+/*disposable =
             ApiService.instance.linkUser(linkUserRequest)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
                     { result -> showResult(result) },
                     { error -> showError(error.message) }
-                )*/
+                )*//*
+
 
 
     }
@@ -212,7 +217,7 @@ class LoginForInviteActivity : AppCompatActivity() {
     private fun showResult(json: JsonObject) {
         if (json["success"].asBoolean) {
             //Decode result to user and save in state
-            val user: User? = Gson().fromJson(json, User::class.java)
+            val user: UserResponseModel? = Gson().fromJson(json, UserResponseModel::class.java)
             AppPreferences.saveUser(user!!)
 
             FirebaseInstanceId.getInstance().instanceId
@@ -238,7 +243,7 @@ class LoginForInviteActivity : AppCompatActivity() {
             intent.putExtra("inviteCodeUser", codeName)
 
             startActivity(intent)
-            user.userDetails.match_user_id =
+            user.userDetails.matchUserId =
                 (json["userDetails"].asJsonObject)["match_user_id"].asString
         } else if (!json["success"].asBoolean) {
             Log.d("error", json["message"].toString())
@@ -268,3 +273,4 @@ class LoginForInviteActivity : AppCompatActivity() {
         super.onActivityResult(requestCode, resultCode, data)
     }
 }
+*/

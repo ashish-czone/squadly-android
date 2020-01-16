@@ -5,6 +5,7 @@ import android.util.Log
 import com.czone.squadly.MainApplication
 import com.czone.squadly.response_models.FileUploadResponse
 import com.czone.squadly.response_models.get_squads_response.GetSquadsResponse
+import com.czone.squadly.response_models.user_response_model.UserResponseModel
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view.activities.unpaired_screen.UnPairedActivity
 import com.google.gson.JsonObject
@@ -26,19 +27,19 @@ interface ApiService {
     @Headers("Content-Type: application/json")
     @POST("login")
     fun login(@Body fbUser:MutableMap<String, Any?>):
-            Observable<JsonObject>
+            Observable<UserResponseModel>
 
     @Headers("Content-Type: application/json")
     @POST("get_updated_userdetails")
     fun getUpdatedUserDetails(
         @Body user:MutableMap<String, Any?>):
-            Observable<JsonObject>
+            Observable<UserResponseModel>
 
 
     @POST("onboarding")
     fun onboarding(
         @Body user:MutableMap<String, Any?>):
-            Observable<JsonObject>
+            Observable<UserResponseModel>
 
     @Headers("Content-Type: application/json")
     @POST("link_user")
@@ -62,13 +63,13 @@ interface ApiService {
     @POST("getProfile")
     fun getProfile(
         @Body user:MutableMap<String, Any?>):
-            Observable<JsonObject>
+            Observable<UserResponseModel>
 
     @Headers("Content-Type: application/json")
     @POST("editProfile")
     fun editProfile(
         @Body user:MutableMap<String, Any?>):
-            Observable<JsonObject>
+            Observable<UserResponseModel>
 
     @Headers("Content-Type: application/json")
     @POST("checkInviteCode")
@@ -168,10 +169,10 @@ interface ApiService {
 
                     val user = AppPreferences.getUser()
                     if(user?.authentication != null){
-                        builder.header("Auth-Token", user.authentication!!.signature)
+                        builder.header("Auth-Token", user.authentication!!.signature!!)
                             .header("User-Id", user.userDetails._id)
                         Log.e("Auth userID", user.userDetails._id)
-                        Log.e("Auth sign", user.authentication!!.signature)
+                        Log.e("Auth sign", user.authentication!!.signature!!)
                     }
 
                     val request = builder.build()

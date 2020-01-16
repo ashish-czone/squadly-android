@@ -1,5 +1,6 @@
 package com.czone.squadly.view.fragments.unmatch_dialog_fragment
 
+import android.annotation.SuppressLint
 import android.app.Dialog
 import android.os.Bundle
 import android.util.Log
@@ -8,8 +9,7 @@ import androidx.appcompat.app.AlertDialog
 import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
-import com.czone.squadly.models.SquadThread
-import com.czone.squadly.models.User
+import com.czone.squadly.response_models.user_response_model.UserResponseModel
 import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
 import com.czone.squadly.room_db.tables.ChatsModel
@@ -22,7 +22,7 @@ import io.reactivex.schedulers.Schedulers
 class UnmatchDialogFragment: DialogFragment(){
     private lateinit var unmatchsquad: TextView
     var disposable: Disposable? = null
-    var user: User? = null
+    var user: UserResponseModel? = null
     private lateinit var bundle: Bundle
 
     companion object{
@@ -40,6 +40,7 @@ class UnmatchDialogFragment: DialogFragment(){
         }
     }
 
+    @SuppressLint("InflateParams")
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         bundle = arguments!!
         return activity?.let {
@@ -85,9 +86,9 @@ class UnmatchDialogFragment: DialogFragment(){
 
         val leaveSquadRequest:MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
-            "self_squad_id" to user?.userDetails?.squad_id.toString(),
+            "self_squad_id" to user?.userDetails?.squadId.toString(),
             "match_id" to bundle.get("match_id"),
-            "user1_id" to user?.userDetails?.match_user_id.toString(),
+            "user1_id" to user?.userDetails?.matchUserId.toString(),
             "user2_id" to bundle.get("user1_id"),
             "user3_id" to bundle.get("user2_id")
         )
@@ -126,7 +127,7 @@ class UnmatchDialogFragment: DialogFragment(){
     }
 
     private fun showError(error:String?){
-        Log.e("error", error)
+        Log.e("error", error!!)
 
     }
 

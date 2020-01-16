@@ -3,16 +3,13 @@ package com.czone.squadly.view.activities.on_boarding_complete_screen
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
-import android.widget.Toast
 import androidx.lifecycle.Observer
-import com.czone.squadly.models.User
+import com.czone.squadly.response_models.user_response_model.UserResponseModel
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.showToastLong
 import com.czone.squadly.view.activities.BaseActivity
 import com.czone.squadly.view.activities.home.HomeActivity
-import com.google.gson.Gson
-import com.google.gson.JsonObject
 import kotlinx.android.synthetic.main.activity_onboarding_complete_screen.*
 
 class OnBoardingCompleteActivity : BaseActivity() {
@@ -24,7 +21,7 @@ class OnBoardingCompleteActivity : BaseActivity() {
         setContentView(R.layout.activity_onboarding_complete_screen)
         val user = AppPreferences.getUser()
         handlingResponse()
-        if (user != null) submitFor = user.userDetails.Onboarded
+        if (user != null) submitFor = user.userDetails.onboarded
 
         got_it_btn.setOnClickListener {
             // change this to boolean variable ???????
@@ -43,7 +40,7 @@ class OnBoardingCompleteActivity : BaseActivity() {
             got_it_btn.isEnabled = false
             got_it_btn.alpha = 0.5f
             val request: MutableMap<String, Any?> = mutableMapOf(
-                "_id" to user?.userDetails?._id
+                "_id" to user?.userDetails?.matchUserId
             )
             baseViewModel?.showProgressDialog(this)
             baseViewModel?.getProfileDetails(request)
@@ -53,25 +50,22 @@ class OnBoardingCompleteActivity : BaseActivity() {
 
 
     private fun handlingResponse() {
-        baseViewModel?.getResponse()?.observe(this, Observer { response ->
+        baseViewModel?.modelResponse?.observe(this, Observer { response ->
             baseViewModel?.hideProgressDialog()
-            if (response.success) showResult(response.data!!)
+            if (response.success) showResult(response.data!! as UserResponseModel)
             else if (response.error) showError(response.errorMessage)
         })
     }
 
-    private fun showResult(result: JsonObject) {
-        if (result["success"].asBoolean) {
-            val partner = Gson().fromJson(result, User::class.java)
-            tv_name.text = ("BOOM! You and ${partner.userDetails.name} are all set")
-            AppPreferences.savePartner(partner!!)
+    private fun showResult(partnerResponse: UserResponseModel) {
+        if (partnerResponse.success) {
+            tv_name.text = ("BOOM! You and ${partnerResponse.userDetails.name} are all set")
+            AppPreferences.savePartner(partnerResponse)
             got_it_btn.isEnabled = true
             got_it_btn.alpha = 1f
 
-        } else if (!result["success"].asBoolean) {
-            val duration = Toast.LENGTH_SHORT
-            Toast.makeText(applicationContext, result["message"].toString(), duration)
-                .show()
+        } else if (!partnerResponse.success) {
+            partnerResponse.message?.showToastLong(this)
             got_it_btn.isEnabled = false
             got_it_btn.alpha = 0.5f
         }

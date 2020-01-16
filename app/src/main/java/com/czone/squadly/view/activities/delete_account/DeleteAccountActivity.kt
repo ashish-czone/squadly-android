@@ -7,7 +7,7 @@ import android.view.View
 import android.widget.RadioButton
 import android.widget.Toast
 import androidx.lifecycle.Observer
-import com.czone.squadly.models.User
+import com.czone.squadly.response_models.user_response_model.UserResponseModel
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view.activities.login_activity.LoginActivity
@@ -21,7 +21,7 @@ import kotlinx.android.synthetic.main.activity_delete_account_screen.*
 class DeleteAccountActivity : BaseActivity() {
 
     //var disposable: Disposable? = null
-    private var user: User? = null
+    private var user: UserResponseModel? = null
     private var options: ArrayList<RadioButton> = ArrayList()
 
     private var reason: String? = null
@@ -38,7 +38,7 @@ class DeleteAccountActivity : BaseActivity() {
         options.add(rb_delete_5)
         options.add(rb_delete_6)
 
-        if (user!!.userDetails.is_leader) {
+        if (user!!.userDetails.isLeader) {
             rb_delete_1.setOnClickListener {
                 selectRadio(it, "I dont know how to use Squadly")
             }
@@ -128,16 +128,11 @@ class DeleteAccountActivity : BaseActivity() {
 
     private fun showResult(json: JsonObject) {
         if (json["success"].asBoolean) {
-            val user: User? = Gson().fromJson(json, User::class.java)
+            val user: UserResponseModel? = Gson().fromJson(json, UserResponseModel::class.java)
             AppPreferences.saveUser(user!!)
             Log.d("info", user.toString())
             "Account deleted successfully".showToastLong(this)
-            AppPreferences.clearUser()
-            AppPreferences.clearPartner()
-            AppPreferences.clearState("matches")
-            AppPreferences.clearState("messages")
-            AppPreferences.clearState("clearChats")
-            AppPreferences.clearMessages()
+            AppPreferences.clearSharedPreferences()
             val intent = Intent(applicationContext, LoginActivity::class.java)
             // set the new task and clear flags
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK

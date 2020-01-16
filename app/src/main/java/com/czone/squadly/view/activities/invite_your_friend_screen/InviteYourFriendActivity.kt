@@ -4,7 +4,6 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.widget.*
 import com.czone.squadly.R
@@ -26,11 +25,11 @@ class InviteYourFriendActivity : BaseActivity() {
         handlingFireStoreUpdate(this@InviteYourFriendActivity)
         val user = AppPreferences.getUser()
         if (user != null) {
-            inviteCode = user.userDetails.invite_code
+            inviteCode = user.userDetails.inviteCode.toString()
            // fireStoreViewModel?.registerWithFireStore(user.userDetails._id)
         }
 
-        invite_code.text = user?.userDetails?.invite_code ?: ""
+        invite_code.text = user?.userDetails?.inviteCode ?: ""
 
         already_have_code_btn.setOnClickListener {
             AppPreferences.saveState("invite_code", inviteCode)

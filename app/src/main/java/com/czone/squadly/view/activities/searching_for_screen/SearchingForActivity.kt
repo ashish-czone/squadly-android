@@ -27,7 +27,7 @@ class SearchingForActivity : AppCompatActivity() {
         val user = AppPreferences.getUser()
 
         searching_for_submit.setOnClickListener {
-            user!!.userDetails.login_reason = searchingFor
+            user!!.userDetails.loginReason = searchingFor
             AppPreferences.saveUser(user)
             startActivity(Intent(this, SelectAgeActivity::class.java))
         }

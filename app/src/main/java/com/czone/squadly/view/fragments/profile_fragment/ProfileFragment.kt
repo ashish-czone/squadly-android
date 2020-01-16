@@ -8,7 +8,7 @@ import androidx.fragment.app.Fragment
 import android.content.Intent
 import android.content.res.Resources
 import com.czone.squadly.*
-import com.czone.squadly.models.User
+import com.czone.squadly.response_models.user_response_model.UserResponseModel
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view.activities.edit_your_profile.EditYourProfileActivity
 import com.czone.squadly.view.activities.help_centre.HelpCentreActivity
@@ -25,7 +25,7 @@ import kotlinx.android.synthetic.main.fragment_profile.*
  */
 class ProfileFragment : Fragment() {
 
-    var user: User? = null
+    var user: UserResponseModel? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -92,7 +92,7 @@ class ProfileFragment : Fragment() {
     }
 
 
-    private fun updatePartnerUI(partner: User) {
+    private fun updatePartnerUI(partner: UserResponseModel) {
         if (view == null) {
             return
         }

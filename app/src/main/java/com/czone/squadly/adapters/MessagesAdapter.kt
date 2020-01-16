@@ -66,13 +66,13 @@ class MessagesAdapter(private var chats: List<MessageModel>, private var userId:
             val msgDateCurrentString = formatter.format(msgDate)
             var msgDatePrevious: String? = null
 
-            if (position != 0) {
-                val tempDatePrevious = Date(chats[position - 1].date!!)
+            if (position != chats.size - 1 && chats.size > 1) {
+                val tempDatePrevious = Date(chats[position + 1].date!!)
                 msgDatePrevious = formatter.format(tempDatePrevious)
             }
 
             when {
-                position == 0 -> {
+                position == chats.size - 1 && chats.size > 1-> {
                     current_time.visibility = View.VISIBLE
                     current_time.text = chat.date?.showTime()
                 }
@@ -85,7 +85,7 @@ class MessagesAdapter(private var chats: List<MessageModel>, private var userId:
                 }
             }
             if (viewType == RECEIVED) {
-                if (position==0 || (position != 0 && chats[position - 1].senderId != chat.senderId)) {
+                if (position == chats.size - 1 || (position != chats.size - 1 && chats[position + 1].senderId != chat.senderId && chats.size > 1)) {
                     chat_sender_name.text = chat.sendName?.split(" ")?.get(0) ?: ""
                     Utils.showProfilePic(chat_sender_pic, "profile_" + chat.senderId, "MALE")
                     chat_sender_name.visibility = View.VISIBLE

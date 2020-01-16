@@ -33,7 +33,7 @@ class SelectGenderActivity : AppCompatActivity() {
         submit_btn.setOnClickListener {
             user!!.userDetails.gender = gender
             AppPreferences.saveUser(user)
-            if (user.userDetails.squad_id == null) {
+            if (user.userDetails.squadId == null) {
                 startActivity(Intent(applicationContext, SearchingForActivity::class.java))
             } else {
                 startActivity(Intent(applicationContext, SelectAgeActivity::class.java))

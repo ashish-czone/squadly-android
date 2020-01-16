@@ -3,7 +3,7 @@ package com.czone.squadly.utils
 import android.content.Context.MODE_PRIVATE
 import android.util.Log
 import com.czone.squadly.MainApplication
-import com.czone.squadly.models.User
+import com.czone.squadly.response_models.user_response_model.UserResponseModel
 import com.czone.squadly.api.ApiService
 import com.czone.squadly.utils.AppConstants.sharedPrefName
 import com.google.gson.Gson
@@ -43,44 +43,41 @@ object AppPreferences {
         return sharedPrefs.getBoolean(key, true)
     }
 
-    fun clearState(key: String) {
+    /*fun clearState(key: String) {
         val editor = sharedPrefs.edit()
         editor.remove(key)
         editor.apply()
-    }
+    }*/
 
-    fun savePartner(partner: User) {
+    fun savePartner(partner: UserResponseModel) {
 
         val jsonString = gson.toJson(partner)
-        saveState("partner", jsonString)
+        saveState(AppConstants.partner, jsonString)
     }
 
-    fun getPartner(): User? {
-        val json = getState("partner")
-        if (json == null) {
-            return null
-        }
-        return gson.fromJson(json, User::class.java)
+    fun getPartner(): UserResponseModel? {
+        val json = getState(AppConstants.partner) ?: return null
+        return gson.fromJson(json, UserResponseModel::class.java)
 
     }
 
 
-    fun saveUser(user: User) {
-        val storedUser: User? = getUser()
+    fun saveUser(user: UserResponseModel) {
+        val storedUser: UserResponseModel? = getUser()
         if (user.authentication == null) {
             user.authentication = storedUser?.authentication
         }
 
         val jsonString = gson.toJson(user)
-        saveState("user", jsonString)
+        saveState(AppConstants.user, jsonString)
     }
 
-    fun getUser(): User? {
-        val json = getState("user") ?: return null
-        return gson.fromJson(json, User::class.java)
+    fun getUser(): UserResponseModel? {
+        val json = getState(AppConstants.user) ?: return null
+        return gson.fromJson(json, UserResponseModel::class.java)
     }
 
-    fun saveMessage(roomId: String, time: Long) {
+    /*fun saveMessage(roomId: String, time: Long) {
         var messages = getMessages()
         if (messages == null) {
             messages = mutableMapOf()
@@ -111,7 +108,7 @@ object AppPreferences {
         messages[roomId] = time
         val jsonString = gson.toJson(messages)
         saveState("clearChats", jsonString)
-    }
+    }*/
 
     fun getClearChats(): MutableMap<String, Long> {
         val json = getState("clearChats")
@@ -123,20 +120,20 @@ object AppPreferences {
     }
 
 
-    fun clearUser() {
+    /*fun clearUser() {
         clearState("user")
     }
 
     fun clearPartner() {
         clearState("partner")
-    }
+    }*/
 
-    fun onPartnerFetched(callback: (User) -> Unit) {
+    fun onPartnerFetched(callback: (UserResponseModel) -> Unit) {
         val partner = getPartner()
         if (partner == null) {
             val user = getUser()
             val getProfileRequest: MutableMap<String, Any?> = mutableMapOf(
-                "_id" to user?.userDetails?.match_user_id
+                "_id" to user?.userDetails?.matchUserId
             )
 
             var disposable =
@@ -152,19 +149,18 @@ object AppPreferences {
         }
     }
 
-    private fun showPartnerResult(json: JsonObject, callback: (User) -> Unit) {
-        if (json["success"].asBoolean) {
-            val partner = Gson().fromJson(json, User::class.java)
-            savePartner(partner!!)
-            callback(partner)
+    private fun showPartnerResult(partnerResponse: UserResponseModel, callback: (UserResponseModel) -> Unit) {
+        if (partnerResponse.success) {
+            savePartner(partnerResponse)
+            callback(partnerResponse)
 
-        } else if (!json["success"].asBoolean) {
-            Log.d("error", json["message"].toString());
+        } else if (!partnerResponse.success) {
+            Log.d("error", partnerResponse.message!!)
         }
     }
 
     private fun showPartnerError(error: String?) {
-        Log.e("error", error)
+        Log.e("error", error!!)
     }
 
 

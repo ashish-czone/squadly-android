@@ -8,12 +8,9 @@ import android.os.Bundle
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import android.util.Log
 import android.widget.*
-import com.czone.squadly.models.User
-import com.google.gson.Gson
-import com.google.gson.JsonObject
+import com.czone.squadly.response_models.user_response_model.UserResponseModel
 import io.reactivex.disposables.Disposable
 import kotlinx.android.synthetic.main.activity_edit_your_profile_screen.*
-import android.graphics.BitmapFactory
 import android.provider.MediaStore
 import android.app.Activity
 import android.app.AlertDialog
@@ -44,6 +41,7 @@ import com.czone.squadly.view.activities.BaseActivity
 import com.czone.squadly.view.activities.unpair_screen.UnPairActivity
 import com.czone.squadly.view.activities.view_profile_of_partner_screen.ViewProfileOfPartnerActivity
 import com.squareup.picasso.Picasso
+import com.theartofdev.edmodo.cropper.CropImage
 import kotlinx.android.synthetic.main.cardview_row.*
 import okhttp3.MediaType
 import okhttp3.MultipartBody
@@ -58,13 +56,14 @@ import kotlin.collections.ArrayList
 class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
 
 
+    private var imageUri: Uri?=null
     private lateinit var imageViewSelected: ImageView
 
     private lateinit var bottomSheetDialog: BottomSheetDialog
 
     var disposable: Disposable? = null
 
-    private var user: User? = null
+    private var user: UserResponseModel? = null
 
     private var images: MutableList<String> = mutableListOf()
 
@@ -89,10 +88,10 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
         handlingResponse()
         input_name.setText(user!!.userDetails.name)
         input_dob.setText(user!!.userDetails.age.toString())
-        input_work.setText(user!!.userDetails.work?.job_profile)
-        input_company.setText(user!!.userDetails.work?.company_name)
-        input_school.setText(user!!.userDetails.college?.college_name)
-        input_about.setText(user!!.userDetails.about_me)
+        input_work.setText(user!!.userDetails.work?.jobProfile)
+        input_company.setText(user!!.userDetails.work?.companyName)
+        input_school.setText(user!!.userDetails.college?.collegeName)
+        input_about.setText(user!!.userDetails.aboutMe)
 //        Picasso.get().load("http://i.imgur.com/DvpvklR.png").into(partner_image)
 
         AppPreferences.onPartnerFetched { partner ->
@@ -160,7 +159,7 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
         stringArrayList.add("Item 2")
         stringArrayList.add("Item 3")
         stringArrayList.add("Item 4")
-        images = user!!.userDetails.images
+        images.addAll(user!!.userDetails.images)
         mAdapter = ProfilePicsGridAdapter(this, images, this)
 
         /*val callback: ItemTouchHelper.Callback = ItemMoveCallback(mAdapter)
@@ -208,10 +207,10 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
         if (isEdited)
             return true
         else {
-            return (input_work.checkWithET(user?.userDetails?.work?.job_profile)
-                    || input_company.checkWithET(user?.userDetails?.work?.company_name)
-                    || input_school.checkWithET(user?.userDetails?.college?.college_name)
-                    || input_about.checkWithET(user?.userDetails?.about_me))
+            return (input_work.checkWithET(user?.userDetails?.work?.jobProfile)
+                    || input_company.checkWithET(user?.userDetails?.work?.companyName)
+                    || input_school.checkWithET(user?.userDetails?.college?.collegeName)
+                    || input_about.checkWithET(user?.userDetails?.aboutMe))
 
         }
 
@@ -233,21 +232,19 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
 //    }
 
     private fun handlingResponse() {
-        baseViewModel?.getResponse()?.observe(this, Observer { response ->
-            baseViewModel?.hideProgressDialog()
-            if (response.success) showResult(response.data!!)
-            else if (response.error) showError(response.errorMessage)
-        })
 
         baseViewModel?.modelResponse?.observe(this, Observer { modelResponse ->
             baseViewModel?.hideProgressDialog()
             if(modelResponse.success){
                 if(modelResponse.data is FileUploadResponse)
                     showUploadResult(modelResponse.data as FileUploadResponse)
+                else if(modelResponse.data is UserResponseModel)
+                    showResult(modelResponse.data as UserResponseModel)
             }
             else if(modelResponse.error){
                 if(modelResponse.data is FileUploadResponse)
                     showUploadResult(modelResponse.data as FileUploadResponse)
+                else modelResponse.errorMessage?.showToastLong(this@EditYourProfileActivity)
             }
         })
     }
@@ -411,16 +408,16 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
 
     private fun captureFromCamera() {
         try {
-            val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
-            intent.putExtra(
-                MediaStore.EXTRA_OUTPUT,
-                FileProvider.getUriForFile(
-                    this,
-                    BuildConfig.APPLICATION_ID + ".provider",
-                    createImageFile()
-                )
+            imageUri = null
+            val cameraIntent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+            val imageFile = File(
+                Environment.getExternalStorageDirectory().toString(),
+                "image${(System.currentTimeMillis().toString())}.jpg"
             )
-            startActivityForResult(intent, CAMERA_REQUEST_CODE)
+            imageUri = FileProvider.getUriForFile(applicationContext, "$packageName.fileProvider", imageFile)
+            cameraIntent.putExtra(MediaStore.EXTRA_OUTPUT, imageUri)
+            cameraIntent.putExtra("return-data", true)
+            startActivityForResult(cameraIntent, CAMERA_REQUEST_CODE)
         } catch (ex: IOException) {
             ex.printStackTrace()
         }
@@ -430,11 +427,12 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
     public override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         // Result code is RESULT_OK only if the user selects an Image
-        if (data!=null && resultCode == Activity.RESULT_OK)
-            when (requestCode) {
-                GALLERY_REQUEST_CODE -> {
+        if (resultCode == Activity.RESULT_OK)
+            when  {
+                data!=null && requestCode == GALLERY_REQUEST_CODE -> {
+                    CropImage.activity(data.data).setAspectRatio(1,1).start(this)
                     //data.getData return the content URI for the selected Image
-                    val selectedImage = data.data
+                   /* val selectedImage = data.data
 
                     val filePathColumn = arrayOf(MediaStore.Images.Media.DATA)
                     // Get the cursor
@@ -449,11 +447,17 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
                     cursor.close()
                     // Set the Image in ImageView after decoding the String
                     imageViewSelected.setImageBitmap(BitmapFactory.decodeFile(imgDecodableString))
-                    fileUpload(selectedImage)
+                    fileUpload(selectedImage)*/
                 }
-                CAMERA_REQUEST_CODE -> {
-                    imageViewSelected.setImageURI(Uri.parse(cameraFilePath))
-                    fileUpload(Uri.parse(cameraFilePath!!))
+                imageUri!=null && requestCode == CAMERA_REQUEST_CODE -> {
+                    CropImage.activity(imageUri).setAspectRatio(1,1).start(this)
+                   /* imageViewSelected.setImageURI(Uri.parse(cameraFilePath))
+                    fileUpload(Uri.parse(cameraFilePath!!))*/
+                }
+
+                requestCode == CropImage.CROP_IMAGE_ACTIVITY_REQUEST_CODE ->{
+                    val result = CropImage.getActivityResult(data).uri
+                    fileUpload(result)
                 }
 
             }
@@ -616,16 +620,15 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
         Toast.makeText(this, error.toString(), Toast.LENGTH_LONG).show()
     }*/
 
-    private fun showResult(json: JsonObject) {
+    private fun showResult(userResponse: UserResponseModel) {
 
-        if (json["success"].asBoolean) {
-            val user: User? = Gson().fromJson(json, User::class.java)
-            AppPreferences.saveUser(user!!)
-            Log.d("info", user.toString())
+        if (userResponse.success) {
+            AppPreferences.saveUser(userResponse)
+            Log.d("info", userResponse.toString())
             finish()
-        } else if (!json["success"].asBoolean) {
-            Log.d("error", json["message"].toString())
-            Toast.makeText(this, json["error"].toString(), Toast.LENGTH_LONG).show()
+        } else if (!userResponse.success) {
+            Log.d("error", userResponse.message!!)
+            userResponse.error?.showToastLong(this)
 
         }
     }
@@ -643,12 +646,6 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
 //
 //        }
 //    }
-
-
-    private fun showError(error: String?) {
-        Log.e("error", error!!)
-        Toast.makeText(this, error, Toast.LENGTH_LONG).show()
-    }
 
 
     override fun onResume() {

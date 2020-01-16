@@ -6,11 +6,12 @@ import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.lifecycle.Observer
-import com.czone.squadly.models.User
+import com.czone.squadly.response_models.user_response_model.UserResponseModel
 import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.Utils
+import com.czone.squadly.utils.showToastLong
 import com.czone.squadly.view.activities.BaseActivity
 import com.facebook.CallbackManager
 import com.facebook.FacebookCallback
@@ -20,8 +21,6 @@ import com.facebook.login.LoginManager
 import com.facebook.login.LoginResult
 import com.google.android.gms.tasks.OnCompleteListener
 import com.google.firebase.iid.FirebaseInstanceId
-import com.google.gson.Gson
-import com.google.gson.JsonObject
 import kotlinx.android.synthetic.main.activity_unpaired.*
 import org.json.JSONObject
 import java.util.*
@@ -113,10 +112,11 @@ class UnPairedActivity : BaseActivity() {
 }
 
     private fun handlingResponse() {
-        baseViewModel?.getResponse()?.observe(this, Observer { response ->
+        baseViewModel?.modelResponse?.observe(this, Observer { response ->
             baseViewModel?.hideProgressDialog()
-            if (response.success) showResult(response.data!!)
-            else if (response.error) showError(response.errorMessage!!)
+            if (response.success)
+                showResult(response.data!! as UserResponseModel)
+            else if (response.error) showError(response.errorMessage)
         })
     }
 
@@ -157,10 +157,9 @@ class UnPairedActivity : BaseActivity() {
     }
 
 
-    private fun showResult(json: JsonObject) {
-        if (json["success"].asBoolean) {
-            val user: User? = Gson().fromJson(json, User::class.java)
-            AppPreferences.saveUser(user!!)
+    private fun showResult(userResponse: UserResponseModel) {
+        if (userResponse.success) {
+            AppPreferences.saveUser(userResponse)
             //fireStoreViewModel?.registerWithFireStore(user.userDetails._id)
             FirebaseInstanceId.getInstance().instanceId
                 .addOnCompleteListener(OnCompleteListener { task ->
@@ -179,20 +178,19 @@ class UnPairedActivity : BaseActivity() {
                 })
 
             ApiService.unpaired = false
-            Utils.redirectAfterLogin(user, this)
+            Utils.redirectAfterLogin(userResponse, this)
 
-            Log.d("info", user.toString())
+            Log.d("info", userResponse.toString())
         } else {
             LoginManager.getInstance().logOut()
-            Toast.makeText(applicationContext, json["message"].toString(), Toast.LENGTH_SHORT)
+            Toast.makeText(applicationContext, userResponse.message, Toast.LENGTH_SHORT)
                 .show()
         }
     }
 
-    private fun showError(error:String){
-        Log.e("error", error)
-        Toast.makeText(applicationContext, error, Toast.LENGTH_SHORT)
-            .show()
+    private fun showError(error:String?){
+        Log.e("error", error!!)
+        error.showToastLong(this)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

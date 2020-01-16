@@ -7,7 +7,7 @@ import android.view.View
 import android.widget.RadioButton
 import android.widget.Toast
 import androidx.lifecycle.Observer
-import com.czone.squadly.models.User
+import com.czone.squadly.response_models.user_response_model.UserResponseModel
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import kotlinx.android.synthetic.main.activity_pause_account_screen.*
@@ -22,7 +22,7 @@ class PauseAccountActivity : BaseActivity() {
 
     private var options: ArrayList<RadioButton> = ArrayList()
     private var timeSec: Long? = null
-    private var user: User? = null
+    private var user: UserResponseModel? = null
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -36,7 +36,7 @@ class PauseAccountActivity : BaseActivity() {
         options.add(radio_button3)
         options.add(radio_button4)
 
-        if (user!!.userDetails.is_leader) {
+        if (user!!.userDetails.isLeader) {
             radio_button1.setOnClickListener {
                 selectRadio(it, 2 * 24 * 60 * 60)
             }
@@ -120,7 +120,7 @@ class PauseAccountActivity : BaseActivity() {
 
     private fun showResult(json: JsonObject) {
         if (json["success"].asBoolean) {
-            val user: User? = Gson().fromJson(json, User::class.java)
+            val user: UserResponseModel? = Gson().fromJson(json, UserResponseModel::class.java)
             AppPreferences.saveUser(user!!)
             Log.d("info", user.toString())
             val duration = Toast.LENGTH_SHORT

@@ -6,14 +6,12 @@ import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
-import com.czone.squadly.models.User
+import com.czone.squadly.response_models.user_response_model.UserResponseModel
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.Utils
 import com.czone.squadly.utils.showToastLong
 import com.czone.squadly.view.activities.BaseActivity
-import com.czone.squadly.view_model.BaseViewModel
 import com.facebook.CallbackManager
 import com.facebook.FacebookCallback
 import com.facebook.FacebookException
@@ -81,7 +79,6 @@ class LoginActivity : BaseActivity() {
         }*/
 
 
-
         //loginBtn.setReadPermissions(Arrays.asList(EMAIL))
         callbackManager = CallbackManager.Factory.create()
         //FB LOGIN
@@ -129,10 +126,10 @@ class LoginActivity : BaseActivity() {
     }
 
     private fun handlingResponse() {
-        baseViewModel?.getResponse()?.observe(this, Observer { response ->
+        baseViewModel?.modelResponse?.observe(this, Observer { response ->
             baseViewModel?.hideProgressDialog()
             if (response.success)
-                showResult(response.data!!)
+                showResult(response.data!! as UserResponseModel)
             else if (response.error) showError(response.errorMessage)
         })
     }
@@ -173,10 +170,9 @@ class LoginActivity : BaseActivity() {
         baseViewModel?.clearDisposables()
     }
 
-    private fun showResult(json: JsonObject) {
-        if (json["success"].asBoolean) {
-            val user: User? = Gson().fromJson(json, User::class.java)
-            AppPreferences.saveUser(user!!)
+    private fun showResult(userResponse: UserResponseModel) {
+        if (userResponse.success) {
+            AppPreferences.saveUser(userResponse)
             //fireStoreViewModel?.registerWithFireStore(user.userDetails._id)
             FirebaseInstanceId.getInstance().instanceId
                 .addOnCompleteListener(OnCompleteListener { task ->
@@ -193,12 +189,12 @@ class LoginActivity : BaseActivity() {
                 })
 
 
-            Utils.redirectAfterLogin(user, this)
+            Utils.redirectAfterLogin(userResponse, this)
 
-            Log.d("info", user.toString())
+            Log.d("info", userResponse.toString())
         } else {
             LoginManager.getInstance().logOut()
-            Toast.makeText(applicationContext, json["message"].toString(), Toast.LENGTH_SHORT)
+            Toast.makeText(applicationContext, userResponse.message, Toast.LENGTH_SHORT)
                 .show()
         }
     }

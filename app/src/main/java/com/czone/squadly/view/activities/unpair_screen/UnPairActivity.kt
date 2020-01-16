@@ -5,7 +5,7 @@ import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
 import androidx.lifecycle.Observer
-import com.czone.squadly.models.User
+import com.czone.squadly.response_models.user_response_model.UserResponseModel
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.showToastLong
@@ -18,7 +18,7 @@ import kotlinx.android.synthetic.main.activity_unpair_screen.*
 class UnPairActivity : BaseActivity() {
 
 
-    var user: User? = null
+    var user: UserResponseModel? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -65,13 +65,12 @@ class UnPairActivity : BaseActivity() {
     }
     private fun showResult(json: JsonObject) {
         if (json["success"].asBoolean) {
-            val user: User? = Gson().fromJson(json, User::class.java)
+            val user: UserResponseModel? = Gson().fromJson(json, UserResponseModel::class.java)
             AppPreferences.saveUser(user!!)
             Log.d("info", user.toString())
             Toast.makeText(applicationContext, json["message"].toString(), Toast.LENGTH_SHORT)
                 .show()
-            AppPreferences.clearUser()
-            AppPreferences.clearPartner()
+            AppPreferences.clearSharedPreferences()
             val intent = Intent(this, UnPairedActivity::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(intent)

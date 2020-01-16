@@ -5,15 +5,15 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
-import com.czone.squadly.models.User
+import com.czone.squadly.response_models.user_response_model.UserResponseModel
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.Utils
+import com.czone.squadly.utils.showToastLong
 import com.czone.squadly.view.activities.home.HomeActivity
 import com.czone.squadly.view.activities.unpaired_screen.UnPairedActivity
 import com.czone.squadly.view_model.BaseViewModel
 import com.czone.squadly.view_model.DatabaseViewModel
 import com.czone.squadly.view_model.FirestoreViewModel
-import com.google.gson.Gson
 
 abstract class BaseActivity: AppCompatActivity() {
 
@@ -41,15 +41,18 @@ abstract class BaseActivity: AppCompatActivity() {
     }
 
     private fun handlingUserResponse(){
-        baseViewModel?.getResponse()?.observe(this, Observer {response->
-            if(response.success && response.data!!["success"].asBoolean) {
-                //Decode result to user and save in state
-                val user: User? = Gson().fromJson(response.data!!, User::class.java)
-                AppPreferences.saveUser(user!!)
-                if(!isFinishing) {
-                    Utils.redirectAfterLogin(user, this)
-                    finish()
+        baseViewModel?.modelResponse?.observe(this, Observer {response->
+            if(response.success ) {
+                val userResponse = (response.data as UserResponseModel)
+                if(userResponse.success){
+                    //Decode result to user and save in state
+                    AppPreferences.saveUser(userResponse)
+                    if(!isFinishing) {
+                        Utils.redirectAfterLogin(userResponse, this)
+                        finish()
+                    }
                 }
+
             }
         })
     }
@@ -60,7 +63,7 @@ abstract class BaseActivity: AppCompatActivity() {
         fireStoreViewModel?.isSquad?.observe(this, Observer {isSquad->
             if(!isSquad && activity is HomeActivity){
                 // if not leader
-                if(!AppPreferences.getUser()?.userDetails?.is_leader!!){
+                if(!AppPreferences.getUser()?.userDetails?.isLeader!!){
                     // redirect to broke or login page let's see
                     AppPreferences.clearSharedPreferences()
                     val intent = Intent(activity,UnPairedActivity::class.java)
@@ -70,7 +73,7 @@ abstract class BaseActivity: AppCompatActivity() {
                 }
             }else if(isSquad && activity !is HomeActivity){
                 // if leader
-                if(AppPreferences.getUser()?.userDetails?.is_leader!!){
+                if(AppPreferences.getUser()?.userDetails?.isLeader!!){
                     // get updated user details and move on to home activity
                     getUserDetailsFromBase()
                 }

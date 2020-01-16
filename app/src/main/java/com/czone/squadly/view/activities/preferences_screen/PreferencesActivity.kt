@@ -10,15 +10,13 @@ import android.util.Log
 import android.widget.Toast
 import androidx.core.app.ActivityCompat
 import androidx.lifecycle.Observer
-import com.czone.squadly.models.User
+import com.czone.squadly.response_models.user_response_model.UserResponseModel
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.showToastLong
 import com.czone.squadly.view.activities.BaseActivity
 import com.czone.squadly.view.activities.show_me_screen.ShowMeActivity
 import com.google.android.gms.location.*
-import com.google.gson.Gson
-import com.google.gson.JsonObject
 import kotlinx.android.synthetic.main.activity_preferences_screen.*
 import java.util.*
 import kotlin.collections.ArrayList
@@ -27,7 +25,7 @@ class PreferencesActivity : BaseActivity() {
 
     private var options: ArrayList<String> = ArrayList()
 
-    var user: User? = null
+    var user: UserResponseModel? = null
     private lateinit var mFusedLocationClient: FusedLocationProviderClient
     private val locationRequestCode = 1000
     private var wayLatitude = 0.0
@@ -43,7 +41,7 @@ class PreferencesActivity : BaseActivity() {
         handlingResponse()
         my_location_text.text =
             ("Current Location (${user!!.userDetails.city}, ${user!!.userDetails.country})")
-        searching_for.text = ("(${user!!.userDetails.login_reason}")
+        searching_for.text = ("(${user!!.userDetails.loginReason}")
 
         show_me.setOnClickListener {
             startActivity(Intent(this, ShowMeActivity::class.java))
@@ -88,12 +86,12 @@ class PreferencesActivity : BaseActivity() {
 
 
         var searchingFor: Int?
-        if (user != null && user!!.userDetails.is_leader) {
-            searchingFor = user!!.userDetails.login_reason!!
+        if (user != null && user!!.userDetails.isLeader) {
+            searchingFor = user!!.userDetails.loginReason!!
             searching_for.text = options[searchingFor - 1]
         } else {
             AppPreferences.onPartnerFetched { partner ->
-                searchingFor = partner.userDetails.login_reason!!
+                searchingFor = partner.userDetails.loginReason!!
                 searching_for.text = options[searchingFor!! - 1]
             }
 
@@ -144,9 +142,9 @@ class PreferencesActivity : BaseActivity() {
     }
 
     private fun handlingResponse() {
-        baseViewModel?.getResponse()?.observe(this, Observer { response ->
+        baseViewModel?.modelResponse?.observe(this, Observer { response ->
             baseViewModel?.hideProgressDialog()
-            if (response.success) showResult(response.data!!)
+            if (response.success) showResult(response.data!! as UserResponseModel)
             else if (response.error) showError(response.errorMessage)
         })
     }
@@ -154,8 +152,8 @@ class PreferencesActivity : BaseActivity() {
     override fun onResume() {
         super.onResume()
         user = AppPreferences.getUser()
-        if (user!!.userDetails.is_leader) {
-            searching_for.text = options[user!!.userDetails.login_reason!! - 1]
+        if (user!!.userDetails.isLeader) {
+            searching_for.text = options[user!!.userDetails.loginReason!! - 1]
         }
 
     }
@@ -206,21 +204,13 @@ class PreferencesActivity : BaseActivity() {
 
 
 
-    private fun showResult(json: JsonObject) {
-        if (json["success"].asBoolean) {
-            val user: User? = Gson().fromJson(json, User::class.java)
-            AppPreferences.saveUser(user!!)
-            Log.d("info", user.toString())
-            val duration = Toast.LENGTH_SHORT
-            Toast.makeText(applicationContext, json["message"].toString(), duration)
-                .show()
-        } else if (!json["success"].asBoolean) {
-            Log.d("error", json["message"].toString())
-            val duration = Toast.LENGTH_SHORT
-            Toast.makeText(applicationContext, json["message"].toString(), duration)
-                .show()
-
-
+    private fun showResult(userResponse: UserResponseModel) {
+        if (userResponse.success) {
+            AppPreferences.saveUser(userResponse)
+            Log.d("info", userResponse.toString())
+            userResponse.message?.showToastLong(this)
+        } else if (!userResponse.success) {
+            userResponse.message?.showToastLong(this)
         }
     }
 

@@ -5,13 +5,11 @@ import android.util.Log
 import android.view.View
 import android.widget.*
 import androidx.lifecycle.Observer
-import com.czone.squadly.models.User
+import com.czone.squadly.response_models.user_response_model.UserResponseModel
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.showToastLong
 import com.czone.squadly.view.activities.BaseActivity
-import com.google.gson.Gson
-import com.google.gson.JsonObject
 import kotlinx.android.synthetic.main.activity_show_me_screen.*
 
 class ShowMeActivity : BaseActivity() {
@@ -19,7 +17,7 @@ class ShowMeActivity : BaseActivity() {
     private var options: ArrayList<LinearLayout> = ArrayList()
     private var searchingFor: Int? = null
 
-    private var user: User? = null
+    private var user: UserResponseModel? = null
     private var isEdited = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -33,9 +31,9 @@ class ShowMeActivity : BaseActivity() {
         options.add(sm_option_3)
         options.add(sm_option_4)
 
-        if (user != null && user!!.userDetails.is_leader) {
+        if (user != null && user!!.userDetails.isLeader) {
             showme_msg.visibility = View.GONE
-            searchingFor = user!!.userDetails.login_reason!!
+            searchingFor = user!!.userDetails.loginReason!!
             options.forEachIndexed { index, linearLayout ->
                 if (index + 1 == searchingFor) {
                     showImage(searchingFor!!)
@@ -51,13 +49,13 @@ class ShowMeActivity : BaseActivity() {
         } else if (user != null) {
             showme_msg.visibility = View.GONE
             AppPreferences.onPartnerFetched { partner ->
-                searchingFor = partner.userDetails.login_reason!!
+                searchingFor = partner.userDetails.loginReason!!
                 options.forEachIndexed { index, linearLayout ->
                     if (index + 1 == searchingFor) {
                         showImage(searchingFor!!)
                         linearLayout.alpha = 0.5F
                     }
-                    if (user!!.userDetails.is_leader) {
+                    if (user!!.userDetails.isLeader) {
                         linearLayout.setOnClickListener {
                             onOptionClicked(index + 1)
                         }
@@ -84,10 +82,10 @@ class ShowMeActivity : BaseActivity() {
     }
 
     private fun handlingResponse() {
-        baseViewModel?.getResponse()?.observe(this, Observer {response->
+        baseViewModel?.modelResponse?.observe(this, Observer {response->
             baseViewModel?.hideProgressDialog()
             if(response.success)
-                showResult(response.data!!)
+                showResult(response.data!! as UserResponseModel)
             else
                 showError(response.errorMessage)
         })
@@ -135,7 +133,7 @@ class ShowMeActivity : BaseActivity() {
 
 
     private fun editProfile() {
-        if (!user?.userDetails?.is_leader!!) {
+        if (!user?.userDetails?.isLeader!!) {
             finish()
             return
         }
@@ -158,22 +156,20 @@ class ShowMeActivity : BaseActivity() {
                 )*/
     }
 
-    private fun showResult(json: JsonObject) {
-        if (json["success"].asBoolean) {
-            val user: User? = Gson().fromJson(json, User::class.java)
-            AppPreferences.saveUser(user!!)
-            Log.d("info", user.toString())
+    private fun showResult(userResponse: UserResponseModel) {
+        if (userResponse.success) {
+            AppPreferences.saveUser(userResponse)
+            Log.d("info", userResponse.toString())
             finish()
-        } else if (!json["success"].asBoolean) {
-            Log.d("error", json["message"].toString())
-            json["message"].toString().showToastLong(this)
+        } else if (!userResponse.success) {
+            userResponse.message?.showToastLong(this)
             finish()
         }
     }
 
     private fun showError(error: String?) {
         Log.e("error", error!!)
-        error?.showToastLong(this)
+        error.showToastLong(this)
         finish()
     }
 

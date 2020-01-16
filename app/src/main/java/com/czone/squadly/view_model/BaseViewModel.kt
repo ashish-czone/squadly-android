@@ -11,6 +11,7 @@ import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
 import com.czone.squadly.response_models.FileUploadResponse
 import com.czone.squadly.response_models.get_squads_response.GetSquadsResponse
+import com.czone.squadly.response_models.user_response_model.UserResponseModel
 import com.czone.squadly.utils.*
 import com.google.gson.JsonObject
 import io.reactivex.android.schedulers.AndroidSchedulers
@@ -27,6 +28,18 @@ class BaseViewModel : ViewModel() {
     private var dialog: Dialog? = null
 
 
+    fun showProgressDialog(context: AppCompatActivity) {
+        if (dialog == null) {
+            dialog = Dialog(context)
+            dialog?.setContentView(R.layout.dialog_progress)
+            dialog?.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            dialog?.setCancelable(false)
+            dialog?.show()
+        }
+    }
+
+    fun hideProgressDialog() = dialog?.apply { dismiss() }
+
     fun login(loginRequest: MutableMap<String, Any?>) {
 
         compositeDisposable.add(ApiService.instance.login(loginRequest)
@@ -34,17 +47,15 @@ class BaseViewModel : ViewModel() {
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe(
                 { result ->
-                    run {
-                        Log.d("Login response", result.toString())
-                        response.value = ResponseStatus(
-                            success = true,
-                            data = result
-                        )
-                    }
+                    modelResponse.value = ResponseModelStatus(
+                        success = true,
+                        data = result as UserResponseModel
+                    )
+
 
                 },
                 { error ->
-                    response.value = ResponseStatus(
+                    modelResponse.value = ResponseModelStatus(
                         error = true,
                         errorMessage = error.message
                     )
@@ -59,13 +70,13 @@ class BaseViewModel : ViewModel() {
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe(
                 { result ->
-                    response.value = ResponseStatus(
+                    modelResponse.value = ResponseModelStatus(
                         success = true,
-                        data = result
+                        data = result as UserResponseModel
                     )
                 },
                 { error ->
-                    response.value = ResponseStatus(
+                    modelResponse.value = ResponseModelStatus(
                         error = true,
                         errorMessage = error.message
                     )
@@ -82,13 +93,13 @@ class BaseViewModel : ViewModel() {
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe(
                 { result ->
-                    response.value = ResponseStatus(
+                    modelResponse.value = ResponseModelStatus(
                         success = true,
-                        data = result
+                        data = result as UserResponseModel
                     )
                 },
                 { error ->
-                    response.value = ResponseStatus(
+                    modelResponse.value = ResponseModelStatus(
                         error = true,
                         errorMessage = error.message
                     )
@@ -97,23 +108,6 @@ class BaseViewModel : ViewModel() {
         )
     }
 
-    fun getResponse() = response
-
-    fun clearDisposables() {
-        compositeDisposable.clear()
-    }
-
-    fun showProgressDialog(context: AppCompatActivity) {
-        if (dialog == null) {
-            dialog = Dialog(context)
-            dialog?.setContentView(R.layout.dialog_progress)
-            dialog?.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-            dialog?.setCancelable(false)
-            dialog?.show()
-        }
-    }
-
-    fun hideProgressDialog() = dialog?.apply { dismiss() }
 
     fun getProfileDetails(request: MutableMap<String, Any?>) {
         compositeDisposable.add(ApiService.instance.getProfile(request)
@@ -121,13 +115,13 @@ class BaseViewModel : ViewModel() {
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe(
                 { result ->
-                    response.value = ResponseStatus(
+                    modelResponse.value = ResponseModelStatus(
                         success = true,
-                        data = result
+                        data = result as UserResponseModel
                     )
                 },
                 { error ->
-                    response.value = ResponseStatus(
+                    modelResponse.value = ResponseModelStatus(
                         error = true,
                         errorMessage = error.message
                     )
@@ -187,13 +181,13 @@ class BaseViewModel : ViewModel() {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
                     { result ->
-                        response.value = ResponseStatus(
+                        modelResponse.value = ResponseModelStatus(
                             success = true,
-                            data = result
+                            data = result as UserResponseModel
                         )
                     },
                     { error ->
-                        response.value = ResponseStatus(
+                        modelResponse.value = ResponseModelStatus(
                             error = true,
                             errorMessage = error.message
                         )
@@ -202,7 +196,7 @@ class BaseViewModel : ViewModel() {
         )
     }
 
-    fun fileUpload(filePart: MultipartBody.Part,bucket: RequestBody,key: RequestBody) {
+    fun fileUpload(filePart: MultipartBody.Part, bucket: RequestBody, key: RequestBody) {
         compositeDisposable.add(ApiService.upload().fileUpload(filePart, bucket, key)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
@@ -216,7 +210,7 @@ class BaseViewModel : ViewModel() {
                 { error ->
                     modelResponse.value = ResponseModelStatus(
                         error = true,
-                        data = FileUploadResponse(success = false,error = error.message!!),
+                        data = FileUploadResponse(success = false, error = error.message!!),
                         errorMessage = error.message
                     )
                 }
@@ -266,29 +260,29 @@ class BaseViewModel : ViewModel() {
                 ))
     }
 
-    fun unlinkPair(unLinkUserRequest:MutableMap<String,Any?>) {
+    fun unlinkPair(unLinkUserRequest: MutableMap<String, Any?>) {
         compositeDisposable.add(
-        ApiService.instance.unLinkUser(unLinkUserRequest)
-            .subscribeOn(Schedulers.io())
-            .observeOn(AndroidSchedulers.mainThread())
-            .subscribe(
-                { result ->
-                    response.value = ResponseStatus(
-                        success = true,
-                        data = result
-                    )
-                },
-                { error ->
-                    response.value = ResponseStatus(
-                        error = true,
-                        errorMessage = error.message
-                    )
-                }
-            )
+            ApiService.instance.unLinkUser(unLinkUserRequest)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                    { result ->
+                        response.value = ResponseStatus(
+                            success = true,
+                            data = result
+                        )
+                    },
+                    { error ->
+                        response.value = ResponseStatus(
+                            error = true,
+                            errorMessage = error.message
+                        )
+                    }
+                )
         )
     }
 
-    fun getSquads(request: MutableMap<String, Any?>){
+    fun getSquads(request: MutableMap<String, Any?>) {
 
         compositeDisposable.add(ApiService.instance.getSquads(request).subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
@@ -302,7 +296,7 @@ class BaseViewModel : ViewModel() {
                 { error ->
                     modelResponse.value = ResponseModelStatus(
                         error = true,
-                        data = GetSquadsResponse(message = error.message,success = false),
+                        data = GetSquadsResponse(message = error.message, success = false),
                         errorMessage = error.message
                     )
                 }
@@ -317,13 +311,13 @@ class BaseViewModel : ViewModel() {
             "access_token" to token
         )
         compositeDisposable.add(
-        ApiService.instance.saveFcmAccessToken(tokenRequest)
-            .subscribeOn(Schedulers.io())
-            .observeOn(AndroidSchedulers.mainThread())
-            .subscribe(
-                { result -> showResult(result, token) },
-                { error -> showError(error.message!!) }
-            ))
+            ApiService.instance.saveFcmAccessToken(tokenRequest)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                    { result -> showResult(result, token) },
+                    { error -> showError(error.message!!) }
+                ))
     }
 
     private fun showResult(result: JsonObject?, token: String) {
@@ -335,6 +329,12 @@ class BaseViewModel : ViewModel() {
 
     private fun showError(error: String) {
         Log.e("error", error)
+    }
+
+    fun getResponse() = response
+
+    fun clearDisposables() {
+        compositeDisposable.clear()
     }
 
 }

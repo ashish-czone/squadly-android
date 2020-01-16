@@ -17,7 +17,7 @@ interface MessagesDao {
     @Delete
     fun delete(message: MessageModel)
 
-    @Query("Select * from Messages where match_id = :matchId order by date")
+    @Query("Select * from Messages where match_id = :matchId order by date desc")
     fun getMessagesOfSquad(matchId: String): LiveData<List<MessageModel>>
 
     @Query("Select * from Messages where match_id= :matchId order by date desc limit 1")

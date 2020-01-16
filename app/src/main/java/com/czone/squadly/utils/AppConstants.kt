@@ -11,6 +11,7 @@ object AppConstants {
     const val messages = "messages"
     const val matches = "matches"
     const val isSquadActive = "is_squad_active"
+    const val user = "user"
 
     // constant variable for application
     const val channelId = "123456789"

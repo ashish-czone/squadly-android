@@ -12,7 +12,7 @@ import android.widget.ImageView
 import android.widget.Toast
 import androidx.lifecycle.Observer
 import androidx.viewpager2.widget.ViewPager2
-import com.czone.squadly.models.User
+import com.czone.squadly.response_models.user_response_model.UserResponseModel
 import com.czone.squadly.R
 import com.czone.squadly.adapters.SliderAdapter
 import com.czone.squadly.utils.AppConstants.partner
@@ -29,7 +29,7 @@ import kotlinx.android.synthetic.main.activity_view_profile_of_partner_screen.*
 
 class ViewProfileOfPartnerActivity : BaseActivity() {
 
-    var user: User? = null
+    var user: UserResponseModel? = null
 
     private var selectedUserType: String? = null
 
@@ -87,7 +87,7 @@ class ViewProfileOfPartnerActivity : BaseActivity() {
 
 
         val request: MutableMap<String, Any?> = mutableMapOf(
-            "_id" to user?.userDetails?.match_user_id
+            "_id" to user?.userDetails?.matchUserId
         )
 
         /*disposable =
@@ -164,7 +164,7 @@ class ViewProfileOfPartnerActivity : BaseActivity() {
     }
 
 
-    private fun showSlider(user: User) {
+    private fun showSlider(user: UserResponseModel) {
         if (user.userDetails.images.count() > 1) {
 
             for (i in 0 until profilepic_indicator.childCount) {
@@ -212,19 +212,19 @@ class ViewProfileOfPartnerActivity : BaseActivity() {
     }
 
 
-    private fun viewUser(displayUser: User) {
+    private fun viewUser(displayUser: UserResponseModel) {
 //        Picasso.get().load(displayUser?.userDetails?.profile_pic).into(profilepic)
         //Utils.showProfilePic(profilepic, displayUser?.userDetails?.profile_pic, displayUser?.userDetails?.gender)
         showSlider(displayUser)
 
-        if (displayUser.userDetails.work?.job_profile == null || displayUser.userDetails.work?.job_profile == "") {
+        if (displayUser.userDetails.work?.jobProfile == null || displayUser.userDetails.work?.jobProfile == "") {
             work_profile.visibility = View.GONE
             iv_work.visibility = View.GONE
         } else {
             work_profile.visibility = View.VISIBLE
             iv_work.visibility = View.VISIBLE
         }
-        if (displayUser.userDetails.college?.college_name == null || displayUser.userDetails.college?.college_name == "") {
+        if (displayUser.userDetails.college?.collegeName == null || displayUser.userDetails.college?.collegeName == "") {
             education.visibility = View.GONE
             iv_education.visibility = View.GONE
         } else {
@@ -232,8 +232,8 @@ class ViewProfileOfPartnerActivity : BaseActivity() {
             iv_education.visibility = View.VISIBLE
         }
 
-        work_profile.text = displayUser.userDetails.work?.job_profile
-        education.text = displayUser.userDetails.college?.college_name
+        work_profile.text = displayUser.userDetails.work?.jobProfile
+        education.text = displayUser.userDetails.college?.collegeName
 
         toolbar_profile_partner.title = displayUser.userDetails.name
 
@@ -244,14 +244,14 @@ class ViewProfileOfPartnerActivity : BaseActivity() {
             user!!.userDetails.location.coordinates[0]
         ).toString() + " Kms away")
 
-        profile_description.text = displayUser.userDetails.about_me
+        profile_description.text = displayUser.userDetails.aboutMe
 
     }
 
     @SuppressLint("SetTextI18n")
     private fun showResult(result: JsonObject) {
         if (result["success"].asBoolean) {
-            val partner = Gson().fromJson(result, User::class.java)
+            val partner = Gson().fromJson(result, UserResponseModel::class.java)
             AppPreferences.savePartner(partner!!)
 
 

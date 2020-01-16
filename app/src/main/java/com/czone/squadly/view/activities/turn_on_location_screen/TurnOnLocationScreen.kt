@@ -22,7 +22,7 @@ import android.os.Looper
 import android.provider.Settings
 import android.util.Log
 import androidx.appcompat.app.AlertDialog
-import com.czone.squadly.models.User
+import com.czone.squadly.response_models.user_response_model.UserResponseModel
 import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
 import com.czone.squadly.utils.AppPreferences
@@ -238,7 +238,7 @@ class TurnOnLocationScreen : AppCompatActivity() {
 
             val request:MutableMap<String, Any?> = mutableMapOf(
                 "_id" to user!!.userDetails._id.toString(),
-                "login_reason" to user.userDetails.login_reason,
+                "login_reason" to user.userDetails.loginReason,
                 "age" to user.userDetails.age,
                 "gender" to user.userDetails.gender,
                 "location" to mutableMapOf(
@@ -262,20 +262,20 @@ class TurnOnLocationScreen : AppCompatActivity() {
 
     private fun onboarding(request: MutableMap<String, Any?>) {
 
-        disposable =
+        /*disposable =
             ApiService.instance.onboarding(request)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
                     { result -> showResult(result) },
                     { error -> showError(error.message) }
-                )
+                )*/
     }
 
 
     private fun showResult(json: JsonObject){
         if(json["success"].asBoolean == true){
-            val user: User? = Gson().fromJson(json, User::class.java)
+            val user: UserResponseModel? = Gson().fromJson(json, UserResponseModel::class.java)
             AppPreferences.saveUser(user!!)
             val intent = Intent(this, InviteYourFriendActivity::class.java)
             // set the new task and clear flags
