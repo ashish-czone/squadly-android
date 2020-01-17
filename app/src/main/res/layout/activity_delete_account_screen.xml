@@ -65,8 +65,7 @@
     <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:layout_behavior="com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior"
-            >
+            app:layout_behavior="com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior">
 
         <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
@@ -88,185 +87,128 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:paddingTop="@dimen/_10sdp"
-                    android:paddingBottom="@dimen/_10sdp"
                     android:paddingStart="@dimen/_18sdp"
+                    android:paddingTop="@dimen/_10sdp"
                     android:paddingEnd="@dimen/_18sdp"
+                    android:paddingBottom="@dimen/_10sdp"
                     app:layout_constraintTop_toBottomOf="@+id/delete_message">
 
-                <LinearLayout
+
+                <RadioButton
+                        android:id="@+id/rb_delete_1"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_7sdp"
                         android:layout_marginBottom="@dimen/_7sdp"
-                        android:orientation="horizontal"
-                        android:weightSum="1">
-
-                    <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="@string/delete_option_1"
-                            android:textColor="@color/subheading"
-                            android:textSize="@dimen/_12sdp" />
-
-                    <RadioButton
-                            android:id="@+id/rb_delete_1"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:buttonTint="@color/grey" />
-                </LinearLayout>
+                        android:buttonTint="@color/grey"
+                        android:layoutDirection="rtl"
+                        android:text="@string/delete_option_1"
+                        android:textColor="@color/subheading"
+                        android:textSize="@dimen/_12sdp" />
 
                 <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="#F5F5F5" />
+                        android:background="@color/view_line" />
 
-                <LinearLayout
+
+                <RadioButton
+                        android:id="@+id/rb_delete_2"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_7sdp"
                         android:layout_marginBottom="@dimen/_7sdp"
-                        android:orientation="horizontal"
-                        android:weightSum="1">
+                        android:buttonTint="@color/grey"
+                        android:layoutDirection="rtl"
+                        android:text="@string/delete_option_2"
+                        android:textColor="@color/subheading"
+                        android:textSize="@dimen/_12sdp" />
 
-                    <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="@string/delete_option_2"
-                            android:textColor="@color/subheading"
-                            android:textSize="@dimen/_12sdp" />
-
-                    <RadioButton
-                            android:id="@+id/rb_delete_2"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:buttonTint="@color/grey" />
-                </LinearLayout>
 
                 <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="#F5F5F5" />
+                        android:background="@color/view_line" />
 
-                <LinearLayout
+
+                <RadioButton
+                        android:id="@+id/rb_delete_3"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_7sdp"
                         android:layout_marginBottom="@dimen/_7sdp"
-                        android:orientation="horizontal"
-                        android:weightSum="1">
+                        android:buttonTint="@color/grey"
+                        android:layoutDirection="rtl"
+                        android:text="@string/delete_option_3"
+                        android:textColor="@color/subheading"
+                        android:textSize="@dimen/_12sdp" />
 
-                    <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="@string/delete_option_3"
-                            android:textColor="@color/subheading"
-                            android:textSize="@dimen/_12sdp" />
-
-                    <RadioButton
-                            android:id="@+id/rb_delete_3"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:buttonTint="@color/grey" />
-                </LinearLayout>
 
                 <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="#F5F5F5" />
+                        android:background="@color/view_line" />
 
-                <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_7sdp"
-                        android:layout_marginBottom="@dimen/_7sdp"
-                        android:orientation="horizontal"
-                        android:weightSum="1">
 
-                    <TextView
-                            android:layout_width="0dp"
+                    <RadioButton
+                            android:id="@+id/rb_delete_4"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
+                            android:layout_marginTop="@dimen/_7sdp"
+                            android:layout_marginBottom="@dimen/_7sdp"
+                            android:buttonTint="@color/grey"
+                            android:layoutDirection="rtl"
                             android:text="@string/delete_option_4"
                             android:textColor="@color/subheading"
                             android:textSize="@dimen/_12sdp" />
 
-                    <RadioButton
-                            android:id="@+id/rb_delete_4"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:buttonTint="@color/grey" />
-                </LinearLayout>
-
                 <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="#F5F5F5" />
+                        android:background="@color/view_line" />
 
-                <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_7sdp"
-                        android:layout_marginBottom="@dimen/_7sdp"
-                        android:orientation="horizontal"
-                        android:weightSum="1">
 
-                    <TextView
-                            android:layout_width="0dp"
+                    <RadioButton
+                            android:id="@+id/rb_delete_5"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
+                            android:layout_marginTop="@dimen/_7sdp"
+                            android:layout_marginBottom="@dimen/_7sdp"
+                            android:buttonTint="@color/grey"
+                            android:layoutDirection="rtl"
                             android:text="@string/delete_option_5"
                             android:textColor="@color/subheading"
                             android:textSize="@dimen/_12sdp" />
 
-                    <RadioButton
-                            android:id="@+id/rb_delete_5"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:buttonTint="@color/grey" />
-                </LinearLayout>
-
                 <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="#F5F5F5" />
+                        android:background="@color/view_line" />
 
-                <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_7sdp"
-                        android:layout_marginBottom="@dimen/_7sdp"
-                        android:orientation="horizontal"
-                        android:weightSum="1">
 
-                    <TextView
-                            android:layout_width="0dp"
+
+                    <RadioButton
+                            android:id="@+id/rb_delete_6"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
+                            android:layout_marginTop="@dimen/_7sdp"
+                            android:layout_marginBottom="@dimen/_7sdp"
+                            android:buttonTint="@color/grey"
+                            android:layoutDirection="rtl"
                             android:text="@string/delete_option_6"
                             android:textColor="@color/subheading"
                             android:textSize="@dimen/_12sdp" />
 
-                    <RadioButton
-                            android:id="@+id/rb_delete_6"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:buttonTint="@color/grey" />
-                </LinearLayout>
-
                 <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="#F5F5F5" />
+                        android:background="@color/view_line" />
 
-                <EditText
-                        android:layout_marginTop="@dimen/_10sdp"
+                <androidx.appcompat.widget.AppCompatEditText
                         android:id="@+id/input_reason"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/_75sdp"
+                        android:layout_marginTop="@dimen/_10sdp"
                         android:background="@drawable/grey_rounded_bg"
                         android:gravity="top"
                         android:hint="@string/input_report"
@@ -284,8 +226,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_40sdp"
-                    android:layout_marginEnd="@dimen/_40sdp"
                     android:layout_marginTop="@dimen/_10sdp"
+                    android:layout_marginEnd="@dimen/_40sdp"
                     android:background="@drawable/floating_warning"
                     android:fontFamily="@font/notosans_regular"
                     android:lineSpacingExtra="@dimen/_2sdp"
@@ -303,12 +245,12 @@
                     android:layout_width="wrap_content"
                     android:layout_height="@dimen/_44sdp"
                     android:layout_margin="@dimen/_15sdp"
-                    app:cornerRadius="@dimen/_23sdp"
                     android:background="@drawable/inverted_shape"
                     android:text="@string/delete_my_account"
                     android:textAllCaps="false"
                     android:textColor="@color/white"
                     android:textSize="@dimen/_12sdp"
+                    app:cornerRadius="@dimen/_23sdp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/delete_msg" />
@@ -340,8 +282,4 @@
 -->
 
 
-
-
-
-    
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

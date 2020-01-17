@@ -42,11 +42,7 @@ class SettingsActivity : AppCompatActivity() {
             AppPreferences.saveStateBoolean(messages,isChecked)
         }
 
-        val partner = AppPreferences.getPartner()
-        if(partner != null) {
-            val user = AppPreferences.getUser()
-            tv_app_id.text = user?.userDetails?._id
-        }
-
+        val user = AppPreferences.getUser()
+        tv_app_id.text = user?.userDetails?._id
     }
 }

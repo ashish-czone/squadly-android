@@ -48,7 +48,7 @@ class UnPairActivity : BaseActivity() {
 
 
     private fun unLinkUser() {
-//        val nameTxt: EditText = findViewById(R.id.input_name)
+        baseViewModel?.showProgressDialog(this)
         val user = AppPreferences.getUser()
         val unLinkUserRequest:MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString()

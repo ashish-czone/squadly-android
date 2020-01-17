@@ -13,7 +13,6 @@ import com.czone.squadly.utils.AppConstants.squads
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.FirebaseFirestoreSettings
 import com.google.firebase.firestore.ListenerRegistration
-import com.google.firebase.firestore.Query
 import com.google.gson.Gson
 import io.reactivex.Completable
 import io.reactivex.Observable
@@ -24,14 +23,14 @@ import io.reactivex.observers.DisposableCompletableObserver
 import io.reactivex.schedulers.Schedulers
 import org.json.JSONObject
 
-object GlobalListeners {
+object GlobalCallbacks {
 
     private val settings = FirebaseFirestoreSettings.Builder()
         .setPersistenceEnabled(true)
         .build()
 
     private var db = FirebaseFirestore.getInstance()
-    private val TAG = "Global Listeners"
+    private const val TAG = "Global Listeners"
     private var chatListener: MutableMap<String, ListenerRegistration> = mutableMapOf()
     var squadListener: ListenerRegistration? = null
     private lateinit var squadDisposable: Disposable
@@ -121,7 +120,7 @@ object GlobalListeners {
             .document(chats)
             .collection(matchId)
             .whereGreaterThan(date, lastDate)
-            .orderBy(date, Query.Direction.DESCENDING)
+            .orderBy(date)
 
         chatListener[matchId] = msgRef.addSnapshotListener { messages, e ->
 
@@ -219,6 +218,7 @@ object GlobalListeners {
             .subscribeWith(object : DisposableCompletableObserver() {
                 override fun onComplete() {
                     Log.i("db_single_message", "set")
+                    setChatSeen(matchId)
                 }
 
                 override fun onError(e: Throwable) {

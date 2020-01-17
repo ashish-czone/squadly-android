@@ -125,7 +125,7 @@
                     android:layout_height="1dp"
                     android:layout_marginStart="@dimen/_15sdp"
                     android:layout_marginEnd="@dimen/_15sdp"
-                    android:background="#F5F5F5" />
+                    android:background="@color/view_line" />
 
             <LinearLayout
                     android:id="@+id/sm_option_2"
@@ -179,7 +179,7 @@
                     android:layout_height="1dp"
                     android:layout_marginStart="@dimen/_15sdp"
                     android:layout_marginEnd="@dimen/_15sdp"
-                    android:background="#F5F5F5" />
+                    android:background="@color/view_line" />
 
             <LinearLayout
                     android:id="@+id/sm_option_3"
@@ -232,7 +232,7 @@
                     android:layout_height="1dp"
                     android:layout_marginStart="@dimen/_15sdp"
                     android:layout_marginEnd="@dimen/_15sdp"
-                    android:background="#F5F5F5" />
+                    android:background="@color/view_line" />
 
             <LinearLayout
                     android:id="@+id/sm_option_4"
@@ -286,7 +286,7 @@
                     android:layout_height="1dp"
                     android:layout_marginStart="@dimen/_15sdp"
                     android:layout_marginEnd="@dimen/_15sdp"
-                    android:background="#F5F5F5" />
+                    android:background="@color/view_line" />
         </LinearLayout>
 
 

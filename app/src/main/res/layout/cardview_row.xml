@@ -44,14 +44,4 @@
             android:focusable="true"
             android:scaleType="centerCrop"
             android:src="@drawable/ic_remove" />
-
-    <ProgressBar
-            android:id="@+id/imgLoader"
-            android:layout_width="@dimen/_20sdp"
-            android:layout_height="@dimen/_20sdp"
-            android:layout_gravity="center"
-            android:elevation="@dimen/_4sdp"
-            android:indeterminate="true"
-            android:indeterminateTint="@color/dull_red"
-            android:visibility="gone" />
 </FrameLayout>

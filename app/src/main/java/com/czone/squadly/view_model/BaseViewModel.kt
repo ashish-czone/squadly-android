@@ -9,7 +9,10 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
+import com.czone.squadly.response_models.CheckInviteCodeResponse
 import com.czone.squadly.response_models.FileUploadResponse
+import com.czone.squadly.response_models.NormalStatusResponse
+import com.czone.squadly.response_models.SeenSquadResponse
 import com.czone.squadly.response_models.get_squads_response.GetSquadsResponse
 import com.czone.squadly.response_models.user_response_model.UserResponseModel
 import com.czone.squadly.utils.*
@@ -158,13 +161,13 @@ class BaseViewModel : ViewModel() {
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe(
                 { result ->
-                    response.value = ResponseStatus(
+                    modelResponse.value = ResponseModelStatus(
                         success = true,
-                        data = result
+                        data = result as CheckInviteCodeResponse
                     )
                 },
                 { error ->
-                    response.value = ResponseStatus(
+                    modelResponse.value = ResponseModelStatus(
                         error = true,
                         errorMessage = error.message
                     )
@@ -225,13 +228,13 @@ class BaseViewModel : ViewModel() {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
                     { result ->
-                        response.value = ResponseStatus(
+                        modelResponse.value = ResponseModelStatus(
                             success = true,
-                            data = result
+                            data = result as UserResponseModel
                         )
                     },
                     { error ->
-                        response.value = ResponseStatus(
+                        modelResponse.value = ResponseModelStatus(
                             error = true,
                             errorMessage = error.message
                         )
@@ -246,13 +249,13 @@ class BaseViewModel : ViewModel() {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
                     { result ->
-                        response.value = ResponseStatus(
+                        modelResponse.value = ResponseModelStatus(
                             success = true,
-                            data = result
+                            data = result as NormalStatusResponse
                         )
                     },
                     { error ->
-                        response.value = ResponseStatus(
+                        modelResponse.value = ResponseModelStatus(
                             error = true,
                             errorMessage = error.message
                         )
@@ -284,7 +287,8 @@ class BaseViewModel : ViewModel() {
 
     fun getSquads(request: MutableMap<String, Any?>) {
 
-        compositeDisposable.add(ApiService.instance.getSquads(request).subscribeOn(Schedulers.io())
+        compositeDisposable.add(
+            ApiService.instance.getSquads(request).subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe(
                 { result ->
@@ -301,6 +305,28 @@ class BaseViewModel : ViewModel() {
                     )
                 }
             ))
+    }
+
+    fun seenSquad(request: MutableMap<String, Any?>){
+
+        compositeDisposable.add(
+            ApiService.instance.seenSquad(request)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(
+                    { result ->
+                        modelResponse.value = ResponseModelStatus(
+                            success = true,
+                            data = result as SeenSquadResponse
+                        )
+                    },
+                    { error ->
+                        modelResponse.value = ResponseModelStatus(
+                            error = true,
+                            errorMessage = error.message
+                        )
+                    }
+                ))
     }
 
     fun sendFCMTokenToServer(token: String) {

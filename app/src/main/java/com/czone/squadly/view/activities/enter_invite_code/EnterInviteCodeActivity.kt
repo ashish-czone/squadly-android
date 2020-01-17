@@ -4,16 +4,16 @@ import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.text.TextWatcher
-import android.widget.EditText
 import com.czone.squadly.utils.Utils
 import android.text.Editable
 import android.util.Log
 import androidx.lifecycle.Observer
 import com.czone.squadly.R
+import com.czone.squadly.response_models.CheckInviteCodeResponse
 import com.czone.squadly.utils.AppPreferences
+import com.czone.squadly.utils.showToastLong
 import com.czone.squadly.view.activities.BaseActivity
 import com.czone.squadly.view.activities.invite_code_valid.InviteCodeValidActivity
-import com.google.gson.JsonObject
 import kotlinx.android.synthetic.main.activity_enter_invite_code_screen.*
 
 
@@ -37,24 +37,7 @@ class EnterInviteCodeActivity : BaseActivity() {
             checkInviteCode()
         }
 
-        invite_code_field.onChange {  }
-
-    }
-
-    private fun handlingResponse() {
-        baseViewModel?.getResponse()?.observe(this, Observer { response ->
-            baseViewModel?.hideProgressDialog()
-            if (response.success) showResult(response.data!!)
-            else if (response.error) showError(response.errorMessage)
-        })
-    }
-
-    fun getPinEntry(): String{
-        return invite_code_field.text.toString()
-    }
-
-    private fun EditText.onChange(cb: (String) -> Unit) {
-        this.addTextChangedListener(object : TextWatcher {
+        invite_code_field.addTextChangedListener(object : TextWatcher {
 
             override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
                 invite_submit_btn.isEnabled = getPinEntry().length == 6
@@ -80,7 +63,21 @@ class EnterInviteCodeActivity : BaseActivity() {
             }
 
         })
+
     }
+
+    private fun handlingResponse() {
+        baseViewModel?.modelResponse?.observe(this, Observer { response ->
+            baseViewModel?.hideProgressDialog()
+            if (response.success) showResult(response.data!! as CheckInviteCodeResponse)
+            else if (response.error) response.errorMessage?.showToastLong(this@EnterInviteCodeActivity)
+        })
+    }
+
+    fun getPinEntry(): String{
+        return invite_code_field.text.toString()
+    }
+
 
     private fun checkInviteCode() {
         val user = AppPreferences.getUser()
@@ -101,24 +98,18 @@ class EnterInviteCodeActivity : BaseActivity() {
                 )*/
     }
 
-    private fun showResult(result: JsonObject){
-        if(result["success"].asBoolean){
+    private fun showResult(response: CheckInviteCodeResponse){
+        if(response.success!!){
             val intent = Intent(this, InviteCodeValidActivity::class.java)
-            intent.putExtra("inviteCodeUser", result["name"].asString)
+            intent.putExtra("inviteCodeUser", response.name)
             intent.putExtra("inviteCode", getPinEntry())
             startActivity(intent)
-        }else if(!result["success"].asBoolean){
+        }else if(!response.success!!){
             //Toast.makeText(applicationContext, result["message"].toString(), duration)
                 //.show()
             Utils.showCustomDialog(this, "Invite Code doesn’t exist", "This invite code doesn’t exist.\n\nPlease verify the code or ask your partner to share it again.")
         }
 
-        //ApiService.authUser = user
-
-    }
-
-    private fun showError(error:String?){
-        Log.e("error", error!!)
     }
 
     override fun onDestroy() {

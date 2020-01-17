@@ -3,9 +3,9 @@ package com.czone.squadly.response_models.get_squads_response
 
 import com.google.gson.annotations.SerializedName
 
-data class Data(
+data class SquadData(
     @SerializedName("_id")
-    var id: String? = null,
+    var _id: String? = null,
     @SerializedName("location")
     var location: Location? = null,
     @SerializedName("Onboarded")

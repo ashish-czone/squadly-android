@@ -115,16 +115,6 @@
 
                     </androidx.cardview.widget.CardView>
 
-                    <ProgressBar
-                            android:id="@+id/imgLoaderMain"
-                            android:layout_width="@dimen/_30sdp"
-                            android:layout_height="@dimen/_30sdp"
-                            android:layout_gravity="center"
-                            android:elevation="@dimen/_4sdp"
-                            android:indeterminate="true"
-                            android:indeterminateTint="@color/dull_red"
-                            android:visibility="gone" />
-
                 </FrameLayout>
 
                 <androidx.recyclerview.widget.RecyclerView

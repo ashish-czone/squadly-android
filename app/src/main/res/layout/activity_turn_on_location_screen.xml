@@ -19,7 +19,7 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/_120sdp"
             android:layout_gravity="center"
-            android:src="@drawable/ic_location"
+            android:src="@drawable/ic_select_location"
             app:layout_constraintBottom_toTopOf="@+id/guideline_middle"
             app:layout_constraintTop_toTopOf="parent" />
 

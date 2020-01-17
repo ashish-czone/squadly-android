@@ -1,5 +1,6 @@
 package com.czone.squadly.view.fragments.profile_fragment
 
+import android.app.Activity
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -9,6 +10,8 @@ import android.content.Intent
 import android.content.res.Resources
 import com.czone.squadly.*
 import com.czone.squadly.response_models.user_response_model.UserResponseModel
+import com.czone.squadly.utils.AppConstants
+import com.czone.squadly.utils.AppConstants.EDIT_PROFILE_REQUEST
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view.activities.edit_your_profile.EditYourProfileActivity
 import com.czone.squadly.view.activities.help_centre.HelpCentreActivity
@@ -51,7 +54,7 @@ class ProfileFragment : Fragment() {
         }
 
         edit_your_profile.setOnClickListener {
-            startActivity(Intent(activity, EditYourProfileActivity::class.java))
+            startActivityForResult(Intent(activity, EditYourProfileActivity::class.java),EDIT_PROFILE_REQUEST)
         }
 
         preferences.setOnClickListener {
@@ -120,16 +123,18 @@ class ProfileFragment : Fragment() {
         }
     }
 
-
-    override fun onResume() {
-        super.onResume()
-        user = AppPreferences.getUser()
-        Utils.showProfilePic(
-            self_avatar,
-            "profile_" + user?.userDetails?._id,
-            user?.userDetails?.gender
-        )
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if(resultCode == Activity.RESULT_OK && requestCode == EDIT_PROFILE_REQUEST){
+            user = AppPreferences.getUser()
+            Utils.showProfilePic(
+                self_avatar,
+                "profile_" + user?.userDetails?._id,
+                user?.userDetails?.gender
+            )
+        }
     }
+
 
 
 }

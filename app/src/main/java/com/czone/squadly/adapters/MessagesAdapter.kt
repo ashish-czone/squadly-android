@@ -72,7 +72,7 @@ class MessagesAdapter(private var chats: List<MessageModel>, private var userId:
             }
 
             when {
-                position == chats.size - 1 && chats.size > 1-> {
+                position == chats.size - 1 && chats.isNotEmpty() -> {
                     current_time.visibility = View.VISIBLE
                     current_time.text = chat.date?.showTime()
                 }
@@ -85,7 +85,10 @@ class MessagesAdapter(private var chats: List<MessageModel>, private var userId:
                 }
             }
             if (viewType == RECEIVED) {
-                if (position == chats.size - 1 || (position != chats.size - 1 && chats[position + 1].senderId != chat.senderId && chats.size > 1)) {
+                if (position == chats.size - 1
+                    || (position != chats.size - 1 && chats[position + 1].senderId != chat.senderId && chats.size > 1)
+                    || current_time.visibility == View.VISIBLE
+                ) {
                     chat_sender_name.text = chat.sendName?.split(" ")?.get(0) ?: ""
                     Utils.showProfilePic(chat_sender_pic, "profile_" + chat.senderId, "MALE")
                     chat_sender_name.visibility = View.VISIBLE
@@ -97,6 +100,7 @@ class MessagesAdapter(private var chats: List<MessageModel>, private var userId:
             }
 
             chat_sent_time.text = Utils.convertLongToTime(chat.date!!, "h:mm a")
+            //chat_message.setUseSystemDefault(true)
             chat_message.text = chat.body
         }
 

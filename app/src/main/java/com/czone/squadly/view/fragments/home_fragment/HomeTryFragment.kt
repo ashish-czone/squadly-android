@@ -23,8 +23,9 @@ import com.czone.squadly.api.ApiService
 import com.czone.squadly.databinding.FragmentHomeTryBinding
 import com.czone.squadly.listeners.OnReportSentListener
 import com.czone.squadly.models.SquadUsersModel
+import com.czone.squadly.response_models.SeenSquadResponse
 import com.czone.squadly.response_models.user_response_model.UserResponseModel
-import com.czone.squadly.response_models.get_squads_response.Data
+import com.czone.squadly.response_models.get_squads_response.SquadData
 import com.czone.squadly.response_models.get_squads_response.GetSquadsResponse
 import com.czone.squadly.response_models.get_squads_response.UserData
 import com.czone.squadly.utils.AppConstants.pauseTill
@@ -36,6 +37,7 @@ import com.czone.squadly.view.activities.home.HomeActivity
 import com.czone.squadly.view.activities.its_match_screen.ItsMatchActivity
 import com.czone.squadly.view.fragments.BaseFragment
 import com.czone.squadly.view.fragments.report_dialog_fragment.ReportDialogFragment
+import com.google.firebase.firestore.auth.User
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import io.reactivex.android.schedulers.AndroidSchedulers
@@ -51,7 +53,7 @@ class HomeTryFragment : BaseFragment() {
 
 
     private var user: UserResponseModel? = null
-    private var squads: List<Data?>? = mutableListOf()
+    private var squads: List<SquadData?>? = mutableListOf()
     private var compositeDisposable = CompositeDisposable()
     private var currentIndex: Int = 0
     private lateinit var homeActivity: HomeActivity
@@ -78,15 +80,21 @@ class HomeTryFragment : BaseFragment() {
     }
 
     private fun handlingResponse() {
-        baseViewModel?.modelResponse?.observe(this, Observer {response ->
 
+        baseViewModel?.modelResponse?.observe(this, Observer {response ->
+            hideShimmer()
             if(response.success){
                 if(response.data is GetSquadsResponse)
                     showResult(response.data as GetSquadsResponse)
+                else if(response.data is UserResponseModel)
+                    showResumeResult(response.data as UserResponseModel)
+                /*else if(response.data is SeenSquadResponse)
+                    show*/
             }
             else if(response.error){
                 if(response.data is GetSquadsResponse)
                     showResult(response.data as GetSquadsResponse)
+                else response.errorMessage?.showToastLong(homeActivity)
             }
 
         })
@@ -162,7 +170,7 @@ class HomeTryFragment : BaseFragment() {
                 })
 
             val bundle = Bundle()
-            bundle.putString("squad_id", squads?.get(currentIndex)?.id)
+            bundle.putString("squad_id", squads?.get(currentIndex)?._id)
             bundle.putString("squad_user1", squads?.get(currentIndex)?.userData1?.userDetails?.name)
             bundle.putString("squad_user2", squads?.get(currentIndex)?.userData2?.userDetails?.name)
             reportFragment.arguments = bundle
@@ -419,22 +427,23 @@ class HomeTryFragment : BaseFragment() {
         }
 
 //        val nameTxt: EditText = findViewById(R.id.input_name)
-        val user = AppPreferences.getUser()
+        //val user = AppPreferences.getUser()
         val seenSquadRequest: MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
             "self_squad_id" to user?.userDetails?.squadId.toString(),
-            "squad_id" to squads?.get(currentIndex)?.id,
+            "squad_id" to squads?.get(currentIndex)?._id,
             "action" to "LIKE"
         )
 
-        compositeDisposable.add(
+        baseViewModel?.seenSquad(seenSquadRequest)
+        /*compositeDisposable.add(
             ApiService.instance.seenSquad(seenSquadRequest)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
                     { result -> seenResult(result) },
                     { error -> seenError(error.message) }
-                ))
+                ))*/
     }
 
     private fun seenResult(json: JsonObject) {
@@ -446,7 +455,7 @@ class HomeTryFragment : BaseFragment() {
         if (json["success"].asBoolean) {
             if (json["is_squad_group"].asBoolean) {
                 val intent = Intent(context, ItsMatchActivity::class.java)
-                //ItsMatchActivity.squad = squads?.get(currentIndex)
+                ItsMatchActivity.squad = squads?.get(currentIndex)!!
                 ItsMatchActivity.roomId = json["match_id"].asString
                 startActivity(intent)
             }
@@ -485,22 +494,23 @@ class HomeTryFragment : BaseFragment() {
             return
         }
 //        val nameTxt: EditText = findViewById(R.id.input_name)
-        val user = AppPreferences.getUser()
+        //val user = AppPreferences.getUser()
         val unseenSquadRequest: MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
             "self_squad_id" to user?.userDetails?.squadId.toString(),
-            "squad_id" to squads?.get(currentIndex)?.id,
+            "squad_id" to squads?.get(currentIndex)?._id,
             "action" to "PASS"
         )
 
-        compositeDisposable.add(
-            ApiService.instance.unseenSquad(unseenSquadRequest)
+        baseViewModel?.seenSquad(unseenSquadRequest)
+        /*compositeDisposable.add(
+            ApiService.instance.seenSquad(unseenSquadRequest)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
                     { result -> unseenResult(result) },
                     { error -> unseenError(error.message) }
-                ))
+                ))*/
     }
 
     private fun unseenResult(json: JsonObject) {
@@ -569,7 +579,7 @@ class HomeTryFragment : BaseFragment() {
 
     }
 
-    private fun showUser(squad: Data?, squadUser: UserData) {
+    private fun showUser(squad: SquadData?, squadUser: UserData) {
         binding.squadUsers = SquadUsersModel(squad?.userData1!!, squad.userData2!!, squadUser)
         binding.invalidateAll()
         /*if (squadUser.userDetails.work?.job_profile == null || squadUser.userDetails.work?.job_profile == "") {
@@ -604,34 +614,32 @@ class HomeTryFragment : BaseFragment() {
     }
 
     private fun resumeAccount() {
-        user = AppPreferences.getUser()
         val pauseAccountRequest: MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
             "time_sec" to "-1"
         )
         showShimmer()
-        compositeDisposable.add(
+        baseViewModel?.pauseAccount(pauseAccountRequest)
+        /*compositeDisposable.add(
             ApiService.instance.pauseAccount(pauseAccountRequest)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
                     { result -> showResumeResult(result) },
                     { error -> showResumeError(error.message) }
-                ))
+                ))*/
     }
 
-    private fun showResumeResult(json: JsonObject) {
-        if (json["success"].asBoolean) {
-            val user: UserResponseModel? = Gson().fromJson(json, UserResponseModel::class.java)
-            AppPreferences.saveUser(user!!)
+    private fun showResumeResult(response: UserResponseModel) {
+        if (response.success) {
+            AppPreferences.saveUser(response)
             Log.d("info", user.toString())
-            hideShimmer()
             paused_account.visibility = View.GONE
             "Account Resumed".showToastLong(homeActivity)
             initViewsIfNotPaused()
-        } else if (!json["success"].asBoolean) {
-            Log.d("error", json["message"].toString())
-            json["message"].toString().showToastLong(homeActivity)
+        } else if (!response.success) {
+            Log.d("error", response.message!!)
+            response.message?.showToastLong(homeActivity)
         }
     }
 

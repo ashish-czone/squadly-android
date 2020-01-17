@@ -304,9 +304,9 @@ class FirestoreViewModel : ViewModel() {
 
             if (snapshot != null && snapshot.exists()) {
                 isPaused.value =
-                    if (snapshot.data?.get(paused) != null && snapshot.data?.get(paused) as Boolean && snapshot.data?.get(
-                            pauseTill
-                        ) != null
+                    if (snapshot.data?.get(paused) != null
+                        && snapshot.data?.get(paused) as Boolean
+                        && snapshot.data?.get(pauseTill) != null
                     )
                         mutableMapOf(paused to true, pauseTill to snapshot.data?.get(pauseTill))
                     else

@@ -12,7 +12,7 @@ import com.czone.squadly.adapters.SquadsAdapter
 import com.czone.squadly.room_db.AppDatabase
 import com.czone.squadly.room_db.tables.ChatsModel
 import com.czone.squadly.utils.AppPreferences
-import com.czone.squadly.utils.GlobalListeners
+import com.czone.squadly.utils.GlobalCallbacks
 import com.czone.squadly.view.fragments.BaseFragment
 import kotlinx.android.synthetic.main.fragment_chat.*
 
@@ -71,15 +71,13 @@ class ChatFragment : BaseFragment() {
 
             rv_squads.visibility = View.VISIBLE
             empty_chat.visibility = View.GONE
-            squadsList.clear()
-            squadsList.addAll(chatList)
-            adapter.notifyDataSetChanged()
+            adapter.setData(chatList)
         })
 
 
         AppDatabase.getInstance()?.getChatsDao()?.getSent()?.observe(this, Observer { chatList->
             for(i in chatList)
-                GlobalListeners.getSquadChats(i.matchId,i.sent!!)
+                GlobalCallbacks.getSquadChats(i.matchId,i.sent!!)
         })
     }
 

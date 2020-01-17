@@ -9,13 +9,12 @@ import android.widget.Toast
 import androidx.lifecycle.Observer
 import com.czone.squadly.response_models.user_response_model.UserResponseModel
 import com.czone.squadly.R
+import com.czone.squadly.response_models.NormalStatusResponse
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view.activities.login_activity.LoginActivity
 import com.czone.squadly.utils.getTrimmedText
 import com.czone.squadly.utils.showToastLong
 import com.czone.squadly.view.activities.BaseActivity
-import com.google.gson.Gson
-import com.google.gson.JsonObject
 import kotlinx.android.synthetic.main.activity_delete_account_screen.*
 
 class DeleteAccountActivity : BaseActivity() {
@@ -62,8 +61,7 @@ class DeleteAccountActivity : BaseActivity() {
                     Toast.makeText(this, "Please enter a reason", Toast.LENGTH_LONG)
                         .show()
                     return@setOnClickListener
-                }
-                else if (reason == "Other") {
+                } else if (reason == "Other") {
                     reason = input_reason.getTrimmedText()
                 }
                 //            AppPreferences.saveState("login_reason", searchingFor.toString())
@@ -91,7 +89,7 @@ class DeleteAccountActivity : BaseActivity() {
         }
 
     }
-    
+
 
     private fun selectRadio(btn: View, reason: String) {
         rb_delete_1.isChecked = false
@@ -106,12 +104,12 @@ class DeleteAccountActivity : BaseActivity() {
 
 
     private fun handlingResponse() {
-        baseViewModel?.getResponse()?.observe(this, Observer {response->
+        baseViewModel?.modelResponse?.observe(this, Observer { response ->
             baseViewModel?.hideProgressDialog()
-            if(response.success)
-                showResult(response.data!!)
+            if (response.success)
+                showResult(response.data!! as NormalStatusResponse)
             else
-                showError(response.errorMessage)
+                response.errorMessage?.showToastLong(this@DeleteAccountActivity)
         })
     }
 
@@ -126,27 +124,21 @@ class DeleteAccountActivity : BaseActivity() {
         baseViewModel?.deleteAccount(deleteAccountRequest)
     }
 
-    private fun showResult(json: JsonObject) {
-        if (json["success"].asBoolean) {
-            val user: UserResponseModel? = Gson().fromJson(json, UserResponseModel::class.java)
-            AppPreferences.saveUser(user!!)
+    private fun showResult(response: NormalStatusResponse) {
+        if (response.success!!) {
             Log.d("info", user.toString())
-            "Account deleted successfully".showToastLong(this)
+            response.message?.showToastLong(this)
             AppPreferences.clearSharedPreferences()
             val intent = Intent(applicationContext, LoginActivity::class.java)
             // set the new task and clear flags
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(intent)
-        } else if (!json["success"].asBoolean) {
-            Log.d("error", json["message"].toString())
-            json["message"].toString().showToastLong(this)
+        } else if (!response.success!!) {
+            Log.d("error", response.message!!)
+            response.message?.showToastLong(this)
         }
     }
 
-    private fun showError(error: String?) {
-        Log.e("error", error!!)
-        error.showToastLong(this)
-    }
 
     override fun onDestroy() {
         super.onDestroy()

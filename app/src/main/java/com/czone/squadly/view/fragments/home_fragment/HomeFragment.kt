@@ -183,14 +183,14 @@ class HomeFragment : Fragment() {
             "time_sec" to "-1"
         )
 
-        disposable =
+        /*disposable =
             ApiService.instance.pauseAccount(pauseAccountRequest)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
                     { result -> showResumeResult(result) },
                     { error -> showResumeError(error.message) }
-                )
+                )*/
     }
 
     private fun showResumeResult(json: JsonObject) {
@@ -486,7 +486,7 @@ class HomeFragment : Fragment() {
         if (json["success"].asBoolean == true) {
             if (json["is_squad_group"].asBoolean == true) {
                 var intent = Intent(context, ItsMatchActivity::class.java)
-                ItsMatchActivity.squad = squads[currentIndex]
+                //ItsMatchActivity.squad = squads[currentIndex]
                 ItsMatchActivity.roomId = json["match_id"].asString
                 startActivity(intent)
             }

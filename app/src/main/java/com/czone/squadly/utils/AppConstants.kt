@@ -20,10 +20,11 @@ object AppConstants {
     const val page = "page"
 
     // request codes
-    const val CAMERA_PERMISSIONS_RESULT: Int = 101
-    const val GALLERY_PERMISSIONS_RESULT: Int = 102
-    const val GALLERY_REQUEST_CODE: Int = 100
-    const val CAMERA_REQUEST_CODE: Int = 200
+    const val CAMERA_PERMISSIONS_RESULT = 101
+    const val GALLERY_PERMISSIONS_RESULT  = 102
+    const val GALLERY_REQUEST_CODE  = 100
+    const val CAMERA_REQUEST_CODE  = 200
+    const val EDIT_PROFILE_REQUEST = 300
 
     //fireStore keys to be fetched
     const val userData = "userdata"

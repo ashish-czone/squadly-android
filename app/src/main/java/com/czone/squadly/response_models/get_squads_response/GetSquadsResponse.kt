@@ -5,7 +5,7 @@ import com.google.gson.annotations.SerializedName
 
 data class GetSquadsResponse(
     @SerializedName("data")
-    var `data`: List<Data?>? = null,
+    var `data`: List<SquadData?>? = null,
     @SerializedName("message")
     var message: String? = null,
     @SerializedName("success")

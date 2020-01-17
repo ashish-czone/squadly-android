@@ -87,7 +87,7 @@ class InviteCodeValidActivity : BaseActivity() {
             //intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             intent.putExtra("inviteCodeUser", codeName)
             startActivity(intent)
-            user.userDetails.matchUserId = (json["userDetails"].asJsonObject)["match_user_id"].asString
+            //user.userDetails.matchUserId = (json["userDetails"].asJsonObject)["match_user_id"].asString
         }else if(!json["success"].asBoolean){
             Log.d("error", json["message"].toString())
             val duration = Toast.LENGTH_SHORT

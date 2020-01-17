@@ -7,7 +7,6 @@ import com.czone.squadly.response_models.user_response_model.UserResponseModel
 import com.czone.squadly.api.ApiService
 import com.czone.squadly.utils.AppConstants.sharedPrefName
 import com.google.gson.Gson
-import com.google.gson.JsonObject
 import com.google.gson.reflect.TypeToken
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
@@ -130,7 +129,7 @@ object AppPreferences {
 
     fun onPartnerFetched(callback: (UserResponseModel) -> Unit) {
         val partner = getPartner()
-        if (partner == null) {
+        if (partner == null ) {
             val user = getUser()
             val getProfileRequest: MutableMap<String, Any?> = mutableMapOf(
                 "_id" to user?.userDetails?.matchUserId

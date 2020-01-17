@@ -9,7 +9,7 @@ import com.czone.squadly.R
 import com.czone.squadly.utils.AppConstants.firebaseToken
 import com.czone.squadly.utils.AppConstants.oldFirebaseToken
 import com.czone.squadly.utils.AppPreferences
-import com.czone.squadly.utils.GlobalListeners
+import com.czone.squadly.utils.GlobalCallbacks
 import com.czone.squadly.utils.setColorFilter
 import com.czone.squadly.view.activities.BaseActivity
 import com.google.android.material.tabs.TabLayout
@@ -127,7 +127,7 @@ class HomeActivity : BaseActivity() {
     override fun onResume() {
         super.onResume()
         if (AppPreferences.getUser() != null) {
-            GlobalListeners.getCurrentSquads(AppPreferences.getUser()?.userDetails?._id!!)
+            GlobalCallbacks.getCurrentSquads(AppPreferences.getUser()?.userDetails?._id!!)
             fireStoreViewModel?.registerWithFireStore(AppPreferences.getUser()?.userDetails?._id!!)
         }
     }
@@ -135,7 +135,7 @@ class HomeActivity : BaseActivity() {
     override fun onPause() {
         super.onPause()
         fireStoreViewModel?.isSquadListener?.remove()
-        GlobalListeners.squadListener?.remove()
+        GlobalCallbacks.squadListener?.remove()
     }
 
 

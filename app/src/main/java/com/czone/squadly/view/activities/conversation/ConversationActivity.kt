@@ -28,11 +28,10 @@ import com.czone.squadly.room_db.tables.ChatsModel
 import com.czone.squadly.room_db.tables.MessageModel
 import com.czone.squadly.utils.*
 import com.czone.squadly.view.activities.BaseActivity
-import io.reactivex.Completable
+import com.vanniktech.emoji.EmojiPopup
 import io.reactivex.Observable
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
-import io.reactivex.observers.DisposableCompletableObserver
 import io.reactivex.schedulers.Schedulers
 
 
@@ -51,10 +50,10 @@ class ConversationActivity : BaseActivity() {
     private val messagesList: ArrayList<MessageModel> = ArrayList()
 
 
-    companion object {
+    /*companion object {
 
         //lateinit var squad: ChatsModel
-        /*// [U+1F469] (WOMAN) + [U+200D] (ZERO WIDTH JOINER) + [U+1F4BB] (PERSONAL COMPUTER)
+         [U+1F469] (WOMAN) + [U+200D] (ZERO WIDTH JOINER) + [U+1F4BB] (PERSONAL COMPUTER)
         private val WOMAN_TECHNOLOGIST = ""
        private val WOMAN_DANCER = EmojiCompat.get().process("")
 
@@ -63,17 +62,17 @@ class ConversationActivity : BaseActivity() {
         private val WOMAN_SINGER = ""
 
 
-        const val COLLECTION_KEY = "chats"*/
+        const val COLLECTION_KEY = "chats"
 
 
-    }
+    }*/
 
 
     @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_conversation_screen)
-
+        getEmoji()
         chatDao = AppDatabase.getInstance()?.getChatsDao()!!
         messagesDao = AppDatabase.getInstance()?.getMessagesDao()!!
         roomId = intent.getStringExtra("match_id")!!
@@ -159,11 +158,10 @@ class ConversationActivity : BaseActivity() {
                 adapter.notifyDataSetChanged()
                 return@Observer
             }
-
-
             messagesList.addAll(messageList)
             adapter.notifyDataSetChanged()
             layoutManager.scrollToPosition(0)
+            GlobalCallbacks.setChatSeen(roomId)
         })
     }
 
@@ -177,18 +175,6 @@ class ConversationActivity : BaseActivity() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         // Handle item selection
         return when (item.itemId) {
-            /*android.R.id.home -> {
-                if(viaItsMatchScreen){
-                    viaItsMatchScreen = false
-                    val intent = Intent(this, HomeActivity::class.java)
-                    startActivity(intent)
-
-                }else{
-                    finish()
-                }
-
-                true
-            }*/
             R.id.action_clear_chat -> {
                 //newGame()
 
@@ -219,7 +205,7 @@ class ConversationActivity : BaseActivity() {
 
         var disposable: Disposable? = null
         Observable.create<String> { emitter ->
-            chatDao.updateWhenDeleted(true,System.currentTimeMillis(),roomId,"No messages",user.userDetails._id)
+            chatDao.updateWhenDeleted(true,System.currentTimeMillis(),roomId,"",user.userDetails._id)
             emitter.onNext("Chat updated")
             messagesDao.deleteCurrentChat(roomId)
             emitter.onNext("Messages deleted")
@@ -248,16 +234,20 @@ class ConversationActivity : BaseActivity() {
     }
 
 
-  /*  private fun getEmoji() {
-        EmojiCompat.get().registerInitCallback(object : EmojiCompat.InitCallback() {
-            override fun onInitialized() {
-                val compat = EmojiCompat.get()
-//                regularTextView.text =  compat.process(getString(
-//                    R.string.regular_text_view, EMOJI))
+    private fun getEmoji() {
+        val emojiPopup = EmojiPopup.Builder.fromRootView(layout_conversation).build(input_chat)
+        iv_emoji.setOnClickListener {
+            if(emojiPopup.isShowing){
+                emojiPopup.dismiss()
+                iv_emoji.setImageResource(R.drawable.ic_emoji)
             }
-        })
+            else{
+                emojiPopup.toggle()
+                iv_emoji.setImageResource(R.drawable.ic_keyboard)
+            }
+        }
 
-    }*/
+    }
 
     private fun sendMessage() {
         if (input_chat.getTrimmedText() == "") {
@@ -273,7 +263,7 @@ class ConversationActivity : BaseActivity() {
         message["date"] = System.currentTimeMillis()
         message["msgStatus"] = 0
         input_chat.setText("")
-        GlobalListeners.sendMessages(roomId, message)
+        GlobalCallbacks.sendMessages(roomId, message)
         /*FirebaseFirestore.getInstance()
             .collection("chat_new")
             .document(roomId)
@@ -288,9 +278,8 @@ class ConversationActivity : BaseActivity() {
             }*/
     }
 
-
     override fun onBackPressed() {
-        GlobalListeners.setChatSeen(roomId)
+        GlobalCallbacks.setChatSeen(roomId)
         super.onBackPressed()
     }
 

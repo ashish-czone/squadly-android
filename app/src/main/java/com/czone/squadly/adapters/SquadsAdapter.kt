@@ -11,9 +11,11 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat.startActivity
 import androidx.core.text.HtmlCompat
+import androidx.recyclerview.widget.DiffUtil
 import com.czone.squadly.view.activities.conversation.ConversationActivity
 import com.czone.squadly.R
 import com.czone.squadly.room_db.tables.ChatsModel
+import com.czone.squadly.utils.DiffUtilsForChats
 import com.czone.squadly.utils.Utils
 import kotlinx.android.extensions.LayoutContainer
 import kotlinx.android.synthetic.main.item_squad_read.*
@@ -21,7 +23,7 @@ import java.text.SimpleDateFormat
 import java.util.*
 
 
-class SquadsAdapter(private var squads: List<ChatsModel>, private val userId: String) :
+class SquadsAdapter(private var squads: ArrayList<ChatsModel>, private val userId: String) :
     RecyclerView.Adapter<SquadsAdapter.SquadViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SquadViewHolder {
@@ -37,21 +39,13 @@ class SquadsAdapter(private var squads: List<ChatsModel>, private val userId: St
         holder.bind(squads[position], userId)
     }
 
-    /* override fun getItemViewType(position: Int): Int {
-         //To be revisited, to toggle between read and unread view
-         val messages = AppPreferences.getMessages()
-         if (squads[position].sent == null) {
-             return READ
-         }
-         if (messages?.get(squads[position].matchId) == null) {
-             return UNREAD
-         }
-         return if (squads[position].sent!! > messages[squads[position].matchId]!!) {
-             UNREAD
-         } else {
-             READ
-         }
-     }*/
+    fun setData(newChatList: List<ChatsModel>) {
+        val diffCallBack = DiffUtilsForChats(squads, newChatList)
+        val diffResult = DiffUtil.calculateDiff(diffCallBack, true)
+        squads.clear()
+        squads.addAll(newChatList)
+        diffResult.dispatchUpdatesTo(this)
+    }
 
     override fun getItemCount(): Int {
         return squads.size
@@ -85,9 +79,11 @@ class SquadsAdapter(private var squads: List<ChatsModel>, private val userId: St
                 latest_message_time.setTextColor(Color.parseColor("#FE70A2"))
             }
             //chat_sender_name.text = squad.sender_name
+            //chat_message.setUseSystemDefault(true)
             if (squad.message != null) {
                 val msg =
-                    if (squad.senderId == userId) "<b>You: </b> ${squad.message}"
+                    if (squad.message == "" && squad.senderId == userId) ""
+                    else if (squad.senderId == userId) "<b>You: </b> ${squad.message}"
                     else "<b>${squad.senderName}: </b> ${squad.message}"
 
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N)

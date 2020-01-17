@@ -2,13 +2,10 @@ package com.czone.squadly
 
 import android.app.Application
 import android.content.Context
-import android.util.Log
-import androidx.core.provider.FontRequest
 import androidx.emoji.bundled.BundledEmojiCompatConfig
 import androidx.emoji.text.EmojiCompat
-import androidx.emoji.text.FontRequestEmojiCompatConfig
-import androidx.core.content.ContextCompat.getSystemService
-import android.icu.lang.UCharacter.GraphemeClusterBreak.T
+import com.vanniktech.emoji.EmojiManager
+import com.vanniktech.emoji.google.GoogleEmojiProvider
 
 
 // Not object class. AndroidManifest.xml error happen.
@@ -37,32 +34,9 @@ class MainApplication : Application() {
 
         // Use ApplicationContext.
         // example: SharedPreferences etc...
-        val context: Context = MainApplication.applicationContext()
-        val config: EmojiCompat.Config
-        if (MainApplication.USE_BUNDLED_EMOJI) {
-            // Use the bundled font for EmojiCompat
-            config = BundledEmojiCompatConfig(applicationContext)
-        } else {
-            // Use a downloadable font for EmojiCompat
-            val fontRequest = FontRequest(
-                "com.google.android.gms.fonts",
-                "com.google.android.gms",
-                "Noto Color Emoji Compat",
-                R.array.com_google_android_gms_fonts_certs
-            )
-            config = FontRequestEmojiCompatConfig(applicationContext, fontRequest)
-                .setReplaceAll(true)
-                .registerInitCallback(object : EmojiCompat.InitCallback() {
-                    override fun onInitialized() {
-                        Log.i(MainApplication.TAG, "EmojiCompat initialized")
-                    }
-
-                    override fun onFailed(throwable: Throwable?) {
-                        Log.e(MainApplication.TAG, "EmojiCompat initialization failed", throwable)
-                    }
-                })
-        }
+        val config = BundledEmojiCompatConfig(applicationContext)
         EmojiCompat.init(config)
+        EmojiManager.install(GoogleEmojiProvider())
     }
 
 

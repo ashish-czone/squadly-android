@@ -20,13 +20,10 @@ import android.content.res.Resources
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
-import android.os.Handler
-import android.view.View
 import androidx.annotation.RequiresApi
 import androidx.core.content.FileProvider
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.GridLayoutManager
-import com.czone.squadly.BuildConfig
 import com.czone.squadly.R
 import com.czone.squadly.adapters.ProfilePicsGridAdapter
 import com.czone.squadly.listeners.OnPicUploadListener
@@ -42,21 +39,18 @@ import com.czone.squadly.view.activities.unpair_screen.UnPairActivity
 import com.czone.squadly.view.activities.view_profile_of_partner_screen.ViewProfileOfPartnerActivity
 import com.squareup.picasso.Picasso
 import com.theartofdev.edmodo.cropper.CropImage
-import kotlinx.android.synthetic.main.cardview_row.*
 import okhttp3.MediaType
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
 import java.io.File
 import java.io.IOException
-import java.text.SimpleDateFormat
-import java.util.*
 import kotlin.collections.ArrayList
 
 
 class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
 
 
-    private var imageUri: Uri?=null
+    private var imageUri: Uri? = null
     private lateinit var imageViewSelected: ImageView
 
     private lateinit var bottomSheetDialog: BottomSheetDialog
@@ -66,8 +60,6 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
     private var user: UserResponseModel? = null
 
     private var images: MutableList<String> = mutableListOf()
-
-    private var cameraFilePath: String? = null
 
     private var permissions: ArrayList<String> = arrayListOf()
     private lateinit var permissionsToRequest: ArrayList<String>
@@ -154,19 +146,12 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
         }
 
 
-        val stringArrayList = ArrayList<String>()
-        stringArrayList.add("Item 1")
-        stringArrayList.add("Item 2")
-        stringArrayList.add("Item 3")
-        stringArrayList.add("Item 4")
         images.addAll(user!!.userDetails.images)
-        mAdapter = ProfilePicsGridAdapter(this, images, this)
+        mAdapter = ProfilePicsGridAdapter(this, images, user!!.userDetails.gender!!, this)
 
         /*val callback: ItemTouchHelper.Callback = ItemMoveCallback(mAdapter)
         val touchHelper = ItemTouchHelper(callback)
         touchHelper.attachToRecyclerView(image_recycler_view)*/
-
-
         image_recycler_view.adapter = mAdapter
 
         val layoutManager = GridLayoutManager(applicationContext, 2)
@@ -182,15 +167,6 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
             if (index == 0) {
                 Utils.showProfilePic(image_selector, image, user?.userDetails?.gender)
             }
-//            else if(index == 1){
-//                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector2)
-//            }else if(index == 2){
-//                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector3)
-//            }else if(index == 3){
-//                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector4)
-//            }else if(index == 4){
-//                Picasso.get().load(Utils.getImageUrl(image)).into(imageSelector5)
-//            }
         }
 
         toolbar_edit_profile.setNavigationOnClickListener {
@@ -202,20 +178,14 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
 //        editProfile()
     }
 
-    private fun checkForEdit(): Boolean {
-
-        if (isEdited)
-            return true
-        else {
-            return (input_work.checkWithET(user?.userDetails?.work?.jobProfile)
+    private fun checkForEdit() = if (isEdited)
+            true else (input_work.checkWithET(user?.userDetails?.work?.jobProfile)
                     || input_company.checkWithET(user?.userDetails?.work?.companyName)
                     || input_school.checkWithET(user?.userDetails?.college?.collegeName)
                     || input_about.checkWithET(user?.userDetails?.aboutMe))
 
-        }
 
 
-    }
 
 //    fun updateImageRecyclerView(){
 //        val data = images
@@ -235,14 +205,13 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
 
         baseViewModel?.modelResponse?.observe(this, Observer { modelResponse ->
             baseViewModel?.hideProgressDialog()
-            if(modelResponse.success){
-                if(modelResponse.data is FileUploadResponse)
+            if (modelResponse.success) {
+                if (modelResponse.data is FileUploadResponse)
                     showUploadResult(modelResponse.data as FileUploadResponse)
-                else if(modelResponse.data is UserResponseModel)
+                else if (modelResponse.data is UserResponseModel)
                     showResult(modelResponse.data as UserResponseModel)
-            }
-            else if(modelResponse.error){
-                if(modelResponse.data is FileUploadResponse)
+            } else if (modelResponse.error) {
+                if (modelResponse.data is FileUploadResponse)
                     showUploadResult(modelResponse.data as FileUploadResponse)
                 else modelResponse.errorMessage?.showToastLong(this@EditYourProfileActivity)
             }
@@ -385,7 +354,7 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
 
     }
 
-    @Throws(IOException::class)
+    /*@Throws(IOException::class)
     private fun createImageFile(): File {
         // Create an image file name
         val timeStamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.UK).format(Date())
@@ -397,14 +366,14 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
             ), "Camera"
         )
         val image = File.createTempFile(
-            imageFileName, /* prefix */
-            ".jpg", /* suffix */
-            storageDir      /* directory */
+            imageFileName, *//* prefix *//*
+            ".jpg", *//* suffix *//*
+            storageDir      *//* directory *//*
         )
         // Save a file: path for using again
         cameraFilePath = "file://" + image.absolutePath
         return image
-    }
+    }*/
 
     private fun captureFromCamera() {
         try {
@@ -414,7 +383,11 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
                 Environment.getExternalStorageDirectory().toString(),
                 "image${(System.currentTimeMillis().toString())}.jpg"
             )
-            imageUri = FileProvider.getUriForFile(applicationContext, "$packageName.fileProvider", imageFile)
+            imageUri = FileProvider.getUriForFile(
+                applicationContext,
+                "$packageName.fileProvider",
+                imageFile
+            )
             cameraIntent.putExtra(MediaStore.EXTRA_OUTPUT, imageUri)
             cameraIntent.putExtra("return-data", true)
             startActivityForResult(cameraIntent, CAMERA_REQUEST_CODE)
@@ -428,34 +401,34 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
         super.onActivityResult(requestCode, resultCode, data)
         // Result code is RESULT_OK only if the user selects an Image
         if (resultCode == Activity.RESULT_OK)
-            when  {
-                data!=null && requestCode == GALLERY_REQUEST_CODE -> {
-                    CropImage.activity(data.data).setAspectRatio(1,1).start(this)
+            when {
+                data != null && requestCode == GALLERY_REQUEST_CODE -> {
+                    CropImage.activity(data.data).setAspectRatio(1, 1).start(this)
                     //data.getData return the content URI for the selected Image
-                   /* val selectedImage = data.data
+                    /* val selectedImage = data.data
 
-                    val filePathColumn = arrayOf(MediaStore.Images.Media.DATA)
-                    // Get the cursor
-                    val cursor = contentResolver.query(selectedImage!!, filePathColumn, null, null, null)
-                    // Move to first row
-                    cursor!!.moveToFirst()
-                    //Get the column index of MediaStore.Images.Media.DATA
-                    val columnIndex = cursor.getColumnIndex(filePathColumn[0])
-                    //Gets the String value in the column
-                    val imgDecodableString = cursor.getString(columnIndex)
+                     val filePathColumn = arrayOf(MediaStore.Images.Media.DATA)
+                     // Get the cursor
+                     val cursor = contentResolver.query(selectedImage!!, filePathColumn, null, null, null)
+                     // Move to first row
+                     cursor!!.moveToFirst()
+                     //Get the column index of MediaStore.Images.Media.DATA
+                     val columnIndex = cursor.getColumnIndex(filePathColumn[0])
+                     //Gets the String value in the column
+                     val imgDecodableString = cursor.getString(columnIndex)
 
-                    cursor.close()
-                    // Set the Image in ImageView after decoding the String
-                    imageViewSelected.setImageBitmap(BitmapFactory.decodeFile(imgDecodableString))
-                    fileUpload(selectedImage)*/
+                     cursor.close()
+                     // Set the Image in ImageView after decoding the String
+                     imageViewSelected.setImageBitmap(BitmapFactory.decodeFile(imgDecodableString))
+                     fileUpload(selectedImage)*/
                 }
-                imageUri!=null && requestCode == CAMERA_REQUEST_CODE -> {
-                    CropImage.activity(imageUri).setAspectRatio(1,1).start(this)
-                   /* imageViewSelected.setImageURI(Uri.parse(cameraFilePath))
-                    fileUpload(Uri.parse(cameraFilePath!!))*/
+                imageUri != null && requestCode == CAMERA_REQUEST_CODE -> {
+                    CropImage.activity(imageUri).setAspectRatio(1, 1).start(this)
+                    /* imageViewSelected.setImageURI(Uri.parse(cameraFilePath))
+                     fileUpload(Uri.parse(cameraFilePath!!))*/
                 }
 
-                requestCode == CropImage.CROP_IMAGE_ACTIVITY_REQUEST_CODE ->{
+                requestCode == CropImage.CROP_IMAGE_ACTIVITY_REQUEST_CODE -> {
                     val result = CropImage.getActivityResult(data).uri
                     fileUpload(result)
                 }
@@ -506,24 +479,10 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
         )
         baseViewModel?.showProgressDialog(this)
         baseViewModel?.editProfile(editProfileRequest)
-        /*disposable =
-            ApiService.instance.editProfile(editProfileRequest)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(
-                    { result -> showResult(result) },
-                    { error -> showError(error.message) }
-                )*/
     }
 
     private fun fileUpload(imagePath: Uri) {
-        if (selectedImageIndex == 0) {
-            imgLoaderMain.visibility = View.VISIBLE
-        } else {
-            val holder = image_recycler_view.findViewHolderForAdapterPosition(selectedImageIndex - 1) as ProfilePicsGridAdapter.MyViewHolder
-            holder.imgLoader.visibility = View.VISIBLE
-        }
-
+        baseViewModel?.showProgressDialog(this)
 
         val realPath: String? = getRealPathFromURI(imagePath)
         val file = File(realPath!!)// initialize file here
@@ -543,7 +502,8 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
             key = RequestBody.create(MultipartBody.FORM, imageUploadKey)
             Picasso.get().invalidate(Utils.getImageUrl(imageUploadKey))
         } else {
-            imageUploadKey = "profile_" + user?.userDetails?._id + "_" + System.currentTimeMillis().toString()
+            imageUploadKey =
+                "profile_" + user?.userDetails?._id + "_" + System.currentTimeMillis().toString()
             key = RequestBody.create(MultipartBody.FORM, imageUploadKey)
         }
 
@@ -561,7 +521,6 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
     private fun showUploadResult(fileUploadResponse: FileUploadResponse) {
         // Log.d("response_file_upload",json.toString())
         if (selectedImageIndex == 0) {
-            imgLoaderMain.visibility = View.GONE
             if (fileUploadResponse.success!!) {
                 isEdited = true
                 if (images.isEmpty()) {
@@ -569,67 +528,47 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
                 } else {
                     images[0] = imageUploadKey
                 }
-                Handler().postDelayed({
-                    Utils.showProfilePic(
-                        imageViewSelected,
-                        imageUploadKey,
-                        user!!.userDetails.gender,
-                        false
-                    )
-                }, 7000)
-
-                Toast.makeText(this, "File Uploaded", Toast.LENGTH_LONG).show()
-
+                "File Uploaded".showToastLong(this)
+                Utils.showProfilePic(
+                    imageViewSelected,
+                    imageUploadKey,
+                    user!!.userDetails.gender,
+                    false
+                )
             } else {
-
-                Toast.makeText(this, fileUploadResponse.error, Toast.LENGTH_LONG).show()
+                fileUploadResponse.error?.showToastLong(this)
             }
         } else {
-            val holder =
-                image_recycler_view.findViewHolderForAdapterPosition(selectedImageIndex - 1) as ProfilePicsGridAdapter.MyViewHolder
-            holder.imgLoader.visibility = View.GONE
+            //val holder = image_recycler_view.findViewHolderForAdapterPosition(selectedImageIndex - 1) as ProfilePicsGridAdapter.MyViewHolder
             if (fileUploadResponse.success!!) {
                 isEdited = true
                 images.add(imageUploadKey)
                 mAdapter.data = images
                 mAdapter.notifyDataSetChanged()
-                Toast.makeText(this, "File Uploaded", Toast.LENGTH_LONG).show()
+                "File Uploaded".showToastLong(this)
 
             } else {
                 imageViewSelected.setImageBitmap(null)
-                holder.image_holder.visibility = View.GONE
-                holder.plusBtn.visibility = View.VISIBLE
-                Toast.makeText(this, fileUploadResponse.error, Toast.LENGTH_LONG).show()
+                //holder.image_holder.visibility = View.GONE
+                //holder.plusBtn.visibility = View.VISIBLE
+                fileUploadResponse.error?.showToastLong(this)
             }
         }
 
     }
-
-    /*private fun showUploadError(error: String?) {
-        Log.e("error", error!!)
-        if (selectedImageIndex != 0) {
-            val holder =
-                image_recycler_view.findViewHolderForAdapterPosition(selectedImageIndex - 1) as ProfilePicsGridAdapter.MyViewHolder
-            holder.imgLoader.visibility = View.GONE
-            imageViewSelected.setImageBitmap(null)
-            imageViewSelected.visibility = View.GONE
-        } else {
-            imgLoaderMain.visibility = View.GONE
-        }
-
-        Toast.makeText(this, error.toString(), Toast.LENGTH_LONG).show()
-    }*/
 
     private fun showResult(userResponse: UserResponseModel) {
 
         if (userResponse.success) {
             AppPreferences.saveUser(userResponse)
             Log.d("info", userResponse.toString())
+            val resultIntent = Intent()
+            setResult(Activity.RESULT_OK, resultIntent)
             finish()
         } else if (!userResponse.success) {
             Log.d("error", userResponse.message!!)
             userResponse.error?.showToastLong(this)
-
+            finish()
         }
     }
 
@@ -646,12 +585,6 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
 //
 //        }
 //    }
-
-
-    override fun onResume() {
-        super.onResume()
-        user = AppPreferences.getUser()
-    }
 
     override fun onDestroy() {
         super.onDestroy()

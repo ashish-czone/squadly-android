@@ -418,7 +418,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="1dp"
                             android:layout_marginTop="@dimen/_30sdp"
-                            android:background="#F5F5F5"
+                            android:background="@color/view_line"
                             app:layout_constraintTop_toBottomOf="@id/location" />
 
                     <TextView

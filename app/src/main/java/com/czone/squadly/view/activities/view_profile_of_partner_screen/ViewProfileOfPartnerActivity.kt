@@ -1,6 +1,7 @@
 package com.czone.squadly.view.activities.view_profile_of_partner_screen
 
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.os.Bundle
 import android.content.Intent
 import android.content.res.Resources
@@ -15,6 +16,7 @@ import androidx.viewpager2.widget.ViewPager2
 import com.czone.squadly.response_models.user_response_model.UserResponseModel
 import com.czone.squadly.R
 import com.czone.squadly.adapters.SliderAdapter
+import com.czone.squadly.utils.AppConstants.EDIT_PROFILE_REQUEST
 import com.czone.squadly.utils.AppConstants.partner
 import com.czone.squadly.utils.AppConstants.self
 import com.czone.squadly.utils.AppPreferences
@@ -105,7 +107,10 @@ class ViewProfileOfPartnerActivity : BaseActivity() {
 
 
         fab_edit.setOnClickListener {
-            startActivity(Intent(this, EditYourProfileActivity::class.java))
+            startActivityForResult(
+                Intent(this, EditYourProfileActivity::class.java),
+                EDIT_PROFILE_REQUEST
+            )
 
         }
 
@@ -127,25 +132,6 @@ class ViewProfileOfPartnerActivity : BaseActivity() {
         })
     }
 
-    override fun onResume() {
-        super.onResume()
-        user = AppPreferences.getUser()
-
-        if (selectedUserType == self) {
-            viewUser(user!!)
-
-        } else {
-            AppPreferences.onPartnerFetched { partner ->
-                viewUser(partner)
-            }
-
-        }
-        toggleHighlighted(selectedUserType!!)
-    }
-
-    override fun onBackPressed() {
-        finish()
-    }
 
     private fun toggleHighlighted(type: String) {
         if (type == self) {
@@ -271,6 +257,14 @@ class ViewProfileOfPartnerActivity : BaseActivity() {
     private fun showError(error: String?) {
         Log.e("error", error!!)
         error.showToastLong(this)
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (resultCode == Activity.RESULT_OK && requestCode == EDIT_PROFILE_REQUEST) {
+            user = AppPreferences.getUser()
+            viewUser(user!!)
+        }
     }
 
 }

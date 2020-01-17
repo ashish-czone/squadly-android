@@ -45,7 +45,7 @@ interface ChatsDao {
 
 
     @Query("Select sent from Chats where match_id= :matchId")
-    fun getMaxSentTime(matchId: String): Flowable<Long>
+    fun getMaxSentTime(matchId: String): Long
 
     @Query("Select * from Chats")
     fun getSent(): LiveData<List<ChatsModel>>

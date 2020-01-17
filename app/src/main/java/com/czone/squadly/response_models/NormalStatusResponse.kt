@@ -1,0 +1,11 @@
+package com.czone.squadly.response_models
+
+
+import com.google.gson.annotations.SerializedName
+
+data class NormalStatusResponse(
+    @SerializedName("message")
+    var message: String?,
+    @SerializedName("success")
+    var success: Boolean?
+)

@@ -3,7 +3,10 @@ package com.czone.squadly.api
 import android.content.Intent
 import android.util.Log
 import com.czone.squadly.MainApplication
+import com.czone.squadly.response_models.CheckInviteCodeResponse
 import com.czone.squadly.response_models.FileUploadResponse
+import com.czone.squadly.response_models.NormalStatusResponse
+import com.czone.squadly.response_models.SeenSquadResponse
 import com.czone.squadly.response_models.get_squads_response.GetSquadsResponse
 import com.czone.squadly.response_models.user_response_model.UserResponseModel
 import com.czone.squadly.utils.AppPreferences
@@ -47,6 +50,7 @@ interface ApiService {
         @Body user:MutableMap<String, Any?>):
             Observable<JsonObject>
 
+    // no use till now
     @Headers("Content-Type: application/json")
     @POST("get_squad")
     fun getSquad(
@@ -75,19 +79,19 @@ interface ApiService {
     @POST("checkInviteCode")
     fun checkInviteCode(
         @Body user:MutableMap<String, Any?>):
-            Observable<JsonObject>
+            Observable<CheckInviteCodeResponse>
 
     @Headers("Content-Type: application/json")
     @POST("pause_account")
     fun pauseAccount(
         @Body user:MutableMap<String, Any?>):
-            Observable<JsonObject>
+            Observable<UserResponseModel>
 
     @Headers("Content-Type: application/json")
     @POST("delete_account")
     fun deleteAccount(
         @Body user:MutableMap<String, Any?>):
-            Observable<JsonObject>
+            Observable<NormalStatusResponse>
 
     @Headers("Content-Type: application/json")
     @GET("app_constants")
@@ -104,13 +108,13 @@ interface ApiService {
     @POST("seen_squad")
     fun seenSquad(
         @Body user:MutableMap<String, Any?>):
-            Observable<JsonObject>
+            Observable<SeenSquadResponse>
 
-    @Headers("Content-Type: application/json")
+    /*@Headers("Content-Type: application/json")
     @POST("seen_squad")
     fun unseenSquad(
         @Body user:MutableMap<String, Any?>):
-            Observable<JsonObject>
+            Observable<JsonObject>*/
 
     @Headers("Content-Type: application/json")
     @POST("reportSquad")
@@ -142,8 +146,8 @@ interface ApiService {
         var unpaired: Boolean = false
 
         val instance by lazy {
-            //create("https://80203e24.ngrok.io/")
-            create("http://squadly-test.us-west-2.elasticbeanstalk.com/")
+            create("http://squadly-lb-1423946260.us-west-2.elb.amazonaws.com/")
+            //create("http://squadly-test.us-west-2.elasticbeanstalk.com/")
         }
 
         fun upload(): ApiService{
