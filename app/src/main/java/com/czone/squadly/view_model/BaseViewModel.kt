@@ -350,8 +350,8 @@ class BaseViewModel : ViewModel() {
         Log.i("fcm_response",response.message!!)
         // check success condition here
         if(response.success){
-            AppPreferences.saveState(AppConstants.oldFirebaseToken, token)
-            AppPreferences.saveState(AppConstants.firebaseToken, token)
+            AppPreferences.saveState(AppConstants.OLD_FIREBASE_TOKEN, token)
+            AppPreferences.saveState(AppConstants.FIREBASE_TOKEN, token)
         }
 
     }

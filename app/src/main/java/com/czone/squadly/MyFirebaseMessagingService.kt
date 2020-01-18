@@ -13,11 +13,11 @@ import android.app.NotificationChannel
 import android.app.TaskStackBuilder
 import android.content.Context
 import android.media.RingtoneManager
-import com.czone.squadly.utils.AppConstants.channelId
-import com.czone.squadly.utils.AppConstants.firebaseToken
-import com.czone.squadly.utils.AppConstants.matches
-import com.czone.squadly.utils.AppConstants.messages
-import com.czone.squadly.utils.AppConstants.oldFirebaseToken
+import com.czone.squadly.utils.AppConstants.CHANNEL_ID
+import com.czone.squadly.utils.AppConstants.FIREBASE_TOKEN
+import com.czone.squadly.utils.AppConstants.MATCHES
+import com.czone.squadly.utils.AppConstants.MESSAGES
+import com.czone.squadly.utils.AppConstants.OLD_FIREBASE_TOKEN
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view.activities.home.HomeActivity
 import com.czone.squadly.view.activities.splash_activity_screen.SplashActivity
@@ -38,7 +38,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             Log.d(logTag, "Message data payload: " + remoteMessage.data)
             if (remoteMessage.data["msgType"] == "messages") {
 
-                if (AppPreferences.getStateBoolean(messages)) {
+                if (AppPreferences.getStateBoolean(MESSAGES)) {
 
                     showNotification(
                         remoteMessage.data["body"],
@@ -50,7 +50,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                     Log.d(logTag, "Message data payload: " + remoteMessage.data["msgType"])
                 }
             } else {
-                if (AppPreferences.getStateBoolean(matches)) {
+                if (AppPreferences.getStateBoolean(MATCHES)) {
                     Log.d(logTag, "Message data payload: " + remoteMessage.data["msgType"])
                     showNotification(
                         remoteMessage.data["body"],
@@ -71,7 +71,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         }
 
         //If this is a message of type 'matches'
-        if (AppPreferences.getStateBoolean(matches)) {
+        if (AppPreferences.getStateBoolean(MATCHES)) {
             // Check if message contains a notification payload.
             remoteMessage.notification?.let {
                 Log.d(logTag, "Message Notification Body: ${it.body}")
@@ -106,10 +106,10 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     }
 
     override fun onNewToken(token: String) {
-        val currentFirebaseToken = AppPreferences.getState(firebaseToken)
+        val currentFirebaseToken = AppPreferences.getState(FIREBASE_TOKEN)
         if (currentFirebaseToken != token) {
-            AppPreferences.saveState(oldFirebaseToken, currentFirebaseToken!!)
-            AppPreferences.saveState(firebaseToken, token)
+            AppPreferences.saveState(OLD_FIREBASE_TOKEN, currentFirebaseToken!!)
+            AppPreferences.saveState(FIREBASE_TOKEN, token)
         }
     }
 
@@ -143,12 +143,12 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         notificationBuilder =
             if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
                 val channel = NotificationChannel(
-                    channelId,
+                    CHANNEL_ID,
                     "Profoundly android",
                     NotificationManager.IMPORTANCE_DEFAULT
                 )
                 notificationManager.createNotificationChannel(channel)
-                NotificationCompat.Builder(this, channelId)
+                NotificationCompat.Builder(this, CHANNEL_ID)
             } else {
                 NotificationCompat.Builder(this, "default")
             }

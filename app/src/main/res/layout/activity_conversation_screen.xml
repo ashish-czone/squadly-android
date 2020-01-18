@@ -107,11 +107,11 @@
                     android:layout_gravity="center"
                     android:src="@drawable/ic_emoji"
                     android:background="@drawable/bg_emoji_ripple"
-                    android:layout_marginStart="@dimen/_15sdp"
-                    android:scaleType="centerInside"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:scaleType="center"
                     android:layout_marginEnd="@dimen/_3sdp"
-                    android:layout_width="@dimen/_20sdp"
-                    android:layout_height="@dimen/_20sdp"/>
+                    android:layout_width="@dimen/_30sdp"
+                    android:layout_height="@dimen/_30sdp"/>
 
             <com.vanniktech.emoji.EmojiEditText
                     android:id="@+id/input_chat"

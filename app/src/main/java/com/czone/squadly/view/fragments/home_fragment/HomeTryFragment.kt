@@ -26,8 +26,8 @@ import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.response_models.get_squads_response.SquadData
 import com.czone.squadly.response_models.get_squads_response.GetSquadsResponse
 import com.czone.squadly.response_models.get_squads_response.UserData
-import com.czone.squadly.utils.AppConstants.pauseTill
-import com.czone.squadly.utils.AppConstants.paused
+import com.czone.squadly.utils.AppConstants.PAUSE_TILL
+import com.czone.squadly.utils.AppConstants.PAUSED
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.Utils
 import com.czone.squadly.utils.showToastLong
@@ -282,12 +282,12 @@ class HomeTryFragment : BaseFragment() {
     private fun handlingUpdatedData() {
         fireStoreViewModel?.isPaused?.observe(this, Observer {
             hideShimmer()
-            if (it[paused] as Boolean) {
+            if (it[PAUSED] as Boolean) {
                 Log.i("is_boarded", "if account paused")
                 paused_account.visibility = View.VISIBLE
                 hideSquadLayout()
                 val tsLong = System.currentTimeMillis() / 1000
-                val timeToResume = it[pauseTill] as Long
+                val timeToResume = it[PAUSE_TILL] as Long
                 val remainingTimeInSecs = timeToResume - tsLong
                 val hrs = "${remainingTimeInSecs / 3600}:${(remainingTimeInSecs % 3600) / 60}"
                 empty_home.visibility = View.GONE

@@ -14,8 +14,8 @@ import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.R
 import com.czone.squadly.adapters.SliderAdapter
 import com.czone.squadly.utils.AppConstants.EDIT_PROFILE_REQUEST
-import com.czone.squadly.utils.AppConstants.partner
-import com.czone.squadly.utils.AppConstants.self
+import com.czone.squadly.utils.AppConstants.PARTNER
+import com.czone.squadly.utils.AppConstants.SELF
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view.activities.edit_your_profile.EditYourProfileActivity
 import com.czone.squadly.utils.Utils
@@ -59,26 +59,26 @@ class ViewProfileOfPartnerActivity : BaseActivity() {
             profile2_text.text = partner.userDetails.name
             profile2_subtext.text =
                 ("${partner.userDetails.age}, ${partner.userDetails.gender?.capFirst()}")
-            if (selectedUserType != self) {
+            if (selectedUserType != SELF) {
                 viewUser(partner,false)
             }
         }
 
         selectedUserType = intent.getStringExtra("selectedUserType")
-        if (selectedUserType == self) {
+        if (selectedUserType == SELF) {
             viewUser(user!!)
 
         }
         toggleHighlighted(selectedUserType!!)
         block_self.setOnClickListener {
             viewUser(user!!)
-            toggleHighlighted(self)
+            toggleHighlighted(SELF)
         }
         block_partner.setOnClickListener {
             AppPreferences.onPartnerFetched { partner ->
                 viewUser(partner,false)
             }
-            toggleHighlighted(partner)
+            toggleHighlighted(PARTNER)
         }
 
 
@@ -127,7 +127,7 @@ class ViewProfileOfPartnerActivity : BaseActivity() {
 
 
     private fun toggleHighlighted(type: String) {
-        if (type == self) {
+        if (type == SELF) {
             profile1_text.setTextColor(Color.parseColor("#333333"))
             profile1_subtext.setTextColor(Color.parseColor("#333333"))
             profile2_text.setTextColor(Color.parseColor("#C8CDD2"))

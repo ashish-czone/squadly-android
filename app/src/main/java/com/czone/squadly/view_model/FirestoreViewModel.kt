@@ -7,27 +7,14 @@ import androidx.lifecycle.ViewModel
 import com.czone.squadly.models.ChatMessage
 import com.czone.squadly.models.SquadThread
 import com.czone.squadly.models.SquadThreadUser
-import com.czone.squadly.room_db.AppDatabase
-import com.czone.squadly.room_db.tables.ChatsModel
-import com.czone.squadly.room_db.tables.MessageModel
-import com.czone.squadly.utils.AppConstants.chatData
-import com.czone.squadly.utils.AppConstants.chatThreads
-import com.czone.squadly.utils.AppConstants.date
-import com.czone.squadly.utils.AppConstants.isSquadActive
-import com.czone.squadly.utils.AppConstants.msgList
-import com.czone.squadly.utils.AppConstants.pauseTill
-import com.czone.squadly.utils.AppConstants.paused
-import com.czone.squadly.utils.AppConstants.squad
-import com.czone.squadly.utils.AppConstants.squadId
-import com.czone.squadly.utils.AppConstants.squads
-import com.czone.squadly.utils.AppConstants.userData
+import com.czone.squadly.utils.AppConstants.CHAT_THREADS
+import com.czone.squadly.utils.AppConstants.PAUSE_TILL
+import com.czone.squadly.utils.AppConstants.PAUSED
+import com.czone.squadly.utils.AppConstants.SQUAD
+import com.czone.squadly.utils.AppConstants.SQUAD_ID
+import com.czone.squadly.utils.AppConstants.USER_DATA
 import com.czone.squadly.utils.AppPreferences
 import com.google.firebase.firestore.*
-import com.google.gson.Gson
-import io.reactivex.Completable
-import io.reactivex.android.schedulers.AndroidSchedulers
-import io.reactivex.observers.DisposableCompletableObserver
-import io.reactivex.schedulers.Schedulers
 
 class FirestoreViewModel : ViewModel() {
 
@@ -45,9 +32,9 @@ class FirestoreViewModel : ViewModel() {
     fun getSquads(userId: String): LiveData<List<SquadThread>> {
         squadsListener?.remove()
         squadsListener =
-            db.collection(squad) // squads
+            db.collection(SQUAD) // squads
                 .document(userId)    // userId
-                .collection(chatThreads)  // chat list threads docs
+                .collection(CHAT_THREADS)  // chat list threads docs
                 //.whereEqualTo("user_id", userId)
                 .addSnapshotListener(EventListener<QuerySnapshot> { value, e ->
 
@@ -294,27 +281,27 @@ class FirestoreViewModel : ViewModel() {
     }
 
     fun getCurrentStatus(userId: String?) {
-        val docRef = db.collection(userData).document(userId!!)
+        val docRef = db.collection(USER_DATA).document(userId!!)
         docRef.addSnapshotListener { snapshot, e ->
             if (e != null) {
                 Log.w(TAG, "Listen failed.", e)
-                isPaused.value = mutableMapOf(paused to false)
+                isPaused.value = mutableMapOf(PAUSED to false)
                 return@addSnapshotListener
             }
 
             if (snapshot != null && snapshot.exists()) {
                 isPaused.value =
-                    if (snapshot.data?.get(paused) != null
-                        && snapshot.data?.get(paused) as Boolean
-                        && snapshot.data?.get(pauseTill) != null
+                    if (snapshot.data?.get(PAUSED) != null
+                        && snapshot.data?.get(PAUSED) as Boolean
+                        && snapshot.data?.get(PAUSE_TILL) != null
                     )
-                        mutableMapOf(paused to true, pauseTill to snapshot.data?.get(pauseTill))
+                        mutableMapOf(PAUSED to true, PAUSE_TILL to snapshot.data?.get(PAUSE_TILL))
                     else
-                        mutableMapOf(paused to false)
+                        mutableMapOf(PAUSED to false)
                 Log.d(TAG, "Current data: ${snapshot.data}")
             } else {
                 Log.d(TAG, "Current data: null")
-                isPaused.value = mutableMapOf(paused to false)
+                isPaused.value = mutableMapOf(PAUSED to false)
             }
         }
 
@@ -323,7 +310,7 @@ class FirestoreViewModel : ViewModel() {
 
     fun registerWithFireStore(userId: String) {
 
-        val docRef = db.collection(userData).document(userId)
+        val docRef = db.collection(USER_DATA).document(userId)
         isSquadListener = docRef.addSnapshotListener { snapshot, e ->
             if (e != null) {
                 Log.w(TAG, "Listen failed.", e)
@@ -333,8 +320,8 @@ class FirestoreViewModel : ViewModel() {
             }
 
             if (snapshot != null && snapshot.exists()) {
-                if (snapshot.data?.get(squadId) != null) {
-                    isSquad.value = snapshot.data?.get(squadId).toString().trim() != ""
+                if (snapshot.data?.get(SQUAD_ID) != null) {
+                    isSquad.value = snapshot.data?.get(SQUAD_ID).toString().trim() != ""
                     Log.d(TAG, "Current data: ${snapshot.data}")
                 }
             } else {

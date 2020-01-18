@@ -39,7 +39,7 @@ class ConversationActivity : BaseActivity() {
 
     private lateinit var layoutManager: LinearLayoutManager
     private lateinit var chatDao: ChatsDao
-    private lateinit var messagesDao:MessagesDao
+    private lateinit var messagesDao: MessagesDao
     private lateinit var adapter: MessagesAdapter
 
     private lateinit var roomId: String
@@ -129,7 +129,7 @@ class ConversationActivity : BaseActivity() {
         layoutManager = LinearLayoutManager(this)
         layoutManager.reverseLayout = true
         rv_messages.layoutManager = layoutManager
-        adapter = MessagesAdapter(messagesList, user.userDetails._id)
+        adapter = MessagesAdapter(messagesList, user.userDetails._id, user.userDetails.matchUserId!!)
         rv_messages.adapter = adapter
         rv_messages.addOnLayoutChangeListener { _, _, _, _, bottom,
                                                 _, _, _, oldBottom ->
@@ -205,7 +205,13 @@ class ConversationActivity : BaseActivity() {
 
         var disposable: Disposable? = null
         Observable.create<String> { emitter ->
-            chatDao.updateWhenDeleted(true,System.currentTimeMillis(),roomId,"",user.userDetails._id)
+            chatDao.updateWhenDeleted(
+                true,
+                System.currentTimeMillis(),
+                roomId,
+                "",
+                user.userDetails._id
+            )
             emitter.onNext("Chat updated")
             messagesDao.deleteCurrentChat(roomId)
             emitter.onNext("Messages deleted")
@@ -235,18 +241,17 @@ class ConversationActivity : BaseActivity() {
 
 
     private fun getEmoji() {
-        val emojiPopup = EmojiPopup.Builder.fromRootView(layout_conversation).build(input_chat)
-        iv_emoji.setOnClickListener {
-            if(emojiPopup.isShowing){
-                emojiPopup.dismiss()
+        val emojiPopup =
+            EmojiPopup.Builder.fromRootView(layout_conversation).setOnEmojiPopupDismissListener {
                 iv_emoji.setImageResource(R.drawable.ic_emoji)
-            }
-            else{
-                emojiPopup.toggle()
+            }.setOnEmojiPopupShownListener {
                 iv_emoji.setImageResource(R.drawable.ic_keyboard)
-            }
-        }
+            }.build(input_chat)
 
+        iv_emoji.setOnClickListener {
+            if (emojiPopup.isShowing) emojiPopup.dismiss()
+            else emojiPopup.toggle()
+        }
     }
 
     private fun sendMessage() {

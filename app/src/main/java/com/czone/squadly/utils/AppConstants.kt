@@ -3,21 +3,20 @@ package com.czone.squadly.utils
 object AppConstants {
 
     // shared preferences name
-    const val sharedPrefName = "com.squadly"
+    const val SHARED_PREF_NAME = "com.squadly"
 
     // constant keys for shared preferences
-    const val oldFirebaseToken = "old_firebase_token"
-    const val firebaseToken = "firebase_token"
-    const val messages = "messages"
-    const val matches = "matches"
-    const val isSquadActive = "is_squad_active"
-    const val user = "user"
+    const val OLD_FIREBASE_TOKEN = "old_firebase_token"
+    const val FIREBASE_TOKEN = "firebase_token"
+    const val MESSAGES = "messages"
+    const val MATCHES = "matches"
+    const val USER = "user"
 
     // constant variable for application
-    const val channelId = "123456789"
-    const val self = "self"
-    const val partner = "partner"
-    const val page = "page"
+    const val CHANNEL_ID = "123456789"
+    const val SELF = "self"
+    const val PARTNER = "partner"
+    const val PAGE = "page"
 
     // request codes
     const val CAMERA_PERMISSIONS_RESULT = 101
@@ -27,26 +26,23 @@ object AppConstants {
     const val EDIT_PROFILE_REQUEST = 300
 
     //fireStore keys to be fetched
-    const val userData = "userdata"
-    const val paused = "paused"
-    const val pauseTill = "pause_till"
-    const val squadId = "squad_id"
-    const val squad = "squad"
-    const val chatThreads = "chat_threads"
-    const val chats ="chats"
-    const val msgList = "msg_list"
-    const val date = "date"
-    const val chatData = "chatdata"
-    const val squads = "squads"
+    const val USER_DATA = "userdata"
+    const val PAUSED = "paused"
+    const val PAUSE_TILL = "pause_till"
+    const val SQUAD_ID = "squad_id"
+    const val SQUAD = "squad"
+    const val CHAT_THREADS = "chat_threads"
+    const val CHATS ="chats"
+    const val DATE = "date"
+    const val CHAT_DATA = "chatdata"
+    const val SQUADS = "squads"
 
-    const val user1 = "user1"
-    const val user2 = "user2"
     //const val matchSquadId = ""
-    const val matchId = "match_id"
+    const val MATCH_ID = "match_id"
 
 
     // squadly room db
-    const val squadlyDbName = "squadly_db"
-    const val dbVersion = 1
+    const val SQUADLY_DB_NAME = "squadly_db"
+    const val DB_VERSION = 1
 
 }

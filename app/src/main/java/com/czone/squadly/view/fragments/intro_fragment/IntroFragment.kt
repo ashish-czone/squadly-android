@@ -6,7 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.czone.squadly.R
-import com.czone.squadly.utils.AppConstants.page
+import com.czone.squadly.utils.AppConstants.PAGE
 
 
 class IntroFragment : Fragment() {
@@ -16,7 +16,7 @@ class IntroFragment : Fragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         arguments?.apply {
-            currentPageNo = getInt(page)
+            currentPageNo = getInt(PAGE)
         }
     }
 
@@ -38,7 +38,7 @@ class IntroFragment : Fragment() {
         fun newInstance(pageNo: Int) =
             IntroFragment().apply {
                 arguments = Bundle().apply {
-                    putInt(page, pageNo)
+                    putInt(PAGE, pageNo)
                 }
             }
     }

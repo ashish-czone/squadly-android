@@ -9,10 +9,10 @@ import com.czone.squadly.room_db.daos.ChatsDao
 import com.czone.squadly.room_db.daos.MessagesDao
 import com.czone.squadly.room_db.tables.ChatsModel
 import com.czone.squadly.room_db.tables.MessageModel
-import com.czone.squadly.utils.AppConstants.dbVersion
-import com.czone.squadly.utils.AppConstants.squadlyDbName
+import com.czone.squadly.utils.AppConstants.DB_VERSION
+import com.czone.squadly.utils.AppConstants.SQUADLY_DB_NAME
 
-@Database(entities = [MessageModel::class,ChatsModel::class], version = dbVersion, exportSchema = false)
+@Database(entities = [MessageModel::class,ChatsModel::class], version = DB_VERSION, exportSchema = false)
 @TypeConverters(Converters::class)
 abstract class AppDatabase : RoomDatabase() {
 
@@ -24,7 +24,7 @@ abstract class AppDatabase : RoomDatabase() {
             if (appDatabase == null) {
                 appDatabase = Room.databaseBuilder(
                     MainApplication.applicationContext(),
-                    AppDatabase::class.java, squadlyDbName
+                    AppDatabase::class.java, SQUADLY_DB_NAME
                 ).build()
             }
             return appDatabase

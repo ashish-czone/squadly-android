@@ -1,6 +1,7 @@
 package com.czone.squadly.adapters
 
 
+import android.graphics.Color
 import androidx.recyclerview.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
@@ -16,12 +17,16 @@ import java.text.SimpleDateFormat
 import java.util.*
 
 
-class MessagesAdapter(private var chats: List<MessageModel>, private var userId: String) :
+class MessagesAdapter(
+    private var chatsList: List<MessageModel>,
+    private val userId: String,
+    private val matchUserId: String
+) :
     RecyclerView.Adapter<MessagesAdapter.ChatViewHolder>() {
 
 
     override fun getItemViewType(position: Int): Int {
-        return if (chats[position].senderId != null && chats[position].senderId!!.contentEquals(
+        return if (chatsList[position].senderId != null && chatsList[position].senderId!!.contentEquals(
                 userId
             )
         ) SENT
@@ -47,15 +52,15 @@ class MessagesAdapter(private var chats: List<MessageModel>, private var userId:
     }
 
     override fun onBindViewHolder(holder: ChatViewHolder, position: Int) {
-        holder.bind(chats, position)
+        holder.bind(chatsList, position)
     }
 
 
     override fun getItemCount(): Int {
-        return chats.size
+        return chatsList.size
     }
 
-    class ChatViewHolder(override val containerView: View, private var viewType: Int) :
+    inner class ChatViewHolder(override val containerView: View, private var viewType: Int) :
         RecyclerView.ViewHolder(containerView), LayoutContainer {
 
 
@@ -93,6 +98,10 @@ class MessagesAdapter(private var chats: List<MessageModel>, private var userId:
                     Utils.showProfilePic(chat_sender_pic, "profile_" + chat.senderId, "MALE")
                     chat_sender_name.visibility = View.VISIBLE
                     chat_sender_pic.visibility = View.VISIBLE
+                    if (chat.senderId == matchUserId)
+                        chat_sender_name.setTextColor(Color.parseColor("#FE70A2"))
+                    else
+                        chat_sender_name.setTextColor(Color.parseColor("#5252C3"))
                 } else {
                     chat_sender_name.visibility = View.GONE
                     chat_sender_pic.visibility = View.INVISIBLE

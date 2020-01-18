@@ -5,7 +5,7 @@ import android.util.Log
 import com.czone.squadly.MainApplication
 import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.api.ApiService
-import com.czone.squadly.utils.AppConstants.sharedPrefName
+import com.czone.squadly.utils.AppConstants.SHARED_PREF_NAME
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import io.reactivex.android.schedulers.AndroidSchedulers
@@ -17,7 +17,7 @@ object AppPreferences {
     var gson = Gson()
 
     private val sharedPrefs =
-        MainApplication.applicationContext().getSharedPreferences(sharedPrefName, MODE_PRIVATE)
+        MainApplication.applicationContext().getSharedPreferences(SHARED_PREF_NAME, MODE_PRIVATE)
 
     fun clearSharedPreferences()= sharedPrefs.edit().clear().apply()
 
@@ -51,11 +51,11 @@ object AppPreferences {
     fun savePartner(partner: UserResponseModel) {
 
         val jsonString = gson.toJson(partner)
-        saveState(AppConstants.partner, jsonString)
+        saveState(AppConstants.PARTNER, jsonString)
     }
 
     fun getPartner(): UserResponseModel? {
-        val json = getState(AppConstants.partner) ?: return null
+        val json = getState(AppConstants.PARTNER) ?: return null
         return gson.fromJson(json, UserResponseModel::class.java)
 
     }
@@ -68,11 +68,11 @@ object AppPreferences {
         }
 
         val jsonString = gson.toJson(user)
-        saveState(AppConstants.user, jsonString)
+        saveState(AppConstants.USER, jsonString)
     }
 
     fun getUser(): UserResponseModel? {
-        val json = getState(AppConstants.user) ?: return null
+        val json = getState(AppConstants.USER) ?: return null
         return gson.fromJson(json, UserResponseModel::class.java)
     }
 

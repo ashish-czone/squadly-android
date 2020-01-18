@@ -6,10 +6,10 @@ import com.czone.squadly.models.SquadThread
 import com.czone.squadly.room_db.AppDatabase
 import com.czone.squadly.room_db.tables.ChatsModel
 import com.czone.squadly.room_db.tables.MessageModel
-import com.czone.squadly.utils.AppConstants.chatData
-import com.czone.squadly.utils.AppConstants.chats
-import com.czone.squadly.utils.AppConstants.date
-import com.czone.squadly.utils.AppConstants.squads
+import com.czone.squadly.utils.AppConstants.CHAT_DATA
+import com.czone.squadly.utils.AppConstants.CHATS
+import com.czone.squadly.utils.AppConstants.DATE
+import com.czone.squadly.utils.AppConstants.SQUADS
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.FirebaseFirestoreSettings
 import com.google.firebase.firestore.ListenerRegistration
@@ -37,8 +37,8 @@ object GlobalCallbacks {
 
     fun getCurrentSquads(userId: String) {
         db.firestoreSettings = settings
-        val squadRef = db.collection(chatData)
-            .document(squads)
+        val squadRef = db.collection(CHAT_DATA)
+            .document(SQUADS)
             .collection(userId)
         squadListener = squadRef.addSnapshotListener { collections, exception ->
 
@@ -116,11 +116,11 @@ object GlobalCallbacks {
     fun getSquadChats(matchId: String, lastDate: Long) {
         chatListener[matchId]?.remove()
         val chatsDao = AppDatabase.getInstance()?.getChatsDao()
-        val msgRef = db.collection(chatData)
-            .document(chats)
+        val msgRef = db.collection(CHAT_DATA)
+            .document(CHATS)
             .collection(matchId)
-            .whereGreaterThan(date, lastDate)
-            .orderBy(date)
+            .whereGreaterThan(DATE, lastDate)
+            .orderBy(DATE)
 
         chatListener[matchId] = msgRef.addSnapshotListener { messages, e ->
 
@@ -201,7 +201,7 @@ object GlobalCallbacks {
 
     fun sendMessages(matchId: String, message: MutableMap<String, Any>) {
         db.firestoreSettings = settings
-        val newMsgDoc = db.collection(chatData).document(chats).collection(matchId).document()
+        val newMsgDoc = db.collection(CHAT_DATA).document(CHATS).collection(matchId).document()
         val id = newMsgDoc.id
         newMsgDoc.set(message)
         val disposable = Completable.fromAction {

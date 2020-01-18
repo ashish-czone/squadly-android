@@ -6,8 +6,8 @@ import android.view.ViewGroup
 import android.graphics.Point
 import androidx.core.content.ContextCompat
 import com.czone.squadly.R
-import com.czone.squadly.utils.AppConstants.firebaseToken
-import com.czone.squadly.utils.AppConstants.oldFirebaseToken
+import com.czone.squadly.utils.AppConstants.FIREBASE_TOKEN
+import com.czone.squadly.utils.AppConstants.OLD_FIREBASE_TOKEN
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.GlobalCallbacks
 import com.czone.squadly.utils.setColorFilter
@@ -24,8 +24,8 @@ class HomeActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         handlingFireStoreUpdate(this@HomeActivity)
         setContentView(R.layout.activity_home)
-        if (AppPreferences.getState(firebaseToken) != AppPreferences.getState(oldFirebaseToken))
-            baseViewModel?.sendFCMTokenToServer(AppPreferences.getState(firebaseToken)!!)
+        if (AppPreferences.getState(FIREBASE_TOKEN) != AppPreferences.getState(OLD_FIREBASE_TOKEN))
+            baseViewModel?.sendFCMTokenToServer(AppPreferences.getState(FIREBASE_TOKEN)!!)
         val sectionsPagerAdapter =
             SectionsPagerAdapter(
                 this,

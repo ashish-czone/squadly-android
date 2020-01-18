@@ -33,7 +33,7 @@ import com.czone.squadly.utils.AppConstants.CAMERA_PERMISSIONS_RESULT
 import com.czone.squadly.utils.AppConstants.CAMERA_REQUEST_CODE
 import com.czone.squadly.utils.AppConstants.GALLERY_PERMISSIONS_RESULT
 import com.czone.squadly.utils.AppConstants.GALLERY_REQUEST_CODE
-import com.czone.squadly.utils.AppConstants.partner
+import com.czone.squadly.utils.AppConstants.PARTNER
 import com.czone.squadly.view.activities.BaseActivity
 import com.czone.squadly.view.activities.unpair_screen.UnPairActivity
 import com.czone.squadly.view.activities.view_profile_of_partner_screen.ViewProfileOfPartnerActivity
@@ -97,7 +97,7 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
 
         partner_name.setOnClickListener {
             val intent = Intent(this, ViewProfileOfPartnerActivity::class.java)
-            intent.putExtra("selectedUserType", partner)
+            intent.putExtra("selectedUserType", PARTNER)
             startActivity(intent)
         }
 
