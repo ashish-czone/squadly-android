@@ -2,10 +2,12 @@ package com.czone.squadly.view.activities
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
-import com.czone.squadly.response_models.user_response_model.UserResponseModel
+import com.czone.squadly.response_models.user_response.GetUpdatedDetailsResponse
+import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.Utils
 import com.czone.squadly.utils.showToastLong
@@ -43,10 +45,24 @@ abstract class BaseActivity: AppCompatActivity() {
     private fun handlingUserResponse(){
         baseViewModel?.modelResponse?.observe(this, Observer {response->
             if(response.success ) {
-                val userResponse = (response.data as UserResponseModel)
-                if(userResponse.success){
+                val updatedDetailsResponse = (response.data as GetUpdatedDetailsResponse)
+                if(updatedDetailsResponse.success){
                     //Decode result to user and save in state
+                    val userResponse = UserResponseModel(
+                        success = true,
+                        message = "user_details",
+                        userDetails = updatedDetailsResponse.userDetails,
+                        authentication = updatedDetailsResponse.authentication,
+                        is_invite_code_linked = updatedDetailsResponse.is_invite_code_linked,
+                        isNewUser = updatedDetailsResponse.isNewUser)
                     AppPreferences.saveUser(userResponse)
+                    if(updatedDetailsResponse.partnerUserDetails!=null){
+                        val partnerResponse =  UserResponseModel(
+                            success = true,
+                            message = "partner_details",
+                            userDetails = updatedDetailsResponse.partnerUserDetails!!)
+                        AppPreferences.savePartner(partnerResponse)
+                    }
                     if(!isFinishing) {
                         Utils.redirectAfterLogin(userResponse, this)
                         finish()
@@ -80,6 +96,11 @@ abstract class BaseActivity: AppCompatActivity() {
             }
 
         })
+    }
+
+    fun showError(error:String?){
+        Log.e("error", error!!)
+        error.showToastLong(this)
     }
 
 }

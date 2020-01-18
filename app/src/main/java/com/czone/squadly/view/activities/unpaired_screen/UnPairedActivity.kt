@@ -6,12 +6,11 @@ import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.lifecycle.Observer
-import com.czone.squadly.response_models.user_response_model.UserResponseModel
+import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.Utils
-import com.czone.squadly.utils.showToastLong
 import com.czone.squadly.view.activities.BaseActivity
 import com.facebook.CallbackManager
 import com.facebook.FacebookCallback
@@ -188,10 +187,6 @@ class UnPairedActivity : BaseActivity() {
         }
     }
 
-    private fun showError(error:String?){
-        Log.e("error", error!!)
-        error.showToastLong(this)
-    }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         callbackManager?.onActivityResult(requestCode, resultCode, data)

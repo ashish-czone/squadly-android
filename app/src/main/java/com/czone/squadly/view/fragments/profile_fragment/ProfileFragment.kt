@@ -9,8 +9,7 @@ import androidx.fragment.app.Fragment
 import android.content.Intent
 import android.content.res.Resources
 import com.czone.squadly.*
-import com.czone.squadly.response_models.user_response_model.UserResponseModel
-import com.czone.squadly.utils.AppConstants
+import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.utils.AppConstants.EDIT_PROFILE_REQUEST
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view.activities.edit_your_profile.EditYourProfileActivity

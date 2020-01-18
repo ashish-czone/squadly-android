@@ -1,21 +1,17 @@
 package com.czone.squadly.view.activities.pause_account_screen
 
-import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.widget.RadioButton
 import android.widget.Toast
 import androidx.lifecycle.Observer
-import com.czone.squadly.response_models.user_response_model.UserResponseModel
-import com.google.gson.Gson
-import com.google.gson.JsonObject
+import com.czone.squadly.response_models.user_response.UserResponseModel
 import kotlinx.android.synthetic.main.activity_pause_account_screen.*
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.showToastLong
 import com.czone.squadly.view.activities.BaseActivity
-import com.czone.squadly.view.activities.home.HomeActivity
 
 
 class PauseAccountActivity : BaseActivity() {
@@ -79,10 +75,10 @@ class PauseAccountActivity : BaseActivity() {
     }
 
     private fun handlingResponse() {
-        baseViewModel?.getResponse()?.observe(this, Observer { response ->
+        baseViewModel?.modelResponse?.observe(this, Observer { response ->
             baseViewModel?.hideProgressDialog()
             if (response.success)
-                showResult(response.data!!)
+                showResult(response.data!! as UserResponseModel)
             else
                 showError(response.errorMessage)
         })
@@ -118,29 +114,16 @@ class PauseAccountActivity : BaseActivity() {
 
     }
 
-    private fun showResult(json: JsonObject) {
-        if (json["success"].asBoolean) {
-            val user: UserResponseModel? = Gson().fromJson(json, UserResponseModel::class.java)
-            AppPreferences.saveUser(user!!)
+    private fun showResult(userResponse: UserResponseModel) {
+        if (userResponse.success) {
+            AppPreferences.saveUser(userResponse)
             Log.d("info", user.toString())
-            val duration = Toast.LENGTH_SHORT
-            Toast.makeText(applicationContext, json["message"].toString(), duration)
-                .show()
-//            paused_account.visibility = View.VISIBLE
-            startActivity(Intent(this, HomeActivity::class.java))
-
-        } else if (!json["success"].asBoolean) {
-            Log.d("error", json["message"].toString())
-            json["message"].toString().showToastLong(this)
-
-
-        }
+            userResponse.message?.showToastLong(this)
+            // check for this line is need or not
+            //startActivity(Intent(this, HomeActivity::class.java))
+        } else if (!userResponse.success) showError(userResponse.message)
     }
 
-    private fun showError(error: String?) {
-        Log.e("error", error!!)
-        error.showToastLong(this)
-    }
 
     override fun onDestroy() {
         super.onDestroy()

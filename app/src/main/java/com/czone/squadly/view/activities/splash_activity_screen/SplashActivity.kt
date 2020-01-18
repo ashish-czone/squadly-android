@@ -8,18 +8,12 @@ import java.security.MessageDigest
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
-import android.widget.Toast
-import androidx.lifecycle.Observer
-import com.czone.squadly.response_models.user_response_model.UserResponseModel
+import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view.activities.main_activity.MainActivity
 import com.czone.squadly.utils.Utils
 import com.czone.squadly.view.activities.BaseActivity
-import com.google.gson.Gson
-import com.google.gson.JsonObject
-
-
 
 @Suppress("DEPRECATION")
 class SplashActivity : BaseActivity() {
@@ -53,7 +47,7 @@ class SplashActivity : BaseActivity() {
                     Utils.redirectAfterLogin(user, this)
                     finish()
                 }
-            },3000)
+            },4000)
         }
         else {
             handler.postDelayed({
@@ -80,20 +74,20 @@ class SplashActivity : BaseActivity() {
         })
     }*/
 
-    private fun getUpdatedUserDetails(userId: String) {
+    /*private fun getUpdatedUserDetails(userId: String) {
         val requestId: MutableMap<String, Any?> = mutableMapOf(
             "_id" to userId
         )
         //baseViewModel?.getUpdatedDetails(requestId)
-        /*disposable =
+        *//*disposable =
             ApiService.instance.getUpdatedUserDetails(getUpdatedUserDetailsRequest)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
                     { result -> showResult(result) },
                     { error -> showError(error.message) }
-                )*/
-    }
+                )*//*
+    }*/
 
     /* private fun appConstants() {
 
@@ -123,7 +117,7 @@ class SplashActivity : BaseActivity() {
      }*/
 
 
-    private fun showResult(json: JsonObject) {
+   /* private fun showResult(json: JsonObject) {
         if (json["success"].asBoolean) {
             //Decode result to user and save in state
             val user: UserResponseModel? = Gson().fromJson(json, UserResponseModel::class.java)
@@ -134,13 +128,8 @@ class SplashActivity : BaseActivity() {
         }
        // Utils.redirectAfterLogin(AppPreferences.getUser()!!, this)
         //ApiService.authUser = user
-    }
+    }*/
 
-    private fun showError(error: String?) {
-        Log.e("error", error)
-        Toast.makeText(this, error, Toast.LENGTH_LONG).show()
-        //Utils.redirectAfterLogin(AppPreferences.getUser()!!, this)
-    }
 
     override fun onDestroy() {
         super.onDestroy()

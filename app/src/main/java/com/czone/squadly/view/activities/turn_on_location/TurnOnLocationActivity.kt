@@ -20,14 +20,12 @@ import android.os.Looper
 import android.provider.Settings
 import android.util.Log
 import androidx.appcompat.app.AlertDialog
-import com.czone.squadly.response_models.user_response_model.UserResponseModel
+import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.showToastLong
 import com.czone.squadly.view.activities.BaseActivity
 import com.czone.squadly.view.activities.invite_your_friend_screen.InviteYourFriendActivity
-import com.google.gson.Gson
-import com.google.gson.JsonObject
 import kotlinx.android.synthetic.main.activity_turn_on_location_screen.*
 import java.io.IOException
 import java.lang.Exception
@@ -302,10 +300,6 @@ class TurnOnLocationActivity : BaseActivity() {
 
     }
 
-    private fun showError(error: String?) {
-        Log.e("error", error!!)
-        error.showToastLong(this)
-    }
 
     override fun onDestroy() {
         super.onDestroy()

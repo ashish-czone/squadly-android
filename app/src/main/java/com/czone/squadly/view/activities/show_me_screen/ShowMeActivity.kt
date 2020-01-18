@@ -5,7 +5,7 @@ import android.util.Log
 import android.view.View
 import android.widget.*
 import androidx.lifecycle.Observer
-import com.czone.squadly.response_models.user_response_model.UserResponseModel
+import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.showToastLong
@@ -167,11 +167,6 @@ class ShowMeActivity : BaseActivity() {
         }
     }
 
-    private fun showError(error: String?) {
-        Log.e("error", error!!)
-        error.showToastLong(this)
-        finish()
-    }
 
     override fun onDestroy() {
         super.onDestroy()

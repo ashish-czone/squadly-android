@@ -1,6 +1,6 @@
 package com.czone.squadly.models
 
-import com.czone.squadly.response_models.user_response_model.UserResponseModel
+import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.google.gson.annotations.SerializedName
 
 

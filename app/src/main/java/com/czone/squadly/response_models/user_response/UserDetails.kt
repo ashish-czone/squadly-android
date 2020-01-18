@@ -1,4 +1,4 @@
-package com.czone.squadly.response_models.user_response_model
+package com.czone.squadly.response_models.user_response
 
 
 import com.google.gson.annotations.SerializedName
@@ -51,7 +51,7 @@ data class UserDetails(
     @SerializedName("name")
     var name: String,
     @SerializedName("Onboarded")
-    var onboarded: Boolean,
+    var onboarded: Boolean?,
     @SerializedName("profile_pic")
     var profilePic: String?,
     @SerializedName("squad_id")

@@ -2,9 +2,8 @@ package com.czone.squadly.view.activities.on_boarding_complete_screen
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import androidx.lifecycle.Observer
-import com.czone.squadly.response_models.user_response_model.UserResponseModel
+import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.showToastLong
@@ -21,7 +20,7 @@ class OnBoardingCompleteActivity : BaseActivity() {
         setContentView(R.layout.activity_onboarding_complete_screen)
         val user = AppPreferences.getUser()
         handlingResponse()
-        if (user != null) submitFor = user.userDetails.onboarded
+        if (user != null) submitFor = user.userDetails.onboarded!!
 
         got_it_btn.setOnClickListener {
             // change this to boolean variable ???????
@@ -71,8 +70,4 @@ class OnBoardingCompleteActivity : BaseActivity() {
         }
     }
 
-    private fun showError(error: String?) {
-        Log.e("error", error!!)
-        error.showToastLong(this)
-    }
 }

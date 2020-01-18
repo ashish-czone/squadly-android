@@ -1,8 +1,8 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:gravity="center"
         android:background="@drawable/bg_progress_dialog"
+        android:gravity="center"
         android:orientation="vertical">
 
     <TextView
@@ -135,7 +135,7 @@
                 android:layout_height="1dp"
                 android:src="@color/light_grey" />
 
-        <EditText
+        <androidx.appcompat.widget.AppCompatEditText
                 android:id="@+id/input_reportreason"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_90sdp"
@@ -148,38 +148,53 @@
                 android:textSize="14sp" />
     </LinearLayout>
 
-    <LinearLayout
+
+    <FrameLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_10sdp"
             android:layout_marginBottom="@dimen/_20sdp"
-            android:gravity="center"
-            android:orientation="horizontal">
+            android:gravity="center">
 
-        <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/report_cancel_btn"
-                android:layout_width="wrap_content"
-                android:layout_height="@dimen/_32sdp"
-                android:paddingStart="@dimen/_5sdp"
-                android:paddingEnd="@dimen/_5sdp"
-                android:layout_marginEnd="@dimen/_8sdp"
-                android:background="@drawable/whitebg_blackborder"
-                android:text="@string/cancel"
-                android:textSize="@dimen/_12sdp"
-                android:textAllCaps="false"
-                android:textColor="@color/subheading" />
+        <ProgressBar
+                android:id="@+id/pb_dialog"
+                android:layout_width="@dimen/_40sdp"
+                android:layout_height="@dimen/_40sdp"
+                android:visibility="gone"
+                />
 
-        <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/report_submit_btn"
+        <LinearLayout
+                android:id="@+id/dialog_buttons"
                 android:layout_width="wrap_content"
-                android:layout_height="@dimen/_32sdp"
-                android:layout_marginStart="@dimen/_8sdp"
-                android:paddingStart="@dimen/_5sdp"
-                android:paddingEnd="@dimen/_5sdp"
-                android:background="@drawable/whitebg_blackborder"
-                android:text="@string/report_text"
-                android:textAllCaps="false"
-                android:textSize="@dimen/_12sdp"
-                android:textColor="@color/subheading" />
-    </LinearLayout>
+                android:layout_height="wrap_content"
+                android:visibility="visible"
+                android:orientation="horizontal">
+
+            <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/report_cancel_btn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/_32sdp"
+                    android:layout_marginEnd="@dimen/_8sdp"
+                    android:background="@drawable/whitebg_blackborder"
+                    android:paddingStart="@dimen/_5sdp"
+                    android:paddingEnd="@dimen/_5sdp"
+                    android:text="@string/cancel"
+                    android:textAllCaps="false"
+                    android:textColor="@color/subheading"
+                    android:textSize="@dimen/_12sdp" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/report_submit_btn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/_32sdp"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:background="@drawable/whitebg_blackborder"
+                    android:paddingStart="@dimen/_5sdp"
+                    android:paddingEnd="@dimen/_5sdp"
+                    android:text="@string/report_text"
+                    android:textAllCaps="false"
+                    android:textColor="@color/subheading"
+                    android:textSize="@dimen/_12sdp" />
+        </LinearLayout>
+    </FrameLayout>
 </LinearLayout>

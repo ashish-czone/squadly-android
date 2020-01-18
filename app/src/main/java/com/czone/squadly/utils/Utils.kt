@@ -19,7 +19,7 @@ import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
 import com.czone.squadly.*
-import com.czone.squadly.response_models.user_response_model.UserResponseModel
+import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.view.activities.home.HomeActivity
 import com.czone.squadly.view.activities.invite_your_friend_screen.InviteYourFriendActivity
 import com.czone.squadly.view.activities.select_gender_screen.SelectGenderActivity

@@ -19,7 +19,7 @@ import androidx.lifecycle.Observer
 import kotlinx.android.synthetic.main.activity_conversation_screen.*
 import com.czone.squadly.adapters.MessagesAdapter
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.czone.squadly.response_models.user_response_model.UserResponseModel
+import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.R
 import com.czone.squadly.room_db.AppDatabase
 import com.czone.squadly.room_db.daos.ChatsDao

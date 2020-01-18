@@ -8,7 +8,7 @@ import android.os.Bundle
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import android.util.Log
 import android.widget.*
-import com.czone.squadly.response_models.user_response_model.UserResponseModel
+import com.czone.squadly.response_models.user_response.UserResponseModel
 import io.reactivex.disposables.Disposable
 import kotlinx.android.synthetic.main.activity_edit_your_profile_screen.*
 import android.provider.MediaStore

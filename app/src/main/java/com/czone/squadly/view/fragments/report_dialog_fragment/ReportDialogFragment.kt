@@ -11,8 +11,11 @@ import android.widget.*
 import com.czone.squadly.*
 import com.czone.squadly.api.ApiService
 import com.czone.squadly.listeners.OnReportSentListener
+import com.czone.squadly.response_models.NormalStatusResponse
 import com.czone.squadly.utils.AppPreferences
-import com.google.gson.JsonObject
+import com.czone.squadly.utils.showToastLong
+import com.czone.squadly.view.activities.home.HomeActivity
+import io.reactivex.Observer
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
@@ -21,22 +24,25 @@ class ReportDialogFragment(/*private val mContext: HomeFragment? = null*/
     private val onReportSentListener: OnReportSentListener
 ) : DialogFragment() {
 
+    private lateinit var promptView: View
     private lateinit var button1: RadioButton
     private lateinit var button2: RadioButton
     private lateinit var button3: RadioButton
     private lateinit var button4: RadioButton
     private lateinit var reportsquadly: TextView
-    var disposable: Disposable? = null
+    private var disposable: Disposable? = null
     private var reason: String? = null
     private lateinit var squadId: String
     private lateinit var inputReportReason: EditText
+    private lateinit var homeActivity: HomeActivity
 
     @SuppressLint("InflateParams")
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
 
         squadId = arguments?.getString("squad_id")!!
-        val squad_user1 = arguments?.getString("squad_user1")!!
-        val squad_user2 = arguments?.getString("squad_user2")!!
+        val squadUser1 = arguments?.getString("squad_user1")!!
+        val squadUser2 = arguments?.getString("squad_user2")!!
+        homeActivity = activity as HomeActivity
 
         return activity?.let { it ->
             val builder = AlertDialog.Builder(it)
@@ -44,9 +50,9 @@ class ReportDialogFragment(/*private val mContext: HomeFragment? = null*/
             val inflater = requireActivity().layoutInflater
             // Inflate and set the layout for the dialog
             // Pass null as the parent view because its going in the dialog layout
-            val promptView = inflater.inflate(R.layout.dialog_report, null)
+            promptView = inflater.inflate(R.layout.dialog_report, null)
             reportsquadly = promptView.findViewById(R.id.reportsquadly)
-            reportsquadly.text = ("Are you sure you want to report $squad_user1 & $squad_user2?")
+            reportsquadly.text = ("Are you sure you want to report $squadUser1 & $squadUser2?")
 
             button1 = promptView.findViewById(R.id.radioButtonReport1)
             button2 = promptView.findViewById(R.id.radioButtonReport2)
@@ -115,45 +121,45 @@ class ReportDialogFragment(/*private val mContext: HomeFragment? = null*/
             "report_reason" to reason
         )
 
-        disposable =
-            ApiService.instance.reportSquad(reportSquadRequest)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(
-                    { result -> showResult(result) },
-                    { error -> showError(error.message) }
-                )
+        val progressBar = promptView.findViewById<LinearLayout>(R.id.pb_dialog)
+        val buttonsLayout = promptView.findViewById<LinearLayout>(R.id.dialog_buttons)
+        ApiService.instance.reportSquad(reportSquadRequest)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe(object : Observer<NormalStatusResponse> {
+                override fun onError(e: Throwable) {
+                    Log.e("error", e.message!!)
+                    e.message?.showToastLong(homeActivity)
+                    buttonsLayout.visibility = View.VISIBLE
+                    progressBar.visibility = View.GONE
+                }
+
+                override fun onComplete() {
+                    Log.d("completed", "reported")
+                    disposable?.dispose()
+                }
+
+                override fun onSubscribe(d: Disposable) {
+                    disposable = d
+                    buttonsLayout.visibility = View.GONE
+                    progressBar.visibility = View.VISIBLE
+                }
+
+                override fun onNext(t: NormalStatusResponse) {
+                    t.message?.showToastLong(homeActivity)
+                    buttonsLayout.visibility = View.VISIBLE
+                    progressBar.visibility = View.GONE
+                    if (t.success!!) {
+                        onReportSentListener.onReportSent()
+                        dismiss()
+                    }
+                }
+
+            })
     }
 
-    private fun showResult(json: JsonObject) {
-        if (json["success"].asBoolean == true) {
-
-            val duration = Toast.LENGTH_SHORT
-            Toast.makeText(context, "Squad has been reported", duration)
-                .show()
-            dismiss()
-            //mContext?.replaceFragment()
-            onReportSentListener.onReportSent()
-//            var intent = Intent(activity, EditYourProfileActivity::class.java)
-//            startActivity(intent)
-
-        } else if (json["success"].asBoolean == false) {
-            Log.d("error", json["message"].toString())
-            val duration = Toast.LENGTH_SHORT
-            Toast.makeText(context, json["message"].toString(), duration)
-                .show()
-
-
-        }
-    }
-
-    private fun showError(error: String?) {
-        Log.e("error", error)
-
-    }
-
-    override fun onPause() {
-        super.onPause()
+    override fun onDestroy() {
+        super.onDestroy()
         disposable?.dispose()
     }
 }

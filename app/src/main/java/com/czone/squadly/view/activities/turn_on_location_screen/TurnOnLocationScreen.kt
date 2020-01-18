@@ -22,16 +22,13 @@ import android.os.Looper
 import android.provider.Settings
 import android.util.Log
 import androidx.appcompat.app.AlertDialog
-import com.czone.squadly.response_models.user_response_model.UserResponseModel
+import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.R
-import com.czone.squadly.api.ApiService
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view.activities.invite_your_friend_screen.InviteYourFriendActivity
 import com.google.gson.Gson
 import com.google.gson.JsonObject
-import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
-import io.reactivex.schedulers.Schedulers
 import java.io.IOException
 import java.lang.Exception
 

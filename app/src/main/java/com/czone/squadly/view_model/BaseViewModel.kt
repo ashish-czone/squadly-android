@@ -14,9 +14,9 @@ import com.czone.squadly.response_models.FileUploadResponse
 import com.czone.squadly.response_models.NormalStatusResponse
 import com.czone.squadly.response_models.SeenSquadResponse
 import com.czone.squadly.response_models.get_squads_response.GetSquadsResponse
-import com.czone.squadly.response_models.user_response_model.UserResponseModel
+import com.czone.squadly.response_models.user_response.GetUpdatedDetailsResponse
+import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.utils.*
-import com.google.gson.JsonObject
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.schedulers.Schedulers
@@ -26,7 +26,6 @@ import okhttp3.RequestBody
 class BaseViewModel : ViewModel() {
 
     private val compositeDisposable = CompositeDisposable()
-    private val response = MutableLiveData<ResponseStatus>()
     val modelResponse = MutableLiveData<ResponseModelStatus>()
     private var dialog: Dialog? = null
 
@@ -68,7 +67,7 @@ class BaseViewModel : ViewModel() {
     }
 
     fun onBoarding(request: MutableMap<String, Any?>) {
-        compositeDisposable.add(ApiService.instance.onboarding(request)
+        compositeDisposable.add(ApiService.instance.onBoarding(request)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe(
@@ -98,7 +97,7 @@ class BaseViewModel : ViewModel() {
                 { result ->
                     modelResponse.value = ResponseModelStatus(
                         success = true,
-                        data = result as UserResponseModel
+                        data = result as GetUpdatedDetailsResponse
                     )
                 },
                 { error ->
@@ -140,13 +139,13 @@ class BaseViewModel : ViewModel() {
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe(
                 { result ->
-                    response.value = ResponseStatus(
+                    modelResponse.value = ResponseModelStatus(
                         success = true,
-                        data = result
+                        data = result as UserResponseModel
                     )
                 },
                 { error ->
-                    response.value = ResponseStatus(
+                    modelResponse.value = ResponseModelStatus(
                         error = true,
                         errorMessage = error.message
                     )
@@ -270,13 +269,13 @@ class BaseViewModel : ViewModel() {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
                     { result ->
-                        response.value = ResponseStatus(
+                        modelResponse.value = ResponseModelStatus(
                             success = true,
-                            data = result
+                            data = result as NormalStatusResponse
                         )
                     },
                     { error ->
-                        response.value = ResponseStatus(
+                        modelResponse.value = ResponseModelStatus(
                             error = true,
                             errorMessage = error.message
                         )
@@ -323,6 +322,7 @@ class BaseViewModel : ViewModel() {
                     { error ->
                         modelResponse.value = ResponseModelStatus(
                             error = true,
+                            data = SeenSquadResponse(success = false,message = error.message!!),
                             errorMessage = error.message
                         )
                     }
@@ -346,18 +346,19 @@ class BaseViewModel : ViewModel() {
                 ))
     }
 
-    private fun showResult(result: JsonObject?, token: String) {
-        // Log.i("success")
+    private fun showResult(response: NormalStatusResponse, token: String) {
+        Log.i("fcm_response",response.message!!)
         // check success condition here
-        AppPreferences.saveState(AppConstants.oldFirebaseToken, token)
-        AppPreferences.saveState(AppConstants.firebaseToken, token)
+        if(response.success){
+            AppPreferences.saveState(AppConstants.oldFirebaseToken, token)
+            AppPreferences.saveState(AppConstants.firebaseToken, token)
+        }
+
     }
 
     private fun showError(error: String) {
         Log.e("error", error)
     }
-
-    fun getResponse() = response
 
     fun clearDisposables() {
         compositeDisposable.clear()

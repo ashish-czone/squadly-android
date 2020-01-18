@@ -16,15 +16,13 @@ import android.widget.Toast
 import androidx.databinding.DataBindingUtil
 import androidx.lifecycle.Observer
 import androidx.viewpager2.widget.ViewPager2
-
 import com.czone.squadly.R
 import com.czone.squadly.adapters.SliderAdapter
-import com.czone.squadly.api.ApiService
 import com.czone.squadly.databinding.FragmentHomeTryBinding
 import com.czone.squadly.listeners.OnReportSentListener
 import com.czone.squadly.models.SquadUsersModel
 import com.czone.squadly.response_models.SeenSquadResponse
-import com.czone.squadly.response_models.user_response_model.UserResponseModel
+import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.response_models.get_squads_response.SquadData
 import com.czone.squadly.response_models.get_squads_response.GetSquadsResponse
 import com.czone.squadly.response_models.get_squads_response.UserData
@@ -37,12 +35,7 @@ import com.czone.squadly.view.activities.home.HomeActivity
 import com.czone.squadly.view.activities.its_match_screen.ItsMatchActivity
 import com.czone.squadly.view.fragments.BaseFragment
 import com.czone.squadly.view.fragments.report_dialog_fragment.ReportDialogFragment
-import com.google.firebase.firestore.auth.User
-import com.google.gson.Gson
-import com.google.gson.JsonObject
-import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.schedulers.Schedulers
 import kotlinx.android.synthetic.main.fragment_home_try.*
 import kotlinx.android.synthetic.main.layout_empty_home.view.*
 
@@ -81,23 +74,105 @@ class HomeTryFragment : BaseFragment() {
 
     private fun handlingResponse() {
 
-        baseViewModel?.modelResponse?.observe(this, Observer {response ->
+        baseViewModel?.modelResponse?.observe(this, Observer { response ->
             hideShimmer()
-            if(response.success){
-                if(response.data is GetSquadsResponse)
-                    showResult(response.data as GetSquadsResponse)
-                else if(response.data is UserResponseModel)
-                    showResumeResult(response.data as UserResponseModel)
-                /*else if(response.data is SeenSquadResponse)
-                    show*/
-            }
-            else if(response.error){
-                if(response.data is GetSquadsResponse)
-                    showResult(response.data as GetSquadsResponse)
-                else response.errorMessage?.showToastLong(homeActivity)
+            if (response.success) {
+                when (response.data) {
+                    is GetSquadsResponse -> showResult(response.data as GetSquadsResponse)
+                    is UserResponseModel -> showResumeResult(response.data as UserResponseModel)
+                    is SeenSquadResponse -> handlingSquadResponse(response.data as SeenSquadResponse)
+                }
+            } else if (response.error) {
+                when (response.data) {
+                    is GetSquadsResponse -> showResult(response.data as GetSquadsResponse)
+                    is SeenSquadResponse -> handlingSquadResponse(response.data as SeenSquadResponse)
+                    else -> response.errorMessage?.showToastLong(homeActivity)
+                }
             }
 
         })
+    }
+
+    /*private fun seenResult(json: JsonObject) {
+        like_btn.isEnabled = true
+        unlike_btn.isEnabled = true
+        report_button.isEnabled = true
+        share_button.isEnabled = true
+        hideShimmer()
+        if (json["success"].asBoolean) {
+            if (json["is_squad_group"].asBoolean) {
+                val intent = Intent(context, ItsMatchActivity::class.java)
+                ItsMatchActivity.squad = squads?.get(currentIndex)!!
+                ItsMatchActivity.roomId = json["match_id"].asString
+                startActivity(intent)
+            }
+            //replaceFragment()
+            setNewData()
+            Log.d("info", user.toString())
+        } else if (!json["success"].asBoolean) {
+            Log.d("error", json["message"].toString())
+            val duration = Toast.LENGTH_SHORT
+            Toast.makeText(context, json["message"].toString(), duration)
+                .show()
+        }
+    }
+
+    private fun seenError(error: String?) {
+        hideShimmer()
+        like_btn.isEnabled = true
+        unlike_btn.isEnabled = true
+        report_button.isEnabled = true
+        share_button.isEnabled = true
+        Log.e("error", error!!)
+    }
+
+    private fun unseenResult(json: JsonObject) {
+        like_btn.isEnabled = true
+        unlike_btn.isEnabled = true
+        report_button.isEnabled = true
+        share_button.isEnabled = true
+        hideShimmer()
+        if (json["success"].asBoolean) {
+            //replaceFragment()
+            setNewData()
+            Log.d("info", user.toString())
+
+        } else if (!json["success"].asBoolean) {
+            Log.d("error", json["message"].toString())
+            val duration = Toast.LENGTH_SHORT
+            Toast.makeText(context, json["message"].toString(), duration)
+                .show()
+        }
+    }
+
+    private fun unseenError(error: String?) {
+        like_btn.isEnabled = true
+        unlike_btn.isEnabled = true
+        report_button.isEnabled = true
+        share_button.isEnabled = true
+        hideShimmer()
+        Log.e("error", error!!)
+    }*/
+
+    private fun handlingSquadResponse(seenSquadResponse: SeenSquadResponse) {
+        like_btn.isEnabled = true
+        unlike_btn.isEnabled = true
+        report_button.isEnabled = true
+        share_button.isEnabled = true
+        if (seenSquadResponse.success) {
+            if (seenSquadResponse.isSquadGroup!=null && seenSquadResponse.isSquadGroup!!) {
+                val intent = Intent(context, ItsMatchActivity::class.java)
+                ItsMatchActivity.squad = squads?.get(currentIndex)!!
+                ItsMatchActivity.roomId = seenSquadResponse.matchId!!
+                startActivity(intent)
+            }
+            setNewData()
+            Log.d("info", user.toString())
+        } else {
+            Log.d("error", seenSquadResponse.message)
+            seenSquadResponse.message.showToastLong(homeActivity)
+        }
+
     }
 
     private fun initViewsIfNotPaused() {
@@ -142,7 +217,7 @@ class HomeTryFragment : BaseFragment() {
             share_button.isEnabled = false
             unlike_background.setBackgroundResource(R.drawable.ic_dislike)
             unlike_background.visibility = View.VISIBLE
-            uneenSquad()
+            unSeenSquad()
             showShimmer()
         }
 
@@ -188,7 +263,9 @@ class HomeTryFragment : BaseFragment() {
                 action = Intent.ACTION_SEND
                 putExtra(
                     Intent.EXTRA_TEXT,
-                    "Find ${squads?.get(currentIndex)?.userData1?.userDetails?.name} & ${squads?.get(currentIndex)?.userData2?.userDetails?.name} or other nice people to hang out with on Squadly.\n" +
+                    "Find ${squads?.get(currentIndex)?.userData1?.userDetails?.name} & ${squads?.get(
+                        currentIndex
+                    )?.userData2?.userDetails?.name} or other nice people to hang out with on Squadly.\n" +
                             "Download here: <link>"
                 )
                 type = "text/plain"
@@ -214,7 +291,8 @@ class HomeTryFragment : BaseFragment() {
                 val remainingTimeInSecs = timeToResume - tsLong
                 val hrs = "${remainingTimeInSecs / 3600}:${(remainingTimeInSecs % 3600) / 60}"
                 empty_home.visibility = View.GONE
-                paused_acnt_sub.text = ("Your profile won’t be visible to people around you for the next $hrs hours.")
+                paused_acnt_sub.text =
+                    ("Your profile won’t be visible to people around you for the next $hrs hours.")
 
                 if (user?.userDetails?.isLeader!!) {
                     resume_account_btn.visibility = View.VISIBLE
@@ -295,12 +373,12 @@ class HomeTryFragment : BaseFragment() {
 
     }
 
-  /*  private fun showError(error: String?) {
-        hideShimmer()
-        empty_home.visibility = View.VISIBLE
-        Log.e("error", error!!)
-        error.showToastLong(homeActivity)
-    }*/
+    /*private fun showError(error: String?) {
+          hideShimmer()
+          empty_home.visibility = View.VISIBLE
+          Log.e("error", error!!)
+          error.showToastLong(homeActivity)
+      }*/
 
     private fun showSquad() {
 
@@ -425,8 +503,7 @@ class HomeTryFragment : BaseFragment() {
                 .show()
             return
         }
-
-//        val nameTxt: EditText = findViewById(R.id.input_name)
+        //val nameTxt: EditText = findViewById(R.id.input_name)
         //val user = AppPreferences.getUser()
         val seenSquadRequest: MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
@@ -434,7 +511,6 @@ class HomeTryFragment : BaseFragment() {
             "squad_id" to squads?.get(currentIndex)?._id,
             "action" to "LIKE"
         )
-
         baseViewModel?.seenSquad(seenSquadRequest)
         /*compositeDisposable.add(
             ApiService.instance.seenSquad(seenSquadRequest)
@@ -446,48 +522,14 @@ class HomeTryFragment : BaseFragment() {
                 ))*/
     }
 
-    private fun seenResult(json: JsonObject) {
-        like_btn.isEnabled = true
-        unlike_btn.isEnabled = true
-        report_button.isEnabled = true
-        share_button.isEnabled = true
-        hideShimmer()
-        if (json["success"].asBoolean) {
-            if (json["is_squad_group"].asBoolean) {
-                val intent = Intent(context, ItsMatchActivity::class.java)
-                ItsMatchActivity.squad = squads?.get(currentIndex)!!
-                ItsMatchActivity.roomId = json["match_id"].asString
-                startActivity(intent)
-            }
-            //replaceFragment()
-            setNewData()
-            Log.d("info", user.toString())
 
-        } else if (!json["success"].asBoolean) {
-            Log.d("error", json["message"].toString())
-            val duration = Toast.LENGTH_SHORT
-            Toast.makeText(context, json["message"].toString(), duration)
-                .show()
-
-
-        }
-    }
 
     private fun setNewData() {
         currentIndex++
         getNextSquads()
     }
 
-    private fun seenError(error: String?) {
-        hideShimmer()
-        like_btn.isEnabled = true
-        unlike_btn.isEnabled = true
-        report_button.isEnabled = true
-        share_button.isEnabled = true
-        Log.e("error", error!!)
-    }
-
-    private fun uneenSquad() {
+    private fun unSeenSquad() {
         if (squads?.isEmpty()!!) {
             Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
                 .show()
@@ -513,33 +555,6 @@ class HomeTryFragment : BaseFragment() {
                 ))*/
     }
 
-    private fun unseenResult(json: JsonObject) {
-        like_btn.isEnabled = true
-        unlike_btn.isEnabled = true
-        report_button.isEnabled = true
-        share_button.isEnabled = true
-        hideShimmer()
-        if (json["success"].asBoolean) {
-            //replaceFragment()
-            setNewData()
-            Log.d("info", user.toString())
-
-        } else if (!json["success"].asBoolean) {
-            Log.d("error", json["message"].toString())
-            val duration = Toast.LENGTH_SHORT
-            Toast.makeText(context, json["message"].toString(), duration)
-                .show()
-        }
-    }
-
-    private fun unseenError(error: String?) {
-        like_btn.isEnabled = true
-        unlike_btn.isEnabled = true
-        report_button.isEnabled = true
-        share_button.isEnabled = true
-        hideShimmer()
-        Log.e("error", error!!)
-    }
 
     val onUser1ImageClick: () -> Unit = {
         if (squads?.isEmpty()!!) {
@@ -643,8 +658,8 @@ class HomeTryFragment : BaseFragment() {
         }
     }
 
-    private fun showResumeError(error: String?) {
+   /* private fun showResumeError(error: String?) {
         Log.e("error", error!!)
-    }
+    }*/
 
 }

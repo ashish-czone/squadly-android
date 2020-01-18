@@ -5,8 +5,9 @@ import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
 import androidx.lifecycle.Observer
-import com.czone.squadly.response_models.user_response_model.UserResponseModel
+import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.R
+import com.czone.squadly.response_models.NormalStatusResponse
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.showToastLong
 import com.czone.squadly.view.activities.unpaired_screen.UnPairedActivity
@@ -35,12 +36,11 @@ class UnPairActivity : BaseActivity() {
 
     private fun handlingResponse() {
         baseViewModel?.apply {
-            getResponse().observe (this@UnPairActivity, Observer { response ->
+            modelResponse.observe (this@UnPairActivity, Observer { response ->
             hideProgressDialog()
                 if(response.success)
-                    showResult(response.data!!)
-                else
-                    showError(response.errorMessage)
+                    showResult(response.data!! as NormalStatusResponse)
+                else showError(response.errorMessage)
 
         })
         }
@@ -52,41 +52,21 @@ class UnPairActivity : BaseActivity() {
         val user = AppPreferences.getUser()
         val unLinkUserRequest:MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString()
-
         )
         baseViewModel?.unlinkPair(unLinkUserRequest)
-            /*ApiService.instance.unLinkUser(unLinkUserRequest)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(
-                    { result -> showResult(result) },
-                    { error -> showError(error.message) }
-                )*/
     }
-    private fun showResult(json: JsonObject) {
-        if (json["success"].asBoolean) {
-            val user: UserResponseModel? = Gson().fromJson(json, UserResponseModel::class.java)
-            AppPreferences.saveUser(user!!)
-            Log.d("info", user.toString())
-            Toast.makeText(applicationContext, json["message"].toString(), Toast.LENGTH_SHORT)
-                .show()
+    private fun showResult(response:NormalStatusResponse) {
+        if (response.success) {
+            //AppPreferences.saveUser(user!!)
+            //Log.d("info", user.toString())
+            response.message?.showToastLong(this)
             AppPreferences.clearSharedPreferences()
             val intent = Intent(this, UnPairedActivity::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(intent)
 
-        } else if(!json["success"].asBoolean){
-            Log.d("error", json["message"].toString())
-            Toast.makeText(applicationContext, json["message"].toString(), Toast.LENGTH_SHORT)
-                .show()
+        } else if(!response.success) showError(response.message)
 
-
-        }
-    }
-
-    private fun showError(error:String?){
-        Log.e("error", error!!)
-        error.showToastLong(this)
     }
 
     override fun onDestroy() {

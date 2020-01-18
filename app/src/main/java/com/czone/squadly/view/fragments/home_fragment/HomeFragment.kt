@@ -12,7 +12,7 @@ import android.widget.*
 import androidx.viewpager2.widget.ViewPager2
 import com.czone.squadly.view.activities.its_match_screen.ItsMatchActivity
 import com.czone.squadly.models.Squad
-import com.czone.squadly.response_models.user_response_model.UserResponseModel
+import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.R
 import com.czone.squadly.api.ApiService
 import com.czone.squadly.utils.Utils
@@ -252,14 +252,14 @@ class HomeFragment : Fragment() {
 
                 "_id" to user?.userDetails?._id.toString()
             )
-            disposable =
+            /*disposable =
                 ApiService.instance.getSquad(request)
                     .subscribeOn(Schedulers.io())
                     .observeOn(AndroidSchedulers.mainThread())
                     .subscribe(
                         { result -> showResult(result) },
                         { error -> showError(error.message) }
-                    )
+                    )*/
         } else {
             showSquad()
         }
@@ -472,7 +472,8 @@ class HomeFragment : Fragment() {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
-                    { result -> seenResult(result) },
+                    { result -> //seenResult(result)
+                         },
                     { error -> seenError(error.message) }
                 )
     }
@@ -526,14 +527,14 @@ class HomeFragment : Fragment() {
             "action" to "PASS"
         )
 
-        disposable =
+        /*disposable =
             ApiService.instance.unseenSquad(unseenSquadRequest)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
                     { result -> unseenResult(result) },
                     { error -> unseenError(error.message) }
-                )
+                )*/
     }
 
     private fun unseenResult(json: JsonObject) {

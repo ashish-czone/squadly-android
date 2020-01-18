@@ -6,11 +6,11 @@ import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.lifecycle.Observer
-import com.czone.squadly.response_models.user_response_model.UserResponseModel
+import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.R
+import com.czone.squadly.response_models.FacebookLoginResponse
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.Utils
-import com.czone.squadly.utils.showToastLong
 import com.czone.squadly.view.activities.BaseActivity
 import com.facebook.CallbackManager
 import com.facebook.FacebookCallback
@@ -21,7 +21,6 @@ import com.facebook.login.LoginResult
 import com.google.android.gms.tasks.OnCompleteListener
 import com.google.firebase.iid.FirebaseInstanceId
 import com.google.gson.Gson
-import com.google.gson.JsonObject
 import kotlinx.android.synthetic.main.activity_login.*
 import org.json.JSONObject
 import java.lang.Exception
@@ -94,10 +93,10 @@ class LoginActivity : BaseActivity() {
                         try {
                             //here is the data that you want
                             Log.d("FBLOGIN_JSON_RES", resObject.toString())
-
-                            if (resObject.has("id"))
+                            val fbLoginResponseModel = Gson().fromJson(resObject.toString(),FacebookLoginResponse::class.java)
+                            if (fbLoginResponseModel.id!=null)
                             // handleSignInResultFacebook(resObject)
-                                login(resObject)
+                                login(fbLoginResponseModel)
                             else
                                 Log.e("FBLOGIN_FAILD", resObject.toString())
 
@@ -134,24 +133,24 @@ class LoginActivity : BaseActivity() {
         })
     }
 
-    private fun login(fbUser: JSONObject) {
+    private fun login(fbUser: FacebookLoginResponse) {
 
         baseViewModel?.showProgressDialog(this)
         val loginRequest: MutableMap<String, Any?> = mutableMapOf(
-            "name" to fbUser["name"],
-            "profile_pic" to ((fbUser["picture"] as JSONObject)["data"] as JSONObject)["url"],
-            "_id" to fbUser["id"],
+            "name" to fbUser.name,
+            "profile_pic" to fbUser.picture.data.url,
+            "_id" to fbUser.id,
             "user_type" to "android",
             "locale" to "en",
             "invite_code" to "",
             "login_type" to "facebook"
         )
 
-        if (fbUser.optString("gender") != null && fbUser.optString("gender") != "") {
-            loginRequest["gender"] = fbUser.optString("gender").toUpperCase(Locale.UK)
+        if (fbUser.gender != null && fbUser.gender != "") {
+            loginRequest["gender"] = fbUser.gender.toUpperCase(Locale.UK)
         }
-        if (fbUser.optString("email") != null && fbUser.optString("email") != "") {
-            loginRequest["emailId"] = fbUser.optString("email")
+        if (fbUser.email != null && fbUser.email != "") {
+            loginRequest["emailId"] = fbUser.email
         }
 
         /*disposable =
@@ -199,10 +198,6 @@ class LoginActivity : BaseActivity() {
         }
     }
 
-    private fun showError(error: String?) {
-        Log.e("error", error!!)
-        error.showToastLong(this)
-    }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         callbackManager?.onActivityResult(requestCode, resultCode, data)

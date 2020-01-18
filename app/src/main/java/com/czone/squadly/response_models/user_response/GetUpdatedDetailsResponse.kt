@@ -1,9 +1,8 @@
-package com.czone.squadly.response_models.user_response_model
+package com.czone.squadly.response_models.user_response
 
 import com.google.gson.annotations.SerializedName
 
-
-data class UserResponseModel (
+class GetUpdatedDetailsResponse(
 
     @SerializedName("authentication") var authentication : Authentication?,
     @SerializedName("isNewUser") var isNewUser : Boolean?,
@@ -11,5 +10,6 @@ data class UserResponseModel (
     @SerializedName("message") var message : String?,
     @SerializedName("success") var success : Boolean,
     @SerializedName("error") var error : String?,
-    @SerializedName("userDetails") var userDetails : UserDetails
+    @SerializedName("userDetails") var userDetails : UserDetails,
+    @SerializedName("partnerUserDetails") var partnerUserDetails: UserDetails?=null
 )

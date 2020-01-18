@@ -3,7 +3,7 @@ package com.czone.squadly.utils
 import android.content.Context.MODE_PRIVATE
 import android.util.Log
 import com.czone.squadly.MainApplication
-import com.czone.squadly.response_models.user_response_model.UserResponseModel
+import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.api.ApiService
 import com.czone.squadly.utils.AppConstants.sharedPrefName
 import com.google.gson.Gson

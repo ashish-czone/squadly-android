@@ -2,16 +2,12 @@ package com.czone.squadly.view.activities.invite_code_valid
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
-import android.widget.Toast
 import androidx.lifecycle.Observer
-import com.czone.squadly.response_models.user_response_model.UserResponseModel
+import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view.activities.BaseActivity
 import com.czone.squadly.view.activities.on_boarding_complete_screen.OnBoardingCompleteActivity
-import com.google.gson.Gson
-import com.google.gson.JsonObject
 import io.reactivex.disposables.Disposable
 import kotlinx.android.synthetic.main.activity_invite_code_valid.*
 
@@ -53,9 +49,9 @@ class InviteCodeValidActivity : BaseActivity() {
     }
 
     private fun handlingResponse() {
-        baseViewModel?.getResponse()?.observe(this, Observer { response ->
+        baseViewModel?.modelResponse?.observe(this, Observer { response ->
             baseViewModel?.hideProgressDialog()
-            if (response.success) showResult(response.data!!)
+            if (response.success) showResult(response.data!! as UserResponseModel)
             else if (response.error) showError(response.errorMessage)
         })
     }
@@ -78,29 +74,18 @@ class InviteCodeValidActivity : BaseActivity() {
         baseViewModel?.linkUser(linkUserRequest)
     }
 
-    private fun showResult(json: JsonObject){
-        if(json["success"].asBoolean){
-            val user: UserResponseModel? = Gson().fromJson(json, UserResponseModel::class.java)
-            AppPreferences.saveUser(user!!)
+    private fun showResult(responseModel: UserResponseModel){
+        if(responseModel.success){
+            AppPreferences.saveUser(responseModel)
             val intent = Intent(this, OnBoardingCompleteActivity::class.java)
             // set the new task and clear flags
             //intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             intent.putExtra("inviteCodeUser", codeName)
             startActivity(intent)
             //user.userDetails.matchUserId = (json["userDetails"].asJsonObject)["match_user_id"].asString
-        }else if(!json["success"].asBoolean){
-            Log.d("error", json["message"].toString())
-            val duration = Toast.LENGTH_SHORT
-            Toast.makeText(applicationContext, json["message"].toString(), duration)
-                .show()
-
+        }else if(!responseModel.success){
+            showError(responseModel.message)
         }
-//
-//        //ApiService.authUser = user
-//
-    }
-    private fun showError(error:String?){
-        Log.e("error", error!!)
     }
 
     override fun onDestroy() {

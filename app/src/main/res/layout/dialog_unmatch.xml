@@ -1,8 +1,8 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:gravity="center"
         android:background="@drawable/bg_progress_dialog"
+        android:gravity="center"
         android:orientation="vertical">
 
     <TextView
@@ -15,33 +15,48 @@
             android:textColor="@color/subheading"
             android:textSize="@dimen/_14sdp" />
 
-    <LinearLayout
+
+    <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/_20sdp"
-            android:gravity="center"
-            android:orientation="horizontal">
+            android:layout_gravity="center">
 
-        <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/cancel_btn"
-                android:layout_width="wrap_content"
-                android:layout_height="@dimen/_32sdp"
-                android:paddingStart="@dimen/_5sdp"
-                android:paddingEnd="@dimen/_5sdp"
-                android:layout_marginEnd="@dimen/_8sdp"
-                android:background="@drawable/whitebg_blackborder"
-                android:text="@string/cancel"
-                android:textSize="@dimen/_12sdp"
-                android:textAllCaps="false" />
+        <ProgressBar
+                android:id="@+id/pb_dialog"
+                android:layout_width="@dimen/_40sdp"
+                android:layout_height="@dimen/_40sdp"
+                android:layout_gravity="center"
+                android:visibility="gone"/>
 
-        <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/report_btn"
-                android:layout_width="wrap_content"
-                android:layout_height="@dimen/_32sdp"
-                android:layout_marginStart="@dimen/_8sdp"
-                android:background="@drawable/whitebg_blackborder"
-                android:text="@string/yes"
-                android:textSize="@dimen/_12sdp"
-                android:textAllCaps="false"/>
-    </LinearLayout>
+        <LinearLayout
+                android:id="@+id/layout_buttons"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+            <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/cancel_btn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/_32sdp"
+                    android:layout_marginEnd="@dimen/_8sdp"
+                    android:background="@drawable/whitebg_blackborder"
+                    android:paddingStart="@dimen/_5sdp"
+                    android:paddingEnd="@dimen/_5sdp"
+                    android:text="@string/cancel"
+                    android:textAllCaps="false"
+                    android:textSize="@dimen/_12sdp" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/report_btn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/_32sdp"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:background="@drawable/whitebg_blackborder"
+                    android:text="@string/yes"
+                    android:textAllCaps="false"
+                    android:textSize="@dimen/_12sdp" />
+        </LinearLayout>
+    </FrameLayout>
 </LinearLayout>

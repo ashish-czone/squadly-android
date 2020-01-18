@@ -1,19 +1,16 @@
 package com.czone.squadly.view.activities.view_profile_of_partner_screen
 
-import android.annotation.SuppressLint
 import android.app.Activity
 import android.os.Bundle
 import android.content.Intent
 import android.content.res.Resources
 import android.graphics.Color
-import android.util.Log
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
-import android.widget.Toast
 import androidx.lifecycle.Observer
 import androidx.viewpager2.widget.ViewPager2
-import com.czone.squadly.response_models.user_response_model.UserResponseModel
+import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.R
 import com.czone.squadly.adapters.SliderAdapter
 import com.czone.squadly.utils.AppConstants.EDIT_PROFILE_REQUEST
@@ -23,10 +20,7 @@ import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.view.activities.edit_your_profile.EditYourProfileActivity
 import com.czone.squadly.utils.Utils
 import com.czone.squadly.utils.capFirst
-import com.czone.squadly.utils.showToastLong
 import com.czone.squadly.view.activities.BaseActivity
-import com.google.gson.Gson
-import com.google.gson.JsonObject
 import kotlinx.android.synthetic.main.activity_view_profile_of_partner_screen.*
 
 class ViewProfileOfPartnerActivity : BaseActivity() {
@@ -66,7 +60,7 @@ class ViewProfileOfPartnerActivity : BaseActivity() {
             profile2_subtext.text =
                 ("${partner.userDetails.age}, ${partner.userDetails.gender?.capFirst()}")
             if (selectedUserType != self) {
-                viewUser(partner)
+                viewUser(partner,false)
             }
         }
 
@@ -82,7 +76,7 @@ class ViewProfileOfPartnerActivity : BaseActivity() {
         }
         block_partner.setOnClickListener {
             AppPreferences.onPartnerFetched { partner ->
-                viewUser(partner)
+                viewUser(partner,false)
             }
             toggleHighlighted(partner)
         }
@@ -125,10 +119,9 @@ class ViewProfileOfPartnerActivity : BaseActivity() {
     }
 
     private fun handlingResponse() {
-        baseViewModel?.getResponse()?.observe(this, Observer { response ->
+        baseViewModel?.modelResponse?.observe(this, Observer { response ->
             baseViewModel?.hideProgressDialog()
-            if (response.success) showResult(response.data!!)
-            else if (response.error) showError(response.errorMessage!!)
+            if (response.success) showResult(response.data!! as UserResponseModel)
         })
     }
 
@@ -198,7 +191,7 @@ class ViewProfileOfPartnerActivity : BaseActivity() {
     }
 
 
-    private fun viewUser(displayUser: UserResponseModel) {
+    private fun viewUser(displayUser: UserResponseModel,isYou:Boolean=true) {
 //        Picasso.get().load(displayUser?.userDetails?.profile_pic).into(profilepic)
         //Utils.showProfilePic(profilepic, displayUser?.userDetails?.profile_pic, displayUser?.userDetails?.gender)
         showSlider(displayUser)
@@ -221,7 +214,10 @@ class ViewProfileOfPartnerActivity : BaseActivity() {
         work_profile.text = displayUser.userDetails.work?.jobProfile
         education.text = displayUser.userDetails.college?.collegeName
 
-        toolbar_profile_partner.title = displayUser.userDetails.name
+        toolbar_profile_partner.title =
+            if(isYou) "Your Profile"
+            else displayUser.userDetails.name
+
 
         location.text = (Utils.calculateDistance(
             displayUser.userDetails.location.coordinates[1],
@@ -234,30 +230,12 @@ class ViewProfileOfPartnerActivity : BaseActivity() {
 
     }
 
-    @SuppressLint("SetTextI18n")
-    private fun showResult(result: JsonObject) {
-        if (result["success"].asBoolean) {
-            val partner = Gson().fromJson(result, UserResponseModel::class.java)
-            AppPreferences.savePartner(partner!!)
-
-
-        } else if (!result["success"].asBoolean) {
-
-            val duration = Toast.LENGTH_SHORT
-            val context = null
-            Toast.makeText(context, result["message"].toString(), duration)
-                .show()
-
+    private fun showResult(partnerResponse: UserResponseModel) {
+        if (partnerResponse.success) {
+            AppPreferences.savePartner(partnerResponse)
         }
-
-        //ApiService.authUser = user
-
     }
 
-    private fun showError(error: String?) {
-        Log.e("error", error!!)
-        error.showToastLong(this)
-    }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)

@@ -1,7 +1,7 @@
 package com.czone.squadly.response_models
 
 class FacebookLoginResponse(
-    val id: String,
+    val id: String?=null,
     val name: String,
     val picture: Picture,
     val gender:String?,
