@@ -40,7 +40,10 @@ class BaseViewModel : ViewModel() {
         }
     }
 
-    fun hideProgressDialog() = dialog?.apply { dismiss() }
+    fun hideProgressDialog() = dialog?.apply {
+        dismiss()
+        dialog = null
+    }
 
     fun login(loginRequest: MutableMap<String, Any?>) {
 

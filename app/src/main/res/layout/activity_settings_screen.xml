@@ -4,7 +4,7 @@
         xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        tools:context=".view.activities.settings_screen.SettingsActivity">
+        tools:context=".views.activities.account_handling_screens.SettingsActivity">
 
     <com.google.android.material.appbar.AppBarLayout
             android:id="@+id/tabbar"
@@ -148,7 +148,7 @@
                         android:layout_height="wrap_content"
                         android:checked="false"
                         android:switchMinWidth="@dimen/_40sdp"
-                        android:thumbTint="@color/colorAccent" />
+                        android:thumbTint="@color/colorAccent"/>
             </LinearLayout>
 
             <FrameLayout

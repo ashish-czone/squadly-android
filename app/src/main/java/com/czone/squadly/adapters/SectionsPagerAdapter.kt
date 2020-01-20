@@ -5,11 +5,10 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
 import com.czone.squadly.R
-import com.czone.squadly.view.fragments.chat_fragment.ChatFragment
-import com.czone.squadly.view.fragments.home_fragment.HomeFragment
-import com.czone.squadly.view.fragments.home_fragment.HomeTryFragment
-import com.czone.squadly.view.fragments.home_host_fragment.HomeHostFragment
-import com.czone.squadly.view.fragments.profile_fragment.ProfileFragment
+import com.czone.squadly.views.fragments.ChatFragment
+import com.czone.squadly.views.fragments.home_fragment.HomeFragment
+import com.czone.squadly.views.fragments.home_fragment.HomeTryFragment
+import com.czone.squadly.views.fragments.ProfileFragment
 
 private val TAB_TITLES = arrayOf(
     R.string.tab_text_1,

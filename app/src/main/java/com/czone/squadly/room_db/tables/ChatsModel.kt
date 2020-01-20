@@ -3,7 +3,7 @@ package com.czone.squadly.room_db.tables
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.czone.squadly.models.SquadThreadUser
+import com.czone.squadly.models.ChatUsersModel
 
 
 // match_squad_id is unique for chat room
@@ -13,8 +13,8 @@ class ChatsModel(
     @PrimaryKey
     @ColumnInfo(name = "match_id") var matchId: String,
     var matchSquadId: String?,
-    var user1: SquadThreadUser?,
-    var user2: SquadThreadUser?,
+    var user1: ChatUsersModel?,
+    var user2: ChatUsersModel?,
     var createTime: Long? = null,
     var isRead: Boolean=false,
     //last message sent in this group

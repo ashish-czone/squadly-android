@@ -1,8 +1,8 @@
 package com.czone.squadly.utils
 
 import android.util.Log
-import com.czone.squadly.models.ChatMessage
-import com.czone.squadly.models.SquadThread
+import com.czone.squadly.models.ChatMessageModel
+import com.czone.squadly.models.SquadThreadModel
 import com.czone.squadly.room_db.AppDatabase
 import com.czone.squadly.room_db.tables.ChatsModel
 import com.czone.squadly.room_db.tables.MessageModel
@@ -42,17 +42,18 @@ object GlobalCallbacks {
             .collection(userId)
         squadListener = squadRef.addSnapshotListener { collections, exception ->
 
+            val list = ArrayList<String>()
             if (exception != null) {
                 Log.w(TAG, "Listen failed.", exception)
+                checkForDelete(listOf())
                 return@addSnapshotListener
             }
-
             Observable.create<String> { emitter ->
                 if (collections != null && !collections.isEmpty) {
 
                     for (doc in collections) {
                         //Log.d("data: ", doc.data.toString())
-                        val docData = doc.toObject(SquadThread::class.java)
+                        val docData = doc.toObject(SquadThreadModel::class.java)
                         docData.id = doc.id
 
                         val dao = AppDatabase.getInstance()?.getChatsDao()
@@ -72,13 +73,14 @@ object GlobalCallbacks {
                         emitter.onNext(docData.match_id!!)
 
                     }
-                    emitter.onComplete()
                 }
+                emitter.onComplete()
             }.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(object : Observer<String> {
                     override fun onComplete() {
                         Log.i("db_squad", "squads set")
+                        checkForDelete(list)
                         squadDisposable.dispose()
                     }
 
@@ -88,6 +90,7 @@ object GlobalCallbacks {
 
                     override fun onNext(matchId: String) {
                         //getSquadChats(matchId)
+                        list.add(matchId)
                     }
 
                     override fun onError(e: Throwable) {
@@ -112,7 +115,6 @@ object GlobalCallbacks {
 
     }
 
-
     fun getSquadChats(matchId: String, lastDate: Long) {
         chatListener[matchId]?.remove()
         val chatsDao = AppDatabase.getInstance()?.getChatsDao()
@@ -134,7 +136,7 @@ object GlobalCallbacks {
                 if (messages != null && !messages.isEmpty) {
                     for (msg in messages) {
 
-                        val msgData = msg.toObject(ChatMessage::class.java)
+                        val msgData = msg.toObject(ChatMessageModel::class.java)
 
                         if (messageDao?.getMessageExistOrNot(msg.id) == 0) {
                             val message = MessageModel(
@@ -226,17 +228,7 @@ object GlobalCallbacks {
                 }
 
             })
-
-
-        /*.set(chat)
-        .addOnSuccessListener {
-            //                Toast.makeText(this, "Message Sent", Toast.LENGTH_SHORT).show()
-        }
-        .addOnFailureListener { e ->
-            Log.e("ERROR", e.message!!)
-        }*/
     }
-
 
     fun setChatSeen(roomId:String){
         val disposable = Completable.fromAction {
@@ -253,4 +245,23 @@ object GlobalCallbacks {
 
             })
     }
+
+    fun checkForDelete(chatList:List<String>){
+
+        val disposable = Completable.fromAction {
+            AppDatabase.getInstance()?.getChatsDao()!!.deleteChat(chatList)
+        }.subscribeOn(Schedulers.io())
+            .subscribeWith(object : DisposableCompletableObserver() {
+                override fun onComplete() {
+                    Log.i("db_chat_deletion", "success")
+                }
+
+                override fun onError(e: Throwable) {
+                    Log.i("db_is_read", e.message!!)
+                }
+
+            })
+
+    }
+
 }

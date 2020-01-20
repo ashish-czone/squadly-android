@@ -7,7 +7,7 @@
         android:layout_height="match_parent"
         android:orientation="vertical"
         android:id="@+id/home_activity_bg"
-        tools:context=".view.activities.home.HomeActivity">
+        tools:context=".views.activities.starting_screens.HomeActivity">
 
         <com.google.android.material.tabs.TabLayout
                 app:layout_constraintTop_toTopOf="parent"

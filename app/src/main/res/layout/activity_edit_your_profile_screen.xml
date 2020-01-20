@@ -4,7 +4,7 @@
         xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        tools:context=".view.activities.edit_your_profile.EditYourProfileActivity">
+        tools:context=".views.activities.account_handling_screens.EditYourProfileActivity">
 
     <com.google.android.material.appbar.AppBarLayout
             android:id="@+id/tabbar"

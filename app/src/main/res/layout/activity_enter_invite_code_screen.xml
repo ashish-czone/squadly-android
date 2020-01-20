@@ -5,7 +5,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/white"
-        tools:context=".view.activities.enter_invite_code.EnterInviteCodeActivity">
+        tools:context=".views.activities.login_steps_screens.EnterInviteCodeActivity">
 
     <TextView
             android:id="@+id/enter_invite_text"

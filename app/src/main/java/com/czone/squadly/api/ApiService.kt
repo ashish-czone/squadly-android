@@ -1,6 +1,8 @@
 package com.czone.squadly.api
 
+import android.content.Intent
 import android.util.Log
+import com.czone.squadly.MainApplication
 import com.czone.squadly.response_models.CheckInviteCodeResponse
 import com.czone.squadly.response_models.FileUploadResponse
 import com.czone.squadly.response_models.NormalStatusResponse
@@ -9,6 +11,7 @@ import com.czone.squadly.response_models.get_squads_response.GetSquadsResponse
 import com.czone.squadly.response_models.user_response.GetUpdatedDetailsResponse
 import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.utils.AppPreferences
+import com.czone.squadly.views.activities.pair_un_pair_screens.UnPairedActivity
 import io.reactivex.Observable
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
@@ -161,8 +164,8 @@ interface ApiService {
         var unpaired: Boolean = false
 
         val instance by lazy {
-            create("http://squadly-lb-1423946260.us-west-2.elb.amazonaws.com/")
-            //create("http://squadly-test.us-west-2.elasticbeanstalk.com/")
+            //create("http://squadly-lb-1423946260.us-west-2.elb.amazonaws.com/")
+            create("http://squadly-test.us-west-2.elasticbeanstalk.com/")
         }
 
         fun upload(): ApiService {
@@ -196,7 +199,7 @@ interface ApiService {
                     val request = builder.build()
 
                     val response = it.proceed(request)
-                    /*val code = response.code()
+                    val code = response.code()
                     if (code == 423 && !unpaired) {
                         unpaired = true
                         AppPreferences.clearSharedPreferences()
@@ -205,7 +208,7 @@ interface ApiService {
                         intent.flags =
                             Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                         context.startActivity(intent)
-                    }*/
+                    }
                     response
                 }
 

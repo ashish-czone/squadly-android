@@ -34,13 +34,13 @@
                 android:resource="@array/preloaded_fonts" />
 
         <activity
-                android:name="com.czone.squadly.view.activities.select_age_screen.SelectAgeActivity"
+                android:name="com.czone.squadly.views.activities.login_steps_screens.SelectAgeActivity"
                 android:screenOrientation="portrait"
                 android:theme="@style/AppTheme">
 
         </activity>
         <activity
-                android:name="com.czone.squadly.view.activities.select_gender_screen.SelectGenderActivity"
+                android:name="com.czone.squadly.views.activities.login_steps_screens.SelectGenderActivity"
                 android:screenOrientation="portrait"
                 android:theme="@style/AppTheme">
 
@@ -48,7 +48,7 @@
         </activity>
 
         <activity
-                android:name="com.czone.squadly.view.activities.conversation.ConversationActivity"
+                android:name="com.czone.squadly.views.activities.ConversationActivity"
                 android:screenOrientation="portrait"
                 android:theme="@style/AppTheme"
                 android:windowSoftInputMode="adjustResize" />
@@ -61,78 +61,78 @@
                 android:theme="@style/AppTheme"
                 android:screenOrientation="portrait"/>-->
         <activity
-                android:name="com.czone.squadly.view.activities.its_match_screen.ItsMatchActivity"
+                android:name="com.czone.squadly.views.activities.pair_un_pair_screens.ItsMatchActivity"
                 android:screenOrientation="portrait"
                 android:theme="@style/AppTheme">
 
 
         </activity>
         <activity
-                android:name="com.czone.squadly.view.activities.new_invite_code_screen.NewInviteCodeScreen"
+                android:name="com.czone.squadly.views.activities.login_steps_screens.NewInviteCodeScreen"
                 android:screenOrientation="portrait"
                 android:theme="@style/AppTheme" />
         <activity
-                android:name="com.czone.squadly.view.activities.unpair_screen.UnPairActivity"
+                android:name="com.czone.squadly.views.activities.pair_un_pair_screens.UnPairActivity"
                 android:screenOrientation="portrait"
                 android:theme="@style/AppTheme">
 
         </activity>
         <activity
-                android:name="com.czone.squadly.view.activities.unpaired_screen.UnPairedActivity"
+                android:name="com.czone.squadly.views.activities.pair_un_pair_screens.UnPairedActivity"
                 android:screenOrientation="portrait"
                 android:theme="@style/AppTheme">
 
         </activity>
         <activity
-                android:name="com.czone.squadly.view.activities.delete_account.DeleteAccountActivity"
+                android:name="com.czone.squadly.views.activities.account_handling_screens.DeleteAccountActivity"
                 android:screenOrientation="portrait"
                 android:theme="@style/AppTheme">
 
         </activity>
         <activity
-                android:name="com.czone.squadly.view.activities.pause_account_screen.PauseAccountActivity"
+                android:name="com.czone.squadly.views.activities.account_handling_screens.PauseAccountActivity"
                 android:screenOrientation="portrait"
                 android:theme="@style/AppTheme">
 
         </activity>
         <activity
-                android:name="com.czone.squadly.view.activities.show_me_screen.ShowMeActivity"
+                android:name="com.czone.squadly.views.activities.account_handling_screens.ShowMeActivity"
                 android:screenOrientation="portrait"
                 android:theme="@style/AppTheme">
 
         </activity>
         <activity
-                android:name="com.czone.squadly.view.activities.help_centre.HelpCentreActivity"
+                android:name="com.czone.squadly.views.activities.account_handling_screens.HelpCentreActivity"
                 android:screenOrientation="portrait"
                 android:theme="@style/AppTheme.NoActionBar.GreyBackground" />
         <activity
-                android:name="com.czone.squadly.view.activities.settings_screen.SettingsActivity"
+                android:name="com.czone.squadly.views.activities.account_handling_screens.SettingsActivity"
                 android:screenOrientation="portrait"
                 android:theme="@style/AppTheme.NoActionBar.GreyBackground" />
         <activity
-                android:name="com.czone.squadly.view.activities.preferences_screen.PreferencesActivity"
+                android:name="com.czone.squadly.views.activities.account_handling_screens.PreferencesActivity"
                 android:screenOrientation="portrait"
                 android:theme="@style/AppTheme.NoActionBar.GreyBackground" />
         <activity
-                android:name="com.czone.squadly.view.activities.view_profile_of_partner_screen.ViewProfileOfPartnerActivity"
+                android:name="com.czone.squadly.views.activities.account_handling_screens.ViewProfileOfPartnerActivity"
                 android:screenOrientation="portrait"
                 android:theme="@style/AppTheme.NoActionBar.GreyBackground" />
         <activity
-                android:name="com.czone.squadly.view.activities.edit_your_profile.EditYourProfileActivity"
-                android:parentActivityName="com.czone.squadly.view.activities.home.HomeActivity"
+                android:name="com.czone.squadly.views.activities.account_handling_screens.EditYourProfileActivity"
+                android:parentActivityName="com.czone.squadly.views.activities.starting_screens.HomeActivity"
                 android:screenOrientation="portrait"
                 android:theme="@style/AppTheme.NoActionBar.GreyBackground" />
         <activity
-                android:name="com.czone.squadly.view.activities.home.HomeActivity"
+                android:name="com.czone.squadly.views.activities.starting_screens.HomeActivity"
                 android:label="@string/title_activity_home"
                 android:screenOrientation="portrait"
                 android:theme="@style/AppTheme.NoActionBar.GreyBackground" />
         <activity
-                android:name="com.czone.squadly.view.activities.on_boarding_complete_screen.OnBoardingCompleteActivity"
+                android:name="com.czone.squadly.views.activities.login_steps_screens.OnBoardingCompleteActivity"
                 android:screenOrientation="portrait"
                 android:theme="@style/AppTheme" />
         <activity
-                android:name="com.czone.squadly.view.activities.turn_on_location.TurnOnLocationActivity"
+                android:name="com.czone.squadly.views.activities.login_steps_screens.TurnOnLocationActivity"
                 android:screenOrientation="portrait"
                 android:theme="@style/AppTheme" />
         <activity
@@ -140,40 +140,40 @@
                 android:screenOrientation="portrait"
                 android:theme="@style/CropAppTheme" />
         <activity
-                android:name="com.czone.squadly.view.activities.invite_code_valid.InviteCodeValidActivity"
+                android:name="com.czone.squadly.views.activities.login_steps_screens.InviteCodeValidActivity"
                 android:screenOrientation="portrait"
                 android:theme="@style/AppTheme" />
         <activity
-                android:name="com.czone.squadly.view.activities.enter_invite_code.EnterInviteCodeActivity"
+                android:name="com.czone.squadly.views.activities.login_steps_screens.EnterInviteCodeActivity"
                 android:screenOrientation="portrait"
                 android:theme="@style/AppTheme"
                 android:windowSoftInputMode="adjustResize" />
         <activity
-                android:name="com.czone.squadly.view.activities.invite_your_friend_screen.InviteYourFriendActivity"
+                android:name="com.czone.squadly.views.activities.login_steps_screens.InviteYourFriendActivity"
                 android:screenOrientation="portrait"
                 android:theme="@style/AppTheme" />
         <activity
-                android:name="com.czone.squadly.view.activities.turn_on_location_screen.TurnOnLocationScreen"
+                android:name="com.czone.squadly.views.activities.turn_on_location_screen.TurnOnLocationScreen"
                 android:screenOrientation="portrait"
                 android:theme="@style/AppTheme" />
         <activity
-                android:name="com.czone.squadly.view.activities.searching_for_screen.SearchingForActivity"
+                android:name="com.czone.squadly.views.activities.login_steps_screens.SearchingForActivity"
                 android:screenOrientation="portrait"
                 android:theme="@style/AppTheme" />
         <activity
-                android:name="com.czone.squadly.view.activities.login_activity.LoginActivity"
+                android:name="com.czone.squadly.views.activities.login_steps_screens.LoginActivity"
                 android:screenOrientation="portrait"
                 android:theme="@style/AppTheme" />
         <activity
-                android:name="com.czone.squadly.view.activities.main_activity.MainActivity"
+                android:name="com.czone.squadly.views.activities.starting_screens.MainActivity"
                 android:screenOrientation="portrait"
                 android:theme="@style/AppTheme">
             <meta-data
                     android:name="android.support.PARENT_ACTIVITY"
-                    android:value=".view.activities.splash_activity_screen.SplashActivity" />
+                    android:value=".views.activities.starting_screens.SplashActivity" />
         </activity>
         <activity
-                android:name="com.czone.squadly.view.activities.splash_activity_screen.SplashActivity"
+                android:name="com.czone.squadly.views.activities.starting_screens.SplashActivity"
                 android:screenOrientation="portrait"
                 android:theme="@style/AppTheme">
 
@@ -207,7 +207,7 @@
             </intent-filter>
         </activity>
         <activity
-                android:name="com.czone.squadly.view.activities.my_web_view.MyWebViewActivity"
+                android:name="com.czone.squadly.views.activities.MyWebViewActivity"
                 android:screenOrientation="portrait" />
 
 

@@ -12,7 +12,7 @@ import android.view.ViewGroup
 import androidx.core.content.ContextCompat.startActivity
 import androidx.core.text.HtmlCompat
 import androidx.recyclerview.widget.DiffUtil
-import com.czone.squadly.view.activities.conversation.ConversationActivity
+import com.czone.squadly.views.activities.ConversationActivity
 import com.czone.squadly.R
 import com.czone.squadly.room_db.tables.ChatsModel
 import com.czone.squadly.utils.DiffUtilsForChats
@@ -155,7 +155,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat.startActivity
-import com.czone.squadly.view.activities.conversation.ConversationActivity
+import com.czone.squadly.view.activities.ConversationActivity
 import com.czone.squadly.models.SquadThread
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppPreferences

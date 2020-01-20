@@ -20,9 +20,9 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.czone.squadly.*
 import com.czone.squadly.response_models.user_response.UserResponseModel
-import com.czone.squadly.view.activities.home.HomeActivity
-import com.czone.squadly.view.activities.invite_your_friend_screen.InviteYourFriendActivity
-import com.czone.squadly.view.activities.select_gender_screen.SelectGenderActivity
+import com.czone.squadly.views.activities.starting_screens.HomeActivity
+import com.czone.squadly.views.activities.login_steps_screens.InviteYourFriendActivity
+import com.czone.squadly.views.activities.login_steps_screens.SelectGenderActivity
 import com.squareup.picasso.MemoryPolicy
 import com.squareup.picasso.NetworkPolicy
 import com.squareup.picasso.Picasso

@@ -2,7 +2,7 @@ package com.czone.squadly.room_db
 
 
 import androidx.room.TypeConverter
-import com.czone.squadly.models.SquadThreadUser
+import com.czone.squadly.models.ChatUsersModel
 import com.google.gson.Gson
 
 class Converters {
@@ -11,13 +11,13 @@ class Converters {
 
         @TypeConverter
         @JvmStatic
-        fun fromStringToSquad(value: String): SquadThreadUser? {
-            return Gson().fromJson(value, SquadThreadUser::class.java)
+        fun fromStringToSquad(value: String): ChatUsersModel? {
+            return Gson().fromJson(value, ChatUsersModel::class.java)
         }
 
         @TypeConverter
         @JvmStatic
-        fun fromSquadToString(squadUser:SquadThreadUser?): String {
+        fun fromSquadToString(squadUser:ChatUsersModel?): String {
             return Gson().toJson(squadUser)
         }
     }

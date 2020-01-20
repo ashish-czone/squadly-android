@@ -5,7 +5,7 @@
         xmlns:app="http://schemas.android.com/apk/res-auto"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        tools:context=".view.activities.on_boarding_complete_screen.OnBoardingCompleteActivity">
+        tools:context=".views.activities.login_steps_screens.OnBoardingCompleteActivity">
 
 
     <androidx.constraintlayout.widget.Guideline

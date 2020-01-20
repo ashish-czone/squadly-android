@@ -4,9 +4,9 @@ import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.czone.squadly.models.ChatMessage
-import com.czone.squadly.models.SquadThread
-import com.czone.squadly.models.SquadThreadUser
+import com.czone.squadly.models.ChatMessageModel
+import com.czone.squadly.models.SquadThreadModel
+import com.czone.squadly.models.ChatUsersModel
 import com.czone.squadly.utils.AppConstants.CHAT_THREADS
 import com.czone.squadly.utils.AppConstants.PAUSE_TILL
 import com.czone.squadly.utils.AppConstants.PAUSED
@@ -20,8 +20,8 @@ class FirestoreViewModel : ViewModel() {
 
     private val TAG = "FIRESTORE_VIEW_MODEL"
     private var db = FirebaseFirestore.getInstance()
-    var savedSquads: MutableLiveData<List<SquadThread>> = MutableLiveData()
-    var savedMessages: MutableMap<String, MutableLiveData<List<ChatMessage>>> = mutableMapOf()
+    var savedSquads: MutableLiveData<List<SquadThreadModel>> = MutableLiveData()
+    var savedMessages: MutableMap<String, MutableLiveData<List<ChatMessageModel>>> = mutableMapOf()
     var chatListener: MutableMap<String, ListenerRegistration> = mutableMapOf()
 
     var squadsListener: ListenerRegistration? = null
@@ -29,7 +29,7 @@ class FirestoreViewModel : ViewModel() {
     val isPaused = MutableLiveData<MutableMap<String, Any?>>()
     val isSquad = MutableLiveData<Boolean>()
 
-    fun getSquads(userId: String): LiveData<List<SquadThread>> {
+    fun getSquads(userId: String): LiveData<List<SquadThreadModel>> {
         squadsListener?.remove()
         squadsListener =
             db.collection(SQUAD) // squads
@@ -44,22 +44,22 @@ class FirestoreViewModel : ViewModel() {
                         return@EventListener
                     }
 
-                    val savedAddressList: MutableList<SquadThread> = mutableListOf()
+                    val savedAddressList: MutableList<SquadThreadModel> = mutableListOf()
                     for (doc in value!!) {
                         //var addressItem = doc.toObject(SquadMessage::class.java)
                         val user1 = doc.get("user1") as? MutableMap<String, String>
                         val user2 = doc.get("user2") as? MutableMap<String, String>
                         user1?.apply {
-                            val addressItem = SquadThread(
+                            val addressItem = SquadThreadModel(
                                 doc.id,
                                 doc.getString("match_id"),
                                 doc.getString("match_squad_id"),
-                                SquadThreadUser(
+                                ChatUsersModel(
                                     user1["gender"]!!,
                                     user1["name"]!!,
                                     user1["user_id"]!!
                                 ),
-                                SquadThreadUser(
+                                ChatUsersModel(
                                     user2?.get("gender")!!,
                                     user2["name"]!!,
                                     user2["user_id"]!!
@@ -214,7 +214,7 @@ class FirestoreViewModel : ViewModel() {
 
     }*/
 
-    fun getChats(squadId: String): LiveData<List<ChatMessage>> {
+    fun getChats(squadId: String): LiveData<List<ChatMessageModel>> {
 
         var query = db.collection("chat_new").document(squadId).collection("msg_list")
             .orderBy("date", Query.Direction.DESCENDING)
@@ -240,10 +240,10 @@ class FirestoreViewModel : ViewModel() {
 //                            savedSquads.value!![index].sent = it.sent
 //                        }
 //                    }
-                val savedMessagesList: MutableList<ChatMessage> = mutableListOf()
+                val savedMessagesList: MutableList<ChatMessageModel> = mutableListOf()
                 for (doc in value!!) {
                     val addressItem =
-                        ChatMessage(
+                        ChatMessageModel(
                             doc.id,
                             doc.getLong("attachmentType"),
                             doc.getString("matchId"),
@@ -309,7 +309,7 @@ class FirestoreViewModel : ViewModel() {
 
 
     fun registerWithFireStore(userId: String) {
-
+        isSquadListener?.remove()
         val docRef = db.collection(USER_DATA).document(userId)
         isSquadListener = docRef.addSnapshotListener { snapshot, e ->
             if (e != null) {

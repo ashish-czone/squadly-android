@@ -19,8 +19,8 @@ import com.czone.squadly.utils.AppConstants.MATCHES
 import com.czone.squadly.utils.AppConstants.MESSAGES
 import com.czone.squadly.utils.AppConstants.OLD_FIREBASE_TOKEN
 import com.czone.squadly.utils.AppPreferences
-import com.czone.squadly.view.activities.home.HomeActivity
-import com.czone.squadly.view.activities.splash_activity_screen.SplashActivity
+import com.czone.squadly.views.activities.starting_screens.HomeActivity
+import com.czone.squadly.views.activities.starting_screens.SplashActivity
 import java.util.*
 
 

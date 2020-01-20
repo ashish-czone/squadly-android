@@ -5,7 +5,7 @@
         xmlns:app="http://schemas.android.com/apk/res-auto"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        tools:context=".view.activities.unpaired_screen.UnPairedActivity">
+        tools:context=".views.activities.pair_un_pair_screens.UnPairedActivity">
 
 
     <androidx.constraintlayout.widget.Guideline

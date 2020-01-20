@@ -6,7 +6,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            tools:context=".view.activities.login_activity.LoginActivity">
+            tools:context=".views.activities.login_steps_screens.LoginActivity">
 
         <View
                 android:id="@+id/view"

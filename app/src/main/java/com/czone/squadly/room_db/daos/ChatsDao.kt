@@ -22,7 +22,13 @@ interface ChatsDao {
     fun updateIsRead(isRead: Boolean, matchId: String)
 
     @Query("Update chats SET isRead=:isRead, sent= :sent , message= :clearMessage, senderId= :userId Where match_id = :matchId")
-    fun updateWhenDeleted(isRead: Boolean, sent: Long, matchId: String,clearMessage:String,userId:String)
+    fun updateWhenDeleted(
+        isRead: Boolean,
+        sent: Long,
+        matchId: String,
+        clearMessage: String,
+        userId: String
+    )
 
     @Query("Update chats SET isRead=:isRead , senderName=:senderName, senderId=:senderId, sent=:sent, message=:body Where match_id=:matchId")
     fun updateChat(
@@ -49,5 +55,11 @@ interface ChatsDao {
 
     @Query("Select * from Chats")
     fun getSent(): LiveData<List<ChatsModel>>
+
+    @Query("Delete from Chats where match_id not in (:idList)")
+    fun deleteChat(idList: List<String>)
+
+    @Query("Select match_id from Chats")
+    fun getAllMatchIds():LiveData<List<String>>
 
 }

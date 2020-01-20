@@ -10,7 +10,7 @@
             android:id="@+id/constraintLayout"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            tools:context=".view.fragments.profile_fragment.ProfileFragment">
+            tools:context=".views.fragments.ProfileFragment">
 
         <FrameLayout
                 android:id="@+id/frameLayout"
