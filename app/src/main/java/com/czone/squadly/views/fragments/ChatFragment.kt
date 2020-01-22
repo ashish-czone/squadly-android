@@ -9,10 +9,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.R
 import com.czone.squadly.adapters.SquadsAdapter
-import com.czone.squadly.room_db.AppDatabase
 import com.czone.squadly.room_db.tables.ChatsModel
-import com.czone.squadly.utils.AppPreferences
-import com.czone.squadly.utils.GlobalCallbacks
 import kotlinx.android.synthetic.main.fragment_chat.*
 
 /**
@@ -41,8 +38,8 @@ class ChatFragment : BaseFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        if (AppPreferences.getUser() != null) {
-            user = AppPreferences.getUser()!!
+        if (appPreferences.getUser() != null) {
+            user = appPreferences.getUser()!!
             val manager = LinearLayoutManager(activity)
             rv_squads.layoutManager = manager
             adapter = SquadsAdapter(squadsList,user.userDetails._id)
@@ -55,7 +52,7 @@ class ChatFragment : BaseFragment() {
 
     private fun showCurrentSquads() {
         //fireStoreViewModel?.getCurrentSquads(user.userDetails._id)
-        AppDatabase.getInstance()?.getChatsDao()?.getChats()?.observe(this, Observer { chatList ->
+        appDatabase.getChatsDao().getChats().observe(this, Observer { chatList ->
 
             if (chatList == null) {
                 rv_squads.visibility = View.GONE
@@ -74,21 +71,25 @@ class ChatFragment : BaseFragment() {
         })
 
 
-        AppDatabase.getInstance()?.getChatsDao()?.getSent()?.observe(this, Observer { chatList->
+        appDatabase.getChatsDao().getSent().observe(this, Observer { chatList->
             for(i in chatList)
-                GlobalCallbacks.getSquadChats(i.matchId,i.sent!!)
+                fireStoreViewModel?.getSquadChats(i.matchId,i.sent!!)
         })
     }
 
     override fun onResume() {
         super.onResume()
-        if (AppPreferences.getUser() != null) {
-            //showSquads()
+        if (appPreferences.getUser() != null) {
+            fireStoreViewModel?.getCurrentSquads(user.userDetails._id)
             //showCurrentSquads()
         }
 
     }
 
+    override fun onStop() {
+        super.onStop()
+        fireStoreViewModel?.squadsListener?.remove()
+    }
 
     /*private fun showSquads() {
         val liveData = fireStoreViewModel?.getSquads(user.userDetails._id)

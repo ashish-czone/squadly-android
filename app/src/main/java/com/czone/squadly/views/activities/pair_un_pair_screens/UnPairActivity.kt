@@ -6,9 +6,9 @@ import androidx.lifecycle.Observer
 import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.R
 import com.czone.squadly.response_models.NormalStatusResponse
-import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.showToastLong
 import com.czone.squadly.views.activities.BaseActivity
+import com.czone.squadly.views.activities.login_steps_screens.LoginActivity
 import kotlinx.android.synthetic.main.activity_unpair_screen.*
 
 class UnPairActivity : BaseActivity() {
@@ -30,7 +30,7 @@ class UnPairActivity : BaseActivity() {
     }
 
     private fun handlingResponse() {
-        baseViewModel?.apply {
+        apiViewModel?.apply {
             modelResponse.observe (this@UnPairActivity, Observer { response ->
             hideProgressDialog()
                 if(response.success)
@@ -43,20 +43,20 @@ class UnPairActivity : BaseActivity() {
 
 
     private fun unLinkUser() {
-        baseViewModel?.showProgressDialog(this)
-        val user = AppPreferences.getUser()
+        apiViewModel?.showProgressDialog(this)
+        val user = appPreferences.getUser()
         val unLinkUserRequest:MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString()
         )
-        baseViewModel?.unlinkPair(unLinkUserRequest)
+        apiViewModel?.unlinkPair(unLinkUserRequest)
     }
     private fun showResult(response:NormalStatusResponse) {
         if (response.success) {
-            //AppPreferences.saveUser(user!!)
+            //appPreferences.saveUser(user!!)
             //Log.d("info", user.toString())
             response.message?.showToastLong(this)
-            AppPreferences.clearSharedPreferences()
-            val intent = Intent(this, UnPairedActivity::class.java)
+            appPreferences.clearSharedPreferences()
+            val intent = Intent(this, LoginActivity::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(intent)
 
@@ -66,6 +66,6 @@ class UnPairActivity : BaseActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        baseViewModel?.clearDisposables()
+        apiViewModel?.clearDisposables()
     }
 }

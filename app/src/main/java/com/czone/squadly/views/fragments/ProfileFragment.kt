@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.fragment.app.Fragment
 import android.content.Intent
 import android.content.res.Resources
 import com.czone.squadly.*
@@ -13,7 +12,6 @@ import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.utils.AppConstants.EDIT_PROFILE_REQUEST
 import com.czone.squadly.utils.AppConstants.PARTNER
 import com.czone.squadly.utils.AppConstants.SELF
-import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.views.activities.account_handling_screens.EditYourProfileActivity
 import com.czone.squadly.views.activities.account_handling_screens.HelpCentreActivity
 import com.czone.squadly.views.activities.account_handling_screens.PreferencesActivity
@@ -27,7 +25,7 @@ import kotlinx.android.synthetic.main.fragment_profile.*
 /**
  * A placeholder fragment containing a simple view.
  */
-class ProfileFragment : Fragment() {
+class ProfileFragment : BaseFragment() {
 
     var user: UserResponseModel? = null
 
@@ -43,14 +41,14 @@ class ProfileFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
 
-        user = AppPreferences.getUser()
+        user = appPreferences.getUser()
         val width = Resources.getSystem().displayMetrics.widthPixels
         val height = width / 5
         layout_names.layoutParams.height = height - 1
         layout_names.layoutParams.width = width - 5
 
 
-        AppPreferences.onPartnerFetched { partner ->
+        appPreferences.onPartnerFetched { partner ->
             updatePartnerUI(partner)
         }
 
@@ -77,7 +75,7 @@ class ProfileFragment : Fragment() {
         Utils.showProfilePic(
             self_avatar,
             "profile_" + user?.userDetails?._id,
-            user?.userDetails?.gender
+            user?.userDetails?.gender,cache = false,load = true
         )
         profile1_text.text = user?.userDetails?.name
         profile1_subtext.text =
@@ -99,7 +97,7 @@ class ProfileFragment : Fragment() {
         Utils.showProfilePic(
             partner_avatar,
             "profile_" + partner.userDetails._id,
-            partner.userDetails.gender
+            partner.userDetails.gender,cache = false,load = true
         )
         profile2_text.text = partner.userDetails.name
         profile2_subtext.text =
@@ -112,11 +110,11 @@ class ProfileFragment : Fragment() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (resultCode == Activity.RESULT_OK && requestCode == EDIT_PROFILE_REQUEST) {
-            user = AppPreferences.getUser()
+            user = appPreferences.getUser()
             Utils.showProfilePic(
                 self_avatar,
                 "profile_" + user?.userDetails?._id,
-                user?.userDetails?.gender
+                user?.userDetails?.gender,load = true
             )
         }
     }

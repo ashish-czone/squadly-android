@@ -1,0 +1,344 @@
+package com.czone.squadly.view_model
+
+import android.util.Log
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
+import com.czone.squadly.models.ChatMessageModel
+import com.czone.squadly.models.SquadThreadModel
+import com.czone.squadly.room_db.AppDatabase
+import com.czone.squadly.room_db.tables.ChatsModel
+import com.czone.squadly.room_db.tables.MessageModel
+import com.czone.squadly.utils.AppConstants.CHATS
+import com.czone.squadly.utils.AppConstants.CHAT_DATA
+import com.czone.squadly.utils.AppConstants.DATE
+import com.czone.squadly.utils.AppConstants.PAUSE_TILL
+import com.czone.squadly.utils.AppConstants.PAUSED
+import com.czone.squadly.utils.AppConstants.SQUADS
+import com.czone.squadly.utils.AppConstants.SQUAD_ID
+import com.czone.squadly.utils.AppConstants.USER_DATA
+import com.google.firebase.firestore.*
+import com.google.gson.Gson
+import io.reactivex.Completable
+import io.reactivex.CompletableObserver
+import io.reactivex.Observable
+import io.reactivex.Observer
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.disposables.Disposable
+import io.reactivex.schedulers.Schedulers
+import org.json.JSONObject
+
+class FireStoreViewModel(
+    private val fireStoreInstance: FirebaseFirestore,
+    private val appDatabase: AppDatabase
+) : ViewModel() {
+
+    private val TAG = "FIRESTORE_VIEW_MODEL"
+    var isSquadListener: ListenerRegistration? = null
+    val isPaused = MutableLiveData<MutableMap<String, Any?>>()
+    val isSquad = MutableLiveData<Boolean>()
+    var squadsListener: ListenerRegistration? = null
+    private var chatListener: MutableMap<String, ListenerRegistration> = mutableMapOf()
+    private lateinit var squadDisposable: Disposable
+
+
+    fun getCurrentSquads(userId: String) {
+        squadsListener?.remove()
+        val squadRef = fireStoreInstance.collection(CHAT_DATA)
+            .document(SQUADS)
+            .collection(userId)
+        squadsListener = squadRef.addSnapshotListener { collections, exception ->
+
+            val list = ArrayList<String>()
+            if (exception != null) {
+                Log.w(TAG, "Listen failed.", exception)
+                checkForDelete(listOf())
+                return@addSnapshotListener
+            }
+            Observable.create<String> { emitter ->
+                if (collections != null && !collections.isEmpty) {
+
+                    for (doc in collections) {
+                        //Log.d("data: ", doc.data.toString())
+                        val docData = doc.toObject(SquadThreadModel::class.java)
+                        docData.id = doc.id
+
+                        val dao = appDatabase.getChatsDao()
+                        if (dao.getChatCount(docData.match_id!!) == 0) {
+                            val chat = ChatsModel(
+                                docData.match_id!!,
+                                docData.match_squad_id,
+                                docData.user1,
+                                docData.user2,
+                                docData.create_time,
+                                false,
+                                sent = docData.create_time
+                            )
+                            dao.insert(chat)
+
+                        }
+                        emitter.onNext(docData.match_id!!)
+
+                    }
+                }
+                emitter.onComplete()
+            }.subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(object : Observer<String> {
+                    override fun onComplete() {
+                        Log.i("db_squad", "squads set")
+                        checkForDelete(list)
+                        squadDisposable.dispose()
+                    }
+
+                    override fun onSubscribe(d: Disposable) {
+                        squadDisposable = d
+                    }
+
+                    override fun onNext(matchId: String) {
+                        //getSquadChats(matchId)
+                        list.add(matchId)
+                    }
+
+                    override fun onError(e: Throwable) {
+                        Log.i("db_squad_error", e.message!!)
+                    }
+
+                }
+                )
+            /*.subscribeWith(object : DisposableCompletableObserver() {
+                override fun onComplete() {
+                    Log.i("db_squad", "squads set")
+                }
+
+                override fun onError(e: Throwable) {
+                    Log.i("db_squad_error", e.message!!)
+                }
+
+            })*/
+
+
+        }
+
+    }
+
+    fun getSquadChats(matchId: String, lastDate: Long) {
+        Log.i(TAG, "Get Current Squads")
+        chatListener[matchId]?.remove()
+        val chatsDao = appDatabase.getChatsDao()
+        val msgRef = fireStoreInstance.collection(CHAT_DATA)
+            .document(CHATS)
+            .collection(matchId)
+            .whereGreaterThan(DATE, lastDate)
+            .orderBy(DATE)
+
+        chatListener[matchId] = msgRef.addSnapshotListener { messages, e ->
+
+            if (e != null) {
+                Log.w(TAG, "Listen failed.", e)
+                return@addSnapshotListener
+            }
+            var messageDisposable: Disposable? = null
+            Observable.create<String> { emitter ->
+                val messageDao = appDatabase.getMessagesDao()
+                if (messages != null && !messages.isEmpty) {
+                    for (msg in messages) {
+
+                        val msgData = msg.toObject(ChatMessageModel::class.java)
+
+                        if (messageDao.getMessageExistOrNot(msg.id) == 0) {
+                            val message = MessageModel(
+                                msg.id,
+                                msgData.matchId!!,
+                                msgData.attachmentType,
+                                msgData.sendName,
+                                msgData.senderId,
+                                msgData.body,
+                                msgData.date,
+                                msgData.msgStatus
+                            )
+                            messageDao.insert(message)
+                            emitter.onNext("new_message_arrived")
+
+                        }
+                        chatsDao.updateChat(
+                            false,
+                            msgData.sendName!!,
+                            msgData.senderId!!,
+                            msgData.date!!,
+                            msgData.body!!,
+                            matchId
+                        )
+                        emitter.onNext("chat_updated")
+
+                        /*chatModel.senderName = msgData.sendName
+                        chatModel.senderId = msgData.senderId
+                        chatModel.sent = msgData.date
+                        chatModel.message = msgData.body
+                        chatModel.isRead = false
+                        chatsDao.update(chatModel)*/
+
+
+                    }
+                    emitter.onComplete()
+                }
+            }.subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(object : Observer<String> {
+                    override fun onComplete() {
+                        Log.i("db_messages", "completed...")
+                        messageDisposable?.dispose()
+                    }
+
+                    override fun onSubscribe(d: Disposable) {
+                        messageDisposable = d
+                    }
+
+                    override fun onNext(t: String) {
+
+                        Log.i("db_messages", t)
+                    }
+
+                    override fun onError(e: Throwable) {
+                        Log.i("db_messages", e.message!!)
+                    }
+
+                })
+
+
+        }
+    }
+
+    fun getCurrentStatus(userId: String?) {
+        val docRef = fireStoreInstance.collection(USER_DATA).document(userId!!)
+        docRef.addSnapshotListener { snapshot, e ->
+            if (e != null) {
+                Log.w(TAG, "Listen failed.", e)
+                isPaused.value = mutableMapOf(PAUSED to false)
+                return@addSnapshotListener
+            }
+
+            if (snapshot != null && snapshot.exists()) {
+                isPaused.value =
+                    if (snapshot.data?.get(PAUSED) != null
+                        && snapshot.data?.get(PAUSED) as Boolean
+                        && snapshot.data?.get(PAUSE_TILL) != null
+                    )
+                        mutableMapOf(PAUSED to true, PAUSE_TILL to snapshot.data?.get(PAUSE_TILL))
+                    else
+                        mutableMapOf(PAUSED to false)
+                Log.d(TAG, "Current data: ${snapshot.data}")
+            } else {
+                Log.d(TAG, "Current data: null")
+                isPaused.value = mutableMapOf(PAUSED to false)
+            }
+        }
+
+    }
+
+    fun registerWithFireStore(userId: String) {
+        isSquadListener?.remove()
+        val docRef = fireStoreInstance.collection(USER_DATA).document(userId)
+        isSquadListener = docRef.addSnapshotListener { snapshot, e ->
+            if (e != null) {
+                Log.w(TAG, "Listen failed.", e)
+                // nothing to do here
+                // isSquad.value = true
+                return@addSnapshotListener
+            }
+
+            if (snapshot != null && snapshot.exists()) {
+                if (snapshot.data?.get(SQUAD_ID) != null) {
+                    isSquad.value = snapshot.data?.get(SQUAD_ID).toString().trim() != ""
+                    Log.d(TAG, "Current data: ${snapshot.data}")
+                }
+            } else {
+                Log.d(TAG, "Current data: no data in this user_id")
+            }
+        }
+    }
+
+    fun sendMessages(matchId: String, message: MutableMap<String, Any>) {
+
+        val newMsgDoc =
+            fireStoreInstance.collection(CHAT_DATA).document(CHATS).collection(matchId).document()
+        val id = newMsgDoc.id
+        newMsgDoc.set(message)
+        var insertDisposable: Disposable? = null
+        Log.i("here_i_am", JSONObject(message as Map<String, Any>).toString())
+        val messageModel = Gson().fromJson(
+            JSONObject(message as Map<String, Any>).toString(),
+            MessageModel::class.java
+        )
+        messageModel.messageId = id
+        Completable.fromAction {
+            appDatabase.getMessagesDao().insert(messageModel)
+        }.subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe(object : CompletableObserver {
+                override fun onComplete() {
+                    insertDisposable?.dispose()
+                    Log.i("db_single_message", "set")
+                    setChatSeen(matchId)
+                }
+
+                override fun onSubscribe(d: Disposable) {
+                    insertDisposable = d
+                }
+
+                override fun onError(e: Throwable) {
+                    Log.i("db_single_message_error", e.message!!)
+                }
+
+            })
+
+    }
+
+    fun setChatSeen(roomId: String) {
+        var updateDisposable: Disposable? = null
+        Completable.fromAction {
+            appDatabase.getChatsDao().updateIsRead(true, roomId)
+        }.subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe(object : CompletableObserver {
+                override fun onComplete() {
+                    Log.i("db_is_read", "updated")
+                    updateDisposable?.dispose()
+                }
+
+                override fun onSubscribe(d: Disposable) {
+                    updateDisposable = d
+                }
+
+                override fun onError(e: Throwable) {
+
+                }
+
+            })
+    }
+
+    fun checkForDelete(chatList: List<String>) {
+
+        var deleteDisposable: Disposable? = null
+        Completable.fromAction {
+            appDatabase.getChatsDao().deleteChat(chatList)
+        }.subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe(object : CompletableObserver {
+                override fun onComplete() {
+                    Log.i("db_squad_deleted", "success")
+                    deleteDisposable?.dispose()
+                }
+
+                override fun onSubscribe(d: Disposable) {
+                    deleteDisposable = d
+                }
+
+                override fun onError(e: Throwable) {
+                    Log.i("db_squad_deleted_error", e.message!!)
+                }
+
+            })
+
+    }
+
+}

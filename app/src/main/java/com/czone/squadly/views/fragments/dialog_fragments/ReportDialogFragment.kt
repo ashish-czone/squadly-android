@@ -8,17 +8,19 @@ import androidx.fragment.app.DialogFragment
 import androidx.appcompat.app.AlertDialog
 import android.view.View
 import android.widget.*
+import androidx.lifecycle.Observer
 import com.czone.squadly.*
-import com.czone.squadly.api.ApiService
+import com.czone.squadly.network.ApiCallInterface
 import com.czone.squadly.listeners.OnReportSentListener
 import com.czone.squadly.response_models.NormalStatusResponse
-import com.czone.squadly.utils.AppPreferences
+import com.czone.squadly.utils.Preferences
 import com.czone.squadly.utils.showToastLong
 import com.czone.squadly.views.activities.starting_screens.HomeActivity
-import io.reactivex.Observer
+import io.reactivex.SingleObserver
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
+import javax.inject.Inject
 
 class ReportDialogFragment(/*private val mContext: HomeFragment? = null*/
     private val onReportSentListener: OnReportSentListener
@@ -38,7 +40,7 @@ class ReportDialogFragment(/*private val mContext: HomeFragment? = null*/
 
     @SuppressLint("InflateParams")
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
-
+        MyApplication.myApplication.appComponent.inject(this)
         squadId = arguments?.getString("squad_id")!!
         val squadUser1 = arguments?.getString("squad_user1")!!
         val squadUser2 = arguments?.getString("squad_user2")!!
@@ -113,7 +115,7 @@ class ReportDialogFragment(/*private val mContext: HomeFragment? = null*/
 
     private fun reportSquad() {
 //        val nameTxt: EditText = findViewById(R.id.input_name)
-        val user = AppPreferences.getUser()
+        val user = homeActivity.appPreferences.getUser()
         val reportSquadRequest: MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
             "self_squad_id" to user?.userDetails?.squadId.toString(),
@@ -122,40 +124,25 @@ class ReportDialogFragment(/*private val mContext: HomeFragment? = null*/
         )
 
         val progressBar = promptView.findViewById<ProgressBar>(R.id.pb_dialog)
-        val buttonsLayout = promptView.findViewById<LinearLayout>(R.id.dialog_buttons)
-        ApiService.instance.reportSquad(reportSquadRequest)
-            .subscribeOn(Schedulers.io())
-            .observeOn(AndroidSchedulers.mainThread())
-            .subscribe(object : Observer<NormalStatusResponse> {
-                override fun onError(e: Throwable) {
-                    Log.e("error", e.message!!)
-                    e.message?.showToastLong(homeActivity)
-                    buttonsLayout.visibility = View.VISIBLE
-                    progressBar.visibility = View.GONE
+        val buttonsLayout = promptView.findViewById<LinearLayout>(R.id.layout_buttons)
+        homeActivity.apiViewModel?.modelResponse?.observe(this, Observer { response ->
+            buttonsLayout.visibility = View.VISIBLE
+            progressBar.visibility = View.GONE
+            if (response.success) {
+                val t = response.data as NormalStatusResponse
+                t.message?.showToastLong(homeActivity)
+                buttonsLayout.visibility = View.VISIBLE
+                progressBar.visibility = View.GONE
+                if (t.success) {
+                    onReportSentListener.onReportSent()
+                    dismiss()
                 }
+            } else homeActivity.showError(response.errorMessage)
 
-                override fun onComplete() {
-                    Log.d("completed", "reported")
-                    disposable?.dispose()
-                }
-
-                override fun onSubscribe(d: Disposable) {
-                    disposable = d
-                    buttonsLayout.visibility = View.GONE
-                    progressBar.visibility = View.VISIBLE
-                }
-
-                override fun onNext(t: NormalStatusResponse) {
-                    t.message?.showToastLong(homeActivity)
-                    buttonsLayout.visibility = View.VISIBLE
-                    progressBar.visibility = View.GONE
-                    if (t.success) {
-                        onReportSentListener.onReportSent()
-                        dismiss()
-                    }
-                }
-
-            })
+        })
+        buttonsLayout.visibility = View.GONE
+        progressBar.visibility = View.VISIBLE
+        homeActivity.apiViewModel?.reportSquad(reportSquadRequest)
     }
 
     override fun onDestroy() {

@@ -8,8 +8,7 @@ import android.widget.Toast
 import androidx.lifecycle.Observer
 import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.R
-import com.czone.squadly.api.ApiService
-import com.czone.squadly.utils.AppPreferences
+import com.czone.squadly.response_models.FacebookLoginResponse
 import com.czone.squadly.utils.Utils
 import com.czone.squadly.views.activities.BaseActivity
 import com.facebook.CallbackManager
@@ -20,8 +19,8 @@ import com.facebook.login.LoginManager
 import com.facebook.login.LoginResult
 import com.google.android.gms.tasks.OnCompleteListener
 import com.google.firebase.iid.FirebaseInstanceId
+import com.google.gson.Gson
 import kotlinx.android.synthetic.main.activity_unpaired.*
-import org.json.JSONObject
 import java.util.*
 
 class UnPairedActivity : BaseActivity() {
@@ -75,16 +74,17 @@ class UnPairedActivity : BaseActivity() {
             Log.d("FBLOGIN", loginResult.recentlyGrantedPermissions.toString())
 
 
-            val request = GraphRequest.newMeRequest(loginResult.accessToken) { responseObject, _ ->
+            val request = GraphRequest.newMeRequest(loginResult.accessToken) { resObject, _ ->
                 try {
                     //here is the data that you want
-                    Log.d("FBLOGIN_JSON_RES", responseObject.toString())
+                    Log.d("FBLOGIN_JSON_RES", resObject.toString())
 
-                    if (responseObject.has("id")) {
-                        // handleSignInResultFacebook(responseObject)
-                        login(responseObject)
+                    val fbLoginResponseModel = Gson().fromJson(resObject.toString(),
+                        FacebookLoginResponse::class.java)
+                    if (fbLoginResponseModel.id!=null){
+                        login(fbLoginResponseModel)
                     } else {
-                        Log.e("FBLOGIN_FAILD", responseObject.toString())
+                        Log.e("FBLOGIN_FAILD", resObject.toString())
                     }
 
                 } catch (e: Exception) {
@@ -111,17 +111,35 @@ class UnPairedActivity : BaseActivity() {
 }
 
     private fun handlingResponse() {
-        baseViewModel?.modelResponse?.observe(this, Observer { response ->
-            baseViewModel?.hideProgressDialog()
+        apiViewModel?.modelResponse?.observe(this, Observer { response ->
+            apiViewModel?.hideProgressDialog()
             if (response.success)
                 showResult(response.data!! as UserResponseModel)
             else if (response.error) showError(response.errorMessage)
         })
     }
 
-    private fun login(fbUser: JSONObject) {
-        
-        val loginRequest:MutableMap<String, Any?> = mutableMapOf(
+    private fun login(fbUser: FacebookLoginResponse) {
+
+
+        apiViewModel?.showProgressDialog(this)
+        val loginRequest: MutableMap<String, Any?> = mutableMapOf(
+            "name" to fbUser.name,
+            "profile_pic" to fbUser.picture.data.url,
+            "_id" to fbUser.id,
+            "user_type" to "android",
+            "locale" to "en",
+            "invite_code" to "",
+            "login_type" to "facebook"
+        )
+
+        if (fbUser.gender != null && fbUser.gender != "") {
+            loginRequest["gender"] = fbUser.gender.toUpperCase(Locale.UK)
+        }
+        if (fbUser.email != null && fbUser.email != "") {
+            loginRequest["emailId"] = fbUser.email
+        }
+       /* val loginRequest:MutableMap<String, Any?> = mutableMapOf(
             "name" to fbUser["name"],
             "profile_pic" to ((fbUser["picture"] as JSONObject)["data"] as JSONObject)["url"],
             "_id" to fbUser["id"],
@@ -136,9 +154,10 @@ class UnPairedActivity : BaseActivity() {
         }
         if(fbUser.optString("email") != ""){
             loginRequest["emailId"] = fbUser.optString("email")
-        }
+        }*/
 
-        baseViewModel?.login(loginRequest)
+        apiViewModel?.showProgressDialog(this)
+        apiViewModel?.login(loginRequest)
 
         /*disposable =
             ApiService.instance.login(loginRequest)
@@ -152,13 +171,13 @@ class UnPairedActivity : BaseActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        baseViewModel?.clearDisposables()
+        apiViewModel?.clearDisposables()
     }
 
 
     private fun showResult(userResponse: UserResponseModel) {
         if (userResponse.success) {
-            AppPreferences.saveUser(userResponse)
+            appPreferences.saveUser(userResponse)
             //fireStoreViewModel?.registerWithFireStore(user.userDetails._id)
             FirebaseInstanceId.getInstance().instanceId
                 .addOnCompleteListener(OnCompleteListener { task ->
@@ -170,13 +189,13 @@ class UnPairedActivity : BaseActivity() {
                     // Get new Instance ID token
                     val token = task.result?.token
                     if (token != null) {
-                        baseViewModel?.sendFCMTokenToServer(token)
+                        apiViewModel?.sendFCMTokenToServer(token)
                     }
 
 
                 })
 
-            ApiService.unpaired = false
+            // ApiCallInterface.unpaired = false
             Utils.redirectAfterLogin(userResponse, this)
 
             Log.d("info", userResponse.toString())

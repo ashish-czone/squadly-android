@@ -12,16 +12,11 @@ import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
 import com.czone.squadly.R
-import com.czone.squadly.api.ApiService
 import com.czone.squadly.response_models.NormalStatusResponse
 import com.czone.squadly.room_db.tables.ChatsModel
-import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.showToastLong
 import com.czone.squadly.views.activities.ConversationActivity
-import io.reactivex.Observer
-import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
-import io.reactivex.schedulers.Schedulers
 
 class UnmatchDialogFragment : DialogFragment() {
 
@@ -29,7 +24,7 @@ class UnmatchDialogFragment : DialogFragment() {
     private lateinit var unmatchsquad: TextView
     private var disposable: Disposable? = null
     private lateinit var bundle: Bundle
-    private lateinit var conversationActivity : ConversationActivity
+    private lateinit var conversationActivity: ConversationActivity
 
     companion object {
         fun getInstance(chat: ChatsModel): UnmatchDialogFragment {
@@ -46,6 +41,7 @@ class UnmatchDialogFragment : DialogFragment() {
             return fragment
         }
     }
+
 
     @SuppressLint("InflateParams")
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
@@ -88,10 +84,8 @@ class UnmatchDialogFragment : DialogFragment() {
 
 
     private fun leaveSquad() {
-//        val nameTxt: EditText = findViewById(R.id.input_name)
-        val user = AppPreferences.getUser()
 
-
+        val user = conversationActivity.appPreferences.getUser()
         val leaveSquadRequest: MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
             "self_squad_id" to user?.userDetails?.squadId.toString(),
@@ -102,42 +96,26 @@ class UnmatchDialogFragment : DialogFragment() {
         )
 
         val progressBar = promptView.findViewById<ProgressBar>(R.id.pb_dialog)
-        val buttonsLayout = promptView.findViewById<LinearLayout>(R.id.dialog_buttons)
-        ApiService.instance.leaveSquad(leaveSquadRequest)
-            .subscribeOn(Schedulers.io())
-            .observeOn(AndroidSchedulers.mainThread())
-            .subscribe(object : Observer<NormalStatusResponse> {
-                override fun onError(e: Throwable) {
-                    Log.e("error", e.message!!)
-                    e.message?.showToastLong(conversationActivity)
-                    buttonsLayout.visibility = View.VISIBLE
-                    progressBar.visibility = View.GONE
-                }
-
-                override fun onComplete() {
+        val buttonsLayout = promptView.findViewById<LinearLayout>(R.id.layout_buttons)
+        conversationActivity.apiViewModel?.modelResponse?.observe(
+            this,
+            androidx.lifecycle.Observer { response ->
+                buttonsLayout.visibility = View.VISIBLE
+                progressBar.visibility = View.GONE
+                if (response.success) {
+                    val t = response.data as NormalStatusResponse
                     Log.d("completed", "reported")
-                    disposable?.dispose()
-                }
-
-                override fun onSubscribe(d: Disposable) {
-                    disposable = d
-                    buttonsLayout.visibility = View.GONE
-                    progressBar.visibility = View.VISIBLE
-                }
-
-                override fun onNext(t: NormalStatusResponse) {
-                    buttonsLayout.visibility = View.VISIBLE
-                    progressBar.visibility = View.GONE
-                    // particular messages for responses should be sent from api
                     t.message?.showToastLong(conversationActivity)
                     if (t.success) {
                         dismiss()
                         conversationActivity.finish()
                     }
-                }
+                } else conversationActivity.showError(response?.errorMessage)
+            })
 
-            }
-            )
+        buttonsLayout.visibility = View.GONE
+        progressBar.visibility = View.VISIBLE
+        conversationActivity.apiViewModel?.leaveSquad(leaveSquadRequest)
     }
 
     override fun onDestroy() {

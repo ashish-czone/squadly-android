@@ -12,7 +12,6 @@ import androidx.core.app.ActivityCompat
 import androidx.lifecycle.Observer
 import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.R
-import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.showToastLong
 import com.czone.squadly.views.activities.BaseActivity
 import com.google.android.gms.location.*
@@ -36,7 +35,7 @@ class PreferencesActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_preferences_screen)
-        user = AppPreferences.getUser()
+        user = appPreferences.getUser()
         handlingResponse()
         my_location_text.text =
             ("Current Location (${user!!.userDetails.city}, ${user!!.userDetails.country})")
@@ -89,7 +88,7 @@ class PreferencesActivity : BaseActivity() {
             searchingFor = user!!.userDetails.loginReason!!
             searching_for.text = options[searchingFor - 1]
         } else {
-            AppPreferences.onPartnerFetched { partner ->
+            appPreferences.onPartnerFetched { partner ->
                 searchingFor = partner.userDetails.loginReason!!
                 searching_for.text = options[searchingFor!! - 1]
             }
@@ -141,8 +140,8 @@ class PreferencesActivity : BaseActivity() {
     }
 
     private fun handlingResponse() {
-        baseViewModel?.modelResponse?.observe(this, Observer { response ->
-            baseViewModel?.hideProgressDialog()
+        apiViewModel?.modelResponse?.observe(this, Observer { response ->
+            apiViewModel?.hideProgressDialog()
             if (response.success) showResult(response.data!! as UserResponseModel)
             else if (response.error) showError(response.errorMessage)
         })
@@ -150,7 +149,7 @@ class PreferencesActivity : BaseActivity() {
 
     override fun onResume() {
         super.onResume()
-        user = AppPreferences.getUser()
+        user = appPreferences.getUser()
         if (user!!.userDetails.isLeader) {
             searching_for.text = options[user!!.userDetails.loginReason!! - 1]
         }
@@ -178,7 +177,7 @@ class PreferencesActivity : BaseActivity() {
         val state = addresses[0].adminArea
         val country = addresses[0].countryCode
         val postalCode = addresses[0].postalCode.toInt()
-        val user = AppPreferences.getUser()
+        val user = appPreferences.getUser()
 
         val request: MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
@@ -196,8 +195,8 @@ class PreferencesActivity : BaseActivity() {
             "areaCode" to postalCode
         )
         my_location_text.text = ("Current Location (${city}, ${country})")
-        baseViewModel?.showProgressDialog(this)
-        baseViewModel?.editProfile(request)
+        apiViewModel?.showProgressDialog(this)
+        apiViewModel?.editProfile(request)
     }
 
 
@@ -205,7 +204,7 @@ class PreferencesActivity : BaseActivity() {
 
     private fun showResult(userResponse: UserResponseModel) {
         if (userResponse.success) {
-            AppPreferences.saveUser(userResponse)
+            appPreferences.saveUser(userResponse)
             Log.d("info", userResponse.toString())
             userResponse.message?.showToastLong(this)
         } else if (!userResponse.success) {
@@ -216,6 +215,6 @@ class PreferencesActivity : BaseActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        baseViewModel?.clearDisposables()
+        apiViewModel?.clearDisposables()
     }
 }

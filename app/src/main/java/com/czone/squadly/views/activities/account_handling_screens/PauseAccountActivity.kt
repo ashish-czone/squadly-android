@@ -9,7 +9,6 @@ import androidx.lifecycle.Observer
 import com.czone.squadly.response_models.user_response.UserResponseModel
 import kotlinx.android.synthetic.main.activity_pause_account_screen.*
 import com.czone.squadly.R
-import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.showToastLong
 import com.czone.squadly.views.activities.BaseActivity
 
@@ -26,7 +25,7 @@ class PauseAccountActivity : BaseActivity() {
         setContentView(R.layout.activity_pause_account_screen)
         handlingResponse()
 
-        user = AppPreferences.getUser()
+        user = appPreferences.getUser()
         options.add(radio_button1)
         options.add(radio_button2)
         options.add(radio_button3)
@@ -43,11 +42,11 @@ class PauseAccountActivity : BaseActivity() {
                 selectRadio(it, 30 * 24 * 60 * 60)
             }
             radio_button4.setOnClickListener {
-                selectRadio(it, 50000 * 24 * 60 * 60)
+                selectRadio(it, 1200 * 24 * 60 * 60)
             }
 
             pause_account_btn.setOnClickListener {
-                //            AppPreferences.saveState("login_reason", searchingFor.toString())
+                //            appPreferences.saveState("login_reason", searchingFor.toString())
                 if (timeSec == null) {
                     Toast.makeText(this, "Please select a reason", Toast.LENGTH_LONG)
                         .show()
@@ -75,8 +74,8 @@ class PauseAccountActivity : BaseActivity() {
     }
 
     private fun handlingResponse() {
-        baseViewModel?.modelResponse?.observe(this, Observer { response ->
-            baseViewModel?.hideProgressDialog()
+        apiViewModel?.modelResponse?.observe(this, Observer { response ->
+            apiViewModel?.hideProgressDialog()
             if (response.success)
                 showResult(response.data!! as UserResponseModel)
             else
@@ -95,13 +94,13 @@ class PauseAccountActivity : BaseActivity() {
 
     private fun pauseAccount() {
 //        val nameTxt: EditText = findViewById(R.id.input_name)
-        user = AppPreferences.getUser()
+        user = appPreferences.getUser()
         val pauseAccountRequest: MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
             "time_sec" to timeSec.toString()
         )
-        baseViewModel?.showProgressDialog(this)
-        baseViewModel?.pauseAccount(pauseAccountRequest)
+        apiViewModel?.showProgressDialog(this)
+        apiViewModel?.pauseAccount(pauseAccountRequest)
 
         /*disposable =
             ApiService.instance.pauseAccount(pauseAccountRequest)
@@ -116,9 +115,10 @@ class PauseAccountActivity : BaseActivity() {
 
     private fun showResult(userResponse: UserResponseModel) {
         if (userResponse.success) {
-            AppPreferences.saveUser(userResponse)
+            appPreferences.saveUser(userResponse)
             Log.d("info", user.toString())
             userResponse.message?.showToastLong(this)
+            finish()
             // check for this line is need or not
             //startActivity(Intent(this, HomeActivity::class.java))
         } else if (!userResponse.success) showError(userResponse.message)
@@ -127,7 +127,7 @@ class PauseAccountActivity : BaseActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        baseViewModel?.clearDisposables()
+        apiViewModel?.clearDisposables()
     }
 
 }

@@ -7,7 +7,6 @@ import android.widget.*
 import androidx.lifecycle.Observer
 import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.R
-import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.showToastLong
 import com.czone.squadly.views.activities.BaseActivity
 import kotlinx.android.synthetic.main.activity_show_me_screen.*
@@ -23,7 +22,7 @@ class ShowMeActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_show_me_screen)
-        user = AppPreferences.getUser()
+        user = appPreferences.getUser()
         handlingResponse()
 
         options.add(sm_option_1)
@@ -48,7 +47,7 @@ class ShowMeActivity : BaseActivity() {
             }
         } else if (user != null) {
             showme_msg.visibility = View.GONE
-            AppPreferences.onPartnerFetched { partner ->
+            appPreferences.onPartnerFetched { partner ->
                 searchingFor = partner.userDetails.loginReason!!
                 options.forEachIndexed { index, linearLayout ->
                     if (index + 1 == searchingFor) {
@@ -82,8 +81,8 @@ class ShowMeActivity : BaseActivity() {
     }
 
     private fun handlingResponse() {
-        baseViewModel?.modelResponse?.observe(this, Observer {response->
-            baseViewModel?.hideProgressDialog()
+        apiViewModel?.modelResponse?.observe(this, Observer { response->
+            apiViewModel?.hideProgressDialog()
             if(response.success)
                 showResult(response.data!! as UserResponseModel)
             else
@@ -138,14 +137,14 @@ class ShowMeActivity : BaseActivity() {
             return
         }
 //        val nameTxt: EditText = findViewById(R.id.input_name)
-        val user = AppPreferences.getUser()
+        val user = appPreferences.getUser()
         val editProfileRequest: MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
             "login_reason" to searchingFor
         )
 
-        baseViewModel?.showProgressDialog(this)
-        baseViewModel?.editProfile(editProfileRequest)
+        apiViewModel?.showProgressDialog(this)
+        apiViewModel?.editProfile(editProfileRequest)
         /*disposable =
             ApiService.instance.editProfile(editProfileRequest)
                 .subscribeOn(Schedulers.io())
@@ -158,7 +157,7 @@ class ShowMeActivity : BaseActivity() {
 
     private fun showResult(userResponse: UserResponseModel) {
         if (userResponse.success) {
-            AppPreferences.saveUser(userResponse)
+            appPreferences.saveUser(userResponse)
             Log.d("info", userResponse.toString())
             finish()
         } else if (!userResponse.success) {
@@ -170,7 +169,7 @@ class ShowMeActivity : BaseActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        baseViewModel?.clearDisposables()
+        apiViewModel?.clearDisposables()
     }
 
 }

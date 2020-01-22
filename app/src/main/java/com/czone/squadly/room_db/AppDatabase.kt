@@ -4,7 +4,7 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
-import com.czone.squadly.MainApplication
+import com.czone.squadly.MyApplication
 import com.czone.squadly.room_db.daos.ChatsDao
 import com.czone.squadly.room_db.daos.MessagesDao
 import com.czone.squadly.room_db.tables.ChatsModel
@@ -17,19 +17,19 @@ import com.czone.squadly.utils.AppConstants.SQUADLY_DB_NAME
 abstract class AppDatabase : RoomDatabase() {
 
 
-    companion object {
+   /* companion object {
         private var appDatabase: AppDatabase? = null
 
         fun getInstance(): AppDatabase? {
             if (appDatabase == null) {
                 appDatabase = Room.databaseBuilder(
-                    MainApplication.applicationContext(),
+                    MyApplication.applicationContext(),
                     AppDatabase::class.java, SQUADLY_DB_NAME
                 ).build()
             }
             return appDatabase
         }
-    }
+    }*/
 
 
     abstract fun getMessagesDao():MessagesDao

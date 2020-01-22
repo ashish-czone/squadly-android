@@ -8,8 +8,6 @@ import androidx.core.content.ContextCompat
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppConstants.FIREBASE_TOKEN
 import com.czone.squadly.utils.AppConstants.OLD_FIREBASE_TOKEN
-import com.czone.squadly.utils.AppPreferences
-import com.czone.squadly.utils.GlobalCallbacks
 import com.czone.squadly.utils.setColorFilter
 import com.czone.squadly.views.activities.BaseActivity
 import com.google.android.material.tabs.TabLayout
@@ -24,8 +22,8 @@ class HomeActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         handlingFireStoreUpdate(this@HomeActivity)
         setContentView(R.layout.activity_home)
-        if (AppPreferences.getState(FIREBASE_TOKEN) != AppPreferences.getState(OLD_FIREBASE_TOKEN))
-            baseViewModel?.sendFCMTokenToServer(AppPreferences.getState(FIREBASE_TOKEN)!!)
+        if (appPreferences.getState(FIREBASE_TOKEN) != appPreferences.getState(OLD_FIREBASE_TOKEN))
+            apiViewModel?.sendFCMTokenToServer(appPreferences.getState(FIREBASE_TOKEN)!!)
         val sectionsPagerAdapter =
             SectionsPagerAdapter(
                 this,
@@ -126,16 +124,16 @@ class HomeActivity : BaseActivity() {
 
     override fun onResume() {
         super.onResume()
-        if (AppPreferences.getUser() != null) {
-            GlobalCallbacks.getCurrentSquads(AppPreferences.getUser()?.userDetails?._id!!)
-            fireStoreViewModel?.registerWithFireStore(AppPreferences.getUser()?.userDetails?._id!!)
+        if (appPreferences.getUser() != null) {
+           // fireStoreViewModel?.getCurrentSquads(appPreferences.getUser()?.userDetails?._id!!)
+            fireStoreViewModel?.registerWithFireStore(appPreferences.getUser()?.userDetails?._id!!)
         }
     }
 
     override fun onStop() {
         super.onStop()
         fireStoreViewModel?.isSquadListener?.remove()
-        GlobalCallbacks.squadListener?.remove()
+        //fireStoreViewModel?.squadsListener?.remove()
     }
 
 

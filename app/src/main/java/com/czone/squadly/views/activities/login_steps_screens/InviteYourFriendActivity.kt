@@ -7,7 +7,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.*
 import com.czone.squadly.R
-import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.views.activities.BaseActivity
 import kotlinx.android.synthetic.main.activity_invite_your_friend_screen.*
 
@@ -22,7 +21,7 @@ class InviteYourFriendActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_invite_your_friend_screen)
         handlingFireStoreUpdate(this@InviteYourFriendActivity)
-        val user = AppPreferences.getUser()
+        val user = appPreferences.getUser()
         if (user != null) {
             inviteCode = user.userDetails.inviteCode.toString()
            // fireStoreViewModel?.registerWithFireStore(user.userDetails._id)
@@ -31,7 +30,7 @@ class InviteYourFriendActivity : BaseActivity() {
         invite_code.text = user?.userDetails?.inviteCode ?: ""
 
         already_have_code_btn.setOnClickListener {
-            AppPreferences.saveState("invite_code", inviteCode)
+            appPreferences.saveState("invite_code", inviteCode)
             startActivity(Intent(this, EnterInviteCodeActivity::class.java))
         }
 
@@ -62,8 +61,8 @@ class InviteYourFriendActivity : BaseActivity() {
 
     override fun onResume() {
         super.onResume()
-        if (AppPreferences.getUser() != null) {
-            fireStoreViewModel?.registerWithFireStore(AppPreferences.getUser()?.userDetails?._id!!)
+        if (appPreferences.getUser() != null) {
+            fireStoreViewModel?.registerWithFireStore(appPreferences.getUser()?.userDetails?._id!!)
         }
     }
 }

@@ -3,7 +3,6 @@ package com.czone.squadly.room_db.daos
 import androidx.lifecycle.LiveData
 import androidx.room.*
 import com.czone.squadly.room_db.tables.ChatsModel
-import io.reactivex.Flowable
 
 
 @Dao
@@ -47,7 +46,7 @@ interface ChatsDao {
     fun getChats(): LiveData<List<ChatsModel>>
 
     @Query("Select * from Chats where match_id= :matchId")
-    fun getChat(matchId: String): Flowable<ChatsModel>
+    fun getChat(matchId: String): LiveData<ChatsModel>
 
 
     @Query("Select sent from Chats where match_id= :matchId")

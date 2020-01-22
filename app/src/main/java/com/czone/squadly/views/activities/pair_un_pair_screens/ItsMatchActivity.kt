@@ -1,63 +1,55 @@
 package com.czone.squadly.views.activities.pair_un_pair_screens
 
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import com.czone.squadly.R
-import com.czone.squadly.response_models.get_squads_response.SquadData
-import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.views.activities.ConversationActivity
 import com.czone.squadly.utils.Utils
+import com.czone.squadly.views.activities.BaseActivity
 import kotlinx.android.synthetic.main.activity_its_match_screen.*
 
-class ItsMatchActivity : AppCompatActivity() {
+class ItsMatchActivity : BaseActivity() {
 
-    companion object{
-        lateinit var squad: SquadData
-        lateinit var roomId: String
-    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
 
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_its_match_screen)
-//        Utils.showProfilePic(match_squad_user1, "profile_105065694296362", "MALE")
-//        Utils.showProfilePic(match_squad_user2, "profile_105065694296362", "MALE")
-//        Utils.showProfilePic(home_squad_user1, "profile_105065694296362", "MALE")
-//        Utils.showProfilePic(home_squad_user2, "profile_105065694296362", "MALE")
-//
+        val extras = intent.extras
+
 //        return
-        Utils.showProfilePic(match_squad_user1, "profile_"+squad.userData1?.userDetails?.id, squad.userData1?.userDetails?.gender)
-        Utils.showProfilePic(match_squad_user2, "profile_"+squad.userData2?.userDetails?.id, squad.userData2?.userDetails?.gender)
+        Utils.showProfilePic(
+            match_squad_user1,
+            "profile_" + extras?.getString("user1_id"),
+            extras?.getString("user1_gender"),load = true
+        )
+        Utils.showProfilePic(
+            match_squad_user2,
+            "profile_" + extras?.getString("user2_id"),
+            extras?.getString("user2_gender"),load = true
+        )
 
-        val user = AppPreferences.getUser()
-        Utils.showProfilePic(home_squad_user1, "profile_"+user!!.userDetails._id, user.userDetails.gender)
+        val user = appPreferences.getUser()
+        Utils.showProfilePic(
+            home_squad_user1,
+            "profile_" + user!!.userDetails._id,
+            user.userDetails.gender,load = true
+        )
 
-        AppPreferences.onPartnerFetched { partner ->
-            Utils.showProfilePic(home_squad_user2, "profile_"+partner.userDetails._id, partner.userDetails.gender)
+        appPreferences.onPartnerFetched { partner ->
+            Utils.showProfilePic(
+                home_squad_user2,
+                "profile_" + partner.userDetails._id,
+                partner.userDetails.gender,load = true
+            )
         }
 
 
         conversation_btn.setOnClickListener {
-            /*val squadMessage = SquadThread(
-                "",
-                roomId,
-                squad._id,
-                SquadThreadUser(
-                    squad.userData1?.userDetails?.gender!!,
-                    squad.userData1?.userDetails?.name,
-                    squad.userData1?.userDetails?.id
-                ),
-                SquadThreadUser(
-                    squad.userData2?.userDetails?.gender!!,
-                    squad.userData2?.userDetails?.name,
-                    squad.userData2?.userDetails?.id
-                )
-            )*/
             //ConversationActivity.squad = squadMessage
             val intent = Intent(applicationContext, ConversationActivity::class.java)
-            intent.putExtra("via_match_screen",true)
-            intent.putExtra("match_id", roomId)
+            intent.putExtra("via_match_screen", true)
+            intent.putExtra("match_id", extras?.getString("match_id"))
             startActivity(intent)
             finish()
         }

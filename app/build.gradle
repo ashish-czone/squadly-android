@@ -100,4 +100,9 @@ dependencies {
     kapt "android.arch.persistence.room:compiler:1.1.1"
     testImplementation "android.arch.persistence.room:testing:1.1.1"
 
+    // dagger 2
+    implementation 'com.google.dagger:dagger-android:2.20'
+    kapt 'com.google.dagger:dagger-android-processor:2.20'
+    kapt 'com.google.dagger:dagger-compiler:2.20'
+
 }

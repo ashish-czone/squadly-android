@@ -21,9 +21,6 @@ import com.czone.squadly.adapters.MessagesAdapter
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.R
-import com.czone.squadly.room_db.AppDatabase
-import com.czone.squadly.room_db.daos.ChatsDao
-import com.czone.squadly.room_db.daos.MessagesDao
 import com.czone.squadly.room_db.tables.ChatsModel
 import com.czone.squadly.room_db.tables.MessageModel
 import com.czone.squadly.utils.*
@@ -37,11 +34,9 @@ import io.reactivex.schedulers.Schedulers
 class ConversationActivity : BaseActivity() {
 
     private lateinit var layoutManager: LinearLayoutManager
-    private lateinit var chatDao: ChatsDao
-    private lateinit var messagesDao: MessagesDao
     private lateinit var adapter: MessagesAdapter
 
-    private lateinit var roomId: String
+    private lateinit var matchId: String
     private lateinit var user: UserResponseModel
     private lateinit var currentChat: ChatsModel
 
@@ -72,24 +67,25 @@ class ConversationActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_conversation_screen)
         getEmoji()
-        chatDao = AppDatabase.getInstance()?.getChatsDao()!!
-        messagesDao = AppDatabase.getInstance()?.getMessagesDao()!!
-        roomId = intent.getStringExtra("match_id")!!
+        matchId = intent.getStringExtra("match_id")!!
 
         viaItsMatchScreen = intent.getBooleanExtra("via_match_screen", false)
-        databaseViewModel?.getSquad(roomId)?.observe(this, Observer { chat ->
-            currentChat = chat
-            toolbar_title.text = ("${chat.user1!!.first_name} & ${chat.user2!!.first_name}")
-            Utils.showProfilePic(pic3, "profile_" + chat.user1!!.user_id, chat.user1!!.gender)
-            Utils.showProfilePic(pic4, "profile_" + chat.user2!!.user_id, chat.user2!!.gender)
+        appDatabase.getChatsDao().getChat(matchId).observe(this, Observer { chat ->
+            if(chat!=null){
+                currentChat = chat
+                toolbar_title.text = ("${chat.user1!!.first_name} & ${chat.user2!!.first_name}")
+                Utils.showProfilePic(pic3, "profile_" + chat.user1!!.user_id, chat.user1!!.gender)
+                Utils.showProfilePic(pic4, "profile_" + chat.user2!!.user_id, chat.user2!!.gender)
+            }
+
         })
         setSupportActionBar(toolbar_chats)
         supportActionBar?.title = null
-        user = AppPreferences.getUser()!!
+        user = appPreferences.getUser()!!
 
         Utils.showProfilePic(pic1, "profile_" + user.userDetails._id, user.userDetails.gender)
 
-        AppPreferences.onPartnerFetched { partner ->
+        appPreferences.onPartnerFetched { partner ->
             Utils.showProfilePic(
                 pic2,
                 "profile_" + partner.userDetails._id,
@@ -147,8 +143,9 @@ class ConversationActivity : BaseActivity() {
 
     private fun showChatMessages() {
 
-        messagesDao.getMessagesOfSquad(roomId).observe(this, Observer { messageList ->
+        appDatabase.getMessagesDao().getMessagesOfSquad(matchId).observe(this, Observer { messageList ->
             messagesList.clear()
+            Log.i("message_arrived","conversation")
             if (messageList == null) {
                 Log.e("ChatRoomActivity", "Listen failed.")
                 adapter.notifyDataSetChanged()
@@ -161,11 +158,11 @@ class ConversationActivity : BaseActivity() {
             messagesList.addAll(messageList)
             adapter.notifyDataSetChanged()
             layoutManager.scrollToPosition(0)
-            GlobalCallbacks.setChatSeen(roomId)
+            fireStoreViewModel?.setChatSeen(matchId)
         })
 
-        chatDao.getAllMatchIds().observe(this, Observer { matchIdsList ->
-            if (roomId !in matchIdsList)
+        appDatabase.getChatsDao().getAllMatchIds().observe(this, Observer { matchIdsList ->
+            if (matchId !in matchIdsList)
                 finish()
         })
     }
@@ -210,15 +207,15 @@ class ConversationActivity : BaseActivity() {
 
         var disposable: Disposable? = null
         Observable.create<String> { emitter ->
-            chatDao.updateWhenDeleted(
+            appDatabase.getChatsDao().updateWhenDeleted(
                 true,
                 System.currentTimeMillis(),
-                roomId,
+                matchId,
                 "",
                 user.userDetails._id
             )
             emitter.onNext("Chat updated")
-            messagesDao.deleteCurrentChat(roomId)
+            appDatabase.getMessagesDao().deleteCurrentChat(matchId)
             emitter.onNext("Messages deleted")
             emitter.onComplete()
         }.subscribeOn(Schedulers.io())
@@ -266,14 +263,14 @@ class ConversationActivity : BaseActivity() {
         }
         val message = mutableMapOf<String, Any>()
         message["attachmentType"] = 6L
-        message["matchId"] = roomId
+        message["matchId"] = matchId
         message["sendName"] = user.userDetails.name
         message["senderId"] = user.userDetails._id
         message["body"] = input_chat.getTrimmedText()
         message["date"] = System.currentTimeMillis()
         message["msgStatus"] = 0
         input_chat.setText("")
-        GlobalCallbacks.sendMessages(roomId, message)
+        fireStoreViewModel?.sendMessages(matchId, message)
         /*FirebaseFirestore.getInstance()
             .collection("chat_new")
             .document(roomId)
@@ -289,7 +286,7 @@ class ConversationActivity : BaseActivity() {
     }
 
     override fun onBackPressed() {
-        GlobalCallbacks.setChatSeen(roomId)
+        fireStoreViewModel?.setChatSeen(matchId)
         super.onBackPressed()
     }
 

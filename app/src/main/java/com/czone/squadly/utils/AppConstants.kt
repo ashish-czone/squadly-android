@@ -17,6 +17,7 @@ object AppConstants {
     const val SELF = "self"
     const val PARTNER = "partner"
     const val PAGE = "page"
+    const val BASE_URL = "http://squadly-lb-1423946260.us-west-2.elb.amazonaws.com/"
 
     // request codes
     const val CAMERA_PERMISSIONS_RESULT = 101

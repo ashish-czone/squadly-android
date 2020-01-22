@@ -66,5 +66,5 @@ data class UserDetails(
     var userType: String?,
     @SerializedName("work")
     var work: Work?,
-    @SerializedName("pause") var pause: MutableMap<String, Int>?
+    @SerializedName("pause") var pause: MutableMap<String, Long>?
 )

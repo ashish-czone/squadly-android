@@ -2,13 +2,12 @@ package com.czone.squadly.views.activities.login_steps_screens
 
 import android.content.Intent
 import android.graphics.Color
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import com.czone.squadly.R
-import com.czone.squadly.utils.AppPreferences
+import com.czone.squadly.views.activities.BaseActivity
 import kotlinx.android.synthetic.main.activity_select_gender_screen.*
 
-class SelectGenderActivity : AppCompatActivity() {
+class SelectGenderActivity : BaseActivity() {
 
 
     var gender: String? = null
@@ -17,7 +16,7 @@ class SelectGenderActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_select_gender_screen)
-        val user = AppPreferences.getUser()
+        val user = appPreferences.getUser()
 
 
         male_block.setOnClickListener {
@@ -30,7 +29,7 @@ class SelectGenderActivity : AppCompatActivity() {
 
         submit_btn.setOnClickListener {
             user!!.userDetails.gender = gender
-            AppPreferences.saveUser(user)
+            appPreferences.saveUser(user)
             if (user.userDetails.squadId == null) {
                 startActivity(Intent(applicationContext, SearchingForActivity::class.java))
             } else {

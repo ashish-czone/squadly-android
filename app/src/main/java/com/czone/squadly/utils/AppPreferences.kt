@@ -2,14 +2,10 @@ package com.czone.squadly.utils
 
 import android.content.Context.MODE_PRIVATE
 import android.util.Log
-import com.czone.squadly.MainApplication
+import com.czone.squadly.MyApplication
 import com.czone.squadly.response_models.user_response.UserResponseModel
-import com.czone.squadly.api.ApiService
 import com.czone.squadly.utils.AppConstants.SHARED_PREF_NAME
 import com.google.gson.Gson
-import com.google.gson.reflect.TypeToken
-import io.reactivex.android.schedulers.AndroidSchedulers
-import io.reactivex.schedulers.Schedulers
 
 
 object AppPreferences {
@@ -17,10 +13,9 @@ object AppPreferences {
     var gson = Gson()
 
     private val sharedPrefs =
-        MainApplication.applicationContext().getSharedPreferences(SHARED_PREF_NAME, MODE_PRIVATE)
+        MyApplication.applicationContext().getSharedPreferences(SHARED_PREF_NAME, MODE_PRIVATE)
 
-    fun clearSharedPreferences()= sharedPrefs.edit().clear().apply()
-
+    fun clearSharedPreferences() = sharedPrefs.edit().clear().apply()
 
     fun saveState(key: String, value: String) {
         val editor = sharedPrefs.edit()
@@ -32,7 +27,7 @@ object AppPreferences {
         return sharedPrefs.getString(key, "")
     }
 
-    fun saveStateBoolean(key:String,value:Boolean){
+    fun saveStateBoolean(key: String, value: Boolean) {
         val editor = sharedPrefs.edit()
         editor.putBoolean(key, value)
         editor.apply()
@@ -42,19 +37,13 @@ object AppPreferences {
         return sharedPrefs.getBoolean(key, true)
     }
 
-    /*fun clearState(key: String) {
-        val editor = sharedPrefs.edit()
-        editor.remove(key)
-        editor.apply()
-    }*/
-
     fun savePartner(partner: UserResponseModel) {
 
         val jsonString = gson.toJson(partner)
         saveState(AppConstants.PARTNER, jsonString)
     }
 
-    fun getPartner(): UserResponseModel? {
+    private fun getPartner(): UserResponseModel? {
         val json = getState(AppConstants.PARTNER) ?: return null
         return gson.fromJson(json, UserResponseModel::class.java)
 
@@ -75,6 +64,51 @@ object AppPreferences {
         val json = getState(AppConstants.USER) ?: return null
         return gson.fromJson(json, UserResponseModel::class.java)
     }
+
+    fun onPartnerFetched(callback: (UserResponseModel) -> Unit) {
+        val partner = getPartner()
+        if (partner == null) {
+            val user = getUser()
+            val getProfileRequest: MutableMap<String, Any?> = mutableMapOf(
+                "_id" to user?.userDetails?.matchUserId
+            )
+
+           /* var disposable =
+                ApiCallInterface.instance.getProfile(getProfileRequest)
+                    .subscribeOn(Schedulers.io())
+                    .observeOn(AndroidSchedulers.mainThread())
+                    .subscribe(
+                        { result -> showPartnerResult(result, callback) },
+                        { error -> showPartnerError(error.message) }
+                    )*/
+        } else {
+            callback(partner)
+        }
+    }
+
+    private fun showPartnerResult(
+        partnerResponse: UserResponseModel,
+        callback: (UserResponseModel) -> Unit
+    ) {
+        if (partnerResponse.success) {
+            savePartner(partnerResponse)
+            callback(partnerResponse)
+
+        } else if (!partnerResponse.success) {
+            Log.d("error", partnerResponse.message!!)
+        }
+    }
+
+    private fun showPartnerError(error: String?) {
+        Log.e("error", error!!)
+    }
+
+
+    /*fun clearState(key: String) {
+    val editor = sharedPrefs.edit()
+    editor.remove(key)
+    editor.apply()
+}*/
 
     /*fun saveMessage(roomId: String, time: Long) {
         var messages = getMessages()
@@ -109,14 +143,14 @@ object AppPreferences {
         saveState("clearChats", jsonString)
     }*/
 
-    fun getClearChats(): MutableMap<String, Long> {
+    /*fun getClearChats(): MutableMap<String, Long> {
         val json = getState("clearChats")
         if (json == null) {
             return mutableMapOf()
         }
         val mapType = object : TypeToken<MutableMap<String, Long>>() {}.getType()
         return gson.fromJson(json, mapType) ?: mutableMapOf()
-    }
+    }*/
 
 
     /*fun clearUser() {
@@ -126,41 +160,4 @@ object AppPreferences {
     fun clearPartner() {
         clearState("partner")
     }*/
-
-    fun onPartnerFetched(callback: (UserResponseModel) -> Unit) {
-        val partner = getPartner()
-        if (partner == null ) {
-            val user = getUser()
-            val getProfileRequest: MutableMap<String, Any?> = mutableMapOf(
-                "_id" to user?.userDetails?.matchUserId
-            )
-
-            var disposable =
-                ApiService.instance.getProfile(getProfileRequest)
-                    .subscribeOn(Schedulers.io())
-                    .observeOn(AndroidSchedulers.mainThread())
-                    .subscribe(
-                        { result -> showPartnerResult(result, callback) },
-                        { error -> showPartnerError(error.message) }
-                    )
-        } else {
-            callback(partner)
-        }
-    }
-
-    private fun showPartnerResult(partnerResponse: UserResponseModel, callback: (UserResponseModel) -> Unit) {
-        if (partnerResponse.success) {
-            savePartner(partnerResponse)
-            callback(partnerResponse)
-
-        } else if (!partnerResponse.success) {
-            Log.d("error", partnerResponse.message!!)
-        }
-    }
-
-    private fun showPartnerError(error: String?) {
-        Log.e("error", error!!)
-    }
-
-
 }

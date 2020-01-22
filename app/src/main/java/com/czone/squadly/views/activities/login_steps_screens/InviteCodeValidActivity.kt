@@ -5,7 +5,6 @@ import android.os.Bundle
 import androidx.lifecycle.Observer
 import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.R
-import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.views.activities.BaseActivity
 import io.reactivex.disposables.Disposable
 import kotlinx.android.synthetic.main.activity_invite_code_valid.*
@@ -22,7 +21,7 @@ class InviteCodeValidActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_invite_code_valid)
-        user = AppPreferences.getUser()
+        user = appPreferences.getUser()
         handlingResponse()
         codeName = intent.getStringExtra("inviteCodeUser")!!
         inviteCodeName = intent.getStringExtra("inviteCode")!!
@@ -48,8 +47,8 @@ class InviteCodeValidActivity : BaseActivity() {
     }
 
     private fun handlingResponse() {
-        baseViewModel?.modelResponse?.observe(this, Observer { response ->
-            baseViewModel?.hideProgressDialog()
+        apiViewModel?.modelResponse?.observe(this, Observer { response ->
+            apiViewModel?.hideProgressDialog()
             if (response.success) showResult(response.data!! as UserResponseModel)
             else if (response.error) showError(response.errorMessage)
         })
@@ -61,7 +60,7 @@ class InviteCodeValidActivity : BaseActivity() {
             "_id" to user?.userDetails?._id.toString(),
             "invite_code" to intent.getStringExtra("inviteCode")
         )
-        baseViewModel?.showProgressDialog(this)
+        apiViewModel?.showProgressDialog(this)
         /*disposable =
             ApiService.instance.linkUser(linkUserRequest)
                 .subscribeOn(Schedulers.io())
@@ -70,12 +69,12 @@ class InviteCodeValidActivity : BaseActivity() {
                     { result -> showResult(result) },
                     { error -> showError(error.message) }
                 )*/
-        baseViewModel?.linkUser(linkUserRequest)
+        apiViewModel?.linkUser(linkUserRequest)
     }
 
     private fun showResult(responseModel: UserResponseModel){
         if(responseModel.success){
-            AppPreferences.saveUser(responseModel)
+            appPreferences.saveUser(responseModel)
             val intent = Intent(this, OnBoardingCompleteActivity::class.java)
             // set the new task and clear flags
             //intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
@@ -89,7 +88,7 @@ class InviteCodeValidActivity : BaseActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        baseViewModel?.clearDisposables()
+        apiViewModel?.clearDisposables()
     }
 
 

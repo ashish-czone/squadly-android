@@ -10,7 +10,6 @@ import android.util.Log
 import androidx.lifecycle.Observer
 import com.czone.squadly.R
 import com.czone.squadly.response_models.CheckInviteCodeResponse
-import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.showToastLong
 import com.czone.squadly.views.activities.BaseActivity
 import kotlinx.android.synthetic.main.activity_enter_invite_code_screen.*
@@ -66,8 +65,8 @@ class EnterInviteCodeActivity : BaseActivity() {
     }
 
     private fun handlingResponse() {
-        baseViewModel?.modelResponse?.observe(this, Observer { response ->
-            baseViewModel?.hideProgressDialog()
+        apiViewModel?.modelResponse?.observe(this, Observer { response ->
+            apiViewModel?.hideProgressDialog()
             if (response.success) showResult(response.data!! as CheckInviteCodeResponse)
             else if (response.error) response.errorMessage?.showToastLong(this@EnterInviteCodeActivity)
         })
@@ -79,22 +78,13 @@ class EnterInviteCodeActivity : BaseActivity() {
 
 
     private fun checkInviteCode() {
-        val user = AppPreferences.getUser()
+        val user = appPreferences.getUser()
         val checkInviteCodeRequest:MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id,
             "invite_code" to getPinEntry()
         )
-        baseViewModel?.showProgressDialog(this)
-        baseViewModel?.checkInviteCode(checkInviteCodeRequest)
-
-        /*disposable =
-            ApiService.instance.checkInviteCode(checkInviteCodeRequest)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(
-                    { result -> showResult(result) },
-                    { error -> showError(error.message) }
-                )*/
+        apiViewModel?.showProgressDialog(this)
+        apiViewModel?.checkInviteCode(checkInviteCodeRequest)
     }
 
     private fun showResult(response: CheckInviteCodeResponse){
@@ -113,7 +103,7 @@ class EnterInviteCodeActivity : BaseActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        baseViewModel?.clearDisposables()
+        apiViewModel?.clearDisposables()
     }
 }
 

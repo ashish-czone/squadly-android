@@ -1,24 +1,34 @@
 package com.czone.squadly.views.activities.account_handling_screens
 
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import com.czone.squadly.R
 import com.czone.squadly.utils.AppConstants.MATCHES
 import com.czone.squadly.utils.AppConstants.MESSAGES
-import com.czone.squadly.utils.AppPreferences
+import com.czone.squadly.utils.showToastLong
+import com.czone.squadly.views.activities.BaseActivity
 import kotlinx.android.synthetic.main.activity_settings_screen.*
 
-class SettingsActivity : AppCompatActivity() {
+class SettingsActivity : BaseActivity() {
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_settings_screen)
 
+        tv_app_id.text = appPreferences.getUser()?.userDetails?._id
 
         pause_account.setOnClickListener {
-            startActivity(Intent(this, PauseAccountActivity::class.java))
+            val tsLong = System.currentTimeMillis() / 1000
+            val user = appPreferences.getUser()
+            if (user?.userDetails?.pause != null) {
+                val pauseTime = user.userDetails.pause?.get("time")!!
+                if (pauseTime < tsLong)
+                    startActivity(Intent(this, PauseAccountActivity::class.java))
+                else
+                    "Account is Already Paused".showToastLong(this)
+            } else
+                startActivity(Intent(this, PauseAccountActivity::class.java))
         }
 
         delete_account.setOnClickListener {
@@ -29,18 +39,17 @@ class SettingsActivity : AppCompatActivity() {
             onBackPressed()
         }
 
-        matches_switch.isChecked = AppPreferences.getStateBoolean(MATCHES)
-        messages_switch.isChecked = AppPreferences.getStateBoolean(MESSAGES)
+        matches_switch.isChecked = appPreferences.getStateBoolean(MATCHES)
+        messages_switch.isChecked = appPreferences.getStateBoolean(MESSAGES)
 
         matches_switch.setOnCheckedChangeListener { _, isChecked ->
-            AppPreferences.saveStateBoolean(MATCHES,isChecked)
+            appPreferences.saveStateBoolean(MATCHES, isChecked)
         }
 
-        messages_switch.setOnCheckedChangeListener { compoundButton, isChecked ->
-            AppPreferences.saveStateBoolean(MESSAGES,isChecked)
+        messages_switch.setOnCheckedChangeListener { _, isChecked ->
+            appPreferences.saveStateBoolean(MESSAGES, isChecked)
         }
 
-        val user = AppPreferences.getUser()
-        tv_app_id.text = user?.userDetails?._id
+
     }
 }

@@ -9,7 +9,7 @@ import com.czone.squadly.R
 import com.czone.squadly.utils.AppConstants.PAGE
 
 
-class IntroFragment : Fragment() {
+class IntroFragment : BaseFragment() {
 
     private var currentPageNo = 1
 

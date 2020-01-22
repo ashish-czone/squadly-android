@@ -22,7 +22,6 @@ import android.util.Log
 import androidx.appcompat.app.AlertDialog
 import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.R
-import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.views.activities.BaseActivity
 import kotlinx.android.synthetic.main.activity_turn_on_location_screen.*
 import java.io.IOException
@@ -121,8 +120,8 @@ class TurnOnLocationActivity : BaseActivity() {
     }
 
     private fun handlingResponse() {
-        baseViewModel?.modelResponse?.observe(this, Observer { response ->
-            baseViewModel?.hideProgressDialog()
+        apiViewModel?.modelResponse?.observe(this, Observer { response ->
+            apiViewModel?.hideProgressDialog()
             if (response.success) showResult(response.data!! as UserResponseModel)
             else if (response.error) showError(response.errorMessage)
         })
@@ -238,14 +237,14 @@ class TurnOnLocationActivity : BaseActivity() {
             val state = addresses[0].adminArea
             val country = addresses[0].countryCode
             val postalCode = addresses[0].postalCode.toInt()
-            val user = AppPreferences.getUser()
+            val user = appPreferences.getUser()
 //        val codeName = intent.getStringExtra("inviteCodeUser")
 //        val intent = Intent(this, OnboardingCompleteScreen::class.java)
 //        intent.putExtra("inviteCodeUser", codeName)
 //        startActivity(intent)
-//        val user = AppPreferences.getUser()
+//        val user = appPreferences.getUser()
 
-            baseViewModel?.showProgressDialog(this)
+            apiViewModel?.showProgressDialog(this)
             val request: MutableMap<String, Any?> = mutableMapOf(
                 "_id" to user!!.userDetails._id,
                 "login_reason" to user.userDetails.loginReason,
@@ -264,7 +263,7 @@ class TurnOnLocationActivity : BaseActivity() {
                 "country" to country,
                 "areaCode" to postalCode
             )
-            baseViewModel?.onBoarding(request)
+            apiViewModel?.onBoarding(request)
         }
     }
 
@@ -282,7 +281,7 @@ class TurnOnLocationActivity : BaseActivity() {
 
     private fun showResult(userResponse: UserResponseModel) {
         if (userResponse.success) {
-            AppPreferences.saveUser(userResponse)
+            appPreferences.saveUser(userResponse)
             val codeName = intent.getStringExtra("inviteCodeUser")
 //            startActivity(Intent(this, OnboardingCompleteScreen::class.java))
             val intent = Intent(this, InviteYourFriendActivity::class.java)
@@ -301,7 +300,7 @@ class TurnOnLocationActivity : BaseActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        baseViewModel?.clearDisposables()
+        apiViewModel?.clearDisposables()
     }
 
 

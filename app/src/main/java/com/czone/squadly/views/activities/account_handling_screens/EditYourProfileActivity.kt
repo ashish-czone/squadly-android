@@ -72,7 +72,7 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_edit_your_profile_screen)
-        user = AppPreferences.getUser()
+        user = appPreferences.getUser()
         handlingResponse()
         input_name.setText(user!!.userDetails.name)
         input_dob.setText(user!!.userDetails.age.toString())
@@ -82,7 +82,7 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
         input_about.setText(user!!.userDetails.aboutMe)
 //        Picasso.get().load("http://i.imgur.com/DvpvklR.png").into(partner_image)
 
-        AppPreferences.onPartnerFetched { partner ->
+        appPreferences.onPartnerFetched { partner ->
             Utils.showProfilePic(
                 partner_image,
                 "profile_" + partner.userDetails._id,
@@ -161,7 +161,7 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
 
         for ((index, image) in images.withIndex()) {
             if (index == 0) {
-                Utils.showProfilePic(image_selector, image, user?.userDetails?.gender)
+                Utils.showProfilePic(image_selector, image, user?.userDetails?.gender,load = true)
             }
         }
 
@@ -199,8 +199,8 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
 
     private fun handlingResponse() {
 
-        baseViewModel?.modelResponse?.observe(this, Observer { modelResponse ->
-            baseViewModel?.hideProgressDialog()
+        apiViewModel?.modelResponse?.observe(this, Observer { modelResponse ->
+            apiViewModel?.hideProgressDialog()
             if (modelResponse.success) {
                 if (modelResponse.data is FileUploadResponse)
                     showUploadResult(modelResponse.data as FileUploadResponse)
@@ -457,7 +457,7 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
             return
         }
 
-        val user = AppPreferences.getUser()
+        val user = appPreferences.getUser()
 
 
         val editProfileRequest: MutableMap<String, Any?> = mutableMapOf(
@@ -473,8 +473,8 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
             "about_me" to input_about.getTrimmedText(),
             "height" to ""
         )
-        baseViewModel?.showProgressDialog(this)
-        baseViewModel?.editProfile(editProfileRequest)
+        apiViewModel?.showProgressDialog(this)
+        apiViewModel?.editProfile(editProfileRequest)
     }
 
     private fun fileUpload(imagePath: Uri) {
@@ -488,22 +488,22 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
             )
         )
 
-        val user = AppPreferences.getUser()
+        val user = appPreferences.getUser()
         val bucket: RequestBody = RequestBody.create(MultipartBody.FORM, "ng-image")
         val key: RequestBody
 
         if (selectedImageIndex == 0) {
             imageUploadKey = "profile_" + user?.userDetails?._id
             key = RequestBody.create(MultipartBody.FORM, imageUploadKey)
-            Picasso.get().invalidate(Utils.getImageUrl(imageUploadKey))
+            Picasso.get().invalidate(Utils.getOriginalImageUrl(imageUploadKey))
         } else {
             imageUploadKey =
                 "profile_" + user?.userDetails?._id + "_" + System.currentTimeMillis().toString()
             key = RequestBody.create(MultipartBody.FORM, imageUploadKey)
         }
 
-        baseViewModel?.showProgressDialog(this)
-        baseViewModel?.fileUpload(filePart, bucket, key)
+        apiViewModel?.showProgressDialog(this)
+        apiViewModel?.fileUpload(filePart, bucket, key)
         /*disposable =
             ApiService.upload().fileUpload(filePart, bucket, key)
                 .subscribeOn(Schedulers.io())
@@ -530,6 +530,7 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
                     imageUploadKey,
                     user!!.userDetails.gender,
                     false
+                    ,load = true
                 )
             } else {
                 fileUploadResponse.error?.showToastLong(this)
@@ -556,7 +557,7 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
     private fun showResult(userResponse: UserResponseModel) {
 
         if (userResponse.success) {
-            AppPreferences.saveUser(userResponse)
+            appPreferences.saveUser(userResponse)
             Log.d("info", userResponse.toString())
             val resultIntent = Intent()
             setResult(Activity.RESULT_OK, resultIntent)
@@ -572,7 +573,7 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
 //        if (result["success"].asBoolean == true) {
 //
 //            val user: User? = Gson().fromJson(json, User::class.java)
-//            AppPreferences.saveUser(user!!)
+//            appPreferences.saveUser(user!!)
 //            Log.d("info", user.toString())
 //            finish()
 //        } else if (result["success"].asBoolean == false) {
@@ -584,6 +585,6 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
 
     override fun onDestroy() {
         super.onDestroy()
-        baseViewModel?.clearDisposables()
+        apiViewModel?.clearDisposables()
     }
 }

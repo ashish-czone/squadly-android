@@ -9,7 +9,6 @@ import androidx.lifecycle.Observer
 import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.R
 import com.czone.squadly.response_models.FacebookLoginResponse
-import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.Utils
 import com.czone.squadly.views.activities.BaseActivity
 import com.facebook.CallbackManager
@@ -29,6 +28,7 @@ import java.util.*
 class LoginActivity : BaseActivity() {
 
     private var callbackManager: CallbackManager? = null
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -124,8 +124,8 @@ class LoginActivity : BaseActivity() {
     }
 
     private fun handlingResponse() {
-        baseViewModel?.modelResponse?.observe(this, Observer { response ->
-            baseViewModel?.hideProgressDialog()
+        apiViewModel?.modelResponse?.observe(this, Observer { response ->
+            apiViewModel?.hideProgressDialog()
             if (response.success)
                 showResult(response.data!! as UserResponseModel)
             else if (response.error) showError(response.errorMessage)
@@ -134,7 +134,7 @@ class LoginActivity : BaseActivity() {
 
     private fun login(fbUser: FacebookLoginResponse) {
 
-        baseViewModel?.showProgressDialog(this)
+
         val loginRequest: MutableMap<String, Any?> = mutableMapOf(
             "name" to fbUser.name,
             "profile_pic" to fbUser.picture.data.url,
@@ -152,25 +152,18 @@ class LoginActivity : BaseActivity() {
             loginRequest["emailId"] = fbUser.email
         }
 
-        /*disposable =
-            ApiService.instance.login(loginRequest)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(
-                    { result -> showResult(result) },
-                    { error -> showError(error.message) }
-                )*/
-        baseViewModel?.login(loginRequest)
+        apiViewModel?.showProgressDialog(this)
+        apiViewModel?.login(loginRequest)
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        baseViewModel?.clearDisposables()
+        apiViewModel?.clearDisposables()
     }
 
     private fun showResult(userResponse: UserResponseModel) {
         if (userResponse.success) {
-            AppPreferences.saveUser(userResponse)
+            appPreferences.saveUser(userResponse)
             //fireStoreViewModel?.registerWithFireStore(user.userDetails._id)
             FirebaseInstanceId.getInstance().instanceId
                 .addOnCompleteListener(OnCompleteListener { task ->
@@ -182,7 +175,7 @@ class LoginActivity : BaseActivity() {
                     // Get new Instance ID token
                     val token = task.result?.token
                     if (token != null) {
-                        baseViewModel?.sendFCMTokenToServer(token)
+                        apiViewModel?.sendFCMTokenToServer(token)
                     }
                 })
 

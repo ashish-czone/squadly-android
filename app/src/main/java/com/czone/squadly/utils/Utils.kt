@@ -23,9 +23,11 @@ import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.views.activities.starting_screens.HomeActivity
 import com.czone.squadly.views.activities.login_steps_screens.InviteYourFriendActivity
 import com.czone.squadly.views.activities.login_steps_screens.SelectGenderActivity
+import com.squareup.picasso.Callback
 import com.squareup.picasso.MemoryPolicy
 import com.squareup.picasso.NetworkPolicy
 import com.squareup.picasso.Picasso
+import java.lang.Exception
 import java.text.SimpleDateFormat
 import java.util.*
 import kotlin.math.acos
@@ -36,14 +38,15 @@ import kotlin.math.sin
 
 object Utils {
 
+    fun getOriginalImageUrl(key: String) =
+        "https://ng-image.s3-us-west-2.amazonaws.com/ng/profile/$key"
 
-    private var profilePicUpdated = System.currentTimeMillis()
+    fun get25ImageUrl(key: String) = "https://ng-image.s3-us-west-2.amazonaws.com/ng/pix/25_$key"
 
+    fun get40ImageUrl(key: String) = "https://ng-image.s3-us-west-2.amazonaws.com/ng/pix/40_$key"
 
-    fun getImageUrl(key: String): String {
-
-        return "https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/$key"
-    }
+    fun getThumbnailImageUrl(key: String) =
+        "https://ng-image.s3-us-west-2.amazonaws.com/ng/thumb/50_50_$key"
 
     fun showCustomDialog(context: AppCompatActivity, title: String, description: String) {
         //before inflating the custom alert dialog layout, we will get the current activity viewgroup
@@ -124,7 +127,6 @@ object Utils {
     }*/
 
 
-
     fun calculateDistance(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
         val theta = lon1 - lon2
         var dist = sin(deg2rad(lat1)) *
@@ -145,7 +147,6 @@ object Utils {
     private fun rad2deg(rad: Double): Double {
         return (rad * 180.0 / Math.PI)
     }
-
 
 
     fun redirectAfterLogin(user: UserResponseModel, context: Context) {
@@ -170,30 +171,29 @@ object Utils {
         imageView: ImageView,
         url: String?,
         gender: String?,
-        cache: Boolean = true
+        cache: Boolean = true,
+        leastSize: Int = 50,
+        load: Boolean = false
     ) {
+
+        val placeholder =
+            if (gender == "MALE") R.drawable.male_placeholder else R.drawable.female_placeholder
         if (url == null) {
-            if (gender == "MALE") {
-                imageView.setImageResource(R.drawable.male_placeholder)
-            } else {
-                imageView.setImageResource(R.drawable.female_placeholder)
-            }
-
+            imageView.setImageResource(placeholder)
         } else {
-            val placeholder = if (gender == "MALE") R.drawable.male_placeholder else R.drawable.female_placeholder
 
-            if (!cache) {
-                profilePicUpdated = System.currentTimeMillis()
+            val placeHolderUrl = when (leastSize) {
+                25 -> get25ImageUrl(url)
+                40 -> get40ImageUrl(url)
+                else -> getThumbnailImageUrl(url)
             }
-            val newUrl = getImageUrl(url)
 
+            val originalUrl = if (!load) placeHolderUrl else getOriginalImageUrl(url)
 
-            Picasso
-                .get().isLoggingEnabled = true
+            //Picasso.get().isLoggingEnabled = true
             val requestCreator = Picasso
                 .get()
-                .load(newUrl)
-                .resize(300,300) // resizing image to perticular width height 1:1
+                .load(placeHolderUrl)
                 .placeholder(placeholder)
                 .error(placeholder)
 
@@ -204,7 +204,18 @@ object Utils {
             }
             //.networkPolicy(NetworkPolicy.NO_STORE)
             //.memoryPolicy(MemoryPolicy.NO_CACHE, MemoryPolicy.NO_STORE)
-            requestCreator.into(imageView)
+            requestCreator.into(imageView, object : Callback {
+                override fun onSuccess() {
+                    Picasso.get()
+                        .load(originalUrl)
+                        .placeholder(placeholder)
+                        .into(imageView)
+                }
+
+                override fun onError(e: Exception?) {
+                }
+
+            })
         }
     }
 

@@ -10,7 +10,6 @@ import android.os.Bundle
 import android.os.Handler
 import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.R
-import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.Utils
 import com.czone.squadly.views.activities.BaseActivity
 
@@ -37,7 +36,7 @@ class SplashActivity : BaseActivity() {
             Log.e("KeyHash:", Base64.encodeToString(md.digest(), Base64.DEFAULT))
         }
 
-        val user: UserResponseModel? = AppPreferences.getUser()
+        val user: UserResponseModel? = appPreferences.getUser()
         if (user?.userDetails?._id != null) {
             getUserDetailsFromBase()
             //appConstants()
@@ -68,7 +67,7 @@ class SplashActivity : BaseActivity() {
     }
 
     /*private fun handlingResponse() {
-        baseViewModel?.getResponse()?.observe(this, Observer { response ->
+        dummyViewModel?.getResponse()?.observe(this, Observer { response ->
             if (response.success) showResult(response.data!!)
             else if (response.error) showError(response.errorMessage)
         })
@@ -78,7 +77,7 @@ class SplashActivity : BaseActivity() {
         val requestId: MutableMap<String, Any?> = mutableMapOf(
             "_id" to userId
         )
-        //baseViewModel?.getUpdatedDetails(requestId)
+        //dummyViewModel?.getUpdatedDetails(requestId)
         *//*disposable =
             ApiService.instance.getUpdatedUserDetails(getUpdatedUserDetailsRequest)
                 .subscribeOn(Schedulers.io())
@@ -121,18 +120,18 @@ class SplashActivity : BaseActivity() {
         if (json["success"].asBoolean) {
             //Decode result to user and save in state
             val user: UserResponseModel? = Gson().fromJson(json, UserResponseModel::class.java)
-            AppPreferences.saveUser(user!!)
+            appPreferences.saveUser(user!!)
         } else if (!json["success"].asBoolean) {
             Log.d("error", json["message"].toString())
             Toast.makeText(this, json["message"].toString(), Toast.LENGTH_LONG).show()
         }
-       // Utils.redirectAfterLogin(AppPreferences.getUser()!!, this)
+       // Utils.redirectAfterLogin(appPreferences.getUser()!!, this)
         //ApiService.authUser = user
     }*/
 
 
     override fun onDestroy() {
         super.onDestroy()
-        baseViewModel?.clearDisposables()
+        apiViewModel?.clearDisposables()
     }
 }

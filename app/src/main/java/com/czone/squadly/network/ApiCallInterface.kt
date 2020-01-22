@@ -1,8 +1,6 @@
-package com.czone.squadly.api
+package com.czone.squadly.network
 
-import android.content.Intent
-import android.util.Log
-import com.czone.squadly.MainApplication
+
 import com.czone.squadly.response_models.CheckInviteCodeResponse
 import com.czone.squadly.response_models.FileUploadResponse
 import com.czone.squadly.response_models.NormalStatusResponse
@@ -10,14 +8,7 @@ import com.czone.squadly.response_models.SeenSquadResponse
 import com.czone.squadly.response_models.get_squads_response.GetSquadsResponse
 import com.czone.squadly.response_models.user_response.GetUpdatedDetailsResponse
 import com.czone.squadly.response_models.user_response.UserResponseModel
-import com.czone.squadly.utils.AppPreferences
-import com.czone.squadly.views.activities.pair_un_pair_screens.UnPairedActivity
-import io.reactivex.Observable
-import okhttp3.OkHttpClient
-import okhttp3.logging.HttpLoggingInterceptor
-import retrofit2.Retrofit
-import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
-import retrofit2.converter.gson.GsonConverterFactory
+import io.reactivex.Single
 import retrofit2.http.*
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
@@ -25,33 +16,33 @@ import retrofit2.http.POST
 import retrofit2.http.Multipart
 
 
-interface ApiService {
+interface ApiCallInterface {
 
     @Headers("Content-Type: application/json")
     @POST("login")
     fun login(@Body fbUser: MutableMap<String, Any?>):
-            Observable<UserResponseModel>
+            Single<UserResponseModel>
 
     @Headers("Content-Type: application/json")
     @POST("get_updated_userdetails")
     fun getUpdatedUserDetails(
         @Body user: MutableMap<String, Any?>
     ):
-            Observable<GetUpdatedDetailsResponse>
+            Single<GetUpdatedDetailsResponse>
 
 
     @POST("onboarding")
     fun onBoarding(
         @Body user: MutableMap<String, Any?>
     ):
-            Observable<UserResponseModel>
+            Single<UserResponseModel>
 
     @Headers("Content-Type: application/json")
     @POST("link_user")
     fun linkUser(
         @Body user: MutableMap<String, Any?>
     ):
-            Observable<UserResponseModel>
+            Single<UserResponseModel>
 
     /*// no use till now
     @Headers("Content-Type: application/json")
@@ -59,107 +50,116 @@ interface ApiService {
     fun getSquad(
         @Body user: MutableMap<String, Any?>
     ):
-            Observable<JsonObject>*/
+            Single<JsonObject>*/
 
     @Headers("Content-Type: application/json")
     @POST("get_squad")
     fun getSquads(
         @Body user: MutableMap<String, Any?>
     ):
-            Observable<GetSquadsResponse>
+            Single<GetSquadsResponse>
 
 
     @POST("getProfile")
     fun getProfile(
         @Body user: MutableMap<String, Any?>
     ):
-            Observable<UserResponseModel>
+            Single<UserResponseModel>
 
     @Headers("Content-Type: application/json")
     @POST("editProfile")
     fun editProfile(
         @Body user: MutableMap<String, Any?>
     ):
-            Observable<UserResponseModel>
+            Single<UserResponseModel>
 
     @Headers("Content-Type: application/json")
     @POST("checkInviteCode")
     fun checkInviteCode(
         @Body user: MutableMap<String, Any?>
     ):
-            Observable<CheckInviteCodeResponse>
+            Single<CheckInviteCodeResponse>
 
     @Headers("Content-Type: application/json")
     @POST("pause_account")
     fun pauseAccount(
         @Body user: MutableMap<String, Any?>
     ):
-            Observable<UserResponseModel>
+            Single<UserResponseModel>
 
     @Headers("Content-Type: application/json")
     @POST("delete_account")
     fun deleteAccount(
         @Body user: MutableMap<String, Any?>
     ):
-            Observable<NormalStatusResponse>
+            Single<NormalStatusResponse>
 
     /*@Headers("Content-Type: application/json")
     @GET("app_constants")
     fun appConstants():
-            Observable<JsonObject>*/
+            Single<JsonObject>*/
 
     @Headers("Content-Type: application/json")
     @POST("unLinkUser")
     fun unLinkUser(
         @Body user: MutableMap<String, Any?>
     ):
-            Observable<NormalStatusResponse>
+            Single<NormalStatusResponse>
 
     @Headers("Content-Type: application/json")
     @POST("seen_squad")
     fun seenSquad(
         @Body user: MutableMap<String, Any?>
     ):
-            Observable<SeenSquadResponse>
+            Single<SeenSquadResponse>
 
     /*@Headers("Content-Type: application/json")
     @POST("seen_squad")
     fun unseenSquad(
         @Body user:MutableMap<String, Any?>):
-            Observable<JsonObject>*/
+            Single<JsonObject>*/
 
     @Headers("Content-Type: application/json")
     @POST("reportSquad")
     fun reportSquad(
         @Body user: MutableMap<String, Any?>
     ):
-            Observable<NormalStatusResponse>
+            Single<NormalStatusResponse>
 
     @Headers("Content-Type: application/json")
     @POST("leaveSquad")
     fun leaveSquad(
         @Body user: MutableMap<String, Any?>
     ):
-            Observable<NormalStatusResponse>
+            Single<NormalStatusResponse>
 
     @Headers("Content-Type: application/json")
     @POST("saveFcmAccessToken")
     fun saveFcmAccessToken(
         @Body user: MutableMap<String, Any?>
     ):
-            Observable<NormalStatusResponse>
+            Single<NormalStatusResponse>
 
-    @Multipart
+    /*@Multipart
     @POST("fileUpload")
     fun fileUpload(
         @Part filePart: MultipartBody.Part,
         @Part("bucket") bucket: RequestBody,
         @Part("key") key: RequestBody
     ):
-            Observable<FileUploadResponse>
+            Single<FileUploadResponse>*/
 
 
-    companion object {
+    @Multipart
+    @POST("https://face.neargroup.me/fileUpload")
+    fun fileUploadByDagger(
+        @Part filePart: MultipartBody.Part,
+        @Part("bucket") bucket: RequestBody,
+        @Part("key") key: RequestBody
+    ): Single<FileUploadResponse>
+
+
+    /*companion object {
 
         var unpaired: Boolean = false
 
@@ -168,12 +168,12 @@ interface ApiService {
             create("http://squadly-test.us-west-2.elasticbeanstalk.com/")
         }
 
-        fun upload(): ApiService {
+        fun upload(): ApiCallInterface {
             return create("https://face.neargroup.me/")
         }
 
 
-        fun create(baseUrl: String): ApiService {
+        fun create(baseUrl: String): ApiCallInterface {
             val interceptor: HttpLoggingInterceptor = HttpLoggingInterceptor().apply {
                 this.level = HttpLoggingInterceptor.Level.BODY
             }
@@ -203,7 +203,7 @@ interface ApiService {
                     if (code == 423 && !unpaired) {
                         unpaired = true
                         AppPreferences.clearSharedPreferences()
-                        val context = MainApplication.applicationContext()
+                        val context = MyApplication.applicationContext()
                         val intent = Intent(context, UnPairedActivity::class.java)
                         intent.flags =
                             Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
@@ -221,12 +221,11 @@ interface ApiService {
                 .baseUrl(baseUrl)
                 .client(client)
                 .build()
-
-            return retrofit.create(ApiService::class.java)
+            return retrofit.create(ApiCallInterface::class.java)
 
 
         }
-    }
+    }*/
 
 }
 

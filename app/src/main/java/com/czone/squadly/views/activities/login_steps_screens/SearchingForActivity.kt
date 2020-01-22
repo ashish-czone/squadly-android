@@ -2,15 +2,14 @@ package com.czone.squadly.views.activities.login_steps_screens
 
 import android.content.Intent
 import android.graphics.Color
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.View
 import android.widget.*
 import com.czone.squadly.R
-import com.czone.squadly.utils.AppPreferences
+import com.czone.squadly.views.activities.BaseActivity
 import kotlinx.android.synthetic.main.activity_searching_for_screen.*
 
-class SearchingForActivity : AppCompatActivity() {
+class SearchingForActivity : BaseActivity() {
 
 
     private var options: ArrayList<LinearLayout> = ArrayList()
@@ -23,11 +22,11 @@ class SearchingForActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_searching_for_screen)
 
-        val user = AppPreferences.getUser()
+        val user = appPreferences.getUser()
 
         searching_for_submit.setOnClickListener {
             user!!.userDetails.loginReason = searchingFor
-            AppPreferences.saveUser(user)
+            appPreferences.saveUser(user)
             startActivity(Intent(this, SelectAgeActivity::class.java))
         }
 

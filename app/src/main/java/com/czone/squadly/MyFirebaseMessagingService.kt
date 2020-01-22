@@ -18,19 +18,26 @@ import com.czone.squadly.utils.AppConstants.FIREBASE_TOKEN
 import com.czone.squadly.utils.AppConstants.MATCHES
 import com.czone.squadly.utils.AppConstants.MESSAGES
 import com.czone.squadly.utils.AppConstants.OLD_FIREBASE_TOKEN
-import com.czone.squadly.utils.AppPreferences
+import com.czone.squadly.utils.Preferences
 import com.czone.squadly.views.activities.starting_screens.HomeActivity
 import com.czone.squadly.views.activities.starting_screens.SplashActivity
 import java.util.*
+import javax.inject.Inject
 
 
 class MyFirebaseMessagingService : FirebaseMessagingService() {
 
     private val logTag = "MyFirebaseService"
 
+    lateinit var appPreferences: Preferences
+
+    override fun onCreate() {
+        Log.i(logTag,"here for firebase")
+        appPreferences = MyApplication.myApplication.appComponent.getPreferences()
+        super.onCreate()
+    }
+
     override fun onMessageReceived(remoteMessage: RemoteMessage) {
-        // TODO(developer): Handle FCM messages here.
-        // Not getting messages here? See why this may be: https://goo.gl/39bRNJ
         Log.d(logTag, "From: ${remoteMessage.from}")
 
         // Check if message contains a data payload.
@@ -38,7 +45,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             Log.d(logTag, "Message data payload: " + remoteMessage.data)
             if (remoteMessage.data["msgType"] == "messages") {
 
-                if (AppPreferences.getStateBoolean(MESSAGES)) {
+                if (appPreferences.getStateBoolean(MESSAGES)) {
 
                     showNotification(
                         remoteMessage.data["body"],
@@ -50,7 +57,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                     Log.d(logTag, "Message data payload: " + remoteMessage.data["msgType"])
                 }
             } else {
-                if (AppPreferences.getStateBoolean(MATCHES)) {
+                if (appPreferences.getStateBoolean(MATCHES)) {
                     Log.d(logTag, "Message data payload: " + remoteMessage.data["msgType"])
                     showNotification(
                         remoteMessage.data["body"],
@@ -71,7 +78,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         }
 
         //If this is a message of type 'matches'
-        if (AppPreferences.getStateBoolean(MATCHES)) {
+        if (appPreferences.getStateBoolean(MATCHES)) {
             // Check if message contains a notification payload.
             remoteMessage.notification?.let {
                 Log.d(logTag, "Message Notification Body: ${it.body}")
@@ -106,10 +113,11 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     }
 
     override fun onNewToken(token: String) {
-        val currentFirebaseToken = AppPreferences.getState(FIREBASE_TOKEN)
+        Log.i(logTag,"here for firebase2")
+        val currentFirebaseToken = appPreferences.getState(FIREBASE_TOKEN)
         if (currentFirebaseToken != token) {
-            AppPreferences.saveState(OLD_FIREBASE_TOKEN, currentFirebaseToken!!)
-            AppPreferences.saveState(FIREBASE_TOKEN, token)
+            appPreferences.saveState(OLD_FIREBASE_TOKEN, currentFirebaseToken!!)
+            appPreferences.saveState(FIREBASE_TOKEN, token)
         }
     }
 

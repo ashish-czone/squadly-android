@@ -19,7 +19,6 @@ import com.czone.squadly.models.UserPartnerProfileModel
 import com.czone.squadly.utils.AppConstants.EDIT_PROFILE_REQUEST
 import com.czone.squadly.utils.AppConstants.PARTNER
 import com.czone.squadly.utils.AppConstants.SELF
-import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.Utils
 import com.czone.squadly.utils.capFirst
 import com.czone.squadly.views.activities.BaseActivity
@@ -37,7 +36,7 @@ class ViewProfileOfPartnerActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         binding =
             DataBindingUtil.setContentView(this, R.layout.activity_view_profile_of_partner_screen)
-        user = AppPreferences.getUser()
+        user = appPreferences.getUser()
         handlingResponse()
 //        setContentView(R.layout.activity_view_profile_of_partner_screen)
 
@@ -60,7 +59,7 @@ class ViewProfileOfPartnerActivity : BaseActivity() {
             ("${user?.userDetails?.age}, ${user?.userDetails?.gender?.capFirst()}")
 
 
-        AppPreferences.onPartnerFetched { partner ->
+        appPreferences.onPartnerFetched { partner ->
             profile2_text.text = partner.userDetails.name
             profile2_subtext.text =
                 ("${partner.userDetails.age}, ${partner.userDetails.gender?.capFirst()}")
@@ -77,7 +76,7 @@ class ViewProfileOfPartnerActivity : BaseActivity() {
             toggleHighlighted(SELF)
         }
         block_partner.setOnClickListener {
-            AppPreferences.onPartnerFetched { partner ->
+            appPreferences.onPartnerFetched { partner ->
                 viewUser(partner, false)
             }
             toggleHighlighted(PARTNER)
@@ -87,7 +86,7 @@ class ViewProfileOfPartnerActivity : BaseActivity() {
         val request: MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?.matchUserId
         )
-        baseViewModel?.getProfileDetails(request)
+        apiViewModel?.getProfileDetails(request)
 
         toolbar_profile_partner.setNavigationOnClickListener {
             onBackPressed()
@@ -105,8 +104,8 @@ class ViewProfileOfPartnerActivity : BaseActivity() {
     }
 
     private fun handlingResponse() {
-        baseViewModel?.modelResponse?.observe(this, Observer { response ->
-            baseViewModel?.hideProgressDialog()
+        apiViewModel?.modelResponse?.observe(this, Observer { response ->
+            apiViewModel?.hideProgressDialog()
             if (response.success) showResult(response.data!! as UserResponseModel)
         })
     }
@@ -223,7 +222,7 @@ class ViewProfileOfPartnerActivity : BaseActivity() {
 
     private fun showResult(partnerResponse: UserResponseModel) {
         if (partnerResponse.success) {
-            AppPreferences.savePartner(partnerResponse)
+            appPreferences.savePartner(partnerResponse)
         }
     }
 
@@ -231,7 +230,7 @@ class ViewProfileOfPartnerActivity : BaseActivity() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (resultCode == Activity.RESULT_OK && requestCode == EDIT_PROFILE_REQUEST) {
-            user = AppPreferences.getUser()
+            user = appPreferences.getUser()
             viewUser(user!!)
             isEdited = true
         }

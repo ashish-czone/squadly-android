@@ -6,7 +6,6 @@ import android.content.res.Resources
 import android.graphics.Color
 import android.os.Bundle
 import android.util.Log
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -28,26 +27,20 @@ import com.czone.squadly.response_models.get_squads_response.GetSquadsResponse
 import com.czone.squadly.response_models.get_squads_response.UserData
 import com.czone.squadly.utils.AppConstants.PAUSE_TILL
 import com.czone.squadly.utils.AppConstants.PAUSED
-import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.utils.Utils
 import com.czone.squadly.utils.showToastLong
 import com.czone.squadly.views.activities.starting_screens.HomeActivity
 import com.czone.squadly.views.activities.pair_un_pair_screens.ItsMatchActivity
 import com.czone.squadly.views.fragments.BaseFragment
 import com.czone.squadly.views.fragments.dialog_fragments.ReportDialogFragment
-import io.reactivex.disposables.CompositeDisposable
 import kotlinx.android.synthetic.main.fragment_home_try.*
 import kotlinx.android.synthetic.main.layout_empty_home.view.*
 
-/**
- * A simple [Fragment] subclass.
- */
 class HomeTryFragment : BaseFragment() {
 
 
     private var user: UserResponseModel? = null
     private var squads: List<SquadData?>? = mutableListOf()
-    private var compositeDisposable = CompositeDisposable()
     private var currentIndex: Int = 0
     private lateinit var homeActivity: HomeActivity
     private lateinit var binding: FragmentHomeTryBinding
@@ -68,13 +61,13 @@ class HomeTryFragment : BaseFragment() {
         handlingUpdatedData()
         handlingResponse()
         showShimmer()
-        user = AppPreferences.getUser()
+        user = appPreferences.getUser()
         fireStoreViewModel?.getCurrentStatus(user?.userDetails?._id)
     }
 
     private fun handlingResponse() {
 
-        baseViewModel?.modelResponse?.observe(this, Observer { response ->
+        apiViewModel?.modelResponse?.observe(this, Observer { response ->
             hideShimmer()
             if (response.success) {
                 when (response.data) {
@@ -160,10 +153,19 @@ class HomeTryFragment : BaseFragment() {
         report_button.isEnabled = true
         share_button.isEnabled = true
         if (seenSquadResponse.success) {
-            if (seenSquadResponse.isSquadGroup!=null && seenSquadResponse.isSquadGroup!!) {
+            if (seenSquadResponse.isSquadGroup != null && seenSquadResponse.isSquadGroup!!) {
                 val intent = Intent(context, ItsMatchActivity::class.java)
-                ItsMatchActivity.squad = squads?.get(currentIndex)!!
-                ItsMatchActivity.roomId = seenSquadResponse.matchId!!
+                val bundle = Bundle()
+                val user1 = squads?.get(currentIndex)?.userData1?.userDetails
+                val user2 = squads?.get(currentIndex)?.userData2?.userDetails
+                bundle.apply {
+                    putString("user1_id", user1?.id)
+                    putString("user2_id", user2?.id)
+                    putString("user1_gender", user1?.gender)
+                    putString("user2_gender", user2?.gender)
+                    putString("match_id", seenSquadResponse.matchId!!)
+                }
+                intent.putExtras(bundle)
                 startActivity(intent)
             }
             setNewData()
@@ -181,7 +183,7 @@ class HomeTryFragment : BaseFragment() {
         layout_names.layoutParams.height = height - 1
         layout_names.layoutParams.width = width - 5
 
-        user = AppPreferences.getUser()!!
+        user = appPreferences.getUser()!!
 
         like_btn.setOnClickListener {
             if (squads?.isEmpty()!!) {
@@ -285,15 +287,21 @@ class HomeTryFragment : BaseFragment() {
             if (it[PAUSED] as Boolean) {
                 Log.i("is_boarded", "if account paused")
                 paused_account.visibility = View.VISIBLE
+                empty_home.visibility = View.GONE
                 hideSquadLayout()
                 val tsLong = System.currentTimeMillis() / 1000
                 val timeToResume = it[PAUSE_TILL] as Long
                 val remainingTimeInSecs = timeToResume - tsLong
-                val hrs = "${remainingTimeInSecs / 3600}:${(remainingTimeInSecs % 3600) / 60}"
-                empty_home.visibility = View.GONE
-                paused_acnt_sub.text =
-                    ("Your profile won’t be visible to people around you for the next $hrs hours.")
+                if (remainingTimeInSecs < 2678400) // less then 31 days
+                {
+                    val hrs = "${remainingTimeInSecs / 3600}:${(remainingTimeInSecs % 3600) / 60}"
+                    paused_acnt_sub.text =
+                        ("Your profile won’t be visible to people around you for the next $hrs hours.")
+                } else
+                    paused_acnt_sub.text =
+                        ("Your profile won’t be visible to people around you for the next indefinite hours.")
 
+                empty_home.visibility = View.GONE
                 if (user?.userDetails?.isLeader!!) {
                     resume_account_btn.visibility = View.VISIBLE
                     resume_account_btn.setOnClickListener {
@@ -303,7 +311,6 @@ class HomeTryFragment : BaseFragment() {
                 } else {
                     resume_account_btn.visibility = View.GONE
                     if_not_leader.visibility = View.VISIBLE
-
                 }
             } else {
                 Log.i("is_boarded", "if account not paused")
@@ -346,7 +353,7 @@ class HomeTryFragment : BaseFragment() {
             val request: MutableMap<String, Any?> = mutableMapOf(
                 "_id" to user?.userDetails?._id
             )
-            baseViewModel?.getSquads(request)
+            apiViewModel?.getSquads(request)
         } else {
             showSquad()
         }
@@ -504,14 +511,14 @@ class HomeTryFragment : BaseFragment() {
             return
         }
         //val nameTxt: EditText = findViewById(R.id.input_name)
-        //val user = AppPreferences.getUser()
+        //val user = appPreferences.getUser()
         val seenSquadRequest: MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
             "self_squad_id" to user?.userDetails?.squadId.toString(),
             "squad_id" to squads?.get(currentIndex)?._id,
             "action" to "LIKE"
         )
-        baseViewModel?.seenSquad(seenSquadRequest)
+        apiViewModel?.seenSquad(seenSquadRequest)
         /*compositeDisposable.add(
             ApiService.instance.seenSquad(seenSquadRequest)
                 .subscribeOn(Schedulers.io())
@@ -521,7 +528,6 @@ class HomeTryFragment : BaseFragment() {
                     { error -> seenError(error.message) }
                 ))*/
     }
-
 
 
     private fun setNewData() {
@@ -536,7 +542,7 @@ class HomeTryFragment : BaseFragment() {
             return
         }
 //        val nameTxt: EditText = findViewById(R.id.input_name)
-        //val user = AppPreferences.getUser()
+        //val user = appPreferences.getUser()
         val unseenSquadRequest: MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
             "self_squad_id" to user?.userDetails?.squadId.toString(),
@@ -544,7 +550,7 @@ class HomeTryFragment : BaseFragment() {
             "action" to "PASS"
         )
 
-        baseViewModel?.seenSquad(unseenSquadRequest)
+        apiViewModel?.seenSquad(unseenSquadRequest)
         /*compositeDisposable.add(
             ApiService.instance.seenSquad(unseenSquadRequest)
                 .subscribeOn(Schedulers.io())
@@ -625,16 +631,16 @@ class HomeTryFragment : BaseFragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
-        compositeDisposable.clear()
+        apiViewModel?.clearDisposables()
     }
 
     private fun resumeAccount() {
         val pauseAccountRequest: MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
-            "time_sec" to "-1"
+            "time_sec" to -1
         )
         showShimmer()
-        baseViewModel?.pauseAccount(pauseAccountRequest)
+        apiViewModel?.pauseAccount(pauseAccountRequest)
         /*compositeDisposable.add(
             ApiService.instance.pauseAccount(pauseAccountRequest)
                 .subscribeOn(Schedulers.io())
@@ -647,7 +653,7 @@ class HomeTryFragment : BaseFragment() {
 
     private fun showResumeResult(response: UserResponseModel) {
         if (response.success) {
-            AppPreferences.saveUser(response)
+            appPreferences.saveUser(response)
             Log.d("info", user.toString())
             paused_account.visibility = View.GONE
             "Account Resumed".showToastLong(homeActivity)
@@ -658,8 +664,8 @@ class HomeTryFragment : BaseFragment() {
         }
     }
 
-   /* private fun showResumeError(error: String?) {
-        Log.e("error", error!!)
-    }*/
+    /* private fun showResumeError(error: String?) {
+         Log.e("error", error!!)
+     }*/
 
 }

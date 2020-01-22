@@ -96,12 +96,12 @@ class SquadsAdapter(private var squads: ArrayList<ChatsModel>, private val userI
             Utils.showProfilePic(
                 user1_pic,
                 "profile_" + squad.user1!!.user_id,
-                squad.user1!!.gender
+                squad.user1!!.gender,load = true
             )
             Utils.showProfilePic(
                 user2_pic,
                 "profile_" + squad.user2!!.user_id,
-                squad.user2!!.gender
+                squad.user2!!.gender,load = true
             )
 
             itemView.setOnClickListener {

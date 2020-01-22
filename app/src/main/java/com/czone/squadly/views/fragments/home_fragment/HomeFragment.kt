@@ -14,7 +14,7 @@ import com.czone.squadly.views.activities.pair_un_pair_screens.ItsMatchActivity
 import com.czone.squadly.models.Squad
 import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.R
-import com.czone.squadly.api.ApiService
+import com.czone.squadly.network.ApiCallInterface
 import com.czone.squadly.utils.Utils
 import com.google.gson.Gson
 import com.google.gson.JsonObject
@@ -467,15 +467,15 @@ class HomeFragment : Fragment() {
             "action" to "LIKE"
         )
 
-        disposable =
-            ApiService.instance.seenSquad(seenSquadRequest)
+        /*disposable =
+            ApiCallInterface.instance.seenSquad(seenSquadRequest)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
                     { result -> //seenResult(result)
                          },
                     { error -> seenError(error.message) }
-                )
+                )*/
     }
 
     private fun seenResult(json: JsonObject) {
@@ -488,7 +488,7 @@ class HomeFragment : Fragment() {
             if (json["is_squad_group"].asBoolean == true) {
                 var intent = Intent(context, ItsMatchActivity::class.java)
                 //ItsMatchActivity.squad = squads[currentIndex]
-                ItsMatchActivity.roomId = json["match_id"].asString
+                //ItsMatchActivity.roomId = json["match_id"].asString
                 startActivity(intent)
             }
             replaceFragment()

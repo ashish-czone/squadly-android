@@ -10,7 +10,6 @@ import androidx.lifecycle.Observer
 import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.R
 import com.czone.squadly.response_models.NormalStatusResponse
-import com.czone.squadly.utils.AppPreferences
 import com.czone.squadly.views.activities.login_steps_screens.LoginActivity
 import com.czone.squadly.utils.getTrimmedText
 import com.czone.squadly.utils.showToastLong
@@ -29,7 +28,7 @@ class DeleteAccountActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_delete_account_screen)
         handlingResponse()
-        user = AppPreferences.getUser()
+        user = appPreferences.getUser()
         options.add(rb_delete_1)
         options.add(rb_delete_2)
         options.add(rb_delete_3)
@@ -64,7 +63,7 @@ class DeleteAccountActivity : BaseActivity() {
                 } else if (reason == "Other") {
                     reason = input_reason.getTrimmedText()
                 }
-                //            AppPreferences.saveState("login_reason", searchingFor.toString())
+                //            appPreferences.saveState("login_reason", searchingFor.toString())
                 else if (reason == null) {
                     Toast.makeText(this, "Please select a reason", Toast.LENGTH_LONG)
                         .show()
@@ -104,8 +103,8 @@ class DeleteAccountActivity : BaseActivity() {
 
 
     private fun handlingResponse() {
-        baseViewModel?.modelResponse?.observe(this, Observer { response ->
-            baseViewModel?.hideProgressDialog()
+        apiViewModel?.modelResponse?.observe(this, Observer { response ->
+            apiViewModel?.hideProgressDialog()
             if (response.success)
                 showResult(response.data!! as NormalStatusResponse)
             else
@@ -115,25 +114,25 @@ class DeleteAccountActivity : BaseActivity() {
 
     private fun deleteAccount() {
 //        val nameTxt: EditText = findViewById(R.id.input_name)
-        val user = AppPreferences.getUser()
+        val user = appPreferences.getUser()
         val deleteAccountRequest: MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString(),
             "reason" to reason
         )
-        baseViewModel?.showProgressDialog(this)
-        baseViewModel?.deleteAccount(deleteAccountRequest)
+        apiViewModel?.showProgressDialog(this)
+        apiViewModel?.deleteAccount(deleteAccountRequest)
     }
 
     private fun showResult(response: NormalStatusResponse) {
-        if (response.success!!) {
+        if (response.success) {
             Log.d("info", user.toString())
             response.message?.showToastLong(this)
-            AppPreferences.clearSharedPreferences()
+            appPreferences.clearSharedPreferences()
             val intent = Intent(applicationContext, LoginActivity::class.java)
             // set the new task and clear flags
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(intent)
-        } else if (!response.success!!) {
+        } else if (!response.success) {
             Log.d("error", response.message!!)
             response.message?.showToastLong(this)
         }
@@ -142,6 +141,6 @@ class DeleteAccountActivity : BaseActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        baseViewModel?.clearDisposables()
+        apiViewModel?.clearDisposables()
     }
 }
