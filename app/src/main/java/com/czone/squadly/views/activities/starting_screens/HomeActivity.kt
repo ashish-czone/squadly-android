@@ -26,10 +26,10 @@ class HomeActivity : BaseActivity() {
             apiViewModel?.sendFCMTokenToServer(appPreferences.getState(FIREBASE_TOKEN)!!)
         val sectionsPagerAdapter =
             SectionsPagerAdapter(
-                this,
                 supportFragmentManager
             )
         view_pager.adapter = sectionsPagerAdapter
+        view_pager.offscreenPageLimit = 2
         tabs_home.setupWithViewPager(view_pager)
         tabs_home.getTabAt(0)?.setIcon(R.drawable.profile_selector)
         tabs_home.getTabAt(1)?.setIcon(R.drawable.discover_selector)

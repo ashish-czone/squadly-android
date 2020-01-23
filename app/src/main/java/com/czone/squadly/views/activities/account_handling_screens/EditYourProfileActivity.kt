@@ -23,6 +23,7 @@ import androidx.annotation.RequiresApi
 import androidx.core.content.FileProvider
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.ItemTouchHelper
 import com.czone.squadly.R
 import com.czone.squadly.adapters.ProfilePicsGridAdapter
 import com.czone.squadly.listeners.OnPicUploadListener
@@ -35,7 +36,6 @@ import com.czone.squadly.utils.AppConstants.GALLERY_REQUEST_CODE
 import com.czone.squadly.utils.AppConstants.PARTNER
 import com.czone.squadly.views.activities.BaseActivity
 import com.czone.squadly.views.activities.pair_un_pair_screens.UnPairActivity
-import com.squareup.picasso.Picasso
 import com.theartofdev.edmodo.cropper.CropImage
 import okhttp3.MediaType
 import okhttp3.MultipartBody
@@ -86,7 +86,8 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
             Utils.showProfilePic(
                 partner_image,
                 "profile_" + partner.userDetails._id,
-                partner.userDetails.gender
+                partner.userDetails.gender,
+                currentTime = partner.userDetails.updatedAt!!
             )
             partner_name.text = partner.userDetails.name
         }
@@ -144,11 +145,14 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
 
         images.addAll(user!!.userDetails.images)
         mAdapter = ProfilePicsGridAdapter(this, images, user!!.userDetails.gender!!, this)
+        val itemMoveCallback = ItemMoveCallback(mAdapter)
+        val itemTouchHelper = ItemTouchHelper(itemMoveCallback)
 
         /*val callback: ItemTouchHelper.Callback = ItemMoveCallback(mAdapter)
         val touchHelper = ItemTouchHelper(callback)
         touchHelper.attachToRecyclerView(image_recycler_view)*/
         image_recycler_view.adapter = mAdapter
+        itemTouchHelper.attachToRecyclerView(image_recycler_view)
 
         val layoutManager = GridLayoutManager(applicationContext, 2)
         image_recycler_view.layoutManager = layoutManager
@@ -158,13 +162,12 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
         val x = (width - pixels) / 2
         profilePicWrapper.layoutParams.height = x.toInt()
 
-
-        for ((index, image) in images.withIndex()) {
-            if (index == 0) {
-                Utils.showProfilePic(image_selector, image, user?.userDetails?.gender,load = true)
-            }
-        }
-
+        Utils.showProfilePic(
+            image_selector,
+            images[0],
+            user?.userDetails?.gender,
+            currentTime = user?.userDetails?.updatedAt
+        )
         toolbar_edit_profile.setNavigationOnClickListener {
             //NavUtils.navigateUpFromSameTask(this)
             onBackPressed()
@@ -175,12 +178,10 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
     }
 
     private fun checkForEdit() = if (isEdited)
-            true else (input_work.checkWithET(user?.userDetails?.work?.jobProfile)
-                    || input_company.checkWithET(user?.userDetails?.work?.companyName)
-                    || input_school.checkWithET(user?.userDetails?.college?.collegeName)
-                    || input_about.checkWithET(user?.userDetails?.aboutMe))
-
-
+        true else (input_work.checkWithET(user?.userDetails?.work?.jobProfile)
+            || input_company.checkWithET(user?.userDetails?.work?.companyName)
+            || input_school.checkWithET(user?.userDetails?.college?.collegeName)
+            || input_about.checkWithET(user?.userDetails?.aboutMe))
 
 
 //    fun updateImageRecyclerView(){
@@ -209,7 +210,10 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
             } else if (modelResponse.error) {
                 if (modelResponse.data is FileUploadResponse)
                     showUploadResult(modelResponse.data as FileUploadResponse)
-                else modelResponse.errorMessage?.showToastLong(this@EditYourProfileActivity)
+                else {
+                    modelResponse.errorMessage?.showToastLong(this@EditYourProfileActivity)
+                    finish()
+                }
             }
         })
     }
@@ -232,6 +236,10 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
         images.removeAt(position + 1)
         mAdapter.data = images
         mAdapter.notifyDataSetChanged()
+    }
+
+    override fun onImageDrag() {
+        isEdited = true
     }
 
     //
@@ -495,7 +503,6 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
         if (selectedImageIndex == 0) {
             imageUploadKey = "profile_" + user?.userDetails?._id
             key = RequestBody.create(MultipartBody.FORM, imageUploadKey)
-            Picasso.get().invalidate(Utils.getOriginalImageUrl(imageUploadKey))
         } else {
             imageUploadKey =
                 "profile_" + user?.userDetails?._id + "_" + System.currentTimeMillis().toString()
@@ -528,9 +535,7 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
                 Utils.showProfilePic(
                     imageViewSelected,
                     imageUploadKey,
-                    user!!.userDetails.gender,
-                    false
-                    ,load = true
+                    user!!.userDetails.gender
                 )
             } else {
                 fileUploadResponse.error?.showToastLong(this)

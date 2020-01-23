@@ -303,14 +303,14 @@ class HomeFragment : Fragment() {
             lastImage.requestLayout()
             user1_slider_indicator.visibility = View.VISIBLE
         }
-        var adapter: SliderAdapter =
+     /*   var adapter: SliderAdapter =
             SliderAdapter(
                 squad.user1!!.userDetails.images,
                 this.onUser1ImageClick,
                 squad.user1!!.userDetails.gender!!
             )
-
-        user1_slider.adapter = adapter
+*/
+        //user1_slider.adapter = adapter
         user1_slider.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             //override method(s) what you need it
             override fun onPageSelected(position: Int) {
@@ -352,13 +352,13 @@ class HomeFragment : Fragment() {
             lastImage.requestLayout()
             user2_slider_indicator.visibility = View.VISIBLE
         }
-        var adapter2: SliderAdapter =
+        /*var adapter2: SliderAdapter =
             SliderAdapter(
                 squad.user2!!.userDetails.images,
                 this.onUser2ImageClick,
                 squad.user2!!.userDetails.gender!!
-            )
-        user2_slider.adapter = adapter2
+            )*/
+        //user2_slider.adapter = adapter2
 
         user2_slider.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             //override method(s) what you need it

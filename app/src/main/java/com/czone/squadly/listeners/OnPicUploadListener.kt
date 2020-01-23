@@ -7,4 +7,6 @@ interface OnPicUploadListener {
     fun onImageSelection(imageView: ImageView, position: Int)
 
     fun removeImage(position: Int)
+
+    fun onImageDrag()
 }

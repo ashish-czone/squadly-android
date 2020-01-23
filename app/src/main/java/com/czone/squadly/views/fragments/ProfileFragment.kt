@@ -75,7 +75,8 @@ class ProfileFragment : BaseFragment() {
         Utils.showProfilePic(
             self_avatar,
             "profile_" + user?.userDetails?._id,
-            user?.userDetails?.gender,cache = false,load = true
+            user?.userDetails?.gender,
+            currentTime = user?.userDetails?.updatedAt
         )
         profile1_text.text = user?.userDetails?.name
         profile1_subtext.text =
@@ -97,7 +98,8 @@ class ProfileFragment : BaseFragment() {
         Utils.showProfilePic(
             partner_avatar,
             "profile_" + partner.userDetails._id,
-            partner.userDetails.gender,cache = false,load = true
+            partner.userDetails.gender,
+            currentTime = partner.userDetails.updatedAt
         )
         profile2_text.text = partner.userDetails.name
         profile2_subtext.text =
@@ -114,8 +116,8 @@ class ProfileFragment : BaseFragment() {
             Utils.showProfilePic(
                 self_avatar,
                 "profile_" + user?.userDetails?._id,
-                user?.userDetails?.gender,load = true
-            )
+                user?.userDetails?.gender,
+                currentTime = user?.userDetails?.updatedAt)
         }
     }
 

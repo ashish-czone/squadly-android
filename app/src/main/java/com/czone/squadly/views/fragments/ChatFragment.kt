@@ -10,6 +10,7 @@ import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.R
 import com.czone.squadly.adapters.SquadsAdapter
 import com.czone.squadly.room_db.tables.ChatsModel
+import com.czone.squadly.utils.AppConstants.CURRENT_TIME
 import kotlinx.android.synthetic.main.fragment_chat.*
 
 /**
@@ -32,6 +33,8 @@ class ChatFragment : BaseFragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
+        // to get updated images of current chats
+        CURRENT_TIME = System.currentTimeMillis().toString()
         return inflater.inflate(R.layout.fragment_chat, container, false)
     }
 
@@ -42,7 +45,7 @@ class ChatFragment : BaseFragment() {
             user = appPreferences.getUser()!!
             val manager = LinearLayoutManager(activity)
             rv_squads.layoutManager = manager
-            adapter = SquadsAdapter(squadsList,user.userDetails._id)
+            adapter = SquadsAdapter(squadsList, user.userDetails._id)
             rv_squads.adapter = adapter
             //showSquads()
             showCurrentSquads()
@@ -52,7 +55,7 @@ class ChatFragment : BaseFragment() {
 
     private fun showCurrentSquads() {
         //fireStoreViewModel?.getCurrentSquads(user.userDetails._id)
-        appDatabase.getChatsDao().getChats().observe(this, Observer { chatList ->
+        appDatabase.getChatsDao().getChats().observe(viewLifecycleOwner, Observer { chatList ->
 
             if (chatList == null) {
                 rv_squads.visibility = View.GONE
@@ -71,9 +74,9 @@ class ChatFragment : BaseFragment() {
         })
 
 
-        appDatabase.getChatsDao().getSent().observe(this, Observer { chatList->
-            for(i in chatList)
-                fireStoreViewModel?.getSquadChats(i.matchId,i.sent!!)
+        appDatabase.getChatsDao().getSent().observe(viewLifecycleOwner, Observer { chatList ->
+            for (i in chatList)
+                fireStoreViewModel?.getSquadChats(i.matchId, i.sent!!)
         })
     }
 

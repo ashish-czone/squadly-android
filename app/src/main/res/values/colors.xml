@@ -4,7 +4,7 @@
     <color name="colorPrimaryDark">#3434D3</color>
     <color name="colorAccent">#5252C3</color>
     <color name="windowBackground">#F0F2F4</color>
-    <color name="subheading">#333</color>
+    <color name="subheading">#333333</color>
     <color name="white">#ffffff</color>
     <color name="grey">#888</color>
     <color name='light_shade'>#C8CDD2</color>

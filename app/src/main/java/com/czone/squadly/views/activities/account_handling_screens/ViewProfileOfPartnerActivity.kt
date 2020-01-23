@@ -154,7 +154,8 @@ class ViewProfileOfPartnerActivity : BaseActivity() {
             SliderAdapter(
                 user.userDetails.images,
                 null,
-                user.userDetails.gender!!
+                user.userDetails.gender!!,
+                updatedTime = user.userDetails.updatedAt!!
             )
         profilepic.adapter = adapter2
 

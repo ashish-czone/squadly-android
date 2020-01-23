@@ -407,7 +407,8 @@ class HomeTryFragment : BaseFragment() {
             SliderAdapter(
                 squad?.userData1?.userDetails?.images,
                 this.onUser1ImageClick,
-                squad?.userData1?.userDetails?.gender!!
+                squad?.userData1?.userDetails?.gender!!,
+                squad.userData1?.userDetails?.createdAt!!
             )
 
 
@@ -481,7 +482,8 @@ class HomeTryFragment : BaseFragment() {
             SliderAdapter(
                 squad.userData2?.userDetails?.images,
                 this.onUser2ImageClick,
-                squad.userData2?.userDetails?.gender!!
+                squad.userData2?.userDetails?.gender!!,
+                squad.userData2?.userDetails?.createdAt!!
             )
         user2_slider.adapter = adapter2
 

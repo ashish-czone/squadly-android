@@ -13,7 +13,7 @@
             android:paddingTop="@dimen/_3sdp"
             android:paddingEnd="@dimen/_12sdp"
             android:paddingBottom="@dimen/_3sdp"
-            android:textColor="#333333"
+            android:textColor="@color/subheading"
             android:layout_gravity="center"
             android:layout_margin="@dimen/_8sdp"
             android:background="@drawable/bg_round_time_white"
@@ -50,7 +50,7 @@
                     android:layout_marginEnd="@dimen/_1sdp"
                     android:weightSum="1">
 
-                <androidx.emoji.widget.EmojiAppCompatTextView
+                <com.vanniktech.emoji.EmojiTextView
                         android:id="@+id/chat_message"
                         android:layout_width="wrap_content"
                         android:layout_height="0dp"

@@ -21,26 +21,28 @@ class ItsMatchActivity : BaseActivity() {
         Utils.showProfilePic(
             match_squad_user1,
             "profile_" + extras?.getString("user1_id"),
-            extras?.getString("user1_gender"),load = true
+            extras?.getString("user1_gender")
         )
         Utils.showProfilePic(
             match_squad_user2,
             "profile_" + extras?.getString("user2_id"),
-            extras?.getString("user2_gender"),load = true
+            extras?.getString("user2_gender")
         )
 
         val user = appPreferences.getUser()
         Utils.showProfilePic(
             home_squad_user1,
             "profile_" + user!!.userDetails._id,
-            user.userDetails.gender,load = true
+            user.userDetails.gender,
+            currentTime = user.userDetails.updatedAt
         )
 
         appPreferences.onPartnerFetched { partner ->
             Utils.showProfilePic(
                 home_squad_user2,
                 "profile_" + partner.userDetails._id,
-                partner.userDetails.gender,load = true
+                partner.userDetails.gender,
+                currentTime = partner.userDetails.updatedAt
             )
         }
 

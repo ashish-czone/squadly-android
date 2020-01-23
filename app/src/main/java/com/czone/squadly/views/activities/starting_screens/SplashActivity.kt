@@ -15,7 +15,7 @@ import com.czone.squadly.views.activities.BaseActivity
 
 @Suppress("DEPRECATION")
 class SplashActivity : BaseActivity() {
-    
+
 
     @SuppressLint("PackageManagerGetSignatures")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -24,6 +24,7 @@ class SplashActivity : BaseActivity() {
         //handlingResponse()
         val handler = Handler()
         // key hash code is available here
+       // CURRENT_TIME = System.currentTimeMillis().toString()
         val info =
             packageManager.getPackageInfo(
                 applicationContext.packageName,
@@ -41,24 +42,23 @@ class SplashActivity : BaseActivity() {
             getUserDetailsFromBase()
             //appConstants()
             handler.postDelayed({
-                if(!isFinishing) {
+                if (!isFinishing) {
                     Utils.redirectAfterLogin(user, this)
                     finish()
                 }
-            },4000)
-        }
-        else {
+            }, 4000)
+        } else {
             handler.postDelayed({
                 //if (!ApiService.unpaired) {
-                    if (user?.userDetails?._id == null) {
-                        val intent = Intent(this, MainActivity::class.java)
-                        startActivity(intent)
-                        finish()
-                    } /*else {
+                if (user?.userDetails?._id == null) {
+                    val intent = Intent(this, MainActivity::class.java)
+                    startActivity(intent)
+                    finish()
+                } /*else {
                         Utils.redirectAfterLogin(user, this)
                     }
                     finish()*/
-              //  }
+                //  }
 
             }, 2000)
         }
@@ -116,18 +116,18 @@ class SplashActivity : BaseActivity() {
      }*/
 
 
-   /* private fun showResult(json: JsonObject) {
-        if (json["success"].asBoolean) {
-            //Decode result to user and save in state
-            val user: UserResponseModel? = Gson().fromJson(json, UserResponseModel::class.java)
-            appPreferences.saveUser(user!!)
-        } else if (!json["success"].asBoolean) {
-            Log.d("error", json["message"].toString())
-            Toast.makeText(this, json["message"].toString(), Toast.LENGTH_LONG).show()
-        }
-       // Utils.redirectAfterLogin(appPreferences.getUser()!!, this)
-        //ApiService.authUser = user
-    }*/
+    /* private fun showResult(json: JsonObject) {
+         if (json["success"].asBoolean) {
+             //Decode result to user and save in state
+             val user: UserResponseModel? = Gson().fromJson(json, UserResponseModel::class.java)
+             appPreferences.saveUser(user!!)
+         } else if (!json["success"].asBoolean) {
+             Log.d("error", json["message"].toString())
+             Toast.makeText(this, json["message"].toString(), Toast.LENGTH_LONG).show()
+         }
+        // Utils.redirectAfterLogin(appPreferences.getUser()!!, this)
+         //ApiService.authUser = user
+     }*/
 
 
     override fun onDestroy() {

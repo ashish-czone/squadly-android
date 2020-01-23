@@ -31,7 +31,7 @@
                 app:layout_constraintTop_toTopOf="parent"
                 app:max="80"
                 app:min="16"
-                app:selectedTextColor="#333333"
+                app:selectedTextColor="@color/subheading"
                 app:textColor="#66333333"
                 app:textSize="@dimen/_22sdp"
                 app:wheelItemCount="5"

@@ -2,15 +2,18 @@ package com.czone.squadly.adapters
 
 import android.content.Context
 import android.content.res.Resources
+import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.czone.squadly.R
 import com.czone.squadly.listeners.OnPicUploadListener
+import com.czone.squadly.utils.ItemMoveCallback
 import com.czone.squadly.utils.Utils
 import kotlinx.android.extensions.LayoutContainer
 import kotlinx.android.synthetic.main.cardview_row.*
+import java.util.*
 
 
 class ProfilePicsGridAdapter(
@@ -19,7 +22,8 @@ class ProfilePicsGridAdapter(
     private val userGender: String,
     private var onPicUploadListener: OnPicUploadListener
 ) :
-    RecyclerView.Adapter<ProfilePicsGridAdapter.MyViewHolder>() {
+    RecyclerView.Adapter<ProfilePicsGridAdapter.MyViewHolder>(),
+    ItemMoveCallback.ItemTouchHelperContract {
 
     inner class MyViewHolder(override val containerView: View) :
         RecyclerView.ViewHolder(containerView), LayoutContainer
@@ -46,7 +50,11 @@ class ProfilePicsGridAdapter(
         // Correct logic
         when {
             position < data.lastIndex -> {
-                Utils.showProfilePic(holder.image_holder, data[position + 1], userGender)
+                Utils.showProfilePic(
+                    holder.image_holder,
+                    data[position + 1],
+                    userGender
+                )
                 holder.removeBtn.visibility = View.VISIBLE
             }
             position == data.lastIndex -> {
@@ -69,7 +77,6 @@ class ProfilePicsGridAdapter(
 
         holder.item.layoutParams.height = height.toInt()
         holder.item.layoutParams.width = height.toInt()
-
     }
 
 
@@ -78,10 +85,9 @@ class ProfilePicsGridAdapter(
     }
 
     // try this code when needed
-
-    /*override fun onRowMoved(fromPosition: Int, toPosition: Int) {
-        val frmPosition = fromPosition+1
-        val tPosition = toPosition+1
+    override fun onRowMoved(fromPosition: Int, toPosition: Int) {
+        val frmPosition = fromPosition + 1
+        val tPosition = toPosition + 1
         if (frmPosition < tPosition) {
             for (i in frmPosition until tPosition) {
                 Collections.swap(data, i, i + 1)
@@ -92,6 +98,7 @@ class ProfilePicsGridAdapter(
             }
         }
         notifyItemMoved(fromPosition, toPosition)
+        onPicUploadListener.onImageDrag()
     }
 
     override fun onRowSelected(myViewHolder: MyViewHolder) {
@@ -102,5 +109,5 @@ class ProfilePicsGridAdapter(
     override fun onRowClear(myViewHolder: MyViewHolder) {
         myViewHolder.containerView.setBackgroundColor(Color.WHITE)
 
-    }*/
+    }
 }

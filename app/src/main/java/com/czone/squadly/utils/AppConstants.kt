@@ -4,6 +4,7 @@ object AppConstants {
 
     // shared preferences name
     const val SHARED_PREF_NAME = "com.squadly"
+    var CURRENT_TIME = ""  // version code for glide changes after net connection availability
 
     // constant keys for shared preferences
     const val OLD_FIREBASE_TOKEN = "old_firebase_token"
@@ -31,8 +32,6 @@ object AppConstants {
     const val PAUSED = "paused"
     const val PAUSE_TILL = "pause_till"
     const val SQUAD_ID = "squad_id"
-    const val SQUAD = "squad"
-    const val CHAT_THREADS = "chat_threads"
     const val CHATS ="chats"
     const val DATE = "date"
     const val CHAT_DATA = "chatdata"

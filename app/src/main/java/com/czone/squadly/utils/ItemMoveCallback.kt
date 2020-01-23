@@ -1,6 +1,5 @@
 
 package com.czone.squadly.utils
-/*
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.ItemTouchHelper
 import com.czone.squadly.adapters.ProfilePicsGridAdapter
@@ -27,7 +26,7 @@ class ItemMoveCallback(private val mAdapter: ProfilePicsGridAdapter) : ItemTouch
     ): Int {
 
         val dragFlags = ItemTouchHelper.UP or ItemTouchHelper.DOWN or ItemTouchHelper.START or ItemTouchHelper.END
-        return ItemTouchHelper.Callback.makeMovementFlags(dragFlags, 0)
+        return makeMovementFlags(dragFlags, 0)
     }
 
 
@@ -36,12 +35,11 @@ class ItemMoveCallback(private val mAdapter: ProfilePicsGridAdapter) : ItemTouch
         recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder,
         target: RecyclerView.ViewHolder
     ): Boolean {
-        if(mAdapter.data.lastIndex > viewHolder.adapterPosition && mAdapter.data.lastIndex > target.adapterPosition){
+        return if(mAdapter.data.lastIndex > viewHolder.adapterPosition
+            && mAdapter.data.lastIndex > target.adapterPosition){
             mAdapter.onRowMoved(viewHolder.adapterPosition, target.adapterPosition)
-            return true
-        }else{
-            return false
-        }
+            true
+        }else false
 
     }
 
@@ -55,9 +53,9 @@ class ItemMoveCallback(private val mAdapter: ProfilePicsGridAdapter) : ItemTouch
             if (viewHolder is ProfilePicsGridAdapter.MyViewHolder) {
                 val myViewHolder = viewHolder as ProfilePicsGridAdapter.MyViewHolder?
                 mAdapter.onRowSelected(myViewHolder!!)
-                viewHolder.rowView.clipToOutline = true
-                viewHolder.rowView.alpha = 0.5f
-                viewHolder.rowView.setBackgroundResource(R.drawable.image_card_bg)
+                viewHolder.containerView.clipToOutline = true
+                viewHolder.containerView.alpha = 0.5f
+                viewHolder.containerView.setBackgroundResource(R.drawable.image_card_bg)
             }
 
         }
@@ -73,9 +71,9 @@ class ItemMoveCallback(private val mAdapter: ProfilePicsGridAdapter) : ItemTouch
 
         if (viewHolder is ProfilePicsGridAdapter.MyViewHolder) {
             mAdapter.onRowClear(viewHolder)
-            viewHolder.rowView.clipToOutline = true
-            viewHolder.rowView.alpha = 1.0f
-            viewHolder.rowView.setBackgroundResource(R.drawable.image_card_bg)
+            viewHolder.containerView.clipToOutline = true
+            viewHolder.containerView.alpha = 1.0f
+            viewHolder.containerView.setBackgroundResource(R.drawable.image_card_bg)
         }
     }
 
@@ -87,4 +85,4 @@ class ItemMoveCallback(private val mAdapter: ProfilePicsGridAdapter) : ItemTouch
 
     }
 
-}*/
+}

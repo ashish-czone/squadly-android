@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import com.czone.squadly.R
 import com.czone.squadly.room_db.tables.MessageModel
+import com.czone.squadly.utils.AppConstants.CURRENT_TIME
 import com.czone.squadly.utils.Utils
 import com.czone.squadly.utils.showTime
 import kotlinx.android.extensions.LayoutContainer
@@ -20,7 +21,8 @@ import java.util.*
 class MessagesAdapter(
     private var chatsList: List<MessageModel>,
     private val userId: String,
-    private val matchUserId: String
+    private val matchUserId: String,
+    private val partnerUpdatedAt:String
 ) :
     RecyclerView.Adapter<MessagesAdapter.ChatViewHolder>() {
 
@@ -95,13 +97,19 @@ class MessagesAdapter(
                     || current_time.visibility == View.VISIBLE
                 ) {
                     chat_sender_name.text = chat.sendName?.split(" ")?.get(0) ?: ""
-                    Utils.showProfilePic(chat_sender_pic, "profile_" + chat.senderId, "MALE")
+
                     chat_sender_name.visibility = View.VISIBLE
                     chat_sender_pic.visibility = View.VISIBLE
                     if (chat.senderId == matchUserId)
+                    {
+                        Utils.showProfilePic(chat_sender_pic, "profile_" + chat.senderId, "MALE",currentTime = partnerUpdatedAt)
                         chat_sender_name.setTextColor(Color.parseColor("#FE70A2"))
+                    }
                     else
+                    {
+                        Utils.showProfilePic(chat_sender_pic, "profile_" + chat.senderId, "MALE",currentTime = CURRENT_TIME)
                         chat_sender_name.setTextColor(Color.parseColor("#5252C3"))
+                    }
                 } else {
                     chat_sender_name.visibility = View.GONE
                     chat_sender_pic.visibility = View.INVISIBLE

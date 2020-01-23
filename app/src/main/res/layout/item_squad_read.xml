@@ -4,9 +4,9 @@
         xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="@drawable/bg_white_ripple"
         android:clickable="true"
         android:focusable="true"
-        android:background="@drawable/bg_white_ripple"
         android:orientation="vertical">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -43,7 +43,7 @@
                 app:layout_constraintTop_toTopOf="parent" />
 
 
-        <androidx.emoji.widget.EmojiAppCompatTextView
+        <com.vanniktech.emoji.EmojiTextView
                 android:id="@+id/chat_message"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -66,9 +66,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                >
-
+                app:layout_constraintTop_toTopOf="parent">
 
 
             <FrameLayout
@@ -94,14 +92,15 @@
                         android:layout_gravity="end"
                         android:scaleType="centerCrop" />
             </FrameLayout>
+
             <androidx.appcompat.widget.AppCompatImageView
                     android:id="@+id/red_dot"
-                    android:elevation="@dimen/_3sdp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="top|end"
                     android:layout_margin="@dimen/_3sdp"
-                    android:background="@drawable/round_icon" />
+                    android:background="@drawable/round_icon"
+                    android:elevation="@dimen/_3sdp" />
         </FrameLayout>
 
         <TextView

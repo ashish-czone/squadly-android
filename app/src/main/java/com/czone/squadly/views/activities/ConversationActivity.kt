@@ -24,6 +24,7 @@ import com.czone.squadly.R
 import com.czone.squadly.room_db.tables.ChatsModel
 import com.czone.squadly.room_db.tables.MessageModel
 import com.czone.squadly.utils.*
+import com.czone.squadly.utils.AppConstants.CURRENT_TIME
 import com.vanniktech.emoji.EmojiPopup
 import io.reactivex.Observable
 import io.reactivex.android.schedulers.AndroidSchedulers
@@ -37,6 +38,7 @@ class ConversationActivity : BaseActivity() {
     private lateinit var adapter: MessagesAdapter
 
     private lateinit var matchId: String
+    private lateinit var partnerUpdatedAt: String
     private lateinit var user: UserResponseModel
     private lateinit var currentChat: ChatsModel
 
@@ -71,11 +73,21 @@ class ConversationActivity : BaseActivity() {
 
         viaItsMatchScreen = intent.getBooleanExtra("via_match_screen", false)
         appDatabase.getChatsDao().getChat(matchId).observe(this, Observer { chat ->
-            if(chat!=null){
+            if (chat != null) {
                 currentChat = chat
                 toolbar_title.text = ("${chat.user1!!.first_name} & ${chat.user2!!.first_name}")
-                Utils.showProfilePic(pic3, "profile_" + chat.user1!!.user_id, chat.user1!!.gender)
-                Utils.showProfilePic(pic4, "profile_" + chat.user2!!.user_id, chat.user2!!.gender)
+                Utils.showProfilePic(
+                    pic3,
+                    "profile_" + chat.user1!!.user_id,
+                    chat.user1!!.gender,
+                    currentTime = CURRENT_TIME
+                )
+                Utils.showProfilePic(
+                    pic4,
+                    "profile_" + chat.user2!!.user_id,
+                    chat.user2!!.gender,
+                    currentTime = CURRENT_TIME
+                )
             }
 
         })
@@ -83,13 +95,21 @@ class ConversationActivity : BaseActivity() {
         supportActionBar?.title = null
         user = appPreferences.getUser()!!
 
-        Utils.showProfilePic(pic1, "profile_" + user.userDetails._id, user.userDetails.gender)
+        Utils.showProfilePic(
+            pic1,
+            "profile_" + user.userDetails._id,
+            user.userDetails.gender,
+            currentTime = user.userDetails.updatedAt!!
+        )
 
         appPreferences.onPartnerFetched { partner ->
+
+            partnerUpdatedAt = partner.userDetails.updatedAt!!
             Utils.showProfilePic(
                 pic2,
                 "profile_" + partner.userDetails._id,
-                partner.userDetails.gender
+                partner.userDetails.gender,
+                currentTime = partnerUpdatedAt
             )
         }
 
@@ -125,7 +145,12 @@ class ConversationActivity : BaseActivity() {
         layoutManager.reverseLayout = true
         rv_messages.layoutManager = layoutManager
         adapter =
-            MessagesAdapter(messagesList, user.userDetails._id, user.userDetails.matchUserId!!)
+            MessagesAdapter(
+                messagesList,
+                user.userDetails._id,
+                user.userDetails.matchUserId!!,
+                partnerUpdatedAt
+            )
         rv_messages.adapter = adapter
         rv_messages.addOnLayoutChangeListener { _, _, _, _, bottom,
                                                 _, _, _, oldBottom ->
@@ -143,23 +168,24 @@ class ConversationActivity : BaseActivity() {
 
     private fun showChatMessages() {
 
-        appDatabase.getMessagesDao().getMessagesOfSquad(matchId).observe(this, Observer { messageList ->
-            messagesList.clear()
-            Log.i("message_arrived","conversation")
-            if (messageList == null) {
-                Log.e("ChatRoomActivity", "Listen failed.")
+        appDatabase.getMessagesDao().getMessagesOfSquad(matchId)
+            .observe(this, Observer { messageList ->
+                messagesList.clear()
+                Log.i("message_arrived", "conversation")
+                if (messageList == null) {
+                    Log.e("ChatRoomActivity", "Listen failed.")
+                    adapter.notifyDataSetChanged()
+                    return@Observer
+                }
+                if (messageList.isEmpty()) {
+                    adapter.notifyDataSetChanged()
+                    return@Observer
+                }
+                messagesList.addAll(messageList)
                 adapter.notifyDataSetChanged()
-                return@Observer
-            }
-            if (messageList.isEmpty()) {
-                adapter.notifyDataSetChanged()
-                return@Observer
-            }
-            messagesList.addAll(messageList)
-            adapter.notifyDataSetChanged()
-            layoutManager.scrollToPosition(0)
-            fireStoreViewModel?.setChatSeen(matchId)
-        })
+                layoutManager.scrollToPosition(0)
+                fireStoreViewModel?.setChatSeen(matchId)
+            })
 
         appDatabase.getChatsDao().getAllMatchIds().observe(this, Observer { matchIdsList ->
             if (matchId !in matchIdsList)

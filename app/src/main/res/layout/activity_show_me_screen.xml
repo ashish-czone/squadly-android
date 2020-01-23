@@ -161,7 +161,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/_5sdp"
                             android:text="@string/option2b"
-                            android:textColor="#333"
+                            android:textColor="@color/subheading"
                             android:textSize="@dimen/_10sdp" />
                 </LinearLayout>
 
@@ -215,7 +215,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/_5sdp"
                             android:text="@string/option3b"
-                            android:textColor="#333"
+                            android:textColor="@color/subheading"
                             android:textSize="@dimen/_10sdp" />
                 </LinearLayout>
 
@@ -268,7 +268,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/_5sdp"
                             android:text="@string/option4b"
-                            android:textColor="#333"
+                            android:textColor="@color/subheading"
                             android:textSize="@dimen/_10sdp" />
                 </LinearLayout>
 

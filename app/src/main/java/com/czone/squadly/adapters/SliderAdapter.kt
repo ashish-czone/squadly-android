@@ -13,7 +13,8 @@ import com.czone.squadly.utils.Utils
 class SliderAdapter(
     private val data: List<String?>?,
     private var callback: (() -> Unit)?,
-    private var gender: String
+    private var gender: String,
+    private val updatedTime:String
 ) :
     RecyclerView.Adapter<SliderAdapter.MyViewHolder>() {
 
@@ -39,7 +40,7 @@ class SliderAdapter(
 
     override fun onBindViewHolder(viewHolder: MyViewHolder, position: Int) {
         //holder.mTitle.text = data[position]
-        Utils.showProfilePic(viewHolder.imageViewBackground, data?.get(position), gender,load = true)
+        Utils.showProfilePic(viewHolder.imageViewBackground, data?.get(position), gender,currentTime = updatedTime)
     }
 
 

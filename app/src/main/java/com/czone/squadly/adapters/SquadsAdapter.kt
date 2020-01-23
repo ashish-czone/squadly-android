@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.DiffUtil
 import com.czone.squadly.views.activities.ConversationActivity
 import com.czone.squadly.R
 import com.czone.squadly.room_db.tables.ChatsModel
+import com.czone.squadly.utils.AppConstants.CURRENT_TIME
 import com.czone.squadly.utils.DiffUtilsForChats
 import com.czone.squadly.utils.Utils
 import kotlinx.android.extensions.LayoutContainer
@@ -96,12 +97,12 @@ class SquadsAdapter(private var squads: ArrayList<ChatsModel>, private val userI
             Utils.showProfilePic(
                 user1_pic,
                 "profile_" + squad.user1!!.user_id,
-                squad.user1!!.gender,load = true
+                squad.user1!!.gender,currentTime = CURRENT_TIME
             )
             Utils.showProfilePic(
                 user2_pic,
                 "profile_" + squad.user2!!.user_id,
-                squad.user2!!.gender,load = true
+                squad.user2!!.gender,currentTime = CURRENT_TIME
             )
 
             itemView.setOnClickListener {

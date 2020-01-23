@@ -18,16 +18,15 @@ import android.view.ViewGroup
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
+import com.bumptech.glide.Glide
+import com.bumptech.glide.load.engine.DiskCacheStrategy
+import com.bumptech.glide.request.RequestOptions
+import com.bumptech.glide.signature.ObjectKey
 import com.czone.squadly.*
 import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.views.activities.starting_screens.HomeActivity
 import com.czone.squadly.views.activities.login_steps_screens.InviteYourFriendActivity
 import com.czone.squadly.views.activities.login_steps_screens.SelectGenderActivity
-import com.squareup.picasso.Callback
-import com.squareup.picasso.MemoryPolicy
-import com.squareup.picasso.NetworkPolicy
-import com.squareup.picasso.Picasso
-import java.lang.Exception
 import java.text.SimpleDateFormat
 import java.util.*
 import kotlin.math.acos
@@ -38,14 +37,11 @@ import kotlin.math.sin
 
 object Utils {
 
-    fun getOriginalImageUrl(key: String) =
+    private fun getOriginalImageUrl(key: String) =
         "https://ng-image.s3-us-west-2.amazonaws.com/ng/profile/$key"
 
-    fun get25ImageUrl(key: String) = "https://ng-image.s3-us-west-2.amazonaws.com/ng/pix/25_$key"
 
-    fun get40ImageUrl(key: String) = "https://ng-image.s3-us-west-2.amazonaws.com/ng/pix/40_$key"
-
-    fun getThumbnailImageUrl(key: String) =
+    private fun getThumbnailImageUrl(key: String) =
         "https://ng-image.s3-us-west-2.amazonaws.com/ng/thumb/50_50_$key"
 
     fun showCustomDialog(context: AppCompatActivity, title: String, description: String) {
@@ -171,26 +167,45 @@ object Utils {
         imageView: ImageView,
         url: String?,
         gender: String?,
-        cache: Boolean = true,
-        leastSize: Int = 50,
-        load: Boolean = false
+        leastSize: Int = 0,
+        currentTime: String? = null
     ) {
+
+        val cT = currentTime ?: System.currentTimeMillis().toString()
+
 
         val placeholder =
             if (gender == "MALE") R.drawable.male_placeholder else R.drawable.female_placeholder
+
         if (url == null) {
             imageView.setImageResource(placeholder)
         } else {
 
-            val placeHolderUrl = when (leastSize) {
-                25 -> get25ImageUrl(url)
-                40 -> get40ImageUrl(url)
-                else -> getThumbnailImageUrl(url)
+            val originalUrl = when (leastSize) {
+                1 -> getThumbnailImageUrl(url)
+                else -> getOriginalImageUrl(url)
             }
 
-            val originalUrl = if (!load) placeHolderUrl else getOriginalImageUrl(url)
+            var requestOptions = RequestOptions().signature(ObjectKey(cT))  // get signature from app start time
+            requestOptions = if (currentTime != null)
+                requestOptions.diskCacheStrategy(DiskCacheStrategy.ALL)
+            else
+                requestOptions.diskCacheStrategy(DiskCacheStrategy.NONE).skipMemoryCache(true)
 
-            //Picasso.get().isLoggingEnabled = true
+
+            var requestBuilder = Glide.with(imageView.context)
+                .load(originalUrl).apply(requestOptions)
+            if (leastSize != 1)
+                requestBuilder = requestBuilder.thumbnail(
+                    Glide.with(imageView.context).load(
+                        getThumbnailImageUrl(url)
+                    ).apply(requestOptions)
+                )
+
+            requestBuilder.placeholder(placeholder).into(imageView)
+
+
+            /*Picasso.get().isLoggingEnabled = true
             val requestCreator = Picasso
                 .get()
                 .load(placeHolderUrl)
@@ -215,7 +230,9 @@ object Utils {
                 override fun onError(e: Exception?) {
                 }
 
-            })
+            })*/
+
+
         }
     }
 
