@@ -9,9 +9,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.bumptech.glide.Glide
-import com.bumptech.glide.load.engine.DiskCacheStrategy
-import com.bumptech.glide.request.RequestOptions
-import com.bumptech.glide.signature.ObjectKey
 import com.czone.squadly.R
 import com.czone.squadly.network.ApiCallInterface
 import com.czone.squadly.response_models.CheckInviteCodeResponse
@@ -24,7 +21,6 @@ import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.utils.AppConstants
 import com.czone.squadly.utils.Preferences
 import com.czone.squadly.utils.ResponseModelStatus
-import com.czone.squadly.utils.Utils
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.schedulers.Schedulers
@@ -46,6 +42,8 @@ class ApiViewModel(
             dialog = Dialog(context)
             dialog?.setContentView(R.layout.dialog_progress)
             dialog?.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            val loadingView = dialog?.findViewById<ImageView>(R.id.loading_gif)
+            Glide.with(context).asGif().load(R.drawable.loading_gif).into(loadingView!!)
             dialog?.setCancelable(false)
             dialog?.show()
         }

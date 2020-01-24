@@ -76,7 +76,7 @@ class ProfileFragment : BaseFragment() {
             self_avatar,
             "profile_" + user?.userDetails?._id,
             user?.userDetails?.gender,
-            currentTime = user?.userDetails?.updatedAt
+            user?.userDetails?.updatedAt
         )
         profile1_text.text = user?.userDetails?.name
         profile1_subtext.text =
@@ -99,7 +99,7 @@ class ProfileFragment : BaseFragment() {
             partner_avatar,
             "profile_" + partner.userDetails._id,
             partner.userDetails.gender,
-            currentTime = partner.userDetails.updatedAt
+            partner.userDetails.updatedAt
         )
         profile2_text.text = partner.userDetails.name
         profile2_subtext.text =
@@ -117,7 +117,7 @@ class ProfileFragment : BaseFragment() {
                 self_avatar,
                 "profile_" + user?.userDetails?._id,
                 user?.userDetails?.gender,
-                currentTime = user?.userDetails?.updatedAt)
+                user?.userDetails?.updatedAt)
         }
     }
 

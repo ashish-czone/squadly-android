@@ -34,7 +34,7 @@ class ItsMatchActivity : BaseActivity() {
             home_squad_user1,
             "profile_" + user!!.userDetails._id,
             user.userDetails.gender,
-            currentTime = user.userDetails.updatedAt
+            user.userDetails.updatedAt
         )
 
         appPreferences.onPartnerFetched { partner ->
@@ -42,7 +42,7 @@ class ItsMatchActivity : BaseActivity() {
                 home_squad_user2,
                 "profile_" + partner.userDetails._id,
                 partner.userDetails.gender,
-                currentTime = partner.userDetails.updatedAt
+                partner.userDetails.updatedAt
             )
         }
 

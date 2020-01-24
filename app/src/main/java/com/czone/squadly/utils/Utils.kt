@@ -167,13 +167,11 @@ object Utils {
         imageView: ImageView,
         url: String?,
         gender: String?,
-        leastSize: Int = 0,
-        currentTime: String? = null
+        currentTime: String? = null,
+        updatedTime: Boolean = true
     ) {
 
         val cT = currentTime ?: System.currentTimeMillis().toString()
-
-
         val placeholder =
             if (gender == "MALE") R.drawable.male_placeholder else R.drawable.female_placeholder
 
@@ -181,28 +179,24 @@ object Utils {
             imageView.setImageResource(placeholder)
         } else {
 
-            val originalUrl = when (leastSize) {
-                1 -> getThumbnailImageUrl(url)
-                else -> getOriginalImageUrl(url)
-            }
+            val originalUrl = getOriginalImageUrl(url)
+            val thumbnailUrl = getThumbnailImageUrl(url)
 
-            var requestOptions = RequestOptions().signature(ObjectKey(cT))  // get signature from app start time
-            requestOptions = if (currentTime != null)
+            var requestOptions =
+                RequestOptions().signature(ObjectKey(cT))  // get signature from updated constants
+            requestOptions = if (currentTime != null && updatedTime)
                 requestOptions.diskCacheStrategy(DiskCacheStrategy.ALL)
             else
                 requestOptions.diskCacheStrategy(DiskCacheStrategy.NONE).skipMemoryCache(true)
 
 
-            var requestBuilder = Glide.with(imageView.context)
-                .load(originalUrl).apply(requestOptions)
-            if (leastSize != 1)
-                requestBuilder = requestBuilder.thumbnail(
+            Glide.with(imageView.context)
+                .load(originalUrl).thumbnail(
                     Glide.with(imageView.context).load(
-                        getThumbnailImageUrl(url)
+                        thumbnailUrl
                     ).apply(requestOptions)
-                )
-
-            requestBuilder.placeholder(placeholder).into(imageView)
+                ).placeholder(placeholder)
+                .apply(requestOptions).into(imageView)
 
 
             /*Picasso.get().isLoggingEnabled = true

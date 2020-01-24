@@ -102,12 +102,12 @@ class MessagesAdapter(
                     chat_sender_pic.visibility = View.VISIBLE
                     if (chat.senderId == matchUserId)
                     {
-                        Utils.showProfilePic(chat_sender_pic, "profile_" + chat.senderId, "MALE",currentTime = partnerUpdatedAt)
+                        Utils.showProfilePic(chat_sender_pic, "profile_" + chat.senderId, "MALE",partnerUpdatedAt)
                         chat_sender_name.setTextColor(Color.parseColor("#FE70A2"))
                     }
                     else
                     {
-                        Utils.showProfilePic(chat_sender_pic, "profile_" + chat.senderId, "MALE",currentTime = CURRENT_TIME)
+                        Utils.showProfilePic(chat_sender_pic, "profile_" + chat.senderId, "MALE",CURRENT_TIME)
                         chat_sender_name.setTextColor(Color.parseColor("#5252C3"))
                     }
                 } else {

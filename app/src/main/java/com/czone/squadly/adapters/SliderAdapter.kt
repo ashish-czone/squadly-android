@@ -40,7 +40,7 @@ class SliderAdapter(
 
     override fun onBindViewHolder(viewHolder: MyViewHolder, position: Int) {
         //holder.mTitle.text = data[position]
-        Utils.showProfilePic(viewHolder.imageViewBackground, data?.get(position), gender,currentTime = updatedTime)
+        Utils.showProfilePic(viewHolder.imageViewBackground, data?.get(position), gender,updatedTime)
     }
 
 

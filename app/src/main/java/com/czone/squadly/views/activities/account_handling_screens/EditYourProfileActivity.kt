@@ -24,8 +24,10 @@ import androidx.core.content.FileProvider
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.ItemTouchHelper
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.czone.squadly.R
 import com.czone.squadly.adapters.ProfilePicsGridAdapter
+import com.czone.squadly.adapters.ProfilePicsGridTempAdapter
 import com.czone.squadly.listeners.OnPicUploadListener
 import com.czone.squadly.response_models.FileUploadResponse
 import com.czone.squadly.utils.*
@@ -87,7 +89,7 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
                 partner_image,
                 "profile_" + partner.userDetails._id,
                 partner.userDetails.gender,
-                currentTime = partner.userDetails.updatedAt!!
+                partner.userDetails.updatedAt!!
             )
             partner_name.text = partner.userDetails.name
         }
@@ -144,14 +146,34 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
 
 
         images.addAll(user!!.userDetails.images)
-        mAdapter = ProfilePicsGridAdapter(this, images, user!!.userDetails.gender!!, this)
+        mAdapter = ProfilePicsGridAdapter(
+            this,
+            images,
+            user!!.userDetails.gender!!,
+            user!!.userDetails.updatedAt!!,
+            this
+        )
         val itemMoveCallback = ItemMoveCallback(mAdapter)
         val itemTouchHelper = ItemTouchHelper(itemMoveCallback)
 
-        /*val callback: ItemTouchHelper.Callback = ItemMoveCallback(mAdapter)
-        val touchHelper = ItemTouchHelper(callback)
-        touchHelper.attachToRecyclerView(image_recycler_view)*/
+        val tempAdapter = ProfilePicsGridTempAdapter(
+            this,
+            images,
+            user!!.userDetails.gender!!,
+            user!!.userDetails.updatedAt!!,
+            this
+        )
+        rv_my_grid.adapter = tempAdapter
         image_recycler_view.adapter = mAdapter
+        val mLayoutManager = GridLayoutManager(this, 2, GridLayoutManager.HORIZONTAL, false)
+        mLayoutManager.spanSizeLookup = object : GridLayoutManager.SpanSizeLookup() {
+            override fun getSpanSize(position: Int): Int {
+                return if(position==0) 2 else 1
+            }
+
+        }
+        rv_my_grid.layoutManager = mLayoutManager
+
         itemTouchHelper.attachToRecyclerView(image_recycler_view)
 
         val layoutManager = GridLayoutManager(applicationContext, 2)
@@ -166,7 +188,7 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
             image_selector,
             images[0],
             user?.userDetails?.gender,
-            currentTime = user?.userDetails?.updatedAt
+            user?.userDetails?.updatedAt
         )
         toolbar_edit_profile.setNavigationOnClickListener {
             //NavUtils.navigateUpFromSameTask(this)

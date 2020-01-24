@@ -20,6 +20,7 @@ class ProfilePicsGridAdapter(
     private val mContext: Context,
     var data: MutableList<String>,
     private val userGender: String,
+    private val updatedTime:String,
     private var onPicUploadListener: OnPicUploadListener
 ) :
     RecyclerView.Adapter<ProfilePicsGridAdapter.MyViewHolder>(),
@@ -39,35 +40,37 @@ class ProfilePicsGridAdapter(
         //holder.mTitle.text = data[position]
         holder.containerView.setBackgroundResource(R.drawable.image_card_bg)
         holder.containerView.clipToOutline = true
-        holder.plusBtn.setOnClickListener {
+        holder.plus_btn.setOnClickListener {
             onPicUploadListener.onImageSelection(holder.image_holder, holder.layoutPosition)
         }
-        holder.removeBtn.setOnClickListener {
+        holder.remove_btn.setOnClickListener {
             onPicUploadListener.removeImage(holder.layoutPosition)
         }
 
         // Below case means we have image available for this position
         // Correct logic
-        when {
+        // change updated time to _time of image
+            when {
             position < data.lastIndex -> {
                 Utils.showProfilePic(
                     holder.image_holder,
                     data[position + 1],
-                    userGender
+                    userGender,
+                    updatedTime
                 )
-                holder.removeBtn.visibility = View.VISIBLE
+                holder.remove_btn.visibility = View.VISIBLE
             }
             position == data.lastIndex -> {
                 holder.image_holder.setImageURI(null)
                 holder.image_holder.setImageDrawable(null)
-                holder.removeBtn.visibility = View.GONE
-                holder.plusBtn.visibility = View.VISIBLE
+                holder.remove_btn.visibility = View.GONE
+                holder.plus_btn.visibility = View.VISIBLE
             }
             else -> {
                 holder.image_holder.setImageURI(null)
                 holder.image_holder.setImageDrawable(null)
-                holder.removeBtn.visibility = View.GONE
-                holder.plusBtn.visibility = View.GONE
+                holder.remove_btn.visibility = View.GONE
+                holder.plus_btn.visibility = View.GONE
             }
         }
 

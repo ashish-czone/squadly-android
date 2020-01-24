@@ -5,14 +5,16 @@
         android:layout_width="@dimen/_60sdp"
         android:layout_height="@dimen/_60sdp"
         android:layout_gravity="center"
-        android:layout_margin="@dimen/_1sdp"
+        android:layout_marginStart="@dimen/_2sdp"
+        android:layout_marginTop="@dimen/_2sdp"
+        android:layout_marginBottom="@dimen/_2sdp"
         android:background="@drawable/image_card_bg"
         android:clickable="true"
         android:elevation="@dimen/_1sdp"
         android:focusable="true">
 
     <androidx.appcompat.widget.AppCompatImageView
-            android:id="@+id/plusBtn"
+            android:id="@+id/plus_btn"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_gravity="center"
@@ -30,7 +32,7 @@
 
 
     <androidx.appcompat.widget.AppCompatImageView
-            android:id="@+id/removeBtn"
+            android:id="@+id/remove_btn"
             android:layout_width="@dimen/_18sdp"
             android:layout_height="@dimen/_18sdp"
             android:layout_gravity="top|end"
@@ -40,4 +42,5 @@
             android:focusable="true"
             android:scaleType="centerCrop"
             android:src="@drawable/ic_remove" />
+
 </FrameLayout>

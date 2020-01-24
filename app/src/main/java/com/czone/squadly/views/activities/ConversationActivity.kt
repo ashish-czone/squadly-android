@@ -80,13 +80,13 @@ class ConversationActivity : BaseActivity() {
                     pic3,
                     "profile_" + chat.user1!!.user_id,
                     chat.user1!!.gender,
-                    currentTime = CURRENT_TIME
+                    CURRENT_TIME
                 )
                 Utils.showProfilePic(
                     pic4,
                     "profile_" + chat.user2!!.user_id,
                     chat.user2!!.gender,
-                    currentTime = CURRENT_TIME
+                    CURRENT_TIME
                 )
             }
 
@@ -99,7 +99,7 @@ class ConversationActivity : BaseActivity() {
             pic1,
             "profile_" + user.userDetails._id,
             user.userDetails.gender,
-            currentTime = user.userDetails.updatedAt!!
+            user.userDetails.updatedAt!!
         )
 
         appPreferences.onPartnerFetched { partner ->
@@ -109,7 +109,7 @@ class ConversationActivity : BaseActivity() {
                 pic2,
                 "profile_" + partner.userDetails._id,
                 partner.userDetails.gender,
-                currentTime = partnerUpdatedAt
+                partnerUpdatedAt
             )
         }
 
