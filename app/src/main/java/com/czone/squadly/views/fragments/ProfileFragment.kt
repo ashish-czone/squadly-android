@@ -97,7 +97,7 @@ class ProfileFragment : BaseFragment() {
 
         Utils.showProfilePic(
             partner_avatar,
-            "profile_" + partner.userDetails._id,
+            partner.userDetails.profilePic,
             partner.userDetails.gender,
             partner.userDetails.updatedAt
         )
@@ -115,7 +115,7 @@ class ProfileFragment : BaseFragment() {
             user = appPreferences.getUser()
             Utils.showProfilePic(
                 self_avatar,
-                "profile_" + user?.userDetails?._id,
+                user?.userDetails?.profilePic,
                 user?.userDetails?.gender,
                 user?.userDetails?.updatedAt)
         }

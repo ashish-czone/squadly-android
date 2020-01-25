@@ -23,8 +23,7 @@ class ProfilePicsGridAdapter(
     private val updatedTime:String,
     private var onPicUploadListener: OnPicUploadListener
 ) :
-    RecyclerView.Adapter<ProfilePicsGridAdapter.MyViewHolder>(),
-    ItemMoveCallback.ItemTouchHelperContract {
+    RecyclerView.Adapter<ProfilePicsGridAdapter.MyViewHolder>(){
 
     inner class MyViewHolder(override val containerView: View) :
         RecyclerView.ViewHolder(containerView), LayoutContainer
@@ -88,7 +87,7 @@ class ProfilePicsGridAdapter(
     }
 
     // try this code when needed
-    override fun onRowMoved(fromPosition: Int, toPosition: Int) {
+    fun onRowMoved(fromPosition: Int, toPosition: Int) {
         val frmPosition = fromPosition + 1
         val tPosition = toPosition + 1
         if (frmPosition < tPosition) {
@@ -104,12 +103,12 @@ class ProfilePicsGridAdapter(
         onPicUploadListener.onImageDrag()
     }
 
-    override fun onRowSelected(myViewHolder: MyViewHolder) {
+    fun onRowSelected(myViewHolder: MyViewHolder) {
         myViewHolder.containerView.setBackgroundColor(Color.GRAY)
 
     }
 
-    override fun onRowClear(myViewHolder: MyViewHolder) {
+    fun onRowClear(myViewHolder: MyViewHolder) {
         myViewHolder.containerView.setBackgroundColor(Color.WHITE)
 
     }

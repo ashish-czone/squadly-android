@@ -15,7 +15,6 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.content.DialogInterface
 import android.content.pm.PackageManager
-import android.content.res.Resources
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
@@ -24,9 +23,7 @@ import androidx.core.content.FileProvider
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.ItemTouchHelper
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.czone.squadly.R
-import com.czone.squadly.adapters.ProfilePicsGridAdapter
 import com.czone.squadly.adapters.ProfilePicsGridTempAdapter
 import com.czone.squadly.listeners.OnPicUploadListener
 import com.czone.squadly.response_models.FileUploadResponse
@@ -51,7 +48,6 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
 
 
     private var imageUri: Uri? = null
-    private lateinit var imageViewSelected: ImageView
 
     private lateinit var bottomSheetDialog: BottomSheetDialog
 
@@ -67,7 +63,7 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
     private var imageUploadKey: String = ""
     private var isEdited = false
 
-    private lateinit var mAdapter: ProfilePicsGridAdapter
+    private lateinit var mAdapter: ProfilePicsGridTempAdapter
 
     @SuppressLint("InflateParams")
     @RequiresApi(Build.VERSION_CODES.M)
@@ -87,9 +83,9 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
         appPreferences.onPartnerFetched { partner ->
             Utils.showProfilePic(
                 partner_image,
-                "profile_" + partner.userDetails._id,
+                partner.userDetails.profilePic,
                 partner.userDetails.gender,
-                partner.userDetails.updatedAt!!
+                partner.userDetails.updatedAt
             )
             partner_name.text = partner.userDetails.name
         }
@@ -137,16 +133,8 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
         }
 
 
-        image_selector.setOnClickListener {
-            imageViewSelected = image_selector
-            selectedImageIndex = 0
-            bottomSheetDialog.show()
-
-        }
-
-
         images.addAll(user!!.userDetails.images)
-        mAdapter = ProfilePicsGridAdapter(
+        mAdapter = ProfilePicsGridTempAdapter(
             this,
             images,
             user!!.userDetails.gender!!,
@@ -156,40 +144,29 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
         val itemMoveCallback = ItemMoveCallback(mAdapter)
         val itemTouchHelper = ItemTouchHelper(itemMoveCallback)
 
-        val tempAdapter = ProfilePicsGridTempAdapter(
-            this,
-            images,
-            user!!.userDetails.gender!!,
-            user!!.userDetails.updatedAt!!,
-            this
-        )
-        rv_my_grid.adapter = tempAdapter
-        image_recycler_view.adapter = mAdapter
+        rv_my_grid.adapter = mAdapter
         val mLayoutManager = GridLayoutManager(this, 2, GridLayoutManager.HORIZONTAL, false)
         mLayoutManager.spanSizeLookup = object : GridLayoutManager.SpanSizeLookup() {
             override fun getSpanSize(position: Int): Int {
-                return if(position==0) 2 else 1
+                return if (position == 0) 2 else 1
             }
 
         }
         rv_my_grid.layoutManager = mLayoutManager
+        itemTouchHelper.attachToRecyclerView(rv_my_grid)
 
-        itemTouchHelper.attachToRecyclerView(image_recycler_view)
 
-        val layoutManager = GridLayoutManager(applicationContext, 2)
-        image_recycler_view.layoutManager = layoutManager
-
-        val width = Resources.getSystem().displayMetrics.widthPixels
+        /*val width = Resources.getSystem().displayMetrics.widthPixels
         val pixels = applicationContext.resources.getDimension(R.dimen._10sdp)
-        val x = (width - pixels) / 2
-        profilePicWrapper.layoutParams.height = x.toInt()
+        val x = (width - pixels) / 2*/
+        /*profilePicWrapper.layoutParams.height = x.toInt()
 
         Utils.showProfilePic(
             image_selector,
             images[0],
             user?.userDetails?.gender,
             user?.userDetails?.updatedAt
-        )
+        )*/
         toolbar_edit_profile.setNavigationOnClickListener {
             //NavUtils.navigateUpFromSameTask(this)
             onBackPressed()
@@ -209,7 +186,7 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
 //    fun updateImageRecyclerView(){
 //        val data = images
 //        for (position in 0..3){
-//            val holder = image_recycler_view.findViewHolderForAdapterPosition(position) as ProfilePicsGridAdapter.MyViewHolder
+//            val holder = rv_my_grid.findViewHolderForAdapterPosition(position) as ProfilePicsGridAdapter.MyViewHolder
 //            if(data.lastIndex < position){
 //                Utils.showProfilePic(holder.imageHolder, data[position+1], user!!.userDetails.gender)
 //            }else if(data.lastIndex == position){
@@ -248,15 +225,14 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
     }
 
     override fun onImageSelection(imageView: ImageView, position: Int) {
-        imageViewSelected = imageView
-        selectedImageIndex = position + 1
+        selectedImageIndex = position
         bottomSheetDialog.show()
     }
 
     override fun removeImage(position: Int) {
         isEdited = true
-        images.removeAt(position + 1)
-        mAdapter.data = images
+        images.removeAt(position)
+        mAdapter.imagesList = images
         mAdapter.notifyDataSetChanged()
     }
 
@@ -487,9 +463,6 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
             return
         }
 
-        val user = appPreferences.getUser()
-
-
         val editProfileRequest: MutableMap<String, Any?> = mutableMapOf(
             "images" to images,
             "_id" to user?.userDetails?._id.toString(),
@@ -504,6 +477,7 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
             "height" to ""
         )
         apiViewModel?.showProgressDialog(this)
+        Log.i("payload", editProfileRequest.toString())
         apiViewModel?.editProfile(editProfileRequest)
     }
 
@@ -517,66 +491,45 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
                 MediaType.parse("*/*"), file
             )
         )
-
-        val user = appPreferences.getUser()
         val bucket: RequestBody = RequestBody.create(MultipartBody.FORM, "ng-image")
-        val key: RequestBody
 
-        if (selectedImageIndex == 0) {
-            imageUploadKey = "profile_" + user?.userDetails?._id
-            key = RequestBody.create(MultipartBody.FORM, imageUploadKey)
-        } else {
-            imageUploadKey =
-                "profile_" + user?.userDetails?._id + "_" + System.currentTimeMillis().toString()
-            key = RequestBody.create(MultipartBody.FORM, imageUploadKey)
-        }
+        imageUploadKey = if (selectedImageIndex == 0)
+            "profile_" + user?.userDetails?._id
+        else
+            "profile_" + user?.userDetails?._id + "_" + System.currentTimeMillis().toString()
 
+        val key = RequestBody.create(MultipartBody.FORM, imageUploadKey)
         apiViewModel?.showProgressDialog(this)
         apiViewModel?.fileUpload(filePart, bucket, key)
-        /*disposable =
-            ApiService.upload().fileUpload(filePart, bucket, key)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(
-                    { result -> showUploadResult(result) },
-                    { error -> showUploadError(error.message) }
-                )*/
     }
 
     private fun showUploadResult(fileUploadResponse: FileUploadResponse) {
         // Log.d("response_file_upload",json.toString())
-        if (selectedImageIndex == 0) {
-            if (fileUploadResponse.success!!) {
-                isEdited = true
+        if (fileUploadResponse.success!!) {
+            "File Uploaded".showToastLong(this)
+            isEdited = true
+            if (selectedImageIndex == 0) {
                 if (images.isEmpty()) {
                     images.add(imageUploadKey)
                 } else {
                     images[0] = imageUploadKey
                 }
-                "File Uploaded".showToastLong(this)
-                Utils.showProfilePic(
+                /*Utils.showProfilePic(
                     imageViewSelected,
                     imageUploadKey,
                     user!!.userDetails.gender
-                )
+                )*/
             } else {
-                fileUploadResponse.error?.showToastLong(this)
+                //val holder = rv_my_grid.findViewHolderForAdapterPosition(selectedImageIndex - 1) as ProfilePicsGridAdapter.MyViewHolder
+                if (selectedImageIndex < images.size)
+                    images[selectedImageIndex] = imageUploadKey
+                else
+                    images.add(imageUploadKey)
             }
+            mAdapter.imagesList = images
+            mAdapter.notifyDataSetChanged()
         } else {
-            //val holder = image_recycler_view.findViewHolderForAdapterPosition(selectedImageIndex - 1) as ProfilePicsGridAdapter.MyViewHolder
-            if (fileUploadResponse.success!!) {
-                isEdited = true
-                images.add(imageUploadKey)
-                mAdapter.data = images
-                mAdapter.notifyDataSetChanged()
-                "File Uploaded".showToastLong(this)
-
-            } else {
-                imageViewSelected.setImageBitmap(null)
-                //holder.image_holder.visibility = View.GONE
-                //holder.plusBtn.visibility = View.VISIBLE
-                fileUploadResponse.error?.showToastLong(this)
-            }
+            fileUploadResponse.error?.showToastLong(this)
         }
 
     }
@@ -588,12 +541,11 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
             Log.d("info", userResponse.toString())
             val resultIntent = Intent()
             setResult(Activity.RESULT_OK, resultIntent)
-            finish()
-        } else if (!userResponse.success) {
+        } else {
             Log.d("error", userResponse.message!!)
             userResponse.error?.showToastLong(this)
-            finish()
         }
+        finish()
     }
 
 //    private fun showResult(json: JsonObject) {

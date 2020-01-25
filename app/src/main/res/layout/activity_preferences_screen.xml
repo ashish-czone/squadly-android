@@ -87,7 +87,7 @@
             <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="#DDDDDD" />
+                    android:background="@color/bw_lines" />
 
             <LinearLayout
                     android:id="@+id/show_me"
@@ -112,7 +112,7 @@
             <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="#DDDDDD" />
+                    android:background="@color/bw_lines" />
         </LinearLayout>
 
         <LinearLayout
@@ -138,7 +138,7 @@
             <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="#DDDDDD" />
+                    android:background="@color/bw_lines" />
 
             <LinearLayout
                     android:id="@+id/location_selector"
@@ -173,7 +173,7 @@
             <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="#DDDDDD" />
+                    android:background="@color/bw_lines" />
         </LinearLayout>
 
 

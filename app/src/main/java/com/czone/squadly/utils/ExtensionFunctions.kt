@@ -64,3 +64,8 @@ fun Long.showTime(): String {
         }
     }
 }
+
+fun Long.pauseRemaining():String{
+    val hrs = this/3600
+    return if(hrs>48) "${hrs/24} days & ${hrs%24} hours." else "$hrs hours."
+}

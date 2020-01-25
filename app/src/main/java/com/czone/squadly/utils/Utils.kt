@@ -170,7 +170,9 @@ object Utils {
         currentTime: String? = null,
         updatedTime: Boolean = true
     ) {
-
+        currentTime?.let {
+            System.currentTimeMillis().toString()
+        }
         val cT = currentTime ?: System.currentTimeMillis().toString()
         val placeholder =
             if (gender == "MALE") R.drawable.male_placeholder else R.drawable.female_placeholder

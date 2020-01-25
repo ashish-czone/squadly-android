@@ -73,21 +73,19 @@
                 android:layout_marginBottom="5dp"
                 android:orientation="vertical">
 
-            <FrameLayout
+            <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="#DDDDDD" />
+                    android:background="@color/bw_lines" />
 
             <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
                     android:background="@color/white"
                     android:paddingTop="@dimen/_16sdp"
                     android:paddingBottom="@dimen/_16sdp"
                     android:paddingStart="@dimen/_16sdp"
                     android:paddingEnd="0dp"
-                    android:layout_marginBottom="@dimen/_15sdp"
                     android:id="@+id/tutorial">
 
                 <TextView
@@ -96,12 +94,17 @@
                         android:layout_height="wrap_content"
                         android:textSize="@dimen/_12sdp"
                         android:textColor="@color/subheading"/>
-            </LinearLayout>
 
+            </LinearLayout>
+            <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/bw_lines"
+                    android:layout_marginBottom="@dimen/_15sdp" />
             <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="#DDDDDD" />
+                    android:background="@color/bw_lines" />
 
             <LinearLayout
                     android:layout_width="match_parent"
@@ -125,7 +128,7 @@
             <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="#DDDDDD" />
+                    android:background="@color/bw_lines" />
 
             <LinearLayout
                     android:layout_width="match_parent"
@@ -149,7 +152,7 @@
             <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="#DDDDDD" />
+                    android:background="@color/bw_lines" />
 
             <LinearLayout
                     android:layout_width="match_parent"
@@ -175,7 +178,7 @@
             <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="#DDDDDD" />
+                    android:background="@color/bw_lines" />
         </LinearLayout>
     </LinearLayout>
 

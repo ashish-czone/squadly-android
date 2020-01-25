@@ -22,7 +22,7 @@ class MessagesAdapter(
     private var chatsList: List<MessageModel>,
     private val userId: String,
     private val matchUserId: String,
-    private val partnerUpdatedAt:String
+    private val partnerUpdatedAt:String?
 ) :
     RecyclerView.Adapter<MessagesAdapter.ChatViewHolder>() {
 

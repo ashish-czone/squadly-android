@@ -69,9 +69,10 @@
         <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:paddingTop="@dimen/_10sdp">
 
-            <LinearLayout
+            <!--<LinearLayout
                     android:id="@+id/gallery"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -125,7 +126,7 @@
                         android:layout_marginEnd="@dimen/_5sdp"
                         android:layout_weight="1"
                         app:layoutManager="androidx.recyclerview.widget.GridLayoutManager" />
-            </LinearLayout>
+            </LinearLayout>-->
 
             <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/rv_my_grid"
@@ -138,6 +139,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
+                    android:layout_marginTop="@dimen/_10sdp"
                     android:fontFamily="@font/notosans_medium"
                     android:text="@string/drag"
                     android:textColor="@color/light_grey"
@@ -167,7 +169,7 @@
                 <FrameLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="#DDDDDD">
+                        android:background="@color/bw_lines">
 
                     <LinearLayout
                             android:layout_width="match_parent"
@@ -231,7 +233,7 @@
                 <FrameLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="#DDDDDD">
+                        android:background="@color/bw_lines">
 
                     <LinearLayout
                             android:layout_width="match_parent"
@@ -290,7 +292,7 @@
                 <FrameLayout
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="#DDDDDD" />
+                        android:background="@color/bw_lines" />
 
                 <LinearLayout
                         android:layout_width="match_parent"
@@ -324,7 +326,7 @@
                 <FrameLayout
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="#DDDDDD" />
+                        android:background="@color/bw_lines" />
 
                 <LinearLayout
                         android:layout_width="match_parent"
@@ -358,7 +360,7 @@
                 <FrameLayout
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="#DDDDDD" />
+                        android:background="@color/bw_lines" />
             </LinearLayout>
 
             <LinearLayout
@@ -385,7 +387,7 @@
                 <FrameLayout
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="#DDDDDD" />
+                        android:background="@color/bw_lines" />
 
                 <LinearLayout
                         android:layout_width="match_parent"
@@ -419,7 +421,7 @@
                 <FrameLayout
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="#DDDDDD" />
+                        android:background="@color/bw_lines" />
             </LinearLayout>
 
             <LinearLayout
@@ -446,7 +448,7 @@
                 <FrameLayout
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="#DDDDDD" />
+                        android:background="@color/bw_lines" />
 
                 <LinearLayout
                         android:layout_width="match_parent"
@@ -474,7 +476,7 @@
                 <FrameLayout
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="#DDDDDD" />
+                        android:background="@color/bw_lines" />
             </LinearLayout>
 
             <LinearLayout
@@ -501,7 +503,7 @@
                 <FrameLayout
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="#DDDDDD" />
+                        android:background="@color/bw_lines" />
 
                 <LinearLayout
                         android:layout_width="match_parent"
@@ -554,7 +556,7 @@
                 <FrameLayout
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="#DDDDDD" />
+                        android:background="@color/bw_lines" />
             </LinearLayout>
         </LinearLayout>
 

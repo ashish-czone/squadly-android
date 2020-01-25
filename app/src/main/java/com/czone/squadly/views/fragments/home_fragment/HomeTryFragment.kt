@@ -28,6 +28,7 @@ import com.czone.squadly.response_models.get_squads_response.UserData
 import com.czone.squadly.utils.AppConstants.PAUSE_TILL
 import com.czone.squadly.utils.AppConstants.PAUSED
 import com.czone.squadly.utils.Utils
+import com.czone.squadly.utils.pauseRemaining
 import com.czone.squadly.utils.showToastLong
 import com.czone.squadly.views.activities.starting_screens.HomeActivity
 import com.czone.squadly.views.activities.pair_un_pair_screens.ItsMatchActivity
@@ -62,12 +63,12 @@ class HomeTryFragment : BaseFragment() {
         handlingResponse()
         showShimmer()
         user = appPreferences.getUser()
-        fireStoreViewModel?.getCurrentStatus(user?.userDetails?._id)
+        fireStoreViewModel.getCurrentStatus(user?.userDetails?._id)
     }
 
     private fun handlingResponse() {
 
-        apiViewModel?.modelResponse?.observe(this, Observer { response ->
+        apiViewModel.modelResponse.observe(viewLifecycleOwner, Observer { response ->
             hideShimmer()
             if (response.success) {
                 when (response.data) {
@@ -251,7 +252,7 @@ class HomeTryFragment : BaseFragment() {
             bundle.putString("squad_user1", squads?.get(currentIndex)?.userData1?.userDetails?.name)
             bundle.putString("squad_user2", squads?.get(currentIndex)?.userData2?.userDetails?.name)
             reportFragment.arguments = bundle
-            reportFragment.show(fragmentManager!!, "Title")
+            reportFragment.show(homeActivity.supportFragmentManager, "Title")
 
         }
 
@@ -282,7 +283,7 @@ class HomeTryFragment : BaseFragment() {
     }
 
     private fun handlingUpdatedData() {
-        fireStoreViewModel?.isPaused?.observe(this, Observer {
+        fireStoreViewModel.isPaused.observe(viewLifecycleOwner, Observer {
             hideShimmer()
             if (it[PAUSED] as Boolean) {
                 Log.i("is_boarded", "if account paused")
@@ -294,9 +295,9 @@ class HomeTryFragment : BaseFragment() {
                 val remainingTimeInSecs = timeToResume - tsLong
                 if (remainingTimeInSecs < 2678400) // less then 31 days
                 {
-                    val hrs = "${remainingTimeInSecs / 3600}:${(remainingTimeInSecs % 3600) / 60}"
+                    val hrs = remainingTimeInSecs.pauseRemaining()
                     paused_acnt_sub.text =
-                        ("Your profile won’t be visible to people around you for the next $hrs hours.")
+                        ("Your profile won’t be visible to people around you for the next $hrs")
                 } else
                     paused_acnt_sub.text =
                         ("Your profile won’t be visible to people around you for the next indefinite hours.")
@@ -353,7 +354,7 @@ class HomeTryFragment : BaseFragment() {
             val request: MutableMap<String, Any?> = mutableMapOf(
                 "_id" to user?.userDetails?._id
             )
-            apiViewModel?.getSquads(request)
+            apiViewModel.getSquads(request)
         } else {
             showSquad()
         }
@@ -520,7 +521,7 @@ class HomeTryFragment : BaseFragment() {
             "squad_id" to squads?.get(currentIndex)?._id,
             "action" to "LIKE"
         )
-        apiViewModel?.seenSquad(seenSquadRequest)
+        apiViewModel.seenSquad(seenSquadRequest)
         /*compositeDisposable.add(
             ApiService.instance.seenSquad(seenSquadRequest)
                 .subscribeOn(Schedulers.io())
@@ -552,7 +553,7 @@ class HomeTryFragment : BaseFragment() {
             "action" to "PASS"
         )
 
-        apiViewModel?.seenSquad(unseenSquadRequest)
+        apiViewModel.seenSquad(unseenSquadRequest)
         /*compositeDisposable.add(
             ApiService.instance.seenSquad(unseenSquadRequest)
                 .subscribeOn(Schedulers.io())
@@ -633,7 +634,7 @@ class HomeTryFragment : BaseFragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
-        apiViewModel?.clearDisposables()
+        apiViewModel.clearDisposables()
     }
 
     private fun resumeAccount() {
@@ -642,7 +643,7 @@ class HomeTryFragment : BaseFragment() {
             "time_sec" to -1
         )
         showShimmer()
-        apiViewModel?.pauseAccount(pauseAccountRequest)
+        apiViewModel.pauseAccount(pauseAccountRequest)
         /*compositeDisposable.add(
             ApiService.instance.pauseAccount(pauseAccountRequest)
                 .subscribeOn(Schedulers.io())

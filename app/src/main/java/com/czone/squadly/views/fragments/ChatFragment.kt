@@ -54,7 +54,7 @@ class ChatFragment : BaseFragment() {
     }
 
     private fun showCurrentSquads() {
-        //fireStoreViewModel?.getCurrentSquads(user.userDetails._id)
+        //fireStoreViewModel.getCurrentSquads(user.userDetails._id)
         appDatabase.getChatsDao().getChats().observe(viewLifecycleOwner, Observer { chatList ->
 
             if (chatList == null) {
@@ -76,14 +76,14 @@ class ChatFragment : BaseFragment() {
 
         appDatabase.getChatsDao().getSent().observe(viewLifecycleOwner, Observer { chatList ->
             for (i in chatList)
-                fireStoreViewModel?.getSquadChats(i.matchId, i.sent!!)
+                fireStoreViewModel.getSquadChats(i.matchId, i.sent!!)
         })
     }
 
     override fun onResume() {
         super.onResume()
         if (appPreferences.getUser() != null) {
-            fireStoreViewModel?.getCurrentSquads(user.userDetails._id)
+            fireStoreViewModel.getCurrentSquads(user.userDetails._id)
             //showCurrentSquads()
         }
 
@@ -91,11 +91,11 @@ class ChatFragment : BaseFragment() {
 
     override fun onStop() {
         super.onStop()
-        fireStoreViewModel?.squadsListener?.remove()
+        fireStoreViewModel.squadsListener?.remove()
     }
 
     /*private fun showSquads() {
-        val liveData = fireStoreViewModel?.getSquads(user.userDetails._id)
+        val liveData = fireStoreViewModel.getSquads(user.userDetails._id)
         liveData?.removeObservers(this)
         liveData?.observe(this, Observer { it_val ->
             var it = it_val
@@ -121,7 +121,7 @@ class ChatFragment : BaseFragment() {
             adapter.notifyDataSetChanged()
 
             it.forEach { it1 ->
-                fireStoreViewModel?.getChats(it1.match_id!!)?.observe(this, Observer { it2 ->
+                fireStoreViewModel.getChats(it1.match_id!!)?.observe(this, Observer { it2 ->
                     if (it2 != null) {
                         Log.e("ChatRoomActivity", "Listen failed.")
 

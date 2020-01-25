@@ -11,6 +11,7 @@
     <color name="faded_black">#787878</color>
     <color name="dull_blue">#5251C3</color>
     <color name="light_grey">#999</color>
+    <color name="bw_lines">#DDDDDD</color>
     <color name="shimmer_color">#E6E6E6</color>
     <color name="view_line">#F5F5F5</color>
     <color name="black">#000</color>

@@ -38,7 +38,7 @@ class ConversationActivity : BaseActivity() {
     private lateinit var adapter: MessagesAdapter
 
     private lateinit var matchId: String
-    private lateinit var partnerUpdatedAt: String
+    private var partnerUpdatedAt: String?=null
     private lateinit var user: UserResponseModel
     private lateinit var currentChat: ChatsModel
 
@@ -97,17 +97,17 @@ class ConversationActivity : BaseActivity() {
 
         Utils.showProfilePic(
             pic1,
-            "profile_" + user.userDetails._id,
+            user.userDetails.profilePic,
             user.userDetails.gender,
             user.userDetails.updatedAt!!
         )
 
         appPreferences.onPartnerFetched { partner ->
 
-            partnerUpdatedAt = partner.userDetails.updatedAt!!
+            partnerUpdatedAt = partner.userDetails.updatedAt
             Utils.showProfilePic(
                 pic2,
-                "profile_" + partner.userDetails._id,
+                partner.userDetails.profilePic,
                 partner.userDetails.gender,
                 partnerUpdatedAt
             )

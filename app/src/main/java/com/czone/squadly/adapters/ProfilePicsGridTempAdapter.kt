@@ -18,9 +18,9 @@ import java.util.*
 
 class ProfilePicsGridTempAdapter(
     private val mContext: Context,
-    var data: MutableList<String>,
+    var imagesList: MutableList<String>,
     private val userGender: String,
-    private val updatedTime: String,
+    private val updatedTime: String?,
     private var onPicUploadListener: OnPicUploadListener
 ) :
     RecyclerView.Adapter<ProfilePicsGridTempAdapter.MyViewHolder>(),
@@ -66,26 +66,26 @@ class ProfilePicsGridTempAdapter(
         holder.containerView.setBackgroundResource(R.drawable.image_card_bg)
         holder.containerView.clipToOutline = true
         holder.plus_btn.setOnClickListener {
-            // onPicUploadListener.onImageSelection(holder.image_holder, holder.layoutPosition)
+            onPicUploadListener.onImageSelection(holder.image_holder, holder.layoutPosition)
         }
         holder.remove_btn.setOnClickListener {
-            //  onPicUploadListener.removeImage(holder.layoutPosition)
+            onPicUploadListener.removeImage(holder.layoutPosition)
         }
 
         // Below case means we have image available for this position
         // Correct logic
         // change updated time to _time of image
         when {
-            position <= data.lastIndex -> {
+            position <= imagesList.lastIndex -> {
                 Utils.showProfilePic(
                     holder.image_holder,
-                    data[position],
+                    imagesList[position],
                     userGender,
                     updatedTime
                 )
                 holder.remove_btn.visibility = View.VISIBLE
             }
-            position == data.size -> {
+            position == imagesList.size -> {
                 holder.image_holder.setImageURI(null)
                 holder.image_holder.setImageDrawable(null)
                 holder.remove_btn.visibility = View.GONE
@@ -110,26 +110,26 @@ class ProfilePicsGridTempAdapter(
 
     // try this code when needed
     override fun onRowMoved(fromPosition: Int, toPosition: Int) {
-        val frmPosition = fromPosition
-        val tPosition = toPosition
-        if (frmPosition < tPosition) {
-            for (i in frmPosition until tPosition) {
-                Collections.swap(data, i, i + 1)
+
+        if (fromPosition < toPosition) {
+            for (i in fromPosition until toPosition) {
+                Collections.swap(imagesList, i, i + 1)
             }
         } else {
-            for (i in frmPosition downTo tPosition + 1) {
-                Collections.swap(data, i, i - 1)
+            for (i in fromPosition downTo toPosition + 1) {
+                Collections.swap(imagesList, i, i - 1)
             }
         }
         notifyItemMoved(fromPosition, toPosition)
-        // onPicUploadListener.onImageDrag()
+
+        onPicUploadListener.onImageDrag()
     }
 
-    override fun onRowSelected(myViewHolder: ProfilePicsGridAdapter.MyViewHolder) {
+    override fun onRowSelected(myViewHolder: MyViewHolder) {
         myViewHolder.containerView.setBackgroundColor(Color.GRAY)
     }
 
-    override fun onRowClear(myViewHolder: ProfilePicsGridAdapter.MyViewHolder) {
+    override fun onRowClear(myViewHolder: MyViewHolder) {
         myViewHolder.containerView.setBackgroundColor(Color.WHITE)
     }
 
