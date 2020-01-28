@@ -14,6 +14,7 @@ import com.czone.squadly.utils.AppConstants.BASE_URL
 import com.czone.squadly.utils.AppConstants.USER
 import com.czone.squadly.utils.Preferences
 import com.czone.squadly.views.activities.pair_un_pair_screens.UnPairedActivity
+import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.FirebaseFirestoreSettings
 import com.google.gson.Gson
@@ -45,6 +46,12 @@ class UtilsModules {
         val firestoreInstance = FirebaseFirestore.getInstance()
         firestoreInstance.firestoreSettings = settings
         return firestoreInstance
+    }
+
+    @Singleton
+    @Provides
+    fun providesFirebaseAnalyticsInstance(context: Context): FirebaseAnalytics {
+        return FirebaseAnalytics.getInstance(context)
     }
 
     @Singleton

@@ -60,16 +60,12 @@ class UnmatchDialogFragment : DialogFragment() {
             unmatchsquad.text =
                 ("Are you sure you want to unmatch ${bundle.get("user1")} & ${bundle.get("user2")}?")
 
-            val btnAdd1 = promptView.findViewById(R.id.cancel_btn) as Button
-
-            val btnAdd2 = promptView.findViewById(R.id.report_btn) as Button
-
-
             // Add action buttons
-            btnAdd1.setOnClickListener {
+            promptView.findViewById<Button>(R.id.cancel_btn).setOnClickListener {
+                conversationActivity.fireStoreViewModel?.firebaseAnalytics("Unmatch_Dismiss")
                 dismiss()
             }
-            btnAdd2.setOnClickListener {
+            promptView.findViewById<Button>(R.id.yes_btn).setOnClickListener {
                 leaveSquad()
 //                ReportDialogFragment().show(fragmentManager!!, "Title")
             }
@@ -104,12 +100,15 @@ class UnmatchDialogFragment : DialogFragment() {
                 progressBar.visibility = View.GONE
                 if (response.success) {
                     val t = response.data as NormalStatusResponse
-                    Log.d("completed", "reported")
+                    Log.d("unmatch", "unmatch_successfully")
                     t.message?.showToastLong(conversationActivity)
                     if (t.success) {
+                        conversationActivity.fireStoreViewModel?.firebaseAnalytics("Unmatch_Success")
                         dismiss()
                         conversationActivity.finish()
                     }
+                    else
+                        conversationActivity.fireStoreViewModel?.firebaseAnalytics("Unmatch_Failure")
                 } else conversationActivity.showError(response?.errorMessage)
             })
 

@@ -207,8 +207,11 @@ class PreferencesActivity : BaseActivity() {
             appPreferences.saveUser(userResponse)
             Log.d("info", userResponse.toString())
             userResponse.message?.showToastLong(this)
+            fireStoreViewModel?.firebaseAnalytics("Location_Success")
         } else if (!userResponse.success) {
             userResponse.message?.showToastLong(this)
+            fireStoreViewModel?.firebaseAnalytics("Location_Failure")
+
         }
     }
 

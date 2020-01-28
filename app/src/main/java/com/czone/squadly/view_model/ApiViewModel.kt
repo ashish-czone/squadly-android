@@ -11,10 +11,7 @@ import androidx.lifecycle.ViewModel
 import com.bumptech.glide.Glide
 import com.czone.squadly.R
 import com.czone.squadly.network.ApiCallInterface
-import com.czone.squadly.response_models.CheckInviteCodeResponse
-import com.czone.squadly.response_models.FileUploadResponse
-import com.czone.squadly.response_models.NormalStatusResponse
-import com.czone.squadly.response_models.SeenSquadResponse
+import com.czone.squadly.response_models.*
 import com.czone.squadly.response_models.get_squads_response.GetSquadsResponse
 import com.czone.squadly.response_models.user_response.GetUpdatedDetailsResponse
 import com.czone.squadly.response_models.user_response.UserResponseModel
@@ -52,6 +49,26 @@ class ApiViewModel(
     fun hideProgressDialog() = dialog?.apply {
         dismiss()
         dialog = null
+    }
+
+    fun appConstants() {
+        compositeDisposable.add(
+            apiCallInterface.appConstants().subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread()).subscribe(
+                    { result ->
+                        modelResponse.value = ResponseModelStatus(
+                            success = true,
+                            data = result as AppConstantResponse
+                        )
+                    },
+                    { error ->
+                        modelResponse.value = ResponseModelStatus(
+                            error = true,
+                            errorMessage = error.message
+                        )
+                    }
+                )
+        )
     }
 
     fun login(loginRequest: MutableMap<String, Any?>) {
@@ -341,7 +358,7 @@ class ApiViewModel(
                 ))
     }
 
-    fun leaveSquad(leaveSquadRequest:MutableMap<String,Any?>){
+    fun leaveSquad(leaveSquadRequest: MutableMap<String, Any?>) {
         compositeDisposable.add(
             apiCallInterface.leaveSquad(leaveSquadRequest)
                 .subscribeOn(Schedulers.io())
@@ -363,7 +380,7 @@ class ApiViewModel(
         )
     }
 
-    fun reportSquad(reportSquadRequest:MutableMap<String,Any?>){
+    fun reportSquad(reportSquadRequest: MutableMap<String, Any?>) {
         compositeDisposable.add(
             apiCallInterface.reportSquad(reportSquadRequest)
                 .subscribeOn(Schedulers.io())

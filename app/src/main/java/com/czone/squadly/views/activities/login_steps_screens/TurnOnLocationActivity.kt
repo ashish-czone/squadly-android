@@ -22,6 +22,7 @@ import android.util.Log
 import androidx.appcompat.app.AlertDialog
 import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.R
+import com.czone.squadly.utils.showToastLong
 import com.czone.squadly.views.activities.BaseActivity
 import kotlinx.android.synthetic.main.activity_turn_on_location_screen.*
 import java.io.IOException
@@ -49,25 +50,21 @@ class TurnOnLocationActivity : BaseActivity() {
         locationCallback = object : LocationCallback() {
             override fun onLocationResult(locationResult: LocationResult?) {
                 if (locationResult == null) {
-                    Toast.makeText(
-                        applicationContext,
-                        "We could not fetch your location at this time, please try later!",
-                        Toast.LENGTH_SHORT
-                    ).show()
+                    "Cannot able to fetch your location due to GPS or Connectivity issue".showToastLong(this@TurnOnLocationActivity)
                     return
                 }
                 for (location in locationResult.locations) {
                     if (location != null) {
                         wayLatitude = location.latitude
                         wayLongitude = location.longitude
-                        Toast.makeText(
+                        /*Toast.makeText(
                             applicationContext, String.format(
                                 Locale.US,
                                 "%s -- %s",
                                 wayLatitude,
                                 wayLongitude
                             ), Toast.LENGTH_SHORT
-                        ).show()
+                        ).show()*/
                         onLocationResult(wayLatitude, wayLongitude)
                     }
                 }
@@ -101,14 +98,14 @@ class TurnOnLocationActivity : BaseActivity() {
                     if (location != null) {
                         wayLatitude = location.latitude
                         wayLongitude = location.longitude
-                        Toast.makeText(
+                        /*Toast.makeText(
                             this, String.format(
                                 Locale.US,
                                 "%s -- %s",
                                 wayLatitude,
                                 wayLongitude
                             ), Toast.LENGTH_SHORT
-                        ).show()
+                        ).show()*/
                         onLocationResult(wayLatitude, wayLongitude)
                     } else {
                         checkProviderEnabled()
@@ -150,11 +147,7 @@ class TurnOnLocationActivity : BaseActivity() {
                     startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
                 }
                 .setNegativeButton("Cancel") { _, _ ->
-                    Toast.makeText(
-                        applicationContext,
-                        "We could not access your location!",
-                        Toast.LENGTH_SHORT
-                    ).show()
+                    "We could not access your location!".showToastLong(this@TurnOnLocationActivity)
                 }
                 .show()
         } else {
@@ -180,19 +173,19 @@ class TurnOnLocationActivity : BaseActivity() {
                         if (location != null) {
                             wayLatitude = location.latitude
                             wayLongitude = location.longitude
-                            Toast.makeText(
+                            /*Toast.makeText(
                                 this, String.format(
                                     Locale.US,
                                     "%s -- %s",
                                     wayLatitude,
                                     wayLongitude
                                 ), Toast.LENGTH_SHORT
-                            ).show()
+                            ).show()*/
                             onLocationResult(wayLatitude, wayLongitude)
                         }
                     }
                 } else {
-                    Toast.makeText(this, "Permission denied", Toast.LENGTH_SHORT).show()
+                    "Permission denied".showToastLong(this)
                 }
             }
         }
@@ -229,7 +222,7 @@ class TurnOnLocationActivity : BaseActivity() {
                 errorMessage = "no address found"
                 Log.e("TAG", errorMessage)
             }
-            Toast.makeText(applicationContext, errorMessage, Toast.LENGTH_SHORT).show()
+            errorMessage.showToastLong(this)
         } else {
             val address =
                 addresses[0].getAddressLine(0) // If any additional address line present than only, check with max available address lines by getMaxAddressLineIndex()

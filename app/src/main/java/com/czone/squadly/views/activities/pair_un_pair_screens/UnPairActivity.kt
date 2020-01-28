@@ -25,6 +25,7 @@ class UnPairActivity : BaseActivity() {
         }
         
         take_me_back_btn.setOnClickListener {
+            fireStoreViewModel?.firebaseAnalytics("Unlink_Dismiss")
             onBackPressed()
         }
     }
@@ -52,15 +53,17 @@ class UnPairActivity : BaseActivity() {
     }
     private fun showResult(response:NormalStatusResponse) {
         if (response.success) {
-            //appPreferences.saveUser(user!!)
-            //Log.d("info", user.toString())
+            fireStoreViewModel?.firebaseAnalytics("Unlink_Success")
             response.message?.showToastLong(this)
             appPreferences.clearSharedPreferences()
             val intent = Intent(this, LoginActivity::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(intent)
 
-        } else if(!response.success) showError(response.message)
+        } else if(!response.success) {
+            showError(response.message)
+            fireStoreViewModel?.firebaseAnalytics("Unlink_Failure")
+        }
 
     }
 

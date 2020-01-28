@@ -16,6 +16,7 @@ import com.czone.squadly.utils.AppConstants.PAUSED
 import com.czone.squadly.utils.AppConstants.SQUADS
 import com.czone.squadly.utils.AppConstants.SQUAD_ID
 import com.czone.squadly.utils.AppConstants.USER_DATA
+import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.firestore.*
 import com.google.gson.Gson
 import io.reactivex.Completable
@@ -29,7 +30,8 @@ import org.json.JSONObject
 
 class FireStoreViewModel(
     private val fireStoreInstance: FirebaseFirestore,
-    private val appDatabase: AppDatabase
+    private val appDatabase: AppDatabase,
+    private val firebaseAnalytics: FirebaseAnalytics
 ) : ViewModel() {
 
     private val TAG = "FIRESTORE_VIEW_MODEL"
@@ -37,6 +39,7 @@ class FireStoreViewModel(
     val isPaused = MutableLiveData<MutableMap<String, Any?>>()
     val isSquad = MutableLiveData<Boolean>()
     var squadsListener: ListenerRegistration? = null
+    var isPauseListener: ListenerRegistration? = null
     private var chatListener: MutableMap<String, ListenerRegistration> = mutableMapOf()
     private lateinit var squadDisposable: Disposable
 
@@ -209,8 +212,9 @@ class FireStoreViewModel(
     }
 
     fun getCurrentStatus(userId: String?) {
+        isPauseListener?.remove()
         val docRef = fireStoreInstance.collection(USER_DATA).document(userId!!)
-        docRef.addSnapshotListener { snapshot, e ->
+        isPauseListener = docRef.addSnapshotListener { snapshot, e ->
             if (e != null) {
                 Log.w(TAG, "Listen failed.", e)
                 isPaused.value = mutableMapOf(PAUSED to false)
@@ -341,4 +345,8 @@ class FireStoreViewModel(
 
     }
 
+
+    fun firebaseAnalytics(keyName: String) {
+        firebaseAnalytics.logEvent(keyName, null)
+    }
 }

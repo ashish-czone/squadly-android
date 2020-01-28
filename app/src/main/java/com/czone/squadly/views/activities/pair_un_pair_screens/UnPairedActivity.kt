@@ -197,10 +197,11 @@ class UnPairedActivity : BaseActivity() {
 
             // ApiCallInterface.unpaired = false
             Utils.redirectAfterLogin(userResponse, this)
-
+            fireStoreViewModel?.firebaseAnalytics("Login_Facebook_Success")
             Log.d("info", userResponse.toString())
         } else {
             LoginManager.getInstance().logOut()
+            fireStoreViewModel?.firebaseAnalytics("Login_Facebook_Failure")
             Toast.makeText(applicationContext, userResponse.message, Toast.LENGTH_SHORT)
                 .show()
         }

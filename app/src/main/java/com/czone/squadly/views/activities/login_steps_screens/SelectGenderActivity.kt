@@ -29,13 +29,17 @@ class SelectGenderActivity : BaseActivity() {
 
         submit_btn.setOnClickListener {
             user!!.userDetails.gender = gender
+
+            // analytics
+            if(gender?.contains("MALE")!!) fireStoreViewModel?.firebaseAnalytics("Selected_Male")
+            else fireStoreViewModel?.firebaseAnalytics("Selected_Female")
+
             appPreferences.saveUser(user)
             if (user.userDetails.squadId == null) {
                 startActivity(Intent(applicationContext, SearchingForActivity::class.java))
             } else {
                 startActivity(Intent(applicationContext, SelectAgeActivity::class.java))
             }
-//                AppState.create().saveState("age", submitFor.toString())
 
         }
 

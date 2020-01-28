@@ -201,5 +201,7 @@
     <string name="clear_chat_history">Clear Chat History</string>
     <string name="unmatch_text">Unmatch</string>
     <string name="send">SEND</string>
+    <string name="update_heading">There’s a new app version available. Please update your app to enjoy the latest features.</string>
+    <string name="update">Update Now</string>
 
 </resources>

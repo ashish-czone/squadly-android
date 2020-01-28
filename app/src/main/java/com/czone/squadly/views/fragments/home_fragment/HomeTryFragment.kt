@@ -9,6 +9,8 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.animation.Animation
+import android.view.animation.AnimationUtils
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
@@ -43,8 +45,11 @@ class HomeTryFragment : BaseFragment() {
     private var user: UserResponseModel? = null
     private var squads: List<SquadData?>? = mutableListOf()
     private var currentIndex: Int = 0
-    private lateinit var homeActivity: HomeActivity
+    private val homeActivity: HomeActivity by lazy {
+        activity as HomeActivity
+    }
     private lateinit var binding: FragmentHomeTryBinding
+    private var isLike = true
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -58,16 +63,13 @@ class HomeTryFragment : BaseFragment() {
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
         hideSquadLayout()
-        homeActivity = activity as HomeActivity
+        user = appPreferences.getUser()
         handlingUpdatedData()
         handlingResponse()
         showShimmer()
-        user = appPreferences.getUser()
-        fireStoreViewModel.getCurrentStatus(user?.userDetails?._id)
     }
 
     private fun handlingResponse() {
-
         apiViewModel.modelResponse.observe(viewLifecycleOwner, Observer { response ->
             hideShimmer()
             if (response.success) {
@@ -87,66 +89,10 @@ class HomeTryFragment : BaseFragment() {
         })
     }
 
-    /*private fun seenResult(json: JsonObject) {
-        like_btn.isEnabled = true
-        unlike_btn.isEnabled = true
-        report_button.isEnabled = true
-        share_button.isEnabled = true
-        hideShimmer()
-        if (json["success"].asBoolean) {
-            if (json["is_squad_group"].asBoolean) {
-                val intent = Intent(context, ItsMatchActivity::class.java)
-                ItsMatchActivity.squad = squads?.get(currentIndex)!!
-                ItsMatchActivity.roomId = json["match_id"].asString
-                startActivity(intent)
-            }
-            //replaceFragment()
-            setNewData()
-            Log.d("info", user.toString())
-        } else if (!json["success"].asBoolean) {
-            Log.d("error", json["message"].toString())
-            val duration = Toast.LENGTH_SHORT
-            Toast.makeText(context, json["message"].toString(), duration)
-                .show()
-        }
+    override fun onDestroy() {
+        super.onDestroy()
+        fireStoreViewModel.isPauseListener?.remove()
     }
-
-    private fun seenError(error: String?) {
-        hideShimmer()
-        like_btn.isEnabled = true
-        unlike_btn.isEnabled = true
-        report_button.isEnabled = true
-        share_button.isEnabled = true
-        Log.e("error", error!!)
-    }
-
-    private fun unseenResult(json: JsonObject) {
-        like_btn.isEnabled = true
-        unlike_btn.isEnabled = true
-        report_button.isEnabled = true
-        share_button.isEnabled = true
-        hideShimmer()
-        if (json["success"].asBoolean) {
-            //replaceFragment()
-            setNewData()
-            Log.d("info", user.toString())
-
-        } else if (!json["success"].asBoolean) {
-            Log.d("error", json["message"].toString())
-            val duration = Toast.LENGTH_SHORT
-            Toast.makeText(context, json["message"].toString(), duration)
-                .show()
-        }
-    }
-
-    private fun unseenError(error: String?) {
-        like_btn.isEnabled = true
-        unlike_btn.isEnabled = true
-        report_button.isEnabled = true
-        share_button.isEnabled = true
-        hideShimmer()
-        Log.e("error", error!!)
-    }*/
 
     private fun handlingSquadResponse(seenSquadResponse: SeenSquadResponse) {
         like_btn.isEnabled = true
@@ -171,7 +117,11 @@ class HomeTryFragment : BaseFragment() {
             }
             setNewData()
             Log.d("info", user.toString())
+            if (isLike) fireStoreViewModel.firebaseAnalytics("Like_Success")
+            else fireStoreViewModel.firebaseAnalytics("Unlike_Success")
         } else {
+            if (isLike) fireStoreViewModel.firebaseAnalytics("Like_Failure")
+            else fireStoreViewModel.firebaseAnalytics("Unlike_Failure")
             Log.d("error", seenSquadResponse.message)
             seenSquadResponse.message.showToastLong(homeActivity)
         }
@@ -187,6 +137,7 @@ class HomeTryFragment : BaseFragment() {
         user = appPreferences.getUser()!!
 
         like_btn.setOnClickListener {
+            isLike = true
             if (squads?.isEmpty()!!) {
                 Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
                     .show()
@@ -209,6 +160,7 @@ class HomeTryFragment : BaseFragment() {
         }
 
         unlike_btn.setOnClickListener {
+            isLike = false
             if (squads?.isEmpty()!!) {
                 Toast.makeText(context, "No squads yet!", Toast.LENGTH_SHORT)
                     .show()
@@ -283,6 +235,7 @@ class HomeTryFragment : BaseFragment() {
     }
 
     private fun handlingUpdatedData() {
+        fireStoreViewModel.getCurrentStatus(user?.userDetails?._id)
         fireStoreViewModel.isPaused.observe(viewLifecycleOwner, Observer {
             hideShimmer()
             if (it[PAUSED] as Boolean) {
@@ -323,15 +276,12 @@ class HomeTryFragment : BaseFragment() {
     }
 
     private fun hideSquadLayout() {
-        squads_container.visibility = View.GONE
-        like_btn.hide()
-        unlike_btn.hide()
+        slideOut()
     }
 
     private fun showSquadLayout() {
-        squads_container.visibility = View.VISIBLE
-        like_btn.show()
-        unlike_btn.show()
+        slideIn()
+
     }
 
     private fun showShimmer() {
@@ -365,16 +315,16 @@ class HomeTryFragment : BaseFragment() {
         hideShimmer()
 
         if (result.success!!) {
-//            val listType = object : TypeToken<List<Squad>>() {}.type
             squads = result.data
             empty_home.visibility = View.GONE
+            fireStoreViewModel.firebaseAnalytics("GetSquad_Success")
             showSquad()
-
         } else if (!result.success!!) {
             empty_home.visibility = View.VISIBLE
             val duration = Toast.LENGTH_SHORT
             Toast.makeText(context, result.message, duration)
                 .show()
+            fireStoreViewModel.firebaseAnalytics("GetSquad_Failure")
         }
 
         //ApiService.authUser = user
@@ -408,8 +358,7 @@ class HomeTryFragment : BaseFragment() {
             SliderAdapter(
                 squad?.userData1?.userDetails?.images,
                 this.onUser1ImageClick,
-                squad?.userData1?.userDetails?.gender!!,
-                squad.userData1?.userDetails?.createdAt!!
+                squad?.userData1?.userDetails?.gender!!
             )
 
 
@@ -483,8 +432,7 @@ class HomeTryFragment : BaseFragment() {
             SliderAdapter(
                 squad.userData2?.userDetails?.images,
                 this.onUser2ImageClick,
-                squad.userData2?.userDetails?.gender!!,
-                squad.userData2?.userDetails?.createdAt!!
+                squad.userData2?.userDetails?.gender!!
             )
         user2_slider.adapter = adapter2
 
@@ -522,14 +470,7 @@ class HomeTryFragment : BaseFragment() {
             "action" to "LIKE"
         )
         apiViewModel.seenSquad(seenSquadRequest)
-        /*compositeDisposable.add(
-            ApiService.instance.seenSquad(seenSquadRequest)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(
-                    { result -> seenResult(result) },
-                    { error -> seenError(error.message) }
-                ))*/
+
     }
 
 
@@ -656,6 +597,7 @@ class HomeTryFragment : BaseFragment() {
 
     private fun showResumeResult(response: UserResponseModel) {
         if (response.success) {
+
             appPreferences.saveUser(response)
             Log.d("info", user.toString())
             paused_account.visibility = View.GONE
@@ -664,11 +606,38 @@ class HomeTryFragment : BaseFragment() {
         } else if (!response.success) {
             Log.d("error", response.message!!)
             response.message?.showToastLong(homeActivity)
+            fireStoreViewModel.firebaseAnalytics("Resume_Account_Failure")
         }
+
     }
 
-    /* private fun showResumeError(error: String?) {
-         Log.e("error", error!!)
-     }*/
+    private fun slideOut() {
+        like_btn.hide()
+        unlike_btn.hide()
+        if (empty_home.visibility == View.VISIBLE) {
+            val animation = AnimationUtils.loadAnimation(homeActivity, R.anim.slide_out_top)
+            animation.setAnimationListener(object : Animation.AnimationListener {
+                override fun onAnimationRepeat(animation: Animation?) {}
+
+                override fun onAnimationEnd(animation: Animation?) {
+                    squads_container.visibility = View.GONE
+                }
+
+                override fun onAnimationStart(animation: Animation?) {}
+
+            })
+            squads_container.animation = animation
+        } else
+            squads_container.visibility = View.GONE
+
+    }
+
+    private fun slideIn() {
+        squads_container.visibility = View.VISIBLE
+        like_btn.show()
+        unlike_btn.show()
+        val animation = AnimationUtils.loadAnimation(homeActivity, R.anim.slide_in_bottom)
+        squads_container.animation = animation
+    }
 
 }

@@ -34,6 +34,7 @@ class ReportDialogFragment(/*private val mContext: HomeFragment? = null*/
     private lateinit var reportsquadly: TextView
     private var disposable: Disposable? = null
     private var reason: String? = null
+    private var reasonNo = "1"
     private lateinit var squadId: String
     private lateinit var inputReportReason: EditText
     private lateinit var homeActivity: HomeActivity
@@ -64,19 +65,24 @@ class ReportDialogFragment(/*private val mContext: HomeFragment? = null*/
 
             button1.setOnClickListener {
                 selectRadio(it, "Sexual Content")
+                reasonNo = "1"
             }
             button2.setOnClickListener {
                 selectRadio(it, "Abusive Language")
+                reasonNo = "2"
             }
             button3.setOnClickListener {
                 selectRadio(it, "Harasment")
+                reasonNo = "3"
             }
             button4.setOnClickListener {
                 selectRadio(it, "Other")
+                reasonNo = "4"
             }
 
             // Add action buttons
             (promptView.findViewById(R.id.report_cancel_btn) as Button).setOnClickListener {
+                homeActivity.fireStoreViewModel?.firebaseAnalytics("Report_Squad_Dismiss")
                 dismiss()
             }
             (promptView.findViewById(R.id.report_submit_btn) as Button).setOnClickListener {
@@ -134,9 +140,12 @@ class ReportDialogFragment(/*private val mContext: HomeFragment? = null*/
                 buttonsLayout.visibility = View.VISIBLE
                 progressBar.visibility = View.GONE
                 if (t.success) {
+                    homeActivity.fireStoreViewModel?.firebaseAnalytics("Report_Squad_Success_$reasonNo")
                     onReportSentListener.onReportSent()
                     dismiss()
                 }
+                else
+                    homeActivity.fireStoreViewModel?.firebaseAnalytics("Report_Squad_Failure_$reasonNo")
             } else homeActivity.showError(response.errorMessage)
 
         })

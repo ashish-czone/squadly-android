@@ -87,7 +87,7 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
                 partner.userDetails.gender,
                 partner.userDetails.updatedAt
             )
-            partner_name.text = partner.userDetails.name
+            partner_name.text = partner.userDetails.firstName
         }
 
         partner_name.setOnClickListener {
@@ -138,7 +138,6 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
             this,
             images,
             user!!.userDetails.gender!!,
-            user!!.userDetails.updatedAt!!,
             this
         )
         val itemMoveCallback = ItemMoveCallback(mAdapter)
@@ -221,7 +220,9 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
         if (checkForEdit())
             editProfile()
         else
+        {   fireStoreViewModel?.firebaseAnalytics("Edit_Profile_Dismiss")
             super.onBackPressed()
+        }
     }
 
     override fun onImageSelection(imageView: ImageView, position: Int) {
@@ -493,10 +494,10 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
         )
         val bucket: RequestBody = RequestBody.create(MultipartBody.FORM, "ng-image")
 
-        imageUploadKey = if (selectedImageIndex == 0)
+        /*imageUploadKey = if (selectedImageIndex == 0)
             "profile_" + user?.userDetails?._id
-        else
-            "profile_" + user?.userDetails?._id + "_" + System.currentTimeMillis().toString()
+        else*/
+        imageUploadKey = "profile_" + user?.userDetails?._id + "_" + System.currentTimeMillis().toString()
 
         val key = RequestBody.create(MultipartBody.FORM, imageUploadKey)
         apiViewModel?.showProgressDialog(this)
@@ -541,9 +542,11 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
             Log.d("info", userResponse.toString())
             val resultIntent = Intent()
             setResult(Activity.RESULT_OK, resultIntent)
+            fireStoreViewModel?.firebaseAnalytics("Edit_Profile_Success")
         } else {
             Log.d("error", userResponse.message!!)
             userResponse.error?.showToastLong(this)
+            fireStoreViewModel?.firebaseAnalytics("Edit_Profile_Failure")
         }
         finish()
     }

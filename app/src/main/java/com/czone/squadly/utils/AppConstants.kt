@@ -12,12 +12,14 @@ object AppConstants {
     const val MESSAGES = "messages"
     const val MATCHES = "matches"
     const val USER = "user"
+    const val IS_MATCH_ID = "is_match_id"
 
     // constant variable for application
     const val CHANNEL_ID = "123456789"
     const val SELF = "self"
     const val PARTNER = "partner"
     const val PAGE = "page"
+    const val NO_MATCH_ID = "no_match_id"
     const val BASE_URL = "http://squadly-lb-1423946260.us-west-2.elb.amazonaws.com/"
 
     // request codes

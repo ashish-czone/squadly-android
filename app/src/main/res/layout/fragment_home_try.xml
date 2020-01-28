@@ -220,7 +220,7 @@
                                 android:maxLines="1"
                                 android:paddingStart="@dimen/_20sdp"
                                 android:paddingEnd="@dimen/_20sdp"
-                                android:text="@{squadUsers.user1.userDetails.name}"
+                                android:text="@{squadUsers.user1.userDetails.firstName}"
                                 android:textColor="@color/subheading"
                                 android:textSize="@dimen/_14sdp"
                                 android:textStyle="bold" />
@@ -252,7 +252,7 @@
                                 android:maxLines="1"
                                 android:paddingStart="@dimen/_20sdp"
                                 android:paddingEnd="@dimen/_20sdp"
-                                android:text="@{squadUsers.user2.userDetails.name}"
+                                android:text="@{squadUsers.user2.userDetails.firstName}"
                                 android:textColor="@color/light_shade"
                                 android:textSize="@dimen/_14sdp"
                                 android:textStyle="bold" />

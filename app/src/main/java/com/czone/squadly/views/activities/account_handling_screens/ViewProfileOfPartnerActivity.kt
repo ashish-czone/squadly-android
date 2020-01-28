@@ -54,13 +54,13 @@ class ViewProfileOfPartnerActivity : BaseActivity() {
         layout_names.layoutParams.height = height - 1
         layout_names.layoutParams.width = width - 5
 
-        profile1_text.text = user?.userDetails?.name
+        profile1_text.text = user?.userDetails?.firstName
         profile1_subtext.text =
             ("${user?.userDetails?.age}, ${user?.userDetails?.gender?.capFirst()}")
 
 
         appPreferences.onPartnerFetched { partner ->
-            profile2_text.text = partner.userDetails.name
+            profile2_text.text = partner.userDetails.firstName
             profile2_subtext.text =
                 ("${partner.userDetails.age}, ${partner.userDetails.gender?.capFirst()}")
             if (selectedUserType != SELF) {
@@ -154,8 +154,7 @@ class ViewProfileOfPartnerActivity : BaseActivity() {
             SliderAdapter(
                 user.userDetails.images,
                 null,
-                user.userDetails.gender!!,
-                updatedTime = user.userDetails.updatedAt!!
+                user.userDetails.gender!!
             )
         profilepic.adapter = adapter2
 
@@ -188,7 +187,9 @@ class ViewProfileOfPartnerActivity : BaseActivity() {
 
         toolbar_profile_partner.title =
             if (isYou) "Your Profile"
-            else displayUser.userDetails.name
+            else displayUser.userDetails.firstName
+
+        if(!isYou) fireStoreViewModel?.firebaseAnalytics("Partner_Profile_View")
 
         location.text = (Utils.calculateDistance(
             displayUser.userDetails.location.coordinates[1],

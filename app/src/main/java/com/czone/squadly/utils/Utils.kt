@@ -2,7 +2,6 @@ package com.czone.squadly.utils
 
 import android.content.Context
 import android.content.Intent
-import android.content.res.Resources
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import androidx.core.content.ContextCompat
@@ -11,7 +10,6 @@ import androidx.appcompat.app.AppCompatActivity
 import android.text.*
 import android.text.method.LinkMovementMethod
 import android.text.style.ClickableSpan
-import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -168,7 +166,7 @@ object Utils {
         url: String?,
         gender: String?,
         currentTime: String? = null,
-        updatedTime: Boolean = true
+        isThumb: Boolean = false
     ) {
         currentTime?.let {
             System.currentTimeMillis().toString()
@@ -180,25 +178,34 @@ object Utils {
         if (url == null) {
             imageView.setImageResource(placeholder)
         } else {
-
             val originalUrl = getOriginalImageUrl(url)
             val thumbnailUrl = getThumbnailImageUrl(url)
 
-            var requestOptions =
-                RequestOptions().signature(ObjectKey(cT))  // get signature from updated constants
-            requestOptions = if (currentTime != null && updatedTime)
-                requestOptions.diskCacheStrategy(DiskCacheStrategy.ALL)
+            var requestOptions = RequestOptions()  // get signature from updated constants
+            requestOptions = when {
+                currentTime != null -> {
+                    requestOptions
+                        .diskCacheStrategy(DiskCacheStrategy.ALL) // save as per updated time
+                        .signature(ObjectKey(cT))
+                }
+                else -> requestOptions.diskCacheStrategy(DiskCacheStrategy.NONE).skipMemoryCache(true)
+            }
+
+            if (isThumb)
+                Glide.with(imageView.context)
+                    .load(thumbnailUrl)
+                    .placeholder(placeholder)
+                    .apply(requestOptions)
+                    .into(imageView)
             else
-                requestOptions.diskCacheStrategy(DiskCacheStrategy.NONE).skipMemoryCache(true)
-
-
-            Glide.with(imageView.context)
-                .load(originalUrl).thumbnail(
-                    Glide.with(imageView.context).load(
-                        thumbnailUrl
-                    ).apply(requestOptions)
-                ).placeholder(placeholder)
-                .apply(requestOptions).into(imageView)
+                Glide.with(imageView.context)
+                    .load(originalUrl).thumbnail(
+                        Glide.with(imageView.context).load(
+                            thumbnailUrl
+                        ).apply(requestOptions)
+                    ).placeholder(placeholder)
+                    .apply(requestOptions)
+                    .into(imageView)
 
 
             /*Picasso.get().isLoggingEnabled = true
@@ -238,7 +245,7 @@ object Utils {
         return format.format(date)
     }
 
-    fun dpToPixels(dp: Float): Float {
+    /*fun dpToPixels(dp: Float): Float {
         // Converts 14 dip into its equivalent px
 
         return TypedValue.applyDimension(
@@ -246,5 +253,5 @@ object Utils {
             dp,
             Resources.getSystem().displayMetrics
         )
-    }
+    }*/
 }

@@ -5,7 +5,7 @@ import android.os.Bundle
 import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
+import androidx.lifecycle.ViewModelProvider
 import com.czone.squadly.MyApplication
 import com.czone.squadly.response_models.user_response.GetUpdatedDetailsResponse
 import com.czone.squadly.response_models.user_response.UserResponseModel
@@ -22,8 +22,7 @@ abstract class BaseActivity : AppCompatActivity() {
 
 
     //var baseViewModel: BaseViewModel? = null
-    var fireStoreViewModel: FireStoreViewModel? = null
-    var apiViewModel: ApiViewModel? = null
+
     @Inject
     lateinit var apiVMFactory: ApiVMFactory
     @Inject
@@ -33,15 +32,16 @@ abstract class BaseActivity : AppCompatActivity() {
     @Inject
     lateinit var appDatabase: AppDatabase
 
+    val fireStoreViewModel: FireStoreViewModel by lazy {
+        ViewModelProvider(this, fsDbVMFactory).get(FireStoreViewModel::class.java)
+    }
+    val apiViewModel: ApiViewModel by lazy {
+        ViewModelProvider(this, apiVMFactory).get(ApiViewModel::class.java)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         MyApplication.myApplication.appComponent.inject(this)
         super.onCreate(savedInstanceState)
-        //baseViewModel = ViewModelProviders.of(this).get(BaseViewModel::class.java)
-        //fireStoreViewModel = ViewModelProviders.of(this).get(FireStoreViewModel::class.java)
-        fireStoreViewModel =
-            ViewModelProviders.of(this, fsDbVMFactory).get(FireStoreViewModel::class.java)
-        apiViewModel =
-            ViewModelProviders.of(this, apiVMFactory).get(ApiViewModel::class.java)
     }
 
     fun getUserDetailsFromBase() {

@@ -41,9 +41,6 @@ class ShowMeActivity : BaseActivity() {
                 linearLayout.setOnClickListener {
                     onOptionClicked(index + 1)
                 }
-//                if (user!!.userDetails.is_leader) {
-
-//                    }
             }
         } else if (user != null) {
             showme_msg.visibility = View.GONE
@@ -94,8 +91,10 @@ class ShowMeActivity : BaseActivity() {
 
         if(isEdited)
             editProfile()
-        else
+        else {
+            fireStoreViewModel?.firebaseAnalytics("ShowMe_Dismiss")
             super.onBackPressed()
+        }
     }
 
     private fun hideViews() {
@@ -159,9 +158,11 @@ class ShowMeActivity : BaseActivity() {
         if (userResponse.success) {
             appPreferences.saveUser(userResponse)
             Log.d("info", userResponse.toString())
+            fireStoreViewModel?.firebaseAnalytics("ShowMe_Success")
             finish()
         } else if (!userResponse.success) {
             userResponse.message?.showToastLong(this)
+            fireStoreViewModel?.firebaseAnalytics("ShowMe_Failure")
             finish()
         }
     }

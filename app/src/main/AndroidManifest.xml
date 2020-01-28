@@ -30,9 +30,9 @@
             tools:targetApi="m">
 
 
-        <meta-data
+       <!-- <meta-data
                 android:name="fontProviderRequests"
-                android:resource="@array/preloaded_fonts" />
+                android:resource="@array/preloaded_fonts" />-->
 
         <activity
                 android:name="com.czone.squadly.views.activities.login_steps_screens.SelectAgeActivity"

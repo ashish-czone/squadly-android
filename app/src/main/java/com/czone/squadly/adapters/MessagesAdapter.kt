@@ -107,7 +107,7 @@ class MessagesAdapter(
                     }
                     else
                     {
-                        Utils.showProfilePic(chat_sender_pic, "profile_" + chat.senderId, "MALE",CURRENT_TIME)
+                        Utils.showProfilePic(chat_sender_pic, "profile_" + chat.senderId, "MALE",currentTime = CURRENT_TIME,isThumb = true)
                         chat_sender_name.setTextColor(Color.parseColor("#5252C3"))
                     }
                 } else {

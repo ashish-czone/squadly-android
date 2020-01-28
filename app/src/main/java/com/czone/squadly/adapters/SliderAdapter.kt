@@ -11,10 +11,9 @@ import com.czone.squadly.utils.Utils
 
 
 class SliderAdapter(
-    private val data: List<String?>?,
+    private val imagesList: List<String?>?,
     private var callback: (() -> Unit)?,
-    private var gender: String,
-    private val updatedTime:String
+    private var gender: String
 ) :
     RecyclerView.Adapter<SliderAdapter.MyViewHolder>() {
 
@@ -27,9 +26,10 @@ class SliderAdapter(
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyViewHolder {
         val itemView =
-            LayoutInflater.from(parent.context).inflate(R.layout.image_slider_layout_item, parent, false)
+            LayoutInflater.from(parent.context)
+                .inflate(R.layout.image_slider_layout_item, parent, false)
         itemView.isClickable = true
-        if(callback != null){
+        if (callback != null) {
             itemView.setOnClickListener {
                 callback!!()
             }
@@ -40,14 +40,17 @@ class SliderAdapter(
 
     override fun onBindViewHolder(viewHolder: MyViewHolder, position: Int) {
         //holder.mTitle.text = data[position]
-        Utils.showProfilePic(viewHolder.imageViewBackground, data?.get(position), gender,updatedTime)
+        val lastIndexOf = imagesList?.get(position)?.lastIndexOf("_")!! + 1
+        Utils.showProfilePic(
+            viewHolder.imageViewBackground,
+            imagesList[position],
+            gender,
+            imagesList[position]?.substring(lastIndexOf)
+        )
     }
 
 
-    override fun getItemCount() = data?.count()!!
-
-
-
+    override fun getItemCount() = imagesList?.count()!!
 
 
 }

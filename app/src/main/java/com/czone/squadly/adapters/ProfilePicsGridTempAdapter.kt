@@ -20,7 +20,6 @@ class ProfilePicsGridTempAdapter(
     private val mContext: Context,
     var imagesList: MutableList<String>,
     private val userGender: String,
-    private val updatedTime: String?,
     private var onPicUploadListener: OnPicUploadListener
 ) :
     RecyclerView.Adapter<ProfilePicsGridTempAdapter.MyViewHolder>(),
@@ -77,13 +76,17 @@ class ProfilePicsGridTempAdapter(
         // change updated time to _time of image
         when {
             position <= imagesList.lastIndex -> {
+                val lastIndexOf = imagesList[position].lastIndexOf("_") + 1
                 Utils.showProfilePic(
                     holder.image_holder,
                     imagesList[position],
                     userGender,
-                    updatedTime
+                    imagesList[position].substring(lastIndexOf)
                 )
-                holder.remove_btn.visibility = View.VISIBLE
+                if (imagesList.size > 1)
+                    holder.remove_btn.visibility = View.VISIBLE
+                else
+                    holder.remove_btn.visibility = View.GONE
             }
             position == imagesList.size -> {
                 holder.image_holder.setImageURI(null)

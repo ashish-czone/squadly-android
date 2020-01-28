@@ -23,6 +23,7 @@ class DeleteAccountActivity : BaseActivity() {
     private var options: ArrayList<RadioButton> = ArrayList()
 
     private var reason: String? = null
+    private var reasonNo = "1"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -39,21 +40,27 @@ class DeleteAccountActivity : BaseActivity() {
         if (user!!.userDetails.isLeader) {
             rb_delete_1.setOnClickListener {
                 selectRadio(it, "I dont know how to use Squadly")
+                reasonNo = "1"
             }
             rb_delete_2.setOnClickListener {
                 selectRadio(it, "I can’t match my preference")
+                reasonNo = "2"
             }
             rb_delete_3.setOnClickListener {
                 selectRadio(it, "This is temporary, I’ll be back")
+                reasonNo = "3"
             }
             rb_delete_4.setOnClickListener {
                 selectRadio(it, "I get a lot of abusive messages")
+                reasonNo = "4"
             }
             rb_delete_5.setOnClickListener {
                 selectRadio(it, "I received too many notifications")
+                reasonNo = "5"
             }
             rb_delete_6.setOnClickListener {
                 selectRadio(it, "Other")
+                reasonNo = "6"
             }
             delete_account_btn.setOnClickListener {
                 if (reason == "Other" && input_reason.getTrimmedText() == "") {
@@ -84,6 +91,7 @@ class DeleteAccountActivity : BaseActivity() {
         }
 
         toolbar_delete_account.setNavigationOnClickListener {
+            fireStoreViewModel?.firebaseAnalytics("Delete_Account_Dismiss")
             super.onBackPressed()
         }
 
@@ -125,6 +133,7 @@ class DeleteAccountActivity : BaseActivity() {
 
     private fun showResult(response: NormalStatusResponse) {
         if (response.success) {
+            fireStoreViewModel?.firebaseAnalytics("Delete_Account_Success_$reasonNo")
             Log.d("info", user.toString())
             response.message?.showToastLong(this)
             appPreferences.clearSharedPreferences()
@@ -133,6 +142,7 @@ class DeleteAccountActivity : BaseActivity() {
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(intent)
         } else if (!response.success) {
+            fireStoreViewModel?.firebaseAnalytics("Delete_Account_Failure_$reasonNo")
             Log.d("error", response.message!!)
             response.message?.showToastLong(this)
         }

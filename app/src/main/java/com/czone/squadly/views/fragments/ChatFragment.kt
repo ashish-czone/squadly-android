@@ -1,5 +1,6 @@
 package com.czone.squadly.views.fragments
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -11,6 +12,10 @@ import com.czone.squadly.R
 import com.czone.squadly.adapters.SquadsAdapter
 import com.czone.squadly.room_db.tables.ChatsModel
 import com.czone.squadly.utils.AppConstants.CURRENT_TIME
+import com.czone.squadly.utils.AppConstants.IS_MATCH_ID
+import com.czone.squadly.utils.AppConstants.NO_MATCH_ID
+import com.czone.squadly.views.activities.ConversationActivity
+import com.czone.squadly.views.activities.starting_screens.HomeActivity
 import kotlinx.android.synthetic.main.fragment_chat.*
 
 /**
@@ -21,6 +26,9 @@ class ChatFragment : BaseFragment() {
     private lateinit var user: UserResponseModel
     private lateinit var adapter: SquadsAdapter
     private val squadsList: ArrayList<ChatsModel> = ArrayList()
+    private val homeActivity: HomeActivity by lazy {
+        activity as HomeActivity
+    }
 
     //private var squadsList: MutableList<String> = mutableListOf<String>()
 
@@ -78,12 +86,24 @@ class ChatFragment : BaseFragment() {
             for (i in chatList)
                 fireStoreViewModel.getSquadChats(i.matchId, i.sent!!)
         })
+        val isMatchId = appPreferences.getState(IS_MATCH_ID)
+
+        if (isMatchId != NO_MATCH_ID) {
+            appDatabase.getChatsDao().getChat(isMatchId!!).observe(viewLifecycleOwner, Observer<ChatsModel> { chat ->
+                if (chat != null && appPreferences.getState(IS_MATCH_ID) != NO_MATCH_ID) {
+                    val intent = Intent(homeActivity, ConversationActivity::class.java)
+                    intent.putExtra("match_id", isMatchId)
+                    appPreferences.saveState(IS_MATCH_ID, NO_MATCH_ID)
+                    startActivity(intent)
+                }
+            })
+        }
     }
 
     override fun onResume() {
         super.onResume()
         if (appPreferences.getUser() != null) {
-            fireStoreViewModel.getCurrentSquads(user.userDetails._id)
+            //fireStoreViewModel.getCurrentSquads(user.userDetails._id)
             //showCurrentSquads()
         }
 
@@ -91,7 +111,7 @@ class ChatFragment : BaseFragment() {
 
     override fun onStop() {
         super.onStop()
-        fireStoreViewModel.squadsListener?.remove()
+        //fireStoreViewModel.squadsListener?.remove()
     }
 
     /*private fun showSquads() {

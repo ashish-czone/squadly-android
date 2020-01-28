@@ -22,7 +22,6 @@ import com.czone.squadly.utils.Preferences
 import com.czone.squadly.views.activities.starting_screens.HomeActivity
 import com.czone.squadly.views.activities.starting_screens.SplashActivity
 import java.util.*
-import javax.inject.Inject
 
 
 class MyFirebaseMessagingService : FirebaseMessagingService() {
@@ -32,7 +31,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     lateinit var appPreferences: Preferences
 
     override fun onCreate() {
-        Log.i(logTag,"here for firebase")
+        Log.i(logTag, "here for firebase")
         appPreferences = MyApplication.myApplication.appComponent.getPreferences()
         super.onCreate()
     }
@@ -50,25 +49,31 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                     showNotification(
                         remoteMessage.data["body"],
                         remoteMessage.data["title"],
-                        "messages"
+                        remoteMessage.data["msgType"]!!
                         /*,"",
                         null*/
                     )
                     Log.d(logTag, "Message data payload: " + remoteMessage.data["msgType"])
                 }
-            } else {
+            } else if (remoteMessage.data["msgType"] == "match") {
                 if (appPreferences.getStateBoolean(MATCHES)) {
                     Log.d(logTag, "Message data payload: " + remoteMessage.data["msgType"])
                     showNotification(
                         remoteMessage.data["body"],
                         remoteMessage.data["title"],
-                        "matches"
-                        /*,"",
-                        null*/
+                        remoteMessage.data["msgType"]!!,
+                        remoteMessage.data["match_id"]!!
                     )
                     Log.d(logTag, "Message data payload: " + remoteMessage.data["msgType"])
                 }
-            }
+            } else
+                showNotification(
+                    remoteMessage.data["body"],
+                    remoteMessage.data["title"],
+                    remoteMessage.data["msgType"]!!
+                    /*,"",
+                    null*/
+                )
 
         }
 
@@ -113,7 +118,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     }
 
     override fun onNewToken(token: String) {
-        Log.i(logTag,"here for firebase2")
+        Log.i(logTag, "here for firebase2")
         val currentFirebaseToken = appPreferences.getState(FIREBASE_TOKEN)
         if (currentFirebaseToken != token) {
             appPreferences.saveState(OLD_FIREBASE_TOKEN, currentFirebaseToken!!)
@@ -124,10 +129,11 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     private fun showNotification(
         body: String?,
         title: String?,
-        msgType: String/*, image: Bitmap?*/
+        msgType: String,
+        matchId: String = ""
     ) {
 
-        val pendingIntent: PendingIntent
+        var pendingIntent: PendingIntent? = null
         if (msgType == "messages") {
             val intent = Intent(this, HomeActivity::class.java)
             // Construct the PendingIntent for your Notification
@@ -139,10 +145,20 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             //stackBuilder.addParentStack(MainActivity::class.java)
             // add intent to the task stack
             stackBuilder.addNextIntent(intent)
-            pendingIntent = stackBuilder.getPendingIntent(99, PendingIntent.FLAG_UPDATE_CURRENT)
-        } else {
+            stackBuilder.getPendingIntent(99, PendingIntent.FLAG_UPDATE_CURRENT)
+        } else if (msgType.contains("match", ignoreCase = true)) {
             val intent = Intent(this, SplashActivity::class.java)
-            pendingIntent = PendingIntent.getActivity(this, 99, intent, PendingIntent.FLAG_UPDATE_CURRENT)
+            intent.putExtra("match_id", matchId)
+            pendingIntent =
+                PendingIntent.getActivity(this, 99, intent, PendingIntent.FLAG_UPDATE_CURRENT)
+        } else if (msgType.contains(
+                "onboarding",
+                ignoreCase = true
+            ) || msgType.contains("invite_code", ignoreCase = true)
+        ) {
+            val intent = Intent(this, SplashActivity::class.java)
+            pendingIntent =
+                PendingIntent.getActivity(this, 99, intent, PendingIntent.FLAG_UPDATE_CURRENT)
         }
 
         val notificationManager =
@@ -152,7 +168,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
                 val channel = NotificationChannel(
                     CHANNEL_ID,
-                    "Profoundly android",
+                    "Squadly android",
                     NotificationManager.IMPORTANCE_DEFAULT
                 )
                 notificationManager.createNotificationChannel(channel)
@@ -169,9 +185,11 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                 it.setBigContentTitle(title)
                 it.bigText(body)
             })
-            .setContentIntent(pendingIntent)
             .setAutoCancel(true)
             .setSound(defaultSoundUri)
+
+        if (pendingIntent != null)
+            notificationBuilder.setContentIntent(pendingIntent)
         /*try {
             if (image != null) {
                 notificationBuilder.setLargeIcon(image)

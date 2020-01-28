@@ -18,6 +18,7 @@ class PauseAccountActivity : BaseActivity() {
     private var options: ArrayList<RadioButton> = ArrayList()
     private var timeSec: Long? = null
     private var user: UserResponseModel? = null
+    private var optionName = ""
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -34,15 +35,19 @@ class PauseAccountActivity : BaseActivity() {
         if (user!!.userDetails.isLeader) {
             radio_button1.setOnClickListener {
                 selectRadio(it, 2 * 24 * 60 * 60)
+                optionName = "48"
             }
             radio_button2.setOnClickListener {
                 selectRadio(it, 7 * 24 * 60 * 60)
+                optionName = "Week"
             }
             radio_button3.setOnClickListener {
                 selectRadio(it, 30 * 24 * 60 * 60)
+                optionName = "Month"
             }
             radio_button4.setOnClickListener {
                 selectRadio(it, 1200 * 24 * 60 * 60)
+                optionName = "Indefinite"
             }
 
             pause_account_btn.setOnClickListener {
@@ -69,6 +74,7 @@ class PauseAccountActivity : BaseActivity() {
 
 
         toolbar_pause.setNavigationOnClickListener {
+            fireStoreViewModel.firebaseAnalytics("Pause_Dismiss")
             super.onBackPressed()
         }
     }
@@ -114,14 +120,19 @@ class PauseAccountActivity : BaseActivity() {
     }
 
     private fun showResult(userResponse: UserResponseModel) {
+
         if (userResponse.success) {
+            fireStoreViewModel.firebaseAnalytics("Pause_Success_$optionName")
             appPreferences.saveUser(userResponse)
             Log.d("info", user.toString())
             userResponse.message?.showToastLong(this)
             finish()
             // check for this line is need or not
             //startActivity(Intent(this, HomeActivity::class.java))
-        } else if (!userResponse.success) showError(userResponse.message)
+        } else {
+            fireStoreViewModel.firebaseAnalytics("Pause_Failure_$optionName")
+            showError(userResponse.message)
+        }
     }
 
 

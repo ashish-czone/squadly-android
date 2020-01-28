@@ -32,6 +32,7 @@ class InviteYourFriendActivity : BaseActivity() {
         already_have_code_btn.setOnClickListener {
             appPreferences.saveState("invite_code", inviteCode)
             startActivity(Intent(this, EnterInviteCodeActivity::class.java))
+            fireStoreViewModel?.firebaseAnalytics("Selected_IhaveInviteCode")
         }
 
         tap_to_copy.setOnClickListener {
@@ -52,7 +53,7 @@ class InviteYourFriendActivity : BaseActivity() {
                 )
                 type = "text/plain"
             }
-
+            fireStoreViewModel?.firebaseAnalytics("Selected_Invite_FriendPartner")
             val shareIntent = Intent.createChooser(sendIntent, null)
             startActivity(shareIntent)
         }

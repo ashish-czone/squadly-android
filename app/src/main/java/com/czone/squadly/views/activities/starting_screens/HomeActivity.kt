@@ -1,12 +1,27 @@
 package com.czone.squadly.views.activities.starting_screens
 
-import android.os.Bundle
-import com.czone.squadly.adapters.SectionsPagerAdapter
-import android.view.ViewGroup
+import android.app.Dialog
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.content.pm.PackageInfo
+import android.content.pm.PackageManager.*
+import android.graphics.Color
 import android.graphics.Point
+import android.graphics.drawable.ColorDrawable
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Button
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Observer
 import com.czone.squadly.R
+import com.czone.squadly.adapters.SectionsPagerAdapter
+import com.czone.squadly.response_models.AppConstantResponse
 import com.czone.squadly.utils.AppConstants.FIREBASE_TOKEN
+import com.czone.squadly.utils.AppConstants.IS_MATCH_ID
+import com.czone.squadly.utils.AppConstants.NO_MATCH_ID
 import com.czone.squadly.utils.AppConstants.OLD_FIREBASE_TOKEN
 import com.czone.squadly.utils.setColorFilter
 import com.czone.squadly.views.activities.BaseActivity
@@ -14,6 +29,7 @@ import com.google.android.material.tabs.TabLayout
 import kotlinx.android.synthetic.main.activity_home.*
 
 
+@Suppress("DEPRECATION")
 class HomeActivity : BaseActivity() {
 
 
@@ -24,6 +40,32 @@ class HomeActivity : BaseActivity() {
         setContentView(R.layout.activity_home)
         if (appPreferences.getState(FIREBASE_TOKEN) != appPreferences.getState(OLD_FIREBASE_TOKEN))
             apiViewModel?.sendFCMTokenToServer(appPreferences.getState(FIREBASE_TOKEN)!!)
+
+        apiViewModel.appConstants()
+        apiViewModel.modelResponse.observe(this, Observer { response ->
+
+            if (response.success) {
+                val appConstants = response.data as AppConstantResponse
+                if (appConstants.forceUpdate!! || appConstants.softUpdate!!) {
+                    try {
+                        val pInfo: PackageInfo = packageManager.getPackageInfo(packageName, 0)
+                        val versionCode =
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pInfo.longVersionCode
+                            else pInfo.versionCode.toLong()
+
+                        if (appConstants.androidVersionCode > versionCode) {
+                            showUpdateDialog(appConstants.forceUpdate!!)
+                        }
+
+                    } catch (e: NameNotFoundException) {
+                        e.printStackTrace()
+                    }
+                }
+            }
+
+        })
+
+
         val sectionsPagerAdapter =
             SectionsPagerAdapter(
                 supportFragmentManager
@@ -60,6 +102,11 @@ class HomeActivity : BaseActivity() {
             TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab) {
                 tab.icon?.setColorFilter(tabSelectedColor)
+                when (tab.position) {
+                    0 -> fireStoreViewModel?.firebaseAnalytics("Switch_To_Profile")
+                    1 -> fireStoreViewModel?.firebaseAnalytics("Switch_To_Home")
+                    2 -> fireStoreViewModel?.firebaseAnalytics("Switch_To_Chat")
+                }
             }
 
             override fun onTabUnselected(tab: TabLayout.Tab) {
@@ -122,18 +169,54 @@ class HomeActivity : BaseActivity() {
 
     }
 
+    private fun showUpdateDialog(isForceUpdate: Boolean = false) {
+        val dialog = Dialog(this)
+        dialog.setContentView(R.layout.dialog_update_app)
+        dialog.setCancelable(false)
+        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+
+        dialog.findViewById<Button>(R.id.update_btn).setOnClickListener {
+            try {
+                startActivity(
+                    Intent(
+                        Intent.ACTION_VIEW,
+                        Uri.parse("market://details?id=$packageName")
+                    )
+                )
+            } catch (e: ActivityNotFoundException) {
+                startActivity(
+                    Intent(
+                        Intent.ACTION_VIEW,
+                        Uri.parse("https://play.google.com/store/apps/details?id=$packageName")
+                    )
+                )
+            }
+        }
+
+        dialog.findViewById<Button>(R.id.cancel_btn).setOnClickListener {
+            dialog.dismiss()
+        }
+
+        if (isForceUpdate) dialog.findViewById<Button>(R.id.cancel_btn).visibility = View.GONE
+
+        dialog.show()
+    }
+
     override fun onResume() {
         super.onResume()
         if (appPreferences.getUser() != null) {
-           // fireStoreViewModel?.getCurrentSquads(appPreferences.getUser()?.userDetails?._id!!)
+            fireStoreViewModel?.getCurrentSquads(appPreferences.getUser()?.userDetails?._id!!)
             fireStoreViewModel?.registerWithFireStore(appPreferences.getUser()?.userDetails?._id!!)
+        }
+        if (appPreferences.getState(IS_MATCH_ID) != NO_MATCH_ID) {
+            view_pager.currentItem = 2
         }
     }
 
     override fun onStop() {
         super.onStop()
         fireStoreViewModel?.isSquadListener?.remove()
-        //fireStoreViewModel?.squadsListener?.remove()
+        fireStoreViewModel?.squadsListener?.remove()
     }
 
 

@@ -26,6 +26,12 @@ class SearchingForActivity : BaseActivity() {
 
         searching_for_submit.setOnClickListener {
             user!!.userDetails.loginReason = searchingFor
+            when(searchingFor){
+                1 -> fireStoreViewModel?.firebaseAnalytics("Selected_Double_Date")
+                2->fireStoreViewModel?.firebaseAnalytics("Selected_Platonic_Friends")
+                3->fireStoreViewModel?.firebaseAnalytics("Selected_Couple_Friends")
+                4->fireStoreViewModel?.firebaseAnalytics("Selected_Couple_Friends_With_Kids")
+            }
             appPreferences.saveUser(user)
             startActivity(Intent(this, SelectAgeActivity::class.java))
         }
@@ -80,45 +86,4 @@ class SearchingForActivity : BaseActivity() {
         txt2.setTextColor(Color.parseColor("#FFFFFF"))
     }
 
-//    private fun editProfile() {
-//
-//        val editProfileRequest:MutableMap<String, Any> = mutableMapOf(
-//
-//            "_id" to ApiService.authUser.userDetails._id,
-//            "login_reason" to searchingFor
-//        )
-//
-//        disposable =
-//            ApiService.instance.onboarding(editProfileRequest)
-//                .subscribeOn(Schedulers.io())
-//                .observeOn(AndroidSchedulers.mainThread())
-//                .subscribe(
-//                    { result -> showResult(result) },
-//                    { error -> showError(error.message) }
-//                )
-//    }
-//
-//    private fun showResult(result: JSONObject){
-//        if(result["success"] == true){
-//            startActivity(Intent(this, TurnOnLocationScreen::class.java))
-//        }else if(result["success"] == false){
-//            //Log.d("error", result['message'])
-//            val text = "Hello toast!"
-//            val duration = Toast.LENGTH_SHORT
-//            Toast.makeText(applicationContext, text, duration).also(block = Toast::show)
-//
-//        }
-//
-//        //ApiService.authUser = user
-//
-//    }
-//
-//    private fun showError(error:String?){
-//        Log.e("error", error)
-//    }
-//
-//    override fun onPause() {
-//        super.onPause()
-//        disposable?.dispose()
-//    }
 }

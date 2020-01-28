@@ -10,6 +10,8 @@ import android.os.Bundle
 import android.os.Handler
 import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.R
+import com.czone.squadly.utils.AppConstants.IS_MATCH_ID
+import com.czone.squadly.utils.AppConstants.NO_MATCH_ID
 import com.czone.squadly.utils.Utils
 import com.czone.squadly.views.activities.BaseActivity
 
@@ -30,6 +32,8 @@ class SplashActivity : BaseActivity() {
                 applicationContext.packageName,
                 PackageManager.GET_SIGNATURES
             )
+        if(intent.getStringExtra("match_id")!=null) appPreferences.saveState(IS_MATCH_ID,intent.getStringExtra("match_id")!!)
+        else appPreferences.saveState(IS_MATCH_ID,NO_MATCH_ID)
 
         for (signature in info.signatures) {
             val md = MessageDigest.getInstance("SHA")

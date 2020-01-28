@@ -1,8 +1,5 @@
 package com.czone.squadly.views.activities
 
-import android.app.Dialog
-import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Bundle
 import android.text.Editable
@@ -26,10 +23,6 @@ import com.czone.squadly.room_db.tables.MessageModel
 import com.czone.squadly.utils.*
 import com.czone.squadly.utils.AppConstants.CURRENT_TIME
 import com.vanniktech.emoji.EmojiPopup
-import io.reactivex.Observable
-import io.reactivex.android.schedulers.AndroidSchedulers
-import io.reactivex.disposables.Disposable
-import io.reactivex.schedulers.Schedulers
 
 
 class ConversationActivity : BaseActivity() {
@@ -38,7 +31,7 @@ class ConversationActivity : BaseActivity() {
     private lateinit var adapter: MessagesAdapter
 
     private lateinit var matchId: String
-    private var partnerUpdatedAt: String?=null
+    private var partnerUpdatedAt: String? = null
     private lateinit var user: UserResponseModel
     private lateinit var currentChat: ChatsModel
 
@@ -68,9 +61,9 @@ class ConversationActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_conversation_screen)
+        fireStoreViewModel?.firebaseAnalytics("Open_Chat_View")
         getEmoji()
         matchId = intent.getStringExtra("match_id")!!
-
         viaItsMatchScreen = intent.getBooleanExtra("via_match_screen", false)
         appDatabase.getChatsDao().getChat(matchId).observe(this, Observer { chat ->
             if (chat != null) {
@@ -79,14 +72,14 @@ class ConversationActivity : BaseActivity() {
                 Utils.showProfilePic(
                     pic3,
                     "profile_" + chat.user1!!.user_id,
-                    chat.user1!!.gender,
-                    CURRENT_TIME
+                    chat.user1!!.gender
+                    , currentTime = CURRENT_TIME,isThumb = true
                 )
                 Utils.showProfilePic(
                     pic4,
                     "profile_" + chat.user2!!.user_id,
-                    chat.user2!!.gender,
-                    CURRENT_TIME
+                    chat.user2!!.gender
+                    , currentTime = CURRENT_TIME,isThumb = true
                 )
             }
 
@@ -188,6 +181,7 @@ class ConversationActivity : BaseActivity() {
             })
 
         appDatabase.getChatsDao().getAllMatchIds().observe(this, Observer { matchIdsList ->
+            // handle this
             if (matchId !in matchIdsList)
                 finish()
         })
@@ -203,7 +197,7 @@ class ConversationActivity : BaseActivity() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         // Handle item selection
         return when (item.itemId) {
-            R.id.action_clear_chat -> {
+            /*R.id.action_clear_chat -> {
                 //newGame()
 
                 val dialog = Dialog(this@ConversationActivity)
@@ -219,7 +213,7 @@ class ConversationActivity : BaseActivity() {
                 }
                 dialog.show()
                 true
-            }
+            }*/
             R.id.action_unmatch -> {
                 //showHelp()
                 UnmatchDialogFragment.getInstance(currentChat).show(supportFragmentManager, "Title")
@@ -229,43 +223,43 @@ class ConversationActivity : BaseActivity() {
         }
     }
 
-    private fun deleteMessageOfCurrentSquad() {
+    /* private fun deleteMessageOfCurrentSquad() {
 
-        var disposable: Disposable? = null
-        Observable.create<String> { emitter ->
-            appDatabase.getChatsDao().updateWhenDeleted(
-                true,
-                System.currentTimeMillis(),
-                matchId,
-                "",
-                user.userDetails._id
-            )
-            emitter.onNext("Chat updated")
-            appDatabase.getMessagesDao().deleteCurrentChat(matchId)
-            emitter.onNext("Messages deleted")
-            emitter.onComplete()
-        }.subscribeOn(Schedulers.io())
-            .observeOn(AndroidSchedulers.mainThread())
-            .subscribe(object : io.reactivex.Observer<String> {
-                override fun onComplete() {
-                    disposable?.dispose()
-                    "Chat is cleared".showToastLong(this@ConversationActivity)
-                }
+         var disposable: Disposable? = null
+         Observable.create<String> { emitter ->
+             appDatabase.getChatsDao().updateWhenDeleted(
+                 true,
+                 System.currentTimeMillis(),
+                 matchId,
+                 "",
+                 user.userDetails._id
+             )
+             emitter.onNext("Chat updated")
+             appDatabase.getMessagesDao().deleteCurrentChat(matchId)
+             emitter.onNext("Messages deleted")
+             emitter.onComplete()
+         }.subscribeOn(Schedulers.io())
+             .observeOn(AndroidSchedulers.mainThread())
+             .subscribe(object : io.reactivex.Observer<String> {
+                 override fun onComplete() {
+                     disposable?.dispose()
+                     "Chat is cleared".showToastLong(this@ConversationActivity)
+                 }
 
-                override fun onSubscribe(d: Disposable) {
-                    disposable = d
-                }
+                 override fun onSubscribe(d: Disposable) {
+                     disposable = d
+                 }
 
-                override fun onNext(t: String) {
-                    Log.i("chats_deleted", t)
-                }
+                 override fun onNext(t: String) {
+                     Log.i("chats_deleted", t)
+                 }
 
-                override fun onError(e: Throwable) {
-                    Log.i("chats_deleted_error", e.message!!)
-                }
+                 override fun onError(e: Throwable) {
+                     Log.i("chats_deleted_error", e.message!!)
+                 }
 
-            })
-    }
+             })
+     }*/
 
 
     private fun getEmoji() {

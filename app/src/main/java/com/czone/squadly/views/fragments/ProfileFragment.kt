@@ -78,7 +78,7 @@ class ProfileFragment : BaseFragment() {
             user?.userDetails?.gender,
             user?.userDetails?.updatedAt
         )
-        profile1_text.text = user?.userDetails?.name
+        profile1_text.text = user?.userDetails?.firstName
         profile1_subtext.text =
             ("${user?.userDetails?.age}, ${user?.userDetails?.gender?.capFirst()}")
         self_avatar.setOnClickListener { toProfileActivity(SELF) }
@@ -101,7 +101,7 @@ class ProfileFragment : BaseFragment() {
             partner.userDetails.gender,
             partner.userDetails.updatedAt
         )
-        profile2_text.text = partner.userDetails.name
+        profile2_text.text = partner.userDetails.firstName
         profile2_subtext.text =
             ("${partner.userDetails.age}, ${partner.userDetails.gender?.capFirst()}")
         partner_avatar.setOnClickListener { toProfileActivity(PARTNER) }

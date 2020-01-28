@@ -1,10 +1,7 @@
 package com.czone.squadly.network
 
 
-import com.czone.squadly.response_models.CheckInviteCodeResponse
-import com.czone.squadly.response_models.FileUploadResponse
-import com.czone.squadly.response_models.NormalStatusResponse
-import com.czone.squadly.response_models.SeenSquadResponse
+import com.czone.squadly.response_models.*
 import com.czone.squadly.response_models.get_squads_response.GetSquadsResponse
 import com.czone.squadly.response_models.user_response.GetUpdatedDetailsResponse
 import com.czone.squadly.response_models.user_response.UserResponseModel
@@ -94,10 +91,9 @@ interface ApiCallInterface {
     ):
             Single<NormalStatusResponse>
 
-    /*@Headers("Content-Type: application/json")
+    @Headers("Content-Type: application/json")
     @GET("app_constants")
-    fun appConstants():
-            Single<JsonObject>*/
+    fun appConstants(): Single<AppConstantResponse>
 
     @Headers("Content-Type: application/json")
     @POST("unLinkUser")
