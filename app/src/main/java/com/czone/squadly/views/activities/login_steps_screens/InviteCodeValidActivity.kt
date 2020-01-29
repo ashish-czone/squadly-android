@@ -47,8 +47,8 @@ class InviteCodeValidActivity : BaseActivity() {
     }
 
     private fun handlingResponse() {
-        apiViewModel?.modelResponse?.observe(this, Observer { response ->
-            apiViewModel?.hideProgressDialog()
+        apiViewModel.modelResponse.observe(this, Observer { response ->
+            apiViewModel.hideProgressDialog()
             if (response.success) showResult(response.data!! as UserResponseModel)
             else if (response.error) showError(response.errorMessage)
         })
@@ -60,7 +60,7 @@ class InviteCodeValidActivity : BaseActivity() {
             "_id" to user?.userDetails?._id.toString(),
             "invite_code" to intent.getStringExtra("inviteCode")
         )
-        apiViewModel?.showProgressDialog(this)
+        apiViewModel.showProgressDialog(this)
         /*disposable =
             ApiService.instance.linkUser(linkUserRequest)
                 .subscribeOn(Schedulers.io())
@@ -69,7 +69,7 @@ class InviteCodeValidActivity : BaseActivity() {
                     { result -> showResult(result) },
                     { error -> showError(error.message) }
                 )*/
-        apiViewModel?.linkUser(linkUserRequest)
+        apiViewModel.linkUser(linkUserRequest)
     }
 
     private fun showResult(responseModel: UserResponseModel){
@@ -79,18 +79,18 @@ class InviteCodeValidActivity : BaseActivity() {
             // set the new task and clear flags
             //intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             intent.putExtra("inviteCodeUser", codeName)
-            fireStoreViewModel?.firebaseAnalytics("Invite_Code_Success")
+            fireStoreViewModel.firebaseAnalytics("Invite_Code_Success")
             startActivity(intent)
             //user.userDetails.matchUserId = (json["userDetails"].asJsonObject)["match_user_id"].asString
         }else if(!responseModel.success){
-            fireStoreViewModel?.firebaseAnalytics("Invite_Code_Failure")
+            fireStoreViewModel.firebaseAnalytics("Invite_Code_Failure")
             showError(responseModel.message)
         }
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        apiViewModel?.clearDisposables()
+        apiViewModel.clearDisposables()
     }
 
 

@@ -62,7 +62,7 @@ class UnmatchDialogFragment : DialogFragment() {
 
             // Add action buttons
             promptView.findViewById<Button>(R.id.cancel_btn).setOnClickListener {
-                conversationActivity.fireStoreViewModel?.firebaseAnalytics("Unmatch_Dismiss")
+                conversationActivity.fireStoreViewModel.firebaseAnalytics("Unmatch_Dismiss")
                 dismiss()
             }
             promptView.findViewById<Button>(R.id.yes_btn).setOnClickListener {
@@ -93,7 +93,7 @@ class UnmatchDialogFragment : DialogFragment() {
 
         val progressBar = promptView.findViewById<ProgressBar>(R.id.pb_dialog)
         val buttonsLayout = promptView.findViewById<LinearLayout>(R.id.layout_buttons)
-        conversationActivity.apiViewModel?.modelResponse?.observe(
+        conversationActivity.apiViewModel.modelResponse.observe(
             this,
             androidx.lifecycle.Observer { response ->
                 buttonsLayout.visibility = View.VISIBLE
@@ -103,18 +103,18 @@ class UnmatchDialogFragment : DialogFragment() {
                     Log.d("unmatch", "unmatch_successfully")
                     t.message?.showToastLong(conversationActivity)
                     if (t.success) {
-                        conversationActivity.fireStoreViewModel?.firebaseAnalytics("Unmatch_Success")
+                        conversationActivity.fireStoreViewModel.firebaseAnalytics("Unmatch_Success")
                         dismiss()
                         conversationActivity.finish()
                     }
                     else
-                        conversationActivity.fireStoreViewModel?.firebaseAnalytics("Unmatch_Failure")
+                        conversationActivity.fireStoreViewModel.firebaseAnalytics("Unmatch_Failure")
                 } else conversationActivity.showError(response?.errorMessage)
             })
 
         buttonsLayout.visibility = View.GONE
         progressBar.visibility = View.VISIBLE
-        conversationActivity.apiViewModel?.leaveSquad(leaveSquadRequest)
+        conversationActivity.apiViewModel.leaveSquad(leaveSquadRequest)
     }
 
     override fun onDestroy() {

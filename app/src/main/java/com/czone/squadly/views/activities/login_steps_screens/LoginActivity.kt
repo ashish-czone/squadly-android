@@ -124,8 +124,8 @@ class LoginActivity : BaseActivity() {
     }
 
     private fun handlingResponse() {
-        apiViewModel?.modelResponse?.observe(this, Observer { response ->
-            apiViewModel?.hideProgressDialog()
+        apiViewModel.modelResponse.observe(this, Observer { response ->
+            apiViewModel.hideProgressDialog()
             if (response.success)
                 showResult(response.data!! as UserResponseModel)
             else if (response.error) showError(response.errorMessage)
@@ -152,19 +152,19 @@ class LoginActivity : BaseActivity() {
             loginRequest["emailId"] = fbUser.email
         }
 
-        apiViewModel?.showProgressDialog(this)
-        apiViewModel?.login(loginRequest)
+        apiViewModel.showProgressDialog(this)
+        apiViewModel.login(loginRequest)
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        apiViewModel?.clearDisposables()
+        apiViewModel.clearDisposables()
     }
 
     private fun showResult(userResponse: UserResponseModel) {
         if (userResponse.success) {
             appPreferences.saveUser(userResponse)
-            //fireStoreViewModel?.registerWithFireStore(user.userDetails._id)
+            //fireStoreViewModel.registerWithFireStore(user.userDetails._id)
             FirebaseInstanceId.getInstance().instanceId
                 .addOnCompleteListener(OnCompleteListener { task ->
                     if (!task.isSuccessful) {
@@ -175,17 +175,17 @@ class LoginActivity : BaseActivity() {
                     // Get new Instance ID token
                     val token = task.result?.token
                     if (token != null) {
-                        apiViewModel?.sendFCMTokenToServer(token)
+                        apiViewModel.sendFCMTokenToServer(token)
                     }
                 })
 
 
             Utils.redirectAfterLogin(userResponse, this)
-            fireStoreViewModel?.firebaseAnalytics("Login_Facebook_Success")
+            fireStoreViewModel.firebaseAnalytics("Login_Facebook_Success")
             Log.d("info", userResponse.toString())
         } else {
             LoginManager.getInstance().logOut()
-            fireStoreViewModel?.firebaseAnalytics("Login_Facebook_Failure")
+            fireStoreViewModel.firebaseAnalytics("Login_Facebook_Failure")
             Toast.makeText(applicationContext, userResponse.message, Toast.LENGTH_SHORT)
                 .show()
         }

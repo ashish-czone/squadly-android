@@ -3,7 +3,6 @@ package com.czone.squadly
 
 import android.util.Log
 import androidx.core.app.NotificationCompat
-import androidx.core.app.NotificationManagerCompat
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import android.app.NotificationManager
@@ -15,8 +14,6 @@ import android.content.Context
 import android.media.RingtoneManager
 import com.czone.squadly.utils.AppConstants.CHANNEL_ID
 import com.czone.squadly.utils.AppConstants.FIREBASE_TOKEN
-import com.czone.squadly.utils.AppConstants.MATCHES
-import com.czone.squadly.utils.AppConstants.MESSAGES
 import com.czone.squadly.utils.AppConstants.OLD_FIREBASE_TOKEN
 import com.czone.squadly.utils.Preferences
 import com.czone.squadly.views.activities.starting_screens.HomeActivity
@@ -42,21 +39,23 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         // Check if message contains a data payload.
         remoteMessage.data.isNotEmpty().let {
             Log.d(logTag, "Message data payload: " + remoteMessage.data)
-            if (remoteMessage.data["msgType"] == "messages") {
+            when {
+                remoteMessage.data["msgType"] == "messages" -> {
 
-                if (appPreferences.getStateBoolean(MESSAGES)) {
+                    //if (appPreferences.getStateBoolean(MESSAGES)) {
 
                     showNotification(
                         remoteMessage.data["body"],
                         remoteMessage.data["title"],
                         remoteMessage.data["msgType"]!!
                         /*,"",
-                        null*/
+                                null*/
                     )
                     Log.d(logTag, "Message data payload: " + remoteMessage.data["msgType"])
+                    // }
                 }
-            } else if (remoteMessage.data["msgType"] == "match") {
-                if (appPreferences.getStateBoolean(MATCHES)) {
+                remoteMessage.data["msgType"] == "match" -> {
+                    // if (appPreferences.getStateBoolean(MATCHES)) {
                     Log.d(logTag, "Message data payload: " + remoteMessage.data["msgType"])
                     showNotification(
                         remoteMessage.data["body"],
@@ -65,24 +64,25 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                         remoteMessage.data["match_id"]!!
                     )
                     Log.d(logTag, "Message data payload: " + remoteMessage.data["msgType"])
+                    // }
                 }
-            } else
-                showNotification(
+                else -> showNotification(
                     remoteMessage.data["body"],
                     remoteMessage.data["title"],
                     remoteMessage.data["msgType"]!!
                     /*,"",
-                    null*/
+                            null*/
                 )
+            }
 
         }
 
         // Check if message contains a notification payload.
-        remoteMessage.notification?.let {
+        /*remoteMessage.notification?.let {
             Log.d(logTag, "Message Notification Body: ${it.body}")
-        }
+        }*/
 
-        //If this is a message of type 'matches'
+        /*//If this is a message of type 'matches'
         if (appPreferences.getStateBoolean(MATCHES)) {
             // Check if message contains a notification payload.
             remoteMessage.notification?.let {
@@ -94,10 +94,10 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                     .setSmallIcon(R.mipmap.ic_launcher_round)
                     .build()
                 val manager = NotificationManagerCompat.from(applicationContext)
-                manager.notify(/*notification id*/0, notification)
+                manager.notify(*//*notification id*//*0, notification)
 
             }
-        }
+        }*/
 //
 //        if(AppState.prefs.getBoolean("messages", false)){
 //            // Check if message contains a notification payload.

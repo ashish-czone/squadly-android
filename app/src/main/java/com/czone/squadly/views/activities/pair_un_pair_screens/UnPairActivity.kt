@@ -25,13 +25,13 @@ class UnPairActivity : BaseActivity() {
         }
         
         take_me_back_btn.setOnClickListener {
-            fireStoreViewModel?.firebaseAnalytics("Unlink_Dismiss")
+            fireStoreViewModel.firebaseAnalytics("Unlink_Dismiss")
             onBackPressed()
         }
     }
 
     private fun handlingResponse() {
-        apiViewModel?.apply {
+        apiViewModel.apply {
             modelResponse.observe (this@UnPairActivity, Observer { response ->
             hideProgressDialog()
                 if(response.success)
@@ -44,16 +44,16 @@ class UnPairActivity : BaseActivity() {
 
 
     private fun unLinkUser() {
-        apiViewModel?.showProgressDialog(this)
+        apiViewModel.showProgressDialog(this)
         val user = appPreferences.getUser()
         val unLinkUserRequest:MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?._id.toString()
         )
-        apiViewModel?.unlinkPair(unLinkUserRequest)
+        apiViewModel.unlinkPair(unLinkUserRequest)
     }
     private fun showResult(response:NormalStatusResponse) {
         if (response.success) {
-            fireStoreViewModel?.firebaseAnalytics("Unlink_Success")
+            fireStoreViewModel.firebaseAnalytics("Unlink_Success")
             response.message?.showToastLong(this)
             appPreferences.clearSharedPreferences()
             val intent = Intent(this, LoginActivity::class.java)
@@ -62,13 +62,13 @@ class UnPairActivity : BaseActivity() {
 
         } else if(!response.success) {
             showError(response.message)
-            fireStoreViewModel?.firebaseAnalytics("Unlink_Failure")
+            fireStoreViewModel.firebaseAnalytics("Unlink_Failure")
         }
 
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        apiViewModel?.clearDisposables()
+        apiViewModel.clearDisposables()
     }
 }

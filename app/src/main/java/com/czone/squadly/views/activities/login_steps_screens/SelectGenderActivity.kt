@@ -31,8 +31,8 @@ class SelectGenderActivity : BaseActivity() {
             user!!.userDetails.gender = gender
 
             // analytics
-            if(gender?.contains("MALE")!!) fireStoreViewModel?.firebaseAnalytics("Selected_Male")
-            else fireStoreViewModel?.firebaseAnalytics("Selected_Female")
+            if(gender?.contains("MALE")!!) fireStoreViewModel.firebaseAnalytics("Selected_Male")
+            else fireStoreViewModel.firebaseAnalytics("Selected_Female")
 
             appPreferences.saveUser(user)
             if (user.userDetails.squadId == null) {

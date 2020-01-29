@@ -33,15 +33,15 @@ class Preferences @Inject constructor(
         return sharedPrefs.getString(key, "")
     }
 
-    fun saveStateBoolean(key: String, value: Boolean) {
+    /*fun saveStateBoolean(key: String, value: Boolean) {
         val editor = sharedPrefs.edit()
         editor.putBoolean(key, value)
         editor.apply()
-    }
+    }*/
 
-    fun getStateBoolean(key: String): Boolean {
+    /*fun getStateBoolean(key: String): Boolean {
         return sharedPrefs.getBoolean(key, true)
-    }
+    }*/
 
     fun savePartner(partner: UserResponseModel) {
 

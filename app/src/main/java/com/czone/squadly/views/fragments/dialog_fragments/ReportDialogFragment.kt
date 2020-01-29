@@ -82,7 +82,7 @@ class ReportDialogFragment(/*private val mContext: HomeFragment? = null*/
 
             // Add action buttons
             (promptView.findViewById(R.id.report_cancel_btn) as Button).setOnClickListener {
-                homeActivity.fireStoreViewModel?.firebaseAnalytics("Report_Squad_Dismiss")
+                homeActivity.fireStoreViewModel.firebaseAnalytics("Report_Squad_Dismiss")
                 dismiss()
             }
             (promptView.findViewById(R.id.report_submit_btn) as Button).setOnClickListener {
@@ -131,7 +131,7 @@ class ReportDialogFragment(/*private val mContext: HomeFragment? = null*/
 
         val progressBar = promptView.findViewById<ProgressBar>(R.id.pb_dialog)
         val buttonsLayout = promptView.findViewById<LinearLayout>(R.id.layout_buttons)
-        homeActivity.apiViewModel?.modelResponse?.observe(this, Observer { response ->
+        homeActivity.apiViewModel.modelResponse.observe(this, Observer { response ->
             buttonsLayout.visibility = View.VISIBLE
             progressBar.visibility = View.GONE
             if (response.success) {
@@ -140,18 +140,18 @@ class ReportDialogFragment(/*private val mContext: HomeFragment? = null*/
                 buttonsLayout.visibility = View.VISIBLE
                 progressBar.visibility = View.GONE
                 if (t.success) {
-                    homeActivity.fireStoreViewModel?.firebaseAnalytics("Report_Squad_Success_$reasonNo")
+                    homeActivity.fireStoreViewModel.firebaseAnalytics("Report_Squad_Success_$reasonNo")
                     onReportSentListener.onReportSent()
                     dismiss()
                 }
                 else
-                    homeActivity.fireStoreViewModel?.firebaseAnalytics("Report_Squad_Failure_$reasonNo")
+                    homeActivity.fireStoreViewModel.firebaseAnalytics("Report_Squad_Failure_$reasonNo")
             } else homeActivity.showError(response.errorMessage)
 
         })
         buttonsLayout.visibility = View.GONE
         progressBar.visibility = View.VISIBLE
-        homeActivity.apiViewModel?.reportSquad(reportSquadRequest)
+        homeActivity.apiViewModel.reportSquad(reportSquadRequest)
     }
 
     override fun onDestroy() {

@@ -130,7 +130,8 @@ class UtilsModules {
         return Room.databaseBuilder(
             context,
             AppDatabase::class.java, AppConstants.SQUADLY_DB_NAME
-        ).build()
+        ).fallbackToDestructiveMigration() // clear previous data on migration
+        .build()
     }
 
     @Singleton

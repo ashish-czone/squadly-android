@@ -86,7 +86,7 @@ class ViewProfileOfPartnerActivity : BaseActivity() {
         val request: MutableMap<String, Any?> = mutableMapOf(
             "_id" to user?.userDetails?.matchUserId
         )
-        apiViewModel?.getProfileDetails(request)
+        apiViewModel.getProfileDetails(request)
 
         toolbar_profile_partner.setNavigationOnClickListener {
             onBackPressed()
@@ -104,8 +104,8 @@ class ViewProfileOfPartnerActivity : BaseActivity() {
     }
 
     private fun handlingResponse() {
-        apiViewModel?.modelResponse?.observe(this, Observer { response ->
-            apiViewModel?.hideProgressDialog()
+        apiViewModel.modelResponse.observe(this, Observer { response ->
+            apiViewModel.hideProgressDialog()
             if (response.success) showResult(response.data!! as UserResponseModel)
         })
     }
@@ -189,7 +189,7 @@ class ViewProfileOfPartnerActivity : BaseActivity() {
             if (isYou) "Your Profile"
             else displayUser.userDetails.firstName
 
-        if(!isYou) fireStoreViewModel?.firebaseAnalytics("Partner_Profile_View")
+        if(!isYou) fireStoreViewModel.firebaseAnalytics("Partner_Profile_View")
 
         location.text = (Utils.calculateDistance(
             displayUser.userDetails.location.coordinates[1],

@@ -7,6 +7,8 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.*
 import com.czone.squadly.R
+import com.czone.squadly.utils.AppConstants.IS_MATCH_ID
+import com.czone.squadly.utils.AppConstants.NO_MATCH_ID
 import com.czone.squadly.views.activities.BaseActivity
 import kotlinx.android.synthetic.main.activity_invite_your_friend_screen.*
 
@@ -22,9 +24,10 @@ class InviteYourFriendActivity : BaseActivity() {
         setContentView(R.layout.activity_invite_your_friend_screen)
         handlingFireStoreUpdate(this@InviteYourFriendActivity)
         val user = appPreferences.getUser()
+        appPreferences.saveState(IS_MATCH_ID, NO_MATCH_ID)
         if (user != null) {
             inviteCode = user.userDetails.inviteCode.toString()
-           // fireStoreViewModel?.registerWithFireStore(user.userDetails._id)
+           // fireStoreViewModel.registerWithFireStore(user.userDetails._id)
         }
 
         invite_code.text = user?.userDetails?.inviteCode ?: ""
@@ -32,7 +35,7 @@ class InviteYourFriendActivity : BaseActivity() {
         already_have_code_btn.setOnClickListener {
             appPreferences.saveState("invite_code", inviteCode)
             startActivity(Intent(this, EnterInviteCodeActivity::class.java))
-            fireStoreViewModel?.firebaseAnalytics("Selected_IhaveInviteCode")
+            fireStoreViewModel.firebaseAnalytics("Selected_IhaveInviteCode")
         }
 
         tap_to_copy.setOnClickListener {
@@ -53,7 +56,7 @@ class InviteYourFriendActivity : BaseActivity() {
                 )
                 type = "text/plain"
             }
-            fireStoreViewModel?.firebaseAnalytics("Selected_Invite_FriendPartner")
+            fireStoreViewModel.firebaseAnalytics("Selected_Invite_FriendPartner")
             val shareIntent = Intent.createChooser(sendIntent, null)
             startActivity(shareIntent)
         }
@@ -63,7 +66,7 @@ class InviteYourFriendActivity : BaseActivity() {
     override fun onResume() {
         super.onResume()
         if (appPreferences.getUser() != null) {
-            fireStoreViewModel?.registerWithFireStore(appPreferences.getUser()?.userDetails?._id!!)
+            fireStoreViewModel.registerWithFireStore(appPreferences.getUser()?.userDetails?._id!!)
         }
     }
 }

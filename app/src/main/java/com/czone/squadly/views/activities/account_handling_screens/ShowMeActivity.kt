@@ -78,8 +78,8 @@ class ShowMeActivity : BaseActivity() {
     }
 
     private fun handlingResponse() {
-        apiViewModel?.modelResponse?.observe(this, Observer { response->
-            apiViewModel?.hideProgressDialog()
+        apiViewModel.modelResponse.observe(this, Observer { response->
+            apiViewModel.hideProgressDialog()
             if(response.success)
                 showResult(response.data!! as UserResponseModel)
             else
@@ -92,7 +92,7 @@ class ShowMeActivity : BaseActivity() {
         if(isEdited)
             editProfile()
         else {
-            fireStoreViewModel?.firebaseAnalytics("ShowMe_Dismiss")
+            fireStoreViewModel.firebaseAnalytics("ShowMe_Dismiss")
             super.onBackPressed()
         }
     }
@@ -142,8 +142,8 @@ class ShowMeActivity : BaseActivity() {
             "login_reason" to searchingFor
         )
 
-        apiViewModel?.showProgressDialog(this)
-        apiViewModel?.editProfile(editProfileRequest)
+        apiViewModel.showProgressDialog(this)
+        apiViewModel.editProfile(editProfileRequest)
         /*disposable =
             ApiService.instance.editProfile(editProfileRequest)
                 .subscribeOn(Schedulers.io())
@@ -158,11 +158,11 @@ class ShowMeActivity : BaseActivity() {
         if (userResponse.success) {
             appPreferences.saveUser(userResponse)
             Log.d("info", userResponse.toString())
-            fireStoreViewModel?.firebaseAnalytics("ShowMe_Success")
+            fireStoreViewModel.firebaseAnalytics("ShowMe_Success")
             finish()
         } else if (!userResponse.success) {
             userResponse.message?.showToastLong(this)
-            fireStoreViewModel?.firebaseAnalytics("ShowMe_Failure")
+            fireStoreViewModel.firebaseAnalytics("ShowMe_Failure")
             finish()
         }
     }
@@ -170,7 +170,7 @@ class ShowMeActivity : BaseActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        apiViewModel?.clearDisposables()
+        apiViewModel.clearDisposables()
     }
 
 }

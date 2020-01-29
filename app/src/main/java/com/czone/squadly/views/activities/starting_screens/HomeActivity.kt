@@ -39,7 +39,7 @@ class HomeActivity : BaseActivity() {
         handlingFireStoreUpdate(this@HomeActivity)
         setContentView(R.layout.activity_home)
         if (appPreferences.getState(FIREBASE_TOKEN) != appPreferences.getState(OLD_FIREBASE_TOKEN))
-            apiViewModel?.sendFCMTokenToServer(appPreferences.getState(FIREBASE_TOKEN)!!)
+            apiViewModel.sendFCMTokenToServer(appPreferences.getState(FIREBASE_TOKEN)!!)
 
         apiViewModel.appConstants()
         apiViewModel.modelResponse.observe(this, Observer { response ->
@@ -94,8 +94,6 @@ class HomeActivity : BaseActivity() {
             if (i == selectedIndex) tabs_home.getTabAt(i)?.icon?.setColorFilter(tabSelectedColor)
             else tabs_home.getTabAt(i)?.icon?.setColorFilter(tabIconColor)
         }
-
-
         view_pager.currentItem = selectedIndex
 
         tabs_home.addOnTabSelectedListener(object :
@@ -103,9 +101,9 @@ class HomeActivity : BaseActivity() {
             override fun onTabSelected(tab: TabLayout.Tab) {
                 tab.icon?.setColorFilter(tabSelectedColor)
                 when (tab.position) {
-                    0 -> fireStoreViewModel?.firebaseAnalytics("Switch_To_Profile")
-                    1 -> fireStoreViewModel?.firebaseAnalytics("Switch_To_Home")
-                    2 -> fireStoreViewModel?.firebaseAnalytics("Switch_To_Chat")
+                    0 -> fireStoreViewModel.firebaseAnalytics("Switch_To_Profile")
+                    1 -> fireStoreViewModel.firebaseAnalytics("Switch_To_Home")
+                    2 -> fireStoreViewModel.firebaseAnalytics("Switch_To_Chat")
                 }
             }
 
@@ -167,6 +165,9 @@ class HomeActivity : BaseActivity() {
 
         })*/
 
+        if (appPreferences.getState(IS_MATCH_ID) != NO_MATCH_ID) {
+            view_pager.currentItem = 2
+        }
     }
 
     private fun showUpdateDialog(isForceUpdate: Boolean = false) {
@@ -198,25 +199,21 @@ class HomeActivity : BaseActivity() {
         }
 
         if (isForceUpdate) dialog.findViewById<Button>(R.id.cancel_btn).visibility = View.GONE
-
         dialog.show()
     }
 
     override fun onResume() {
         super.onResume()
         if (appPreferences.getUser() != null) {
-            fireStoreViewModel?.getCurrentSquads(appPreferences.getUser()?.userDetails?._id!!)
-            fireStoreViewModel?.registerWithFireStore(appPreferences.getUser()?.userDetails?._id!!)
-        }
-        if (appPreferences.getState(IS_MATCH_ID) != NO_MATCH_ID) {
-            view_pager.currentItem = 2
+            fireStoreViewModel.getCurrentSquads(appPreferences.getUser()?.userDetails?._id!!)
+            fireStoreViewModel.registerWithFireStore(appPreferences.getUser()?.userDetails?._id!!)
         }
     }
 
     override fun onStop() {
         super.onStop()
-        fireStoreViewModel?.isSquadListener?.remove()
-        fireStoreViewModel?.squadsListener?.remove()
+        fireStoreViewModel.isSquadListener?.remove()
+        fireStoreViewModel.squadsListener?.remove()
     }
 
 

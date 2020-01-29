@@ -51,12 +51,12 @@ abstract class BaseActivity : AppCompatActivity() {
             val requestId: MutableMap<String, Any?> = mutableMapOf(
                 "_id" to user.userDetails._id
             )
-            apiViewModel?.getUpdatedDetails(requestId)
+            apiViewModel.getUpdatedDetails(requestId)
         }
     }
 
     private fun handlingUserResponse() {
-        apiViewModel?.modelResponse?.observe(this, Observer { response ->
+        apiViewModel.modelResponse.observe(this, Observer { response ->
             if (response.success) {
                 val updatedDetailsResponse = (response.data as GetUpdatedDetailsResponse)
                 if (updatedDetailsResponse.success) {
@@ -91,7 +91,7 @@ abstract class BaseActivity : AppCompatActivity() {
 
     fun handlingFireStoreUpdate(activity: BaseActivity) {
 
-        fireStoreViewModel?.isSquad?.observe(this, Observer { isSquad ->
+        fireStoreViewModel.isSquad.observe(this, Observer { isSquad ->
             if (!isSquad && activity is HomeActivity) {
                 // if not leader
                 if (!appPreferences.getUser()?.userDetails?.isLeader!!) {

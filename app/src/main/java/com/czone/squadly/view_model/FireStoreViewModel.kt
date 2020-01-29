@@ -34,7 +34,7 @@ class FireStoreViewModel(
     private val firebaseAnalytics: FirebaseAnalytics
 ) : ViewModel() {
 
-    private val TAG = "FIRESTORE_VIEW_MODEL"
+    private val tag = "FIRESTORE_VIEW_MODEL"
     var isSquadListener: ListenerRegistration? = null
     val isPaused = MutableLiveData<MutableMap<String, Any?>>()
     val isSquad = MutableLiveData<Boolean>()
@@ -53,7 +53,7 @@ class FireStoreViewModel(
 
             val list = ArrayList<String>()
             if (exception != null) {
-                Log.w(TAG, "Listen failed.", exception)
+                Log.w(tag, "Listen failed.", exception)
                 checkForDelete(listOf())
                 return@addSnapshotListener
             }
@@ -125,7 +125,7 @@ class FireStoreViewModel(
     }
 
     fun getSquadChats(matchId: String, lastDate: Long) {
-        Log.i(TAG, "Get Current Squads")
+        Log.i(tag, "Get Current Squads")
         chatListener[matchId]?.remove()
         val chatsDao = appDatabase.getChatsDao()
         val msgRef = fireStoreInstance.collection(CHAT_DATA)
@@ -137,7 +137,7 @@ class FireStoreViewModel(
         chatListener[matchId] = msgRef.addSnapshotListener { messages, e ->
 
             if (e != null) {
-                Log.w(TAG, "Listen failed.", e)
+                Log.w(tag, "Listen failed.", e)
                 return@addSnapshotListener
             }
             var messageDisposable: Disposable? = null
@@ -216,7 +216,7 @@ class FireStoreViewModel(
         val docRef = fireStoreInstance.collection(USER_DATA).document(userId!!)
         isPauseListener = docRef.addSnapshotListener { snapshot, e ->
             if (e != null) {
-                Log.w(TAG, "Listen failed.", e)
+                Log.w(tag, "Listen failed.", e)
                 isPaused.value = mutableMapOf(PAUSED to false)
                 return@addSnapshotListener
             }
@@ -230,9 +230,9 @@ class FireStoreViewModel(
                         mutableMapOf(PAUSED to true, PAUSE_TILL to snapshot.data?.get(PAUSE_TILL))
                     else
                         mutableMapOf(PAUSED to false)
-                Log.d(TAG, "Current data: ${snapshot.data}")
+                Log.d(tag, "Current data: ${snapshot.data}")
             } else {
-                Log.d(TAG, "Current data: null")
+                Log.d(tag, "Current data: null")
                 isPaused.value = mutableMapOf(PAUSED to false)
             }
         }
@@ -244,7 +244,7 @@ class FireStoreViewModel(
         val docRef = fireStoreInstance.collection(USER_DATA).document(userId)
         isSquadListener = docRef.addSnapshotListener { snapshot, e ->
             if (e != null) {
-                Log.w(TAG, "Listen failed.", e)
+                Log.w(tag, "Listen failed.", e)
                 // nothing to do here
                 // isSquad.value = true
                 return@addSnapshotListener
@@ -253,10 +253,10 @@ class FireStoreViewModel(
             if (snapshot != null && snapshot.exists()) {
                 if (snapshot.data?.get(SQUAD_ID) != null) {
                     isSquad.value = snapshot.data?.get(SQUAD_ID).toString().trim() != ""
-                    Log.d(TAG, "Current data: ${snapshot.data}")
+                    Log.d(tag, "Current data: ${snapshot.data}")
                 }
             } else {
-                Log.d(TAG, "Current data: no data in this user_id")
+                Log.d(tag, "Current data: no data in this user_id")
             }
         }
     }

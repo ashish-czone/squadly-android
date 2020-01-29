@@ -24,7 +24,6 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:maxLines="1"
-                    android:text="Allen and Joanna"
                     android:textColor="@color/black"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -119,6 +118,7 @@
                     android:layout_width="0dp"
                     android:layout_height="@dimen/_45sdp"
                     android:layout_weight="1"
+                    android:scrollbars="vertical"
                     android:background="@drawable/no_rounded_rect"
                     android:hint="@string/type_a_message"
                     android:inputType="textMultiLine"

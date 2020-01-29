@@ -117,8 +117,8 @@ class TurnOnLocationActivity : BaseActivity() {
     }
 
     private fun handlingResponse() {
-        apiViewModel?.modelResponse?.observe(this, Observer { response ->
-            apiViewModel?.hideProgressDialog()
+        apiViewModel.modelResponse.observe(this, Observer { response ->
+            apiViewModel.hideProgressDialog()
             if (response.success) showResult(response.data!! as UserResponseModel)
             else if (response.error) showError(response.errorMessage)
         })
@@ -237,7 +237,7 @@ class TurnOnLocationActivity : BaseActivity() {
 //        startActivity(intent)
 //        val user = appPreferences.getUser()
 
-            apiViewModel?.showProgressDialog(this)
+            apiViewModel.showProgressDialog(this)
             val request: MutableMap<String, Any?> = mutableMapOf(
                 "_id" to user!!.userDetails._id,
                 "login_reason" to user.userDetails.loginReason,
@@ -256,7 +256,7 @@ class TurnOnLocationActivity : BaseActivity() {
                 "country" to country,
                 "areaCode" to postalCode
             )
-            apiViewModel?.onBoarding(request)
+            apiViewModel.onBoarding(request)
         }
     }
 
@@ -293,7 +293,7 @@ class TurnOnLocationActivity : BaseActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        apiViewModel?.clearDisposables()
+        apiViewModel.clearDisposables()
     }
 
 

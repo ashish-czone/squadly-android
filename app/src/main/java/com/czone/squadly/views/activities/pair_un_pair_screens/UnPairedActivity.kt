@@ -111,8 +111,8 @@ class UnPairedActivity : BaseActivity() {
 }
 
     private fun handlingResponse() {
-        apiViewModel?.modelResponse?.observe(this, Observer { response ->
-            apiViewModel?.hideProgressDialog()
+        apiViewModel.modelResponse.observe(this, Observer { response ->
+            apiViewModel.hideProgressDialog()
             if (response.success)
                 showResult(response.data!! as UserResponseModel)
             else if (response.error) showError(response.errorMessage)
@@ -122,7 +122,7 @@ class UnPairedActivity : BaseActivity() {
     private fun login(fbUser: FacebookLoginResponse) {
 
 
-        apiViewModel?.showProgressDialog(this)
+        apiViewModel.showProgressDialog(this)
         val loginRequest: MutableMap<String, Any?> = mutableMapOf(
             "name" to fbUser.name,
             "profile_pic" to fbUser.picture.data.url,
@@ -156,8 +156,8 @@ class UnPairedActivity : BaseActivity() {
             loginRequest["emailId"] = fbUser.optString("email")
         }*/
 
-        apiViewModel?.showProgressDialog(this)
-        apiViewModel?.login(loginRequest)
+        apiViewModel.showProgressDialog(this)
+        apiViewModel.login(loginRequest)
 
         /*disposable =
             ApiService.instance.login(loginRequest)
@@ -171,14 +171,14 @@ class UnPairedActivity : BaseActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        apiViewModel?.clearDisposables()
+        apiViewModel.clearDisposables()
     }
 
 
     private fun showResult(userResponse: UserResponseModel) {
         if (userResponse.success) {
             appPreferences.saveUser(userResponse)
-            //fireStoreViewModel?.registerWithFireStore(user.userDetails._id)
+            //fireStoreViewModel.registerWithFireStore(user.userDetails._id)
             FirebaseInstanceId.getInstance().instanceId
                 .addOnCompleteListener(OnCompleteListener { task ->
                     if (!task.isSuccessful) {
@@ -189,7 +189,7 @@ class UnPairedActivity : BaseActivity() {
                     // Get new Instance ID token
                     val token = task.result?.token
                     if (token != null) {
-                        apiViewModel?.sendFCMTokenToServer(token)
+                        apiViewModel.sendFCMTokenToServer(token)
                     }
 
 
@@ -197,11 +197,11 @@ class UnPairedActivity : BaseActivity() {
 
             // ApiCallInterface.unpaired = false
             Utils.redirectAfterLogin(userResponse, this)
-            fireStoreViewModel?.firebaseAnalytics("Login_Facebook_Success")
+            fireStoreViewModel.firebaseAnalytics("Login_Facebook_Success")
             Log.d("info", userResponse.toString())
         } else {
             LoginManager.getInstance().logOut()
-            fireStoreViewModel?.firebaseAnalytics("Login_Facebook_Failure")
+            fireStoreViewModel.firebaseAnalytics("Login_Facebook_Failure")
             Toast.makeText(applicationContext, userResponse.message, Toast.LENGTH_SHORT)
                 .show()
         }

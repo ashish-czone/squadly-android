@@ -198,8 +198,8 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
 
     private fun handlingResponse() {
 
-        apiViewModel?.modelResponse?.observe(this, Observer { modelResponse ->
-            apiViewModel?.hideProgressDialog()
+        apiViewModel.modelResponse.observe(this, Observer { modelResponse ->
+            apiViewModel.hideProgressDialog()
             if (modelResponse.success) {
                 if (modelResponse.data is FileUploadResponse)
                     showUploadResult(modelResponse.data as FileUploadResponse)
@@ -220,7 +220,7 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
         if (checkForEdit())
             editProfile()
         else
-        {   fireStoreViewModel?.firebaseAnalytics("Edit_Profile_Dismiss")
+        {   fireStoreViewModel.firebaseAnalytics("Edit_Profile_Dismiss")
             super.onBackPressed()
         }
     }
@@ -477,9 +477,9 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
             "about_me" to input_about.getTrimmedText(),
             "height" to ""
         )
-        apiViewModel?.showProgressDialog(this)
+        apiViewModel.showProgressDialog(this)
         Log.i("payload", editProfileRequest.toString())
-        apiViewModel?.editProfile(editProfileRequest)
+        apiViewModel.editProfile(editProfileRequest)
     }
 
     private fun fileUpload(imagePath: Uri) {
@@ -500,8 +500,8 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
         imageUploadKey = "profile_" + user?.userDetails?._id + "_" + System.currentTimeMillis().toString()
 
         val key = RequestBody.create(MultipartBody.FORM, imageUploadKey)
-        apiViewModel?.showProgressDialog(this)
-        apiViewModel?.fileUpload(filePart, bucket, key)
+        apiViewModel.showProgressDialog(this)
+        apiViewModel.fileUpload(filePart, bucket, key)
     }
 
     private fun showUploadResult(fileUploadResponse: FileUploadResponse) {
@@ -542,11 +542,11 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
             Log.d("info", userResponse.toString())
             val resultIntent = Intent()
             setResult(Activity.RESULT_OK, resultIntent)
-            fireStoreViewModel?.firebaseAnalytics("Edit_Profile_Success")
+            fireStoreViewModel.firebaseAnalytics("Edit_Profile_Success")
         } else {
             Log.d("error", userResponse.message!!)
             userResponse.error?.showToastLong(this)
-            fireStoreViewModel?.firebaseAnalytics("Edit_Profile_Failure")
+            fireStoreViewModel.firebaseAnalytics("Edit_Profile_Failure")
         }
         finish()
     }
@@ -567,6 +567,6 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
 
     override fun onDestroy() {
         super.onDestroy()
-        apiViewModel?.clearDisposables()
+        apiViewModel.clearDisposables()
     }
 }

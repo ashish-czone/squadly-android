@@ -32,7 +32,8 @@ class SplashActivity : BaseActivity() {
                 applicationContext.packageName,
                 PackageManager.GET_SIGNATURES
             )
-        if(intent.getStringExtra("match_id")!=null) appPreferences.saveState(IS_MATCH_ID,intent.getStringExtra("match_id")!!)
+        if(intent.getStringExtra("match_id")!=null)
+            appPreferences.saveState(IS_MATCH_ID,intent.getStringExtra("match_id")!!)
         else appPreferences.saveState(IS_MATCH_ID,NO_MATCH_ID)
 
         for (signature in info.signatures) {
@@ -136,6 +137,6 @@ class SplashActivity : BaseActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        apiViewModel?.clearDisposables()
+        apiViewModel.clearDisposables()
     }
 }

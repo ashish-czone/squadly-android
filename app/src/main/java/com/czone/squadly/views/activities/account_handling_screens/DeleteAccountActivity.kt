@@ -91,7 +91,7 @@ class DeleteAccountActivity : BaseActivity() {
         }
 
         toolbar_delete_account.setNavigationOnClickListener {
-            fireStoreViewModel?.firebaseAnalytics("Delete_Account_Dismiss")
+            fireStoreViewModel.firebaseAnalytics("Delete_Account_Dismiss")
             super.onBackPressed()
         }
 
@@ -111,8 +111,8 @@ class DeleteAccountActivity : BaseActivity() {
 
 
     private fun handlingResponse() {
-        apiViewModel?.modelResponse?.observe(this, Observer { response ->
-            apiViewModel?.hideProgressDialog()
+        apiViewModel.modelResponse.observe(this, Observer { response ->
+            apiViewModel.hideProgressDialog()
             if (response.success)
                 showResult(response.data!! as NormalStatusResponse)
             else
@@ -127,13 +127,13 @@ class DeleteAccountActivity : BaseActivity() {
             "_id" to user?.userDetails?._id.toString(),
             "reason" to reason
         )
-        apiViewModel?.showProgressDialog(this)
-        apiViewModel?.deleteAccount(deleteAccountRequest)
+        apiViewModel.showProgressDialog(this)
+        apiViewModel.deleteAccount(deleteAccountRequest)
     }
 
     private fun showResult(response: NormalStatusResponse) {
         if (response.success) {
-            fireStoreViewModel?.firebaseAnalytics("Delete_Account_Success_$reasonNo")
+            fireStoreViewModel.firebaseAnalytics("Delete_Account_Success_$reasonNo")
             Log.d("info", user.toString())
             response.message?.showToastLong(this)
             appPreferences.clearSharedPreferences()
@@ -142,7 +142,7 @@ class DeleteAccountActivity : BaseActivity() {
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(intent)
         } else if (!response.success) {
-            fireStoreViewModel?.firebaseAnalytics("Delete_Account_Failure_$reasonNo")
+            fireStoreViewModel.firebaseAnalytics("Delete_Account_Failure_$reasonNo")
             Log.d("error", response.message!!)
             response.message?.showToastLong(this)
         }
@@ -151,6 +151,6 @@ class DeleteAccountActivity : BaseActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        apiViewModel?.clearDisposables()
+        apiViewModel.clearDisposables()
     }
 }

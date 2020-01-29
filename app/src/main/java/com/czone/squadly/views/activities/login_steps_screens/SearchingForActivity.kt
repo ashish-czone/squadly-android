@@ -27,10 +27,10 @@ class SearchingForActivity : BaseActivity() {
         searching_for_submit.setOnClickListener {
             user!!.userDetails.loginReason = searchingFor
             when(searchingFor){
-                1 -> fireStoreViewModel?.firebaseAnalytics("Selected_Double_Date")
-                2->fireStoreViewModel?.firebaseAnalytics("Selected_Platonic_Friends")
-                3->fireStoreViewModel?.firebaseAnalytics("Selected_Couple_Friends")
-                4->fireStoreViewModel?.firebaseAnalytics("Selected_Couple_Friends_With_Kids")
+                1 -> fireStoreViewModel.firebaseAnalytics("Selected_Double_Date")
+                2->fireStoreViewModel.firebaseAnalytics("Selected_Platonic_Friends")
+                3->fireStoreViewModel.firebaseAnalytics("Selected_Couple_Friends")
+                4->fireStoreViewModel.firebaseAnalytics("Selected_Couple_Friends_With_Kids")
             }
             appPreferences.saveUser(user)
             startActivity(Intent(this, SelectAgeActivity::class.java))

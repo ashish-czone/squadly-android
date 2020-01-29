@@ -9,6 +9,7 @@ import android.view.Menu
 import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
+import android.view.inputmethod.InputMethodManager
 import com.czone.squadly.views.fragments.dialog_fragments.UnmatchDialogFragment
 import android.widget.*
 import androidx.annotation.RequiresApi
@@ -39,29 +40,11 @@ class ConversationActivity : BaseActivity() {
     private val messagesList: ArrayList<MessageModel> = ArrayList()
 
 
-    /*companion object {
-
-        //lateinit var squad: ChatsModel
-         [U+1F469] (WOMAN) + [U+200D] (ZERO WIDTH JOINER) + [U+1F4BB] (PERSONAL COMPUTER)
-        private val WOMAN_TECHNOLOGIST = ""
-       private val WOMAN_DANCER = EmojiCompat.get().process("")
-
-
-        // [U+1F469] (WOMAN) + [U+200D] (ZERO WIDTH JOINER) + [U+1F3A4] (MICROPHONE)
-        private val WOMAN_SINGER = ""
-
-
-        const val COLLECTION_KEY = "chats"
-
-
-    }*/
-
-
     @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_conversation_screen)
-        fireStoreViewModel?.firebaseAnalytics("Open_Chat_View")
+        fireStoreViewModel.firebaseAnalytics("Open_Chat_View")
         getEmoji()
         matchId = intent.getStringExtra("match_id")!!
         viaItsMatchScreen = intent.getBooleanExtra("via_match_screen", false)
@@ -177,13 +160,15 @@ class ConversationActivity : BaseActivity() {
                 messagesList.addAll(messageList)
                 adapter.notifyDataSetChanged()
                 layoutManager.scrollToPosition(0)
-                fireStoreViewModel?.setChatSeen(matchId)
+                fireStoreViewModel.setChatSeen(matchId)
             })
 
         appDatabase.getChatsDao().getAllMatchIds().observe(this, Observer { matchIdsList ->
             // handle this
-            if (matchId !in matchIdsList)
+            if (matchId !in matchIdsList) {
+                "Squad no Longer Exist".showToastLong(this@ConversationActivity)
                 finish()
+            }
         })
     }
 
@@ -290,7 +275,7 @@ class ConversationActivity : BaseActivity() {
         message["date"] = System.currentTimeMillis()
         message["msgStatus"] = 0
         input_chat.setText("")
-        fireStoreViewModel?.sendMessages(matchId, message)
+        fireStoreViewModel.sendMessages(matchId, message)
         /*FirebaseFirestore.getInstance()
             .collection("chat_new")
             .document(roomId)
@@ -306,8 +291,18 @@ class ConversationActivity : BaseActivity() {
     }
 
     override fun onBackPressed() {
-        fireStoreViewModel?.setChatSeen(matchId)
+        fireStoreViewModel.setChatSeen(matchId)
         super.onBackPressed()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        layout_conversation.hideKeyboard()
+    }
+
+    private fun View.hideKeyboard() {
+        val inputMethodManager = context.getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
+        inputMethodManager.hideSoftInputFromWindow(windowToken, 0)
     }
 
 }

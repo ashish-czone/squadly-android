@@ -80,8 +80,8 @@ class PauseAccountActivity : BaseActivity() {
     }
 
     private fun handlingResponse() {
-        apiViewModel?.modelResponse?.observe(this, Observer { response ->
-            apiViewModel?.hideProgressDialog()
+        apiViewModel.modelResponse.observe(this, Observer { response ->
+            apiViewModel.hideProgressDialog()
             if (response.success)
                 showResult(response.data!! as UserResponseModel)
             else
@@ -105,8 +105,8 @@ class PauseAccountActivity : BaseActivity() {
             "_id" to user?.userDetails?._id.toString(),
             "time_sec" to timeSec.toString()
         )
-        apiViewModel?.showProgressDialog(this)
-        apiViewModel?.pauseAccount(pauseAccountRequest)
+        apiViewModel.showProgressDialog(this)
+        apiViewModel.pauseAccount(pauseAccountRequest)
 
         /*disposable =
             ApiService.instance.pauseAccount(pauseAccountRequest)
@@ -138,7 +138,7 @@ class PauseAccountActivity : BaseActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        apiViewModel?.clearDisposables()
+        apiViewModel.clearDisposables()
     }
 
 }

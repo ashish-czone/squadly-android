@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout>
-    <com.facebook.shimmer.ShimmerFrameLayout
+
+    <com.facebook.shimmer.ShimmerFrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+            xmlns:app="http://schemas.android.com/apk/res-auto"
             android:id="@+id/shimmer_home"
-            xmlns:android="http://schemas.android.com/apk/res/android"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:background="@color/windowBackground"
             android:clickable="false"
-            android:visibility="gone"
-            xmlns:app="http://schemas.android.com/apk/res-auto">
+            android:visibility="gone">
 
         <LinearLayout
                 android:id="@+id/linearLayout2"
@@ -33,9 +33,9 @@
                         android:layout_marginTop="@dimen/_5sdp"
                         android:layout_marginEnd="@dimen/_2sdp"
                         android:layout_marginBottom="@dimen/_5sdp"
+                        app:cardBackgroundColor="@color/shimmer_color"
                         app:cardCornerRadius="@dimen/_3sdp"
                         app:cardElevation="@dimen/_3sdp"
-                        app:cardBackgroundColor="@color/shimmer_color"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toStartOf="@id/slider2_card"
                         app:layout_constraintStart_toStartOf="parent"
@@ -43,7 +43,6 @@
 
 
                 </androidx.cardview.widget.CardView>
-
 
 
                 <androidx.cardview.widget.CardView
@@ -54,9 +53,9 @@
                         android:layout_marginTop="@dimen/_5sdp"
                         android:layout_marginEnd="@dimen/_5sdp"
                         android:layout_marginBottom="@dimen/_5sdp"
+                        app:cardBackgroundColor="@color/shimmer_color"
                         app:cardCornerRadius="@dimen/_3sdp"
                         app:cardElevation="@dimen/_3sdp"
-                        app:cardBackgroundColor="@color/shimmer_color"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toEndOf="@id/slider1_card"
@@ -73,8 +72,8 @@
                 <LinearLayout
                         android:id="@+id/block_user1"
                         android:layout_width="@dimen/_150sdp"
-                        android:layout_marginStart="@dimen/_5sdp"
                         android:layout_height="@dimen/_50sdp"
+                        android:layout_marginStart="@dimen/_5sdp"
                         android:background="@color/shimmer_color"
                         android:gravity="center"
                         android:orientation="vertical"
@@ -111,8 +110,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/_150sdp"
                     android:layout_margin="@dimen/_5sdp"
-                    app:cardCornerRadius="@dimen/_3sdp"
-                    app:cardBackgroundColor="@color/shimmer_color">
+                    app:cardBackgroundColor="@color/shimmer_color"
+                    app:cardCornerRadius="@dimen/_3sdp">
 
             </androidx.cardview.widget.CardView>
 
@@ -229,8 +228,8 @@
                         android:id="@+id/share_button"
                         android:layout_width="0dp"
                         android:layout_height="@dimen/_50sdp"
-                        android:background="@color/shimmer_color"
                         android:layout_margin="@dimen/_2sdp"
+                        android:background="@color/shimmer_color"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="@+id/button_middle"

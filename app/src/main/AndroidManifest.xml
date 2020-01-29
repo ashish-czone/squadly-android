@@ -50,6 +50,7 @@
 
         <activity
                 android:name="com.czone.squadly.views.activities.ConversationActivity"
+                android:launchMode="singleTask"
                 android:screenOrientation="portrait"
                 android:theme="@style/AppTheme"
                 android:windowSoftInputMode="adjustResize" />
@@ -100,30 +101,24 @@
         </activity>
         <activity
                 android:name="com.czone.squadly.views.activities.account_handling_screens.HelpCentreActivity"
-                android:screenOrientation="portrait"
-                android:theme="@style/AppTheme.NoActionBar.GreyBackground" />
+                android:screenOrientation="portrait"/>
         <activity
                 android:name="com.czone.squadly.views.activities.account_handling_screens.SettingsActivity"
-                android:screenOrientation="portrait"
-                android:theme="@style/AppTheme.NoActionBar.GreyBackground" />
+                android:screenOrientation="portrait" />
         <activity
                 android:name="com.czone.squadly.views.activities.account_handling_screens.PreferencesActivity"
-                android:screenOrientation="portrait"
-                android:theme="@style/AppTheme.NoActionBar.GreyBackground" />
+                android:screenOrientation="portrait" />
         <activity
                 android:name="com.czone.squadly.views.activities.account_handling_screens.ViewProfileOfPartnerActivity"
-                android:screenOrientation="portrait"
-                android:theme="@style/AppTheme.NoActionBar.GreyBackground" />
+                android:screenOrientation="portrait" />
         <activity
                 android:name="com.czone.squadly.views.activities.account_handling_screens.EditYourProfileActivity"
                 android:parentActivityName="com.czone.squadly.views.activities.starting_screens.HomeActivity"
-                android:screenOrientation="portrait"
-                android:theme="@style/AppTheme.NoActionBar.GreyBackground" />
+                android:screenOrientation="portrait" />
         <activity
                 android:name="com.czone.squadly.views.activities.starting_screens.HomeActivity"
                 android:label="@string/title_activity_home"
-                android:screenOrientation="portrait"
-                android:theme="@style/AppTheme.NoActionBar.GreyBackground" />
+                android:screenOrientation="portrait"/>
         <activity
                 android:name="com.czone.squadly.views.activities.login_steps_screens.OnBoardingCompleteActivity"
                 android:screenOrientation="portrait"

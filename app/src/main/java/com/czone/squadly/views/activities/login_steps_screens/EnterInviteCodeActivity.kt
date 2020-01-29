@@ -65,8 +65,8 @@ class EnterInviteCodeActivity : BaseActivity() {
     }
 
     private fun handlingResponse() {
-        apiViewModel?.modelResponse?.observe(this, Observer { response ->
-            apiViewModel?.hideProgressDialog()
+        apiViewModel.modelResponse.observe(this, Observer { response ->
+            apiViewModel.hideProgressDialog()
             if (response.success) showResult(response.data!! as CheckInviteCodeResponse)
             else if (response.error) response.errorMessage?.showToastLong(this@EnterInviteCodeActivity)
         })
@@ -83,8 +83,8 @@ class EnterInviteCodeActivity : BaseActivity() {
             "_id" to user?.userDetails?._id,
             "invite_code" to getPinEntry()
         )
-        apiViewModel?.showProgressDialog(this)
-        apiViewModel?.checkInviteCode(checkInviteCodeRequest)
+        apiViewModel.showProgressDialog(this)
+        apiViewModel.checkInviteCode(checkInviteCodeRequest)
     }
 
     private fun showResult(response: CheckInviteCodeResponse){
@@ -103,7 +103,7 @@ class EnterInviteCodeActivity : BaseActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        apiViewModel?.clearDisposables()
+        apiViewModel.clearDisposables()
     }
 }
 

@@ -45,16 +45,16 @@ class OnBoardingCompleteActivity : BaseActivity() {
             val request: MutableMap<String, Any?> = mutableMapOf(
                 "_id" to user?.userDetails?.matchUserId
             )
-            apiViewModel?.showProgressDialog(this)
-            apiViewModel?.getProfileDetails(request)
+            apiViewModel.showProgressDialog(this)
+            apiViewModel.getProfileDetails(request)
         }
 
     }
 
 
     private fun handlingResponse() {
-        apiViewModel?.modelResponse?.observe(this, Observer { response ->
-            apiViewModel?.hideProgressDialog()
+        apiViewModel.modelResponse.observe(this, Observer { response ->
+            apiViewModel.hideProgressDialog()
             if (response.success) showResult(response.data!! as UserResponseModel)
             else if (response.error) showError(response.errorMessage)
         })

@@ -140,8 +140,8 @@ class PreferencesActivity : BaseActivity() {
     }
 
     private fun handlingResponse() {
-        apiViewModel?.modelResponse?.observe(this, Observer { response ->
-            apiViewModel?.hideProgressDialog()
+        apiViewModel.modelResponse.observe(this, Observer { response ->
+            apiViewModel.hideProgressDialog()
             if (response.success) showResult(response.data!! as UserResponseModel)
             else if (response.error) showError(response.errorMessage)
         })
@@ -195,8 +195,8 @@ class PreferencesActivity : BaseActivity() {
             "areaCode" to postalCode
         )
         my_location_text.text = ("Current Location (${city}, ${country})")
-        apiViewModel?.showProgressDialog(this)
-        apiViewModel?.editProfile(request)
+        apiViewModel.showProgressDialog(this)
+        apiViewModel.editProfile(request)
     }
 
 
@@ -207,10 +207,10 @@ class PreferencesActivity : BaseActivity() {
             appPreferences.saveUser(userResponse)
             Log.d("info", userResponse.toString())
             userResponse.message?.showToastLong(this)
-            fireStoreViewModel?.firebaseAnalytics("Location_Success")
+            fireStoreViewModel.firebaseAnalytics("Location_Success")
         } else if (!userResponse.success) {
             userResponse.message?.showToastLong(this)
-            fireStoreViewModel?.firebaseAnalytics("Location_Failure")
+            fireStoreViewModel.firebaseAnalytics("Location_Failure")
 
         }
     }
@@ -218,6 +218,6 @@ class PreferencesActivity : BaseActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        apiViewModel?.clearDisposables()
+        apiViewModel.clearDisposables()
     }
 }
