@@ -40,11 +40,9 @@ class UtilsModules {
     @Singleton
     @Provides
     fun providesFirestoreInstance(): FirebaseFirestore {
-        val settings = FirebaseFirestoreSettings.Builder()
-            .setPersistenceEnabled(true)
-            .build()
         val firestoreInstance = FirebaseFirestore.getInstance()
-        firestoreInstance.firestoreSettings = settings
+        firestoreInstance.firestoreSettings = FirebaseFirestoreSettings.Builder()
+            .setPersistenceEnabled(true).build()
         return firestoreInstance
     }
 

@@ -89,11 +89,6 @@ class HomeTryFragment : BaseFragment() {
         })
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
-        fireStoreViewModel.isPauseListener?.remove()
-    }
-
     private fun handlingSquadResponse(seenSquadResponse: SeenSquadResponse) {
         like_btn.isEnabled = true
         unlike_btn.isEnabled = true
@@ -235,7 +230,7 @@ class HomeTryFragment : BaseFragment() {
     }
 
     private fun handlingUpdatedData() {
-        fireStoreViewModel.getCurrentStatus(user?.userDetails?._id)
+        fireStoreViewModel.getPauseStatus(user?.userDetails?._id)
         fireStoreViewModel.isPaused.observe(viewLifecycleOwner, Observer {
             hideShimmer()
             if (it[PAUSED] as Boolean) {
@@ -350,10 +345,6 @@ class HomeTryFragment : BaseFragment() {
 
         val squad = squads?.get(currentIndex)
 
-//        Picasso.get().load("https://s3-us-west-2.amazonaws.com/ng-image/ng/profile/profile_2130699300289688").into(profile1_pic)
-        //Picasso.get().load(squad.user1!!.userDetails.profile_pic).into(profile1_pic)
-        //Utils.showProfilePic(self_pic, squad.user1!!.userDetails.profile_pic, squad.user1!!.userDetails.gender)
-
         val adapter =
             SliderAdapter(
                 squad?.userData1?.userDetails?.images,
@@ -402,11 +393,6 @@ class HomeTryFragment : BaseFragment() {
 
         //profile1_text.text = squad.userData1?userDetails.name
         //profile1_subtext.text = ("${squad.userData1?userDetails.age}, ${squad.userData1?userDetails.gender?.capFirst()}")
-
-        /*Picasso.get().load("http://i.imgur.com/DvpvklR.png").into(profile2_pic)
-        Picasso.get().load(squad.user2!!.userDetails.profile_pic).into(profile2_pic)
-        Utils.showProfilePic(partner_pic, squad.user2!!.userDetails.profile_pic, squad.user2!!.userDetails.gender)*/
-
         //profile2_text.text = squad.user2.userDetails.name
         //profile2_subtext.text = ("${squad.user2.userDetails.age}, ${squad.user2.userDetails.gender?.capFirst()}")
 

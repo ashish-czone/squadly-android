@@ -210,11 +210,5 @@ class HomeActivity : BaseActivity() {
         }
     }
 
-    override fun onStop() {
-        super.onStop()
-        fireStoreViewModel.isSquadListener?.remove()
-        fireStoreViewModel.squadsListener?.remove()
-    }
-
 
 }

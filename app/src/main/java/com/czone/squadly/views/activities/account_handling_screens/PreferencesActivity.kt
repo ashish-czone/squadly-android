@@ -1,41 +1,50 @@
 package com.czone.squadly.views.activities.account_handling_screens
 
 import android.Manifest
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.location.Address
 import android.location.Geocoder
+import android.location.LocationManager
 import android.os.Bundle
+import android.provider.Settings
 import android.util.Log
-import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.core.app.ActivityCompat
 import androidx.lifecycle.Observer
 import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.R
+import com.czone.squadly.utils.AppConstants.LOCATION_REQUEST_CODE
+import com.czone.squadly.utils.LocationUtil
 import com.czone.squadly.utils.showToastLong
 import com.czone.squadly.views.activities.BaseActivity
-import com.google.android.gms.location.*
 import kotlinx.android.synthetic.main.activity_preferences_screen.*
+import java.lang.Exception
 import java.util.*
 import kotlin.collections.ArrayList
 
-class PreferencesActivity : BaseActivity() {
+class PreferencesActivity : BaseActivity(), LocationUtil.OnLocationGetListener {
 
     private var options: ArrayList<String> = ArrayList()
 
-    var user: UserResponseModel? = null
-    private lateinit var mFusedLocationClient: FusedLocationProviderClient
+    private var user: UserResponseModel? = null
+
+    /*private lateinit var mFusedLocationClient: FusedLocationProviderClient
     private val locationRequestCode = 1000
     private var wayLatitude = 0.0
     private var wayLongitude = 0.0
 
     private val locationRequest: LocationRequest = LocationRequest.create()
-    private var locationCallback: LocationCallback? = null
+    private var locationCallback: LocationCallback? = null*/
+
+    private var locationUtil: LocationUtil? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_preferences_screen)
         user = appPreferences.getUser()
+        locationUtil = LocationUtil(this, this)
         handlingResponse()
         my_location_text.text =
             ("Current Location (${user!!.userDetails.city}, ${user!!.userDetails.country})")
@@ -49,33 +58,33 @@ class PreferencesActivity : BaseActivity() {
             onBackPressed()
         }
 
-        mFusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
+        /* mFusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
 
 
-        locationRequest.priority = LocationRequest.PRIORITY_HIGH_ACCURACY
-        locationRequest.interval = 20 * 1000
-        locationCallback = object : LocationCallback() {
-            override fun onLocationResult(locationResult: LocationResult?) {
-                if (locationResult == null) {
-                    return
-                }
-                for (location in locationResult.locations) {
-                    if (location != null) {
-                        wayLatitude = location.latitude
-                        wayLongitude = location.longitude
-                        Toast.makeText(
-                            applicationContext, String.format(
-                                Locale.US,
-                                "%s -- %s",
-                                wayLatitude,
-                                wayLongitude
-                            ), Toast.LENGTH_SHORT
-                        ).show()
-                        onLocationResult(wayLatitude, wayLongitude)
-                    }
-                }
-            }
-        }
+         locationRequest.priority = LocationRequest.PRIORITY_HIGH_ACCURACY
+         locationRequest.interval = 20 * 1000
+         locationCallback = object : LocationCallback() {
+             override fun onLocationResult(locationResult: LocationResult?) {
+                 if (locationResult == null) {
+                     return
+                 }
+                 for (location in locationResult.locations) {
+                     if (location != null) {
+                         wayLatitude = location.latitude
+                         wayLongitude = location.longitude
+                         Toast.makeText(
+                             applicationContext, String.format(
+                                 Locale.US,
+                                 "%s -- %s",
+                                 wayLatitude,
+                                 wayLongitude
+                             ), Toast.LENGTH_SHORT
+                         ).show()
+                         onLocationResult(wayLatitude, wayLongitude)
+                     }
+                 }
+             }
+         }*/
 
         options.add("Double Date (Along with my friend) ")
         options.add("Platonic Friends (Along with my friend) ")
@@ -114,30 +123,35 @@ class PreferencesActivity : BaseActivity() {
                         Manifest.permission.ACCESS_FINE_LOCATION,
                         Manifest.permission.ACCESS_COARSE_LOCATION
                     ),
-                    locationRequestCode
+                    LOCATION_REQUEST_CODE
                 )
 
             } else {
                 // already permission granted
-                mFusedLocationClient.lastLocation.addOnSuccessListener(this) { location ->
-                    if (location != null) {
-                        wayLatitude = location.latitude
-                        wayLongitude = location.longitude
-                        Toast.makeText(
-                            this, String.format(
-                                Locale.US,
-                                "%s -- %s",
-                                wayLatitude,
-                                wayLongitude
-                            ), Toast.LENGTH_SHORT
-                        ).show()
-                        onLocationResult(wayLatitude, wayLongitude)
-                    }
-                }
+                locationUtil?.assignListenerForCallback()
             }
 
         }
     }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        when (requestCode) {
+            LOCATION_REQUEST_CODE -> {
+                // If request is cancelled, the result arrays are empty.
+                if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                    locationUtil?.assignListenerForCallback()
+                } else {
+                    "Permission denied".showToastLong(this)
+                }
+            }
+        }
+    }
+
 
     private fun handlingResponse() {
         apiViewModel.modelResponse.observe(this, Observer { response ->
@@ -156,12 +170,31 @@ class PreferencesActivity : BaseActivity() {
 
     }
 
-    override fun onBackPressed() {
-        finish()
+    /* fun onLocationResult(latitude: Double, longitude: Double) {
+
+     }
+ */
+
+    private fun showResult(userResponse: UserResponseModel) {
+        if (userResponse.success) {
+            appPreferences.saveUser(userResponse)
+            Log.d("info", userResponse.toString())
+            userResponse.message?.showToastLong(this)
+            fireStoreViewModel.firebaseAnalytics("Location_Success")
+        } else if (!userResponse.success) {
+            userResponse.message?.showToastLong(this)
+            fireStoreViewModel.firebaseAnalytics("Location_Failure")
+
+        }
     }
 
-    fun onLocationResult(latitude: Double, longitude: Double) {
-        mFusedLocationClient.removeLocationUpdates(locationCallback)
+    override fun onDestroy() {
+        super.onDestroy()
+        apiViewModel.clearDisposables()
+    }
+
+    override fun onLocationFetched(latitude: Double, longitude: Double) {
+        locationUtil?.removeListenerOfCallback()
         val geoCoder = Geocoder(this, Locale.getDefault())
         val addresses: List<Address>
 
@@ -199,25 +232,40 @@ class PreferencesActivity : BaseActivity() {
         apiViewModel.editProfile(request)
     }
 
-
-
-
-    private fun showResult(userResponse: UserResponseModel) {
-        if (userResponse.success) {
-            appPreferences.saveUser(userResponse)
-            Log.d("info", userResponse.toString())
-            userResponse.message?.showToastLong(this)
-            fireStoreViewModel.firebaseAnalytics("Location_Success")
-        } else if (!userResponse.success) {
-            userResponse.message?.showToastLong(this)
-            fireStoreViewModel.firebaseAnalytics("Location_Failure")
-
-        }
+    override fun onError(message: String) {
+        message.showToastLong(this)
     }
 
+    override fun noRequest() {
+        checkProviderEnabled()
+    }
 
-    override fun onDestroy() {
-        super.onDestroy()
-        apiViewModel.clearDisposables()
+    private fun checkProviderEnabled() {
+        val lm: LocationManager = getSystemService(Context.LOCATION_SERVICE) as LocationManager
+        var gpsEnabled = false
+        var networkEnabled = false
+
+        try {
+            gpsEnabled = lm.isProviderEnabled(LocationManager.GPS_PROVIDER)
+        } catch (ex: Exception) {
+        }
+
+        try {
+            networkEnabled = lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER)
+        } catch (ex: Exception) {
+        }
+
+        if (!gpsEnabled && !networkEnabled) {
+            // notify user
+            AlertDialog.Builder(this)
+                .setMessage("Your GPS is off, Please enable it so that we can fetch your location")
+                .setPositiveButton("Enable GPS") { _, _ ->
+                    startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
+                }
+                .setNegativeButton("Cancel") { _, _ ->
+                    "We could not access your location!".showToastLong(this@PreferencesActivity)
+                }
+                .show()
+        } else locationUtil?.requestForLocationUpdates()
     }
 }

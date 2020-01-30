@@ -38,5 +38,4 @@ class MyApplication : Application() {
         EmojiManager.install(GoogleEmojiProvider())
     }
 
-
 }

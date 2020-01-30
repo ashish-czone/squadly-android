@@ -8,17 +8,12 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.text.InputFilter
 import android.util.AttributeSet
-import android.view.View
 import android.view.inputmethod.InputMethodManager
 import androidx.appcompat.widget.AppCompatEditText
 import androidx.core.content.ContextCompat
 import com.czone.squadly.R
+import kotlin.math.min
 
-
-/**
- * Created by poovam-5255 on 3/3/2018.
- * View where all the magic happens
- */
 open class PinField : AppCompatEditText {
 
     private val defaultWidth = Util.dpToPx(60f).toInt()
@@ -51,14 +46,14 @@ open class PinField : AppCompatEditText {
             invalidate()
         }
 
-    var fieldColor = ContextCompat.getColor(context, R.color.inactivePinFieldColor)
+    private var fieldColor = ContextCompat.getColor(context, R.color.inactivePinFieldColor)
         set(value) {
             field = value
             fieldPaint.color = field
             invalidate()
         }
 
-    var highlightPaintColor = ContextCompat.getColor(context, R.color.pinFieldLibraryAccent)
+    private var highlightPaintColor = ContextCompat.getColor(context, R.color.pinFieldLibraryAccent)
         set(value) {
             field = value
             highlightPaint.color = field
@@ -89,7 +84,7 @@ open class PinField : AppCompatEditText {
 
     private val cursorTimeout = 500L
 
-    var isCustomBackground = false
+    private var isCustomBackground = false
         set(value) {
             if (!value) {
                 setBackgroundResource(R.color.pinFieldLibraryTransparent)
@@ -117,7 +112,7 @@ open class PinField : AppCompatEditText {
         limitCharsToNoOfFields()
         setWillNotDraw(false)
         maxLines = 1
-        setSingleLine(true)
+        isSingleLine = true
         hint = "*"
 
         fieldPaint.color = fieldColor
@@ -183,27 +178,27 @@ open class PinField : AppCompatEditText {
     }
 
     protected open fun getViewWidth(desiredWidth: Int, widthMeasureSpec: Int): Int {
-        val widthMode = View.MeasureSpec.getMode(widthMeasureSpec)
-        val widthSize = View.MeasureSpec.getSize(widthMeasureSpec)
+        val widthMode = MeasureSpec.getMode(widthMeasureSpec)
+        val widthSize = MeasureSpec.getSize(widthMeasureSpec)
 
         //Measure Width
         return when (widthMode) {
             MeasureSpec.EXACTLY -> widthSize
-            MeasureSpec.AT_MOST -> Math.min(desiredWidth, widthSize)
+            MeasureSpec.AT_MOST -> min(desiredWidth, widthSize)
             MeasureSpec.UNSPECIFIED -> desiredWidth
             else -> desiredWidth
         }
     }
 
     protected open fun getViewHeight(desiredHeight: Int, heightMeasureSpec: Int): Int {
-        val heightMode = View.MeasureSpec.getMode(heightMeasureSpec)
-        val heightSize = View.MeasureSpec.getSize(heightMeasureSpec)
+        val heightMode = MeasureSpec.getMode(heightMeasureSpec)
+        val heightSize = MeasureSpec.getSize(heightMeasureSpec)
 
         //Measure Height
         return when (heightMode) {
-            View.MeasureSpec.EXACTLY -> heightSize
-            View.MeasureSpec.AT_MOST -> Math.min(desiredHeight, heightSize)
-            View.MeasureSpec.UNSPECIFIED -> desiredHeight
+            MeasureSpec.EXACTLY -> heightSize
+            MeasureSpec.AT_MOST -> min(desiredHeight, heightSize)
+            MeasureSpec.UNSPECIFIED -> desiredHeight
             else -> desiredHeight
         }
     }
@@ -264,19 +259,19 @@ open class PinField : AppCompatEditText {
         super.setBackgroundResource(resId)
     }
 
-    protected fun highlightNextField(): Boolean{
+    private fun highlightNextField(): Boolean{
         return highlightSingleFieldType == HighlightType.CURRENT_FIELD
     }
 
-    protected fun highlightCompletedFields(): Boolean{
+    private fun highlightCompletedFields(): Boolean{
         return highlightSingleFieldType == HighlightType.COMPLETED_FIELDS
     }
 
-    protected fun highlightAllFields(): Boolean{
+    fun highlightAllFields(): Boolean{
         return highlightSingleFieldType == HighlightType.ALL_FIELDS
     }
 
-    protected fun highlightNoFields(): Boolean{
+    private fun highlightNoFields(): Boolean{
         return highlightSingleFieldType == HighlightType.NO_FIELDS
     }
 
@@ -299,19 +294,20 @@ open class PinField : AppCompatEditText {
          */
         fun onTextComplete(enteredText: String): Boolean
     }
-}
 
-enum class HighlightType(val code: Int) {
-    ALL_FIELDS(0),CURRENT_FIELD(1), COMPLETED_FIELDS(2), NO_FIELDS(3);
+    enum class HighlightType(val code: Int) {
+        ALL_FIELDS(0),CURRENT_FIELD(1), COMPLETED_FIELDS(2), NO_FIELDS(3);
 
-    companion object {
-        fun getEnum(code: Int): HighlightType {
-            for (type in HighlightType.values()) {
-                if (type.code == code) {
-                    return type
+        companion object {
+            fun getEnum(code: Int): HighlightType {
+                for (type in values()) {
+                    if (type.code == code) {
+                        return type
+                    }
                 }
+                return ALL_FIELDS
             }
-            return ALL_FIELDS
         }
     }
 }
+

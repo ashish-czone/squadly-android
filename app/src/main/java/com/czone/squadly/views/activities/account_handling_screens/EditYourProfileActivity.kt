@@ -78,7 +78,6 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
         input_company.setText(user!!.userDetails.work?.companyName)
         input_school.setText(user!!.userDetails.college?.collegeName)
         input_about.setText(user!!.userDetails.aboutMe)
-//        Picasso.get().load("http://i.imgur.com/DvpvklR.png").into(partner_image)
 
         appPreferences.onPartnerFetched { partner ->
             Utils.showProfilePic(

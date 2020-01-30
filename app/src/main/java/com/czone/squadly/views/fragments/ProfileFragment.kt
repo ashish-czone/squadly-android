@@ -71,7 +71,6 @@ class ProfileFragment : BaseFragment() {
             startActivity(Intent(activity, HelpCentreActivity::class.java))
         }
 
-//        Picasso.get().load(user?.userDetails?.profile_pic).into(self_avatar)
         Utils.showProfilePic(
             self_avatar,
             "profile_" + user?.userDetails?._id,
@@ -93,7 +92,6 @@ class ProfileFragment : BaseFragment() {
         if (view == null) {
             return
         }
-        //Picasso.get().load(partner?.userDetails?.profile_pic).into(partner_account)
 
         Utils.showProfilePic(
             partner_avatar,

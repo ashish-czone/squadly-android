@@ -1,7 +1,6 @@
 package com.czone.squadly.views.activities.login_steps_screens
 
 import android.content.Intent
-import android.graphics.Color
 import android.os.Bundle
 import android.text.TextWatcher
 import com.czone.squadly.utils.Utils
@@ -18,9 +17,9 @@ import kotlinx.android.synthetic.main.activity_enter_invite_code_screen.*
 class EnterInviteCodeActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
-
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_enter_invite_code_screen)
+        handleSubmit()
         handlingResponse()
         invite_help_btn.setOnClickListener {
             Utils.showCustomDialog(this, "What is Invite Code?", "Every person gets a unique invite code which can be used to add their partner in the profile.\n\n " +
@@ -38,7 +37,7 @@ class EnterInviteCodeActivity : BaseActivity() {
         invite_code_field.addTextChangedListener(object : TextWatcher {
 
             override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
-                invite_submit_btn.isEnabled = getPinEntry().length == 6
+                handleSubmit()
             }
 
             override fun beforeTextChanged(
@@ -50,18 +49,18 @@ class EnterInviteCodeActivity : BaseActivity() {
             override fun afterTextChanged(s: Editable) {
                 // TODO Auto-generated method stub
                 Log.d("pin", getPinEntry())
-                invite_submit_btn.isEnabled = getPinEntry().length == 6
-                if(getPinEntry().length != 6){
-                    invite_submit_btn.setTextColor(Color.parseColor("#80A2A2E0"))
 
-                }else{
-                    invite_submit_btn.setTextColor(Color.parseColor("#5252C3"))
-                }
 
             }
 
         })
 
+    }
+
+    private fun handleSubmit() {
+        invite_submit_btn.isEnabled = getPinEntry().length == 6
+        if(getPinEntry().length != 6) invite_submit_btn.alpha = 0.5f
+        else invite_submit_btn.alpha = 1f
     }
 
     private fun handlingResponse() {

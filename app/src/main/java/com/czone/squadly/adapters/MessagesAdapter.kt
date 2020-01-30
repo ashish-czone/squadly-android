@@ -22,7 +22,7 @@ class MessagesAdapter(
     private var chatsList: List<MessageModel>,
     private val userId: String,
     private val matchUserId: String,
-    private val partnerUpdatedAt:String?
+    private val partnerUpdatedAt: String?
 ) :
     RecyclerView.Adapter<MessagesAdapter.ChatViewHolder>() {
 
@@ -68,15 +68,12 @@ class MessagesAdapter(
 
         fun bind(chats: List<MessageModel>, position: Int) {
             val chat = chats[position]
-            val msgDate = Date(chat.date!!)
-            val formatter = SimpleDateFormat("MMM dd, yyyy", Locale.getDefault())
-            val msgDateCurrentString = formatter.format(msgDate)
+            val msgDateCurrentString = chat.date?.convertLongToTime()
             var msgDatePrevious: String? = null
 
-            if (position != chats.size - 1 && chats.size > 1) {
-                val tempDatePrevious = Date(chats[position + 1].date!!)
-                msgDatePrevious = formatter.format(tempDatePrevious)
-            }
+            if (position != chats.size - 1
+                && chats.size > 1
+            ) msgDatePrevious = chats[position + 1].date?.convertLongToTime()
 
             when {
                 position == chats.size - 1 && chats.isNotEmpty() -> {
@@ -100,14 +97,22 @@ class MessagesAdapter(
 
                     chat_sender_name.visibility = View.VISIBLE
                     chat_sender_pic.visibility = View.VISIBLE
-                    if (chat.senderId == matchUserId)
-                    {
-                        Utils.showProfilePic(chat_sender_pic, "profile_" + chat.senderId, "MALE",partnerUpdatedAt)
+                    if (chat.senderId == matchUserId) {
+                        Utils.showProfilePic(
+                            chat_sender_pic,
+                            "profile_" + chat.senderId,
+                            "MALE",
+                            partnerUpdatedAt
+                        )
                         chat_sender_name.setTextColor(Color.parseColor("#FE70A2"))
-                    }
-                    else
-                    {
-                        Utils.showProfilePic(chat_sender_pic, "profile_" + chat.senderId, "MALE",currentTime = CURRENT_TIME,isThumb = true)
+                    } else {
+                        Utils.showProfilePic(
+                            chat_sender_pic,
+                            "profile_" + chat.senderId,
+                            "MALE",
+                            currentTime = CURRENT_TIME,
+                            isThumb = true
+                        )
                         chat_sender_name.setTextColor(Color.parseColor("#5252C3"))
                     }
                 } else {
@@ -116,12 +121,17 @@ class MessagesAdapter(
                 }
             }
 
-            chat_sent_time.text = Utils.convertLongToTime(chat.date!!, "h:mm a")
-            //chat_message.setUseSystemDefault(true)
+            chat_sent_time.text = chat.date?.convertLongToTime("h:mm a")
             chat_message.text = chat.body
         }
 
 
+    }
+
+    private fun Long.convertLongToTime(timeFormat: String = "MMM dd, yyyy"): String {
+        val date = Date(this)
+        val format = SimpleDateFormat(timeFormat, Locale.getDefault())
+        return format.format(date)
     }
 
     companion object {

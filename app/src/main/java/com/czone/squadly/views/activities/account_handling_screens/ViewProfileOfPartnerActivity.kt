@@ -41,7 +41,6 @@ class ViewProfileOfPartnerActivity : BaseActivity() {
 //        setContentView(R.layout.activity_view_profile_of_partner_screen)
 
 //        self_account = findViewById(R.id.self_avatar)
-//        Picasso.get().load(user?.userDetails?.profile_pic).into(self_account)
 //        profile1_text.text = user?.userDetails?.name
 //        profile1_subtext.text = "${user?.userDetails?.age}, ${user?.userDetails?.gender}"
 //        self_account.setOnClickListener {

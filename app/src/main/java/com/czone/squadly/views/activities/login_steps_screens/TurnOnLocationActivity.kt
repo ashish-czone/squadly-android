@@ -7,21 +7,17 @@ import android.content.pm.PackageManager
 import android.location.Address
 import android.os.Bundle
 import androidx.core.app.ActivityCompat
-import com.google.android.gms.location.FusedLocationProviderClient
-import com.google.android.gms.location.LocationServices
 import android.widget.Toast
 import androidx.lifecycle.Observer
-import com.google.android.gms.location.LocationCallback
-import com.google.android.gms.location.LocationRequest
-import com.google.android.gms.location.LocationResult
 import android.location.Geocoder
 import android.location.LocationManager
-import android.os.Looper
 import android.provider.Settings
 import android.util.Log
 import androidx.appcompat.app.AlertDialog
 import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.R
+import com.czone.squadly.utils.AppConstants.LOCATION_REQUEST_CODE
+import com.czone.squadly.utils.LocationUtil
 import com.czone.squadly.utils.showToastLong
 import com.czone.squadly.views.activities.BaseActivity
 import kotlinx.android.synthetic.main.activity_turn_on_location_screen.*
@@ -29,23 +25,17 @@ import java.io.IOException
 import java.lang.Exception
 import java.util.*
 
-class TurnOnLocationActivity : BaseActivity() {
+class TurnOnLocationActivity : BaseActivity(), LocationUtil.OnLocationGetListener {
 
-    private lateinit var mFusedLocationClient: FusedLocationProviderClient
-    private val locationRequestCode = 1000
-    private var wayLatitude = 0.0
-    private var wayLongitude = 0.0
-
-    private val locationRequest: LocationRequest = LocationRequest.create()
-    private var locationCallback: LocationCallback? = null
+    private var locationUtil: LocationUtil? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_turn_on_location_screen)
-        mFusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
+        locationUtil = LocationUtil(this, this)
         handlingResponse()
 
-        locationRequest.priority = LocationRequest.PRIORITY_HIGH_ACCURACY
+        /*locationRequest.priority = LocationRequest.PRIORITY_HIGH_ACCURACY
         locationRequest.interval = 20 * 1000
         locationCallback = object : LocationCallback() {
             override fun onLocationResult(locationResult: LocationResult?) {
@@ -57,19 +47,11 @@ class TurnOnLocationActivity : BaseActivity() {
                     if (location != null) {
                         wayLatitude = location.latitude
                         wayLongitude = location.longitude
-                        /*Toast.makeText(
-                            applicationContext, String.format(
-                                Locale.US,
-                                "%s -- %s",
-                                wayLatitude,
-                                wayLongitude
-                            ), Toast.LENGTH_SHORT
-                        ).show()*/
                         onLocationResult(wayLatitude, wayLongitude)
                     }
                 }
             }
-        }
+        }*/
 
         turn_on_location_btn.setOnClickListener {
             //            startActivity(Intent(this, OnboardingCompleteScreen::class.java))
@@ -89,28 +71,14 @@ class TurnOnLocationActivity : BaseActivity() {
                         Manifest.permission.ACCESS_FINE_LOCATION,
                         Manifest.permission.ACCESS_COARSE_LOCATION
                     ),
-                    locationRequestCode
+                    LOCATION_REQUEST_CODE
                 )
 
             } else {
                 // already permission granted
-                mFusedLocationClient.lastLocation.addOnSuccessListener(this) { location ->
-                    if (location != null) {
-                        wayLatitude = location.latitude
-                        wayLongitude = location.longitude
-                        /*Toast.makeText(
-                            this, String.format(
-                                Locale.US,
-                                "%s -- %s",
-                                wayLatitude,
-                                wayLongitude
-                            ), Toast.LENGTH_SHORT
-                        ).show()*/
-                        onLocationResult(wayLatitude, wayLongitude)
-                    } else {
-                        checkProviderEnabled()
-                    }
-                }
+
+                // get last location
+                locationUtil?.assignListenerForCallback()
             }
 
         }
@@ -151,11 +119,7 @@ class TurnOnLocationActivity : BaseActivity() {
                 }
                 .show()
         } else {
-            mFusedLocationClient.requestLocationUpdates(
-                locationRequest,
-                locationCallback,
-                Looper.getMainLooper()
-            )
+            locationUtil?.requestForLocationUpdates()
         }
     }
 
@@ -166,24 +130,10 @@ class TurnOnLocationActivity : BaseActivity() {
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         when (requestCode) {
-            locationRequestCode -> {
+            LOCATION_REQUEST_CODE -> {
                 // If request is cancelled, the result arrays are empty.
                 if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                    mFusedLocationClient.lastLocation.addOnSuccessListener(this) { location ->
-                        if (location != null) {
-                            wayLatitude = location.latitude
-                            wayLongitude = location.longitude
-                            /*Toast.makeText(
-                                this, String.format(
-                                    Locale.US,
-                                    "%s -- %s",
-                                    wayLatitude,
-                                    wayLongitude
-                                ), Toast.LENGTH_SHORT
-                            ).show()*/
-                            onLocationResult(wayLatitude, wayLongitude)
-                        }
-                    }
+                    locationUtil?.assignListenerForCallback()
                 } else {
                     "Permission denied".showToastLong(this)
                 }
@@ -191,74 +141,9 @@ class TurnOnLocationActivity : BaseActivity() {
         }
     }
 
-    private fun onLocationResult(latitude: Double, longitude: Double) {
-        mFusedLocationClient.removeLocationUpdates(locationCallback)
-        var addresses: List<Address> = emptyList()
-        val geoCoder = Geocoder(this, Locale.getDefault())
+   /* private fun onLocationResult(latitude: Double, longitude: Double) {
 
-        var errorMessage = ""
-
-        try {
-            addresses = geoCoder.getFromLocation(
-                latitude,
-                longitude,
-                // In this sample, we get just a single address.
-                1
-            )
-        } catch (ioException: IOException) {
-            // Catch network or other I/O problems.
-            errorMessage = "service_not_available"
-            Log.e("TAG", errorMessage, ioException)
-        } catch (illegalArgumentException: IllegalArgumentException) {
-            // Catch invalid latitude or longitude values.
-            errorMessage = "invalid lat long"
-            Log.e(
-                "TAG", "$errorMessage. Latitude = latitude , " +
-                        "Longitude =  longitude", illegalArgumentException
-            )
-        }// Here 1 represent max location result to returned, by documents it recommended 1 to 5
-        if (addresses.isEmpty()) {
-            if (errorMessage.isEmpty()) {
-                errorMessage = "no address found"
-                Log.e("TAG", errorMessage)
-            }
-            errorMessage.showToastLong(this)
-        } else {
-            val address =
-                addresses[0].getAddressLine(0) // If any additional address line present than only, check with max available address lines by getMaxAddressLineIndex()
-            val city = addresses[0].locality
-            val state = addresses[0].adminArea
-            val country = addresses[0].countryCode
-            val postalCode = addresses[0].postalCode.toInt()
-            val user = appPreferences.getUser()
-//        val codeName = intent.getStringExtra("inviteCodeUser")
-//        val intent = Intent(this, OnboardingCompleteScreen::class.java)
-//        intent.putExtra("inviteCodeUser", codeName)
-//        startActivity(intent)
-//        val user = appPreferences.getUser()
-
-            apiViewModel.showProgressDialog(this)
-            val request: MutableMap<String, Any?> = mutableMapOf(
-                "_id" to user!!.userDetails._id,
-                "login_reason" to user.userDetails.loginReason,
-                "age" to user.userDetails.age,
-                "gender" to user.userDetails.gender,
-                "location" to mutableMapOf(
-                    "type" to "Point",
-                    "coordinates" to mutableListOf(
-                        longitude,
-                        latitude
-                    )
-                ),
-                "address" to address,
-                "city" to city,
-                "state" to state,
-                "country" to country,
-                "areaCode" to postalCode
-            )
-            apiViewModel.onBoarding(request)
-        }
-    }
+    }*/
 
     /*private fun onboarding(request: MutableMap<String, Any?>) {
 
@@ -294,6 +179,84 @@ class TurnOnLocationActivity : BaseActivity() {
     override fun onDestroy() {
         super.onDestroy()
         apiViewModel.clearDisposables()
+    }
+
+    override fun onLocationFetched(latitude: Double, longitude: Double) {
+        // remove location updates
+        locationUtil?.removeListenerOfCallback()
+        var addresses: List<Address> = emptyList()
+        val geoCoder = Geocoder(this, Locale.getDefault())
+
+        var errorMessage = ""
+        try {
+            addresses = geoCoder.getFromLocation(
+                latitude,
+                longitude,
+                // In this sample, we get just a single address.
+                1
+            )
+        } catch (ioException: IOException) {
+            // Catch network or other I/O problems.
+            errorMessage = "service_not_available"
+            Log.e("TAG", errorMessage, ioException)
+        } catch (illegalArgumentException: IllegalArgumentException) {
+            // Catch invalid latitude or longitude values.
+            errorMessage = "invalid lat long"
+            Log.e(
+                "TAG", "$errorMessage. Latitude = latitude , " +
+                        "Longitude =  longitude", illegalArgumentException
+            )
+        }// Here 1 represent max location result to returned, by documents it recommended 1 to 5
+        if (addresses.isEmpty()) {
+            if (errorMessage.isEmpty()) {
+                errorMessage = "no address found"
+                Log.e("TAG", errorMessage)
+            }
+            errorMessage.showToastLong(this)
+        } else {
+            val address =
+                addresses[0].getAddressLine(0) // If any additional address line present than only, check with max available address lines by getMaxAddressLineIndex()
+            val city = addresses[0].locality
+            val state = addresses[0].adminArea
+            val country = addresses[0].countryCode
+            val postalCode = addresses[0].postalCode.toInt()
+            val user = appPreferences.getUser()
+
+//        val codeName = intent.getStringExtra("inviteCodeUser")
+//        val intent = Intent(this, OnboardingCompleteScreen::class.java)
+//        intent.putExtra("inviteCodeUser", codeName)
+//        startActivity(intent)
+//        val user = appPreferences.getUser()
+
+            apiViewModel.showProgressDialog(this)
+            val request: MutableMap<String, Any?> = mutableMapOf(
+                "_id" to user!!.userDetails._id,
+                "login_reason" to user.userDetails.loginReason,
+                "age" to user.userDetails.age,
+                "gender" to user.userDetails.gender,
+                "location" to mutableMapOf(
+                    "type" to "Point",
+                    "coordinates" to mutableListOf(
+                        longitude,
+                        latitude
+                    )
+                ),
+                "address" to address,
+                "city" to city,
+                "state" to state,
+                "country" to country,
+                "areaCode" to postalCode
+            )
+            apiViewModel.onBoarding(request)
+        }
+    }
+
+    override fun onError(message: String) {
+        message.showToastLong(this)
+    }
+
+    override fun noRequest() {
+        checkProviderEnabled()
     }
 
 

@@ -25,12 +25,7 @@ import com.czone.squadly.response_models.user_response.UserResponseModel
 import com.czone.squadly.views.activities.starting_screens.HomeActivity
 import com.czone.squadly.views.activities.login_steps_screens.InviteYourFriendActivity
 import com.czone.squadly.views.activities.login_steps_screens.SelectGenderActivity
-import java.text.SimpleDateFormat
-import java.util.*
-import kotlin.math.acos
-import kotlin.math.cos
-import kotlin.math.round
-import kotlin.math.sin
+import kotlin.math.*
 
 
 object Utils {
@@ -103,25 +98,7 @@ object Utils {
     }
 
 
-    /*fun sendFCMTokenToServer(token: String) {
-        val user = AppPreferences.getUser() ?: return
-        val tokenRequest: MutableMap<String, Any?> = mutableMapOf(
-            "_id" to user.userDetails._id,//is this FB userID or application's user ID
-            "user_type" to "android",
-            "access_token" to token
-        )
-
-        ApiService.instance.saveFcmAccessToken(tokenRequest)
-            .subscribeOn(Schedulers.io())
-            .observeOn(AndroidSchedulers.mainThread())
-            .subscribe(
-                { result -> showResult(result, token) },
-                { error -> showError(error.message) }
-            )
-    }*/
-
-
-    fun calculateDistance(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
+    fun calculateDistance(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Int {
         val theta = lon1 - lon2
         var dist = sin(deg2rad(lat1)) *
                 sin(deg2rad(lat2)) +
@@ -131,16 +108,11 @@ object Utils {
         dist = acos(dist)
         dist = rad2deg(dist)
         dist *= 60 * 1.1515
-        return round(dist)
+        return dist.roundToInt()
     }
 
-    private fun deg2rad(deg: Double): Double {
-        return (deg * Math.PI / 180.0)
-    }
-
-    private fun rad2deg(rad: Double): Double {
-        return (rad * 180.0 / Math.PI)
-    }
+    private fun deg2rad(deg: Double) = (deg * Math.PI / 180.0)
+    private fun rad2deg(rad: Double) = (rad * 180.0 / Math.PI)
 
 
     fun redirectAfterLogin(user: UserResponseModel, context: Context) {
@@ -188,7 +160,9 @@ object Utils {
                         .diskCacheStrategy(DiskCacheStrategy.ALL) // save as per updated time
                         .signature(ObjectKey(cT))
                 }
-                else -> requestOptions.diskCacheStrategy(DiskCacheStrategy.NONE).skipMemoryCache(true)
+                else -> requestOptions.diskCacheStrategy(DiskCacheStrategy.NONE).skipMemoryCache(
+                    true
+                )
             }
 
             if (isThumb)
@@ -207,51 +181,7 @@ object Utils {
                     .apply(requestOptions)
                     .into(imageView)
 
-
-            /*Picasso.get().isLoggingEnabled = true
-            val requestCreator = Picasso
-                .get()
-                .load(placeHolderUrl)
-                .placeholder(placeholder)
-                .error(placeholder)
-
-            if (!cache) {
-                requestCreator
-                    .networkPolicy(NetworkPolicy.NO_CACHE)
-                    .memoryPolicy(MemoryPolicy.NO_CACHE)
-            }
-            //.networkPolicy(NetworkPolicy.NO_STORE)
-            //.memoryPolicy(MemoryPolicy.NO_CACHE, MemoryPolicy.NO_STORE)
-            requestCreator.into(imageView, object : Callback {
-                override fun onSuccess() {
-                    Picasso.get()
-                        .load(originalUrl)
-                        .placeholder(placeholder)
-                        .into(imageView)
-                }
-
-                override fun onError(e: Exception?) {
-                }
-
-            })*/
-
-
         }
     }
 
-    fun convertLongToTime(time: Long, formatString: String = "dd/MM/yyyy hh:mm a"): String {
-        val date = Date(time)
-        val format = SimpleDateFormat(formatString, Locale.UK)
-        return format.format(date)
-    }
-
-    /*fun dpToPixels(dp: Float): Float {
-        // Converts 14 dip into its equivalent px
-
-        return TypedValue.applyDimension(
-            TypedValue.COMPLEX_UNIT_DIP,
-            dp,
-            Resources.getSystem().displayMetrics
-        )
-    }*/
 }

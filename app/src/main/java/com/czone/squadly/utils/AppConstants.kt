@@ -28,6 +28,7 @@ object AppConstants {
     const val GALLERY_REQUEST_CODE  = 100
     const val CAMERA_REQUEST_CODE  = 200
     const val EDIT_PROFILE_REQUEST = 300
+    const val LOCATION_REQUEST_CODE = 1000
 
     //fireStore keys to be fetched
     const val USER_DATA = "userdata"

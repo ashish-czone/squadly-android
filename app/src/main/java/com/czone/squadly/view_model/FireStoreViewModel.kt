@@ -35,17 +35,16 @@ class FireStoreViewModel(
 ) : ViewModel() {
 
     private val tag = "FIRESTORE_VIEW_MODEL"
-    var isSquadListener: ListenerRegistration? = null
+    private var isSquadListener: ListenerRegistration? = null
     val isPaused = MutableLiveData<MutableMap<String, Any?>>()
     val isSquad = MutableLiveData<Boolean>()
-    var squadsListener: ListenerRegistration? = null
-    var isPauseListener: ListenerRegistration? = null
+    private var squadsListener: ListenerRegistration? = null
+    //var isPauseListener: ListenerRegistration? = null
     private var chatListener: MutableMap<String, ListenerRegistration> = mutableMapOf()
-    private lateinit var squadDisposable: Disposable
-
 
     fun getCurrentSquads(userId: String) {
         squadsListener?.remove()
+        
         val squadRef = fireStoreInstance.collection(CHAT_DATA)
             .document(SQUADS)
             .collection(userId)
@@ -57,6 +56,7 @@ class FireStoreViewModel(
                 checkForDelete(listOf())
                 return@addSnapshotListener
             }
+            var disposable:Disposable?=null
             Observable.create<String> { emitter ->
                 if (collections != null && !collections.isEmpty) {
 
@@ -90,11 +90,11 @@ class FireStoreViewModel(
                     override fun onComplete() {
                         Log.i("db_squad", "squads set")
                         checkForDelete(list)
-                        squadDisposable.dispose()
+                        disposable?.dispose()
                     }
 
                     override fun onSubscribe(d: Disposable) {
-                        squadDisposable = d
+                        disposable = d
                     }
 
                     override fun onNext(matchId: String) {
@@ -124,8 +124,10 @@ class FireStoreViewModel(
 
     }
 
+    // persistence true
     fun getSquadChats(matchId: String, lastDate: Long) {
         Log.i(tag, "Get Current Squads")
+        
         chatListener[matchId]?.remove()
         val chatsDao = appDatabase.getChatsDao()
         val msgRef = fireStoreInstance.collection(CHAT_DATA)
@@ -211,10 +213,11 @@ class FireStoreViewModel(
         }
     }
 
-    fun getCurrentStatus(userId: String?) {
-        isPauseListener?.remove()
+    fun getPauseStatus(userId: String?) {
+        //isPauseListener?.remove()
+        
         val docRef = fireStoreInstance.collection(USER_DATA).document(userId!!)
-        isPauseListener = docRef.addSnapshotListener { snapshot, e ->
+        docRef.addSnapshotListener { snapshot, e ->
             if (e != null) {
                 Log.w(tag, "Listen failed.", e)
                 isPaused.value = mutableMapOf(PAUSED to false)
@@ -241,6 +244,8 @@ class FireStoreViewModel(
 
     fun registerWithFireStore(userId: String) {
         isSquadListener?.remove()
+        
+
         val docRef = fireStoreInstance.collection(USER_DATA).document(userId)
         isSquadListener = docRef.addSnapshotListener { snapshot, e ->
             if (e != null) {
@@ -261,19 +266,24 @@ class FireStoreViewModel(
         }
     }
 
+    // persistence true
     fun sendMessages(matchId: String, message: MutableMap<String, Any>) {
-
+        
         val newMsgDoc =
             fireStoreInstance.collection(CHAT_DATA).document(CHATS).collection(matchId).document()
         val id = newMsgDoc.id
         newMsgDoc.set(message)
+        // getting doc id to set key in db
         var insertDisposable: Disposable? = null
         Log.i("here_i_am", JSONObject(message as Map<String, Any>).toString())
+        // making model for message insert
         val messageModel = Gson().fromJson(
             JSONObject(message as Map<String, Any>).toString(),
             MessageModel::class.java
         )
+
         messageModel.messageId = id
+        // setting data of a message to db
         Completable.fromAction {
             appDatabase.getMessagesDao().insert(messageModel)
         }.subscribeOn(Schedulers.io())
@@ -345,8 +355,8 @@ class FireStoreViewModel(
 
     }
 
-
     fun firebaseAnalytics(keyName: String) {
         firebaseAnalytics.logEvent(keyName, null)
     }
+
 }
