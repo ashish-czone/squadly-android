@@ -78,6 +78,7 @@ class TurnOnLocationActivity : BaseActivity(), LocationUtil.OnLocationGetListene
                 // already permission granted
 
                 // get last location
+                apiViewModel.showProgressDialog(this)
                 locationUtil?.assignListenerForCallback()
             }
 
@@ -119,6 +120,7 @@ class TurnOnLocationActivity : BaseActivity(), LocationUtil.OnLocationGetListene
                 }
                 .show()
         } else {
+            apiViewModel.showProgressDialog(this)
             locationUtil?.requestForLocationUpdates()
         }
     }
@@ -133,6 +135,7 @@ class TurnOnLocationActivity : BaseActivity(), LocationUtil.OnLocationGetListene
             LOCATION_REQUEST_CODE -> {
                 // If request is cancelled, the result arrays are empty.
                 if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                    apiViewModel.showProgressDialog(this)
                     locationUtil?.assignListenerForCallback()
                 } else {
                     "Permission denied".showToastLong(this)
@@ -252,6 +255,7 @@ class TurnOnLocationActivity : BaseActivity(), LocationUtil.OnLocationGetListene
     }
 
     override fun onError(message: String) {
+        apiViewModel.hideProgressDialog()
         message.showToastLong(this)
     }
 

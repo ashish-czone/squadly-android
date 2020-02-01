@@ -273,6 +273,16 @@ class FireStoreViewModel(
             fireStoreInstance.collection(CHAT_DATA).document(CHATS).collection(matchId).document()
         val id = newMsgDoc.id
         newMsgDoc.set(message)
+       /* newMsgDoc.get().addOnCompleteListener {
+            if(it.isSuccessful){
+                val data = it.result?.data
+                (data?.get("date") as Timestamp).nanoseconds
+            }
+        }
+        newMsgDoc.get(Source.CACHE).addOnCompleteListener {
+
+        }*/
+
         // getting doc id to set key in db
         var insertDisposable: Disposable? = null
         Log.i("here_i_am", JSONObject(message as Map<String, Any>).toString())

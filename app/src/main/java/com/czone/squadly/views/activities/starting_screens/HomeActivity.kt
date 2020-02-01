@@ -167,6 +167,7 @@ class HomeActivity : BaseActivity() {
 
         if (appPreferences.getState(IS_MATCH_ID) != NO_MATCH_ID) {
             view_pager.currentItem = 2
+            appPreferences.saveState(IS_MATCH_ID, NO_MATCH_ID)
         }
     }
 

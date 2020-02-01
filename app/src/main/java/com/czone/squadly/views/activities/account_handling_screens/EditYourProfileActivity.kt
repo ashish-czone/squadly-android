@@ -18,6 +18,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
+import android.provider.DocumentsContract
 import androidx.annotation.RequiresApi
 import androidx.core.content.FileProvider
 import androidx.lifecycle.Observer
@@ -39,8 +40,8 @@ import com.theartofdev.edmodo.cropper.CropImage
 import okhttp3.MediaType
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
-import java.io.File
-import java.io.IOException
+import java.io.*
+import java.lang.Exception
 import kotlin.collections.ArrayList
 
 @Suppress("DEPRECATION")
@@ -218,8 +219,8 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
     override fun onBackPressed() {
         if (checkForEdit())
             editProfile()
-        else
-        {   fireStoreViewModel.firebaseAnalytics("Edit_Profile_Dismiss")
+        else {
+            fireStoreViewModel.firebaseAnalytics("Edit_Profile_Dismiss")
             super.onBackPressed()
         }
     }
@@ -381,15 +382,26 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
         try {
             imageUri = null
             val cameraIntent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
-            val imageFile = File(
+            /*val imageFile = File(
+                Environment.getExternalStorageDirectory().toString(),
+                "image${(System.currentTimeMillis().toString())}.jpg"
+            )*/
+            
+            val imageFile = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) File(
+                getExternalFilesDir(Environment.DIRECTORY_PICTURES),
+                "image${(System.currentTimeMillis().toString())}.jpg"
+            )
+            else File(
                 Environment.getExternalStorageDirectory().toString(),
                 "image${(System.currentTimeMillis().toString())}.jpg"
             )
+
             imageUri = FileProvider.getUriForFile(
                 applicationContext,
                 "$packageName.fileProvider",
                 imageFile
             )
+
             cameraIntent.putExtra(MediaStore.EXTRA_OUTPUT, imageUri)
             cameraIntent.putExtra("return-data", true)
             startActivityForResult(cameraIntent, CAMERA_REQUEST_CODE)
@@ -440,17 +452,49 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
     }
 
     private fun getRealPathFromURI(contentURI: Uri): String? {
-        val result: String?
-        val cursor = contentResolver.query(contentURI, null, null, null, null)
-        if (cursor == null) { // Source is Dropbox or other similar local file path
-            result = contentURI.path
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val id = DocumentsContract.getDocumentId(contentURI)
+            val inputStream = contentResolver.openInputStream(contentURI)
+
+            val file = File("${cacheDir.absolutePath}/$id")
+            writeToCache(inputStream, file)
+            return file.absolutePath
         } else {
-            cursor.moveToFirst()
-            val idx = cursor.getColumnIndex(MediaStore.Images.ImageColumns.DATA)
-            result = cursor.getString(idx)
-            cursor.close()
+            val result: String?
+            val cursor = contentResolver.query(contentURI, null, null, null, null)
+            if (cursor == null) { // Source is Dropbox or other similar local file path
+                result = contentURI.path
+            } else {
+                cursor.moveToFirst()
+                val idx = cursor.getColumnIndex(MediaStore.Images.ImageColumns.DATA)
+                result = cursor.getString(idx)
+                cursor.close()
+            }
+            return result
         }
-        return result
+    }
+
+    private fun writeToCache(inputStream: InputStream?, file: File) {
+        var out: OutputStream? = null
+        try {
+            out = FileOutputStream(file)
+            val buf = ByteArray(1024)
+            var len = inputStream?.read(buf)
+            while (len!! > 0) {
+                out.write(buf, 0, len)
+                len = inputStream?.read(buf)
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        } finally {
+            try {
+                out?.close()
+                inputStream?.close()
+            } catch (e: IOException) {
+                e.printStackTrace()
+            }
+        }
     }
 
     private fun editProfile() {
@@ -496,7 +540,8 @@ class EditYourProfileActivity : BaseActivity(), OnPicUploadListener {
         /*imageUploadKey = if (selectedImageIndex == 0)
             "profile_" + user?.userDetails?._id
         else*/
-        imageUploadKey = "profile_" + user?.userDetails?._id + "_" + System.currentTimeMillis().toString()
+        imageUploadKey =
+            "profile_" + user?.userDetails?._id + "_" + System.currentTimeMillis().toString()
 
         val key = RequestBody.create(MultipartBody.FORM, imageUploadKey)
         apiViewModel.showProgressDialog(this)

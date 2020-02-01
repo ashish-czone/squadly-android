@@ -23,6 +23,11 @@ import com.czone.squadly.room_db.tables.ChatsModel
 import com.czone.squadly.room_db.tables.MessageModel
 import com.czone.squadly.utils.*
 import com.czone.squadly.utils.AppConstants.CURRENT_TIME
+import com.google.firebase.Timestamp
+import com.google.firebase.firestore.FieldValue
+import com.google.firebase.firestore.model.value.ServerTimestampValue
+import com.google.firebase.firestore.model.value.TimestampValue
+import com.google.firestore.v1.DocumentTransform
 import com.vanniktech.emoji.EmojiPopup
 
 
@@ -275,6 +280,8 @@ class ConversationActivity : BaseActivity() {
         message["date"] = System.currentTimeMillis()
         message["msgStatus"] = 0
         input_chat.setText("")
+
+
         fireStoreViewModel.sendMessages(matchId, message)
         /*FirebaseFirestore.getInstance()
             .collection("chat_new")
