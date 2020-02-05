@@ -74,9 +74,9 @@ class ChatFragment : BaseFragment() {
         })
 
 
-        appDatabase.getChatsDao().getSent().observe(viewLifecycleOwner, Observer { chatList ->
+        /*appDatabase.getChatsDao().getSent().observe(viewLifecycleOwner, Observer { chatList ->
             for (i in chatList) fireStoreViewModel.getSquadChats(i.matchId, i.sent!!)
-        })
+        })*/
         /*val isMatchId = appPreferences.getState(IS_MATCH_ID)
 
         if (isMatchId != NO_MATCH_ID) {

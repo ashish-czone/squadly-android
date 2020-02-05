@@ -23,8 +23,7 @@ class MessagesAdapter(
     private val userId: String,
     private val matchUserId: String,
     private val partnerUpdatedAt: String?
-) :
-    RecyclerView.Adapter<MessagesAdapter.ChatViewHolder>() {
+) :  RecyclerView.Adapter<MessagesAdapter.ChatViewHolder>() {
 
 
     override fun getItemViewType(position: Int): Int {
@@ -102,7 +101,8 @@ class MessagesAdapter(
                             chat_sender_pic,
                             "profile_" + chat.senderId,
                             "MALE",
-                            partnerUpdatedAt
+                            partnerUpdatedAt,
+                            isThumb = true
                         )
                         chat_sender_name.setTextColor(Color.parseColor("#FE70A2"))
                     } else {

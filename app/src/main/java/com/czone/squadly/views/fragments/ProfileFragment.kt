@@ -19,6 +19,7 @@ import com.czone.squadly.views.activities.account_handling_screens.SettingsActiv
 import com.czone.squadly.views.activities.account_handling_screens.ViewProfileOfPartnerActivity
 import com.czone.squadly.utils.Utils
 import com.czone.squadly.utils.capFirst
+import com.czone.squadly.utils.getCurrentTime
 import kotlinx.android.synthetic.main.fragment_profile.*
 
 
@@ -75,7 +76,7 @@ class ProfileFragment : BaseFragment() {
             self_avatar,
             "profile_" + user?.userDetails?._id,
             user?.userDetails?.gender,
-            user?.userDetails?.updatedAt
+            user?.getCurrentTime()
         )
         profile1_text.text = user?.userDetails?.firstName
         profile1_subtext.text =
@@ -83,8 +84,6 @@ class ProfileFragment : BaseFragment() {
         self_avatar.setOnClickListener { toProfileActivity(SELF) }
 
         block_self.setOnClickListener { toProfileActivity(SELF) }
-
-
     }
 
 
@@ -97,7 +96,7 @@ class ProfileFragment : BaseFragment() {
             partner_avatar,
             partner.userDetails.profilePic,
             partner.userDetails.gender,
-            partner.userDetails.updatedAt
+            partner.getCurrentTime()
         )
         profile2_text.text = partner.userDetails.firstName
         profile2_subtext.text =
@@ -115,7 +114,7 @@ class ProfileFragment : BaseFragment() {
                 self_avatar,
                 user?.userDetails?.profilePic,
                 user?.userDetails?.gender,
-                user?.userDetails?.updatedAt)
+                user?.getCurrentTime())
         }
     }
 

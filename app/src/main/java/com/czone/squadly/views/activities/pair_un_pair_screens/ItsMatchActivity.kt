@@ -5,6 +5,7 @@ import android.os.Bundle
 import com.czone.squadly.R
 import com.czone.squadly.views.activities.ConversationActivity
 import com.czone.squadly.utils.Utils
+import com.czone.squadly.utils.getCurrentTime
 import com.czone.squadly.views.activities.BaseActivity
 import kotlinx.android.synthetic.main.activity_its_match_screen.*
 
@@ -34,7 +35,7 @@ class ItsMatchActivity : BaseActivity() {
             home_squad_user1,
             "profile_" + user!!.userDetails._id,
             user.userDetails.gender,
-            user.userDetails.updatedAt
+            user.getCurrentTime()
         )
 
         appPreferences.onPartnerFetched { partner ->
@@ -42,7 +43,7 @@ class ItsMatchActivity : BaseActivity() {
                 home_squad_user2,
                 "profile_" + partner.userDetails._id,
                 partner.userDetails.gender,
-                partner.userDetails.updatedAt
+                partner.getCurrentTime()
             )
         }
 

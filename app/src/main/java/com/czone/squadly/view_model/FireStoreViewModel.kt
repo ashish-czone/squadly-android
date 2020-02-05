@@ -99,7 +99,7 @@ class FireStoreViewModel(
                     }
 
                     override fun onNext(matchId: String) {
-                        //getSquadChats(matchId)
+                        getSquadChats(matchId)
                         list.add(matchId)
                     }
 
@@ -125,7 +125,7 @@ class FireStoreViewModel(
 
     }
 
-    fun getSquadChats(matchId: String, lastDate: Long) {
+    fun getSquadChats(matchId: String/*, lastDate: Long*/) {
         Log.i(tag, "Get Current Squads")
 
         //Timestamp(Date(lastDate))
@@ -152,8 +152,12 @@ class FireStoreViewModel(
                     for (msgChange in messages.documentChanges) {
                         val msg = msgChange.document
                         val msgData = msg.toObject(ChatMessageModel::class.java)
-                        if (msgChange.type == DocumentChange.Type.ADDED) {
 
+                        val timeInMillis = if (msgData.date != null)
+                            msgData.date?.seconds!! * 1000 + msgData.date?.nanoseconds!! / 1000000
+                        else System.currentTimeMillis()
+
+                        if (msgChange.type == DocumentChange.Type.ADDED) {
                             if (messageDao.getMessageExistOrNot(msg.id) == 0) {
                                 val message = MessageModel(
                                     msg.id,
@@ -162,7 +166,7 @@ class FireStoreViewModel(
                                     msgData.sendName,
                                     msgData.senderId,
                                     msgData.body,
-                                    msgData.date,
+                                    timeInMillis,
                                     msgData.msgStatus
                                 )
                                 messageDao.insert(message)
@@ -171,14 +175,14 @@ class FireStoreViewModel(
                                     false,
                                     msgData.sendName!!,
                                     msgData.senderId!!,
-                                    msgData.date!!,
+                                    timeInMillis,
                                     msgData.body!!,
                                     matchId
                                 )
                                 emitter.onNext("chat_updated")
                             }
                         } else if (msgChange.type == DocumentChange.Type.MODIFIED) {
-                           // messageDao.updateMessage(msgData.date!!, msg.id)
+                            messageDao.updateMessage(timeInMillis, msg.id)
                         }
 
 
@@ -288,7 +292,7 @@ class FireStoreViewModel(
          }*/
 
         // getting doc id to set key in db
-        var insertDisposable: Disposable? = null
+        //var insertDisposable: Disposable? = null
         Log.i("here_i_am", JSONObject(message as Map<String, Any>).toString())
         // making model for message insert
         val messageModel = Gson().fromJson(

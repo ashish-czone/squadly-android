@@ -47,9 +47,9 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                     showNotification(
                         remoteMessage.data["body"],
                         remoteMessage.data["title"],
-                        remoteMessage.data["msgType"]!!
-                        /*,"",
-                                null*/
+                        remoteMessage.data["msgType"]!!,
+                        remoteMessage.data["match_id"]!!,
+                        true
                     )
                     Log.d(logTag, "Message data payload: " + remoteMessage.data["msgType"])
                     // }
@@ -92,7 +92,8 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         body: String?,
         title: String?,
         msgType: String,
-        matchId: String = ""
+        matchId: String = "",
+        isChat: Boolean = false
     ) {
 
         var pendingIntent: PendingIntent? = null
@@ -100,19 +101,16 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             val intent = Intent(this, HomeActivity::class.java)
             // Construct the PendingIntent for your Notification
             val stackBuilder = TaskStackBuilder.create(this)
-            // This uses android:parentActivityName and
-            // android.support.PARENT_ACTIVITY meta-userData by default
-
-            // add parents of MainActivity to parent stack
-            //stackBuilder.addParentStack(MainActivity::class.java)
-            // add intent to the task stack
             stackBuilder.addNextIntent(intent)
             stackBuilder.getPendingIntent(99, PendingIntent.FLAG_UPDATE_CURRENT)
-        } else if (msgType.contains("match", ignoreCase = true) || msgType.contains("chat", ignoreCase = true)) {
+        } else if (msgType.contains("match", ignoreCase = true)
+            || msgType.contains("chat", ignoreCase = true)
+        ) {
             val intent = Intent(this, SplashActivity::class.java)
             intent.putExtra("match_id", matchId)
             pendingIntent =
                 PendingIntent.getActivity(this, 99, intent, PendingIntent.FLAG_UPDATE_CURRENT)
+
         } else if (msgType.contains(
                 "onboarding",
                 ignoreCase = true
@@ -150,8 +148,11 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             .setAutoCancel(true)
             .setSound(defaultSoundUri)
 
-        if (pendingIntent != null)
-            notificationBuilder.setContentIntent(pendingIntent)
+        if (pendingIntent != null) notificationBuilder.setContentIntent(pendingIntent)
+
+
+
+
         /*try {
             if (image != null) {
                 notificationBuilder.setLargeIcon(image)
@@ -165,7 +166,38 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         } catch (ex: NumberFormatException) {
             1234
         }
-        notificationManager.notify(msgId, notificationBuilder.build())
+
+        if(isChat){
+            notificationBuilder.setGroup(matchId)
+            val groupNotification =
+                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                    val channel = NotificationChannel(
+                        CHANNEL_ID,
+                        "Squadly android",
+                        NotificationManager.IMPORTANCE_DEFAULT
+                    )
+                    notificationManager.createNotificationChannel(channel)
+                    NotificationCompat.Builder(this, CHANNEL_ID)
+                } else {
+                    NotificationCompat.Builder(this, "default")
+                }
+            groupNotification.setSmallIcon(R.mipmap.ic_launcher_round)
+                .setContentTitle(title)
+                .setContentText(body)
+                .setStyle(NotificationCompat.BigTextStyle().also {
+                    it.setBigContentTitle(title)
+                    it.bigText(body)
+                })
+                .setAutoCancel(true)
+                .setSound(defaultSoundUri)
+                .setContentIntent(pendingIntent).setGroup(matchId)
+                .setGroupSummary(true)
+
+            notificationManager.notify(0, groupNotification.build())
+            notificationManager.notify(msgId, notificationBuilder.build())
+        }
+        else
+            notificationManager.notify(msgId, notificationBuilder.build())
     }
 
 }

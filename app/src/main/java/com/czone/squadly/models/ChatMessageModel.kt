@@ -1,7 +1,9 @@
 package com.czone.squadly.models
 
 import androidx.annotation.Keep
+import com.google.firebase.Timestamp
 import com.google.firebase.firestore.IgnoreExtraProperties
+import com.google.firebase.firestore.ServerTimestamp
 
 
 // just for json object to POJO classes
@@ -14,6 +16,7 @@ class ChatMessageModel(
     var sendName: String?=null,
     var senderId: String?=null,
     var body: String?=null,
-    var date: Long?=null,
-    var msgStatus: Long?=null
+    //var date: Long?=null,
+    var msgStatus: Long?=null,
+    var date:Timestamp?=null
 )

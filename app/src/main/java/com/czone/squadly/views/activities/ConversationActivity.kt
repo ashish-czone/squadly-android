@@ -23,6 +23,7 @@ import com.czone.squadly.room_db.tables.ChatsModel
 import com.czone.squadly.room_db.tables.MessageModel
 import com.czone.squadly.utils.*
 import com.czone.squadly.utils.AppConstants.CURRENT_TIME
+import com.google.firebase.Timestamp
 import com.vanniktech.emoji.EmojiPopup
 
 
@@ -80,19 +81,18 @@ class ConversationActivity : BaseActivity() {
             pic1,
             user?.userDetails?.profilePic,
             user?.userDetails?.gender,
-            user?.userDetails?.updatedAt
+            user?.getCurrentTime(), isThumb = true
         )
 
         appPreferences.onPartnerFetched { partner ->
-
-            partnerUpdatedAt = partner.userDetails.updatedAt
+            partnerUpdatedAt = partner.getCurrentTime()
             partnerId = partner.userDetails._id
             partnerName = partner.userDetails.firstName!!
             Utils.showProfilePic(
                 pic2,
                 partner.userDetails.profilePic,
                 partner.userDetails.gender,
-                partnerUpdatedAt
+                partnerUpdatedAt, isThumb = true
             )
         }
 
@@ -273,7 +273,7 @@ class ConversationActivity : BaseActivity() {
             Toast.makeText(this, "Please Enter Message", Toast.LENGTH_SHORT).show()
             return
         }
-        val messageText  = input_chat.getTrimmedText()
+        val messageText = input_chat.getTrimmedText()
         input_chat.setText("")
         val message = mutableMapOf<String, Any>()
         message["attachmentType"] = 6L
@@ -281,11 +281,11 @@ class ConversationActivity : BaseActivity() {
         message["sendName"] = user?.userDetails?.name!!
         message["senderId"] = user?.userDetails?._id!!
         message["body"] = messageText
-        message["date"] = System.currentTimeMillis()
+        message["date"] = Timestamp.now()
         message["msgStatus"] = 0
         val notificationRequest: MutableMap<String, Any?> = mutableMapOf(
             "user_ids" to arrayListOf(partnerId, user1, user2),
-            "message" to "${user?.userDetails?.firstName} send a message" ,
+            "message" to "${user?.userDetails?.firstName} send a message",
             "body" to messageText,
             "msgType" to "chat",
             "image" to "",

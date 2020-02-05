@@ -8,21 +8,22 @@ import android.os.Build
 import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.czone.squadly.response_models.user_response.UserResponseModel
 import java.text.SimpleDateFormat
 import java.util.*
 
 
-fun String.capFirst() = this[0].toUpperCase()+this.substring(1).toLowerCase(Locale.UK)
+fun String.capFirst() = this[0].toUpperCase() + this.substring(1).toLowerCase(Locale.UK)
 
 fun EditText.getTrimmedText() = this.text.toString().trim()
 
-fun String.showToastLong(context:AppCompatActivity){
-    Toast.makeText(context,this,Toast.LENGTH_LONG).show()
+fun String.showToastLong(context: AppCompatActivity) {
+    Toast.makeText(context, this, Toast.LENGTH_LONG).show()
 }
 
-fun EditText.checkWithET(checkValue:String?):Boolean{
+fun EditText.checkWithET(checkValue: String?): Boolean {
 
-    return if(checkValue!=null && checkValue != this.getTrimmedText())
+    return if (checkValue != null && checkValue != this.getTrimmedText())
         true
     else checkValue == null && this.getTrimmedText() != ""
 
@@ -35,6 +36,15 @@ fun Drawable.setColorFilter(color: Int) {
     } else {
         this.setColorFilter(color, PorterDuff.Mode.SRC_IN)
     }
+}
+
+fun UserResponseModel?.getCurrentTime(): String? {
+
+    if (this?.userDetails?.updatedAt == null && this?.userDetails?.createdAt == null)
+        return System.currentTimeMillis().toString()
+    else if (this.userDetails.updatedAt == null) return this.userDetails.createdAt!!
+    else return this.userDetails.updatedAt!!
+
 }
 
 fun Long.showTime(): String {
@@ -65,7 +75,7 @@ fun Long.showTime(): String {
     }
 }
 
-fun Long.pauseRemaining():String{
-    val hrs = this/3600
-    return if(hrs>48) "${hrs/24} days & ${hrs%24} hours." else "$hrs hours."
+fun Long.pauseRemaining(): String {
+    val hrs = this / 3600
+    return if (hrs > 48) "${hrs / 24} days & ${hrs % 24} hours." else "$hrs hours."
 }

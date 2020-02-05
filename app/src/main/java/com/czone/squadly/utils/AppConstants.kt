@@ -20,7 +20,7 @@ object AppConstants {
     const val PARTNER = "partner"
     const val PAGE = "page"
     const val NO_MATCH_ID = "no_match_id"
-    const val BASE_URL = "http://squadly-lb-1423946260.us-west-2.elb.amazonaws.com/"
+    const val BASE_URL = "http://squadly-test.us-west-2.elasticbeanstalk.com/"
 
     // request codes
     const val CAMERA_PERMISSIONS_RESULT = 101
