@@ -75,8 +75,7 @@ class ChatFragment : BaseFragment() {
 
 
         appDatabase.getChatsDao().getSent().observe(viewLifecycleOwner, Observer { chatList ->
-            for (i in chatList)
-                fireStoreViewModel.getSquadChats(i.matchId, i.sent!!)
+            for (i in chatList) fireStoreViewModel.getSquadChats(i.matchId, i.sent!!)
         })
         /*val isMatchId = appPreferences.getState(IS_MATCH_ID)
 
@@ -92,83 +91,12 @@ class ChatFragment : BaseFragment() {
         }*/
     }
 
-    override fun onResume() {
+    /*override fun onResume() {
         super.onResume()
         if (appPreferences.getUser() != null) {
             //fireStoreViewModel.getCurrentSquads(user.userDetails._id)
             //showCurrentSquads()
         }
-
-    }
-
-
-    override fun onStop() {
-        super.onStop()
-        //fireStoreViewModel.squadsListener?.remove()
-    }
-
-    /*private fun showSquads() {
-        val liveData = fireStoreViewModel.getSquads(user.userDetails._id)
-        liveData?.removeObservers(this)
-        liveData?.observe(this, Observer { it_val ->
-            var it = it_val
-            if (it == null) {
-                rv_squads.visibility = View.GONE
-                empty_chat.visibility = View.VISIBLE
-                return@Observer
-            }
-            if (it.count() == 0) {
-                rv_squads.visibility = View.GONE
-                empty_chat.visibility = View.VISIBLE
-                return@Observer
-            }
-            rv_squads.visibility = View.VISIBLE
-            empty_chat.visibility = View.GONE
-
-
-            it = it.sortedBy {
-                it.create_time
-            }
-            adapter = SquadsAdapter(it, user.userDetails._id)
-            rv_squads.adapter = adapter
-            adapter.notifyDataSetChanged()
-
-            it.forEach { it1 ->
-                fireStoreViewModel.getChats(it1.match_id!!)?.observe(this, Observer { it2 ->
-                    if (it2 != null) {
-                        Log.e("ChatRoomActivity", "Listen failed.")
-
-                    }
-                    if (it2 != null && it2.isNotEmpty()) {
-                        var newSquads = adapter.squads
-                        newSquads.forEach { squad ->
-                            if (squad.match_id == it1.match_id) {
-                                squad.message = it2.first().body
-                                squad.sent = it2.first().date
-                                squad.sender_name = it2.first().sendName
-                            }
-                        }
-                        newSquads = newSquads.sortedBy {
-                            if (it.sent != null) {
-                                it.sent
-                            } else {
-                                it.create_time
-                            }
-                        }
-                        adapter = SquadsAdapter(
-                            newSquads,
-                            user.userDetails._id
-                        )
-                        rv_squads.adapter = adapter
-                        adapter.notifyDataSetChanged()
-                    }
-
-                })
-
-            }
-
-
-        })
 
     }*/
 

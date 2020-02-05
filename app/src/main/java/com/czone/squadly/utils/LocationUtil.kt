@@ -48,13 +48,12 @@ class LocationUtil(
                 wayLongitude = location.longitude
                 Log.d("locations", "$wayLatitude $wayLongitude")
                 onLocationGetListener.onLocationFetched(wayLatitude, wayLongitude)
-            }
-            else onLocationGetListener.noRequest()
+            } else onLocationGetListener.noRequest()
         }
     }
 
     // if all requests are permitted and location is not updating then request again for location updates
-    fun requestForLocationUpdates(){
+    fun requestForLocationUpdates() {
         mFusedLocationClient.requestLocationUpdates(
             locationRequest,
             locationCallback,
@@ -63,7 +62,7 @@ class LocationUtil(
     }
 
     // remove all callbacks
-    fun removeListenerOfCallback(){
+    fun removeListenerOfCallback() {
         mFusedLocationClient.removeLocationUpdates(locationCallback)
     }
 
@@ -71,7 +70,7 @@ class LocationUtil(
 
         fun onLocationFetched(latitude: Double, longitude: Double)
 
-        fun onError(message:String)
+        fun onError(message: String)
 
         fun noRequest()
     }

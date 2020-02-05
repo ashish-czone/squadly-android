@@ -50,7 +50,7 @@ class SliderAdapter(
     }
 
 
-    override fun getItemCount() = imagesList?.count()!!
+    override fun getItemCount() = imagesList?.size!!
 
 
 }

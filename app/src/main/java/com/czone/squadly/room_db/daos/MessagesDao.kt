@@ -33,4 +33,7 @@ interface MessagesDao {
     @Query("Delete from Messages where match_id= :matchId")
     fun deleteCurrentChat(matchId: String)
 
+    @Query("Update messages set date =:dateInMillis where messageId =: msgId")
+    fun updateMessage(dateInMillis: Long, msgId: String)
+
 }

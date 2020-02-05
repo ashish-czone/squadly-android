@@ -137,6 +137,19 @@ class ApiViewModel(
         )
     }
 
+    fun sendNotificationToUsers(request: MutableMap<String, Any?>) {
+
+        compositeDisposable.add(apiCallInterface.sendAppNotification(request)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe(
+                { result -> showLog(result.message!!) },
+                { error -> showLog(error.message!!) }
+            ))
+    }
+
+    private fun showLog(message: String) = Log.d("notification send", message)
+
     fun fileUpload(filePart: MultipartBody.Part, bucket: RequestBody, key: RequestBody) {
         compositeDisposable.add(apiCallInterface.fileUploadByDagger(filePart, bucket, key)
             .subscribeOn(Schedulers.io())

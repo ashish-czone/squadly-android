@@ -23,11 +23,6 @@ import com.czone.squadly.room_db.tables.ChatsModel
 import com.czone.squadly.room_db.tables.MessageModel
 import com.czone.squadly.utils.*
 import com.czone.squadly.utils.AppConstants.CURRENT_TIME
-import com.google.firebase.Timestamp
-import com.google.firebase.firestore.FieldValue
-import com.google.firebase.firestore.model.value.ServerTimestampValue
-import com.google.firebase.firestore.model.value.TimestampValue
-import com.google.firestore.v1.DocumentTransform
 import com.vanniktech.emoji.EmojiPopup
 
 
@@ -38,9 +33,12 @@ class ConversationActivity : BaseActivity() {
 
     private lateinit var matchId: String
     private var partnerUpdatedAt: String? = null
-    private lateinit var user: UserResponseModel
+    private var user: UserResponseModel? = null
     private lateinit var currentChat: ChatsModel
-
+    private var user1 = ""
+    private var user2 = ""
+    private var partnerId = ""
+    private var partnerName = ""
     private var viaItsMatchScreen: Boolean = false
     private val messagesList: ArrayList<MessageModel> = ArrayList()
 
@@ -61,14 +59,16 @@ class ConversationActivity : BaseActivity() {
                     pic3,
                     "profile_" + chat.user1!!.user_id,
                     chat.user1!!.gender
-                    , currentTime = CURRENT_TIME,isThumb = true
+                    , currentTime = CURRENT_TIME, isThumb = true
                 )
+                user1 = chat.user1!!.user_id!!
                 Utils.showProfilePic(
                     pic4,
                     "profile_" + chat.user2!!.user_id,
                     chat.user2!!.gender
-                    , currentTime = CURRENT_TIME,isThumb = true
+                    , currentTime = CURRENT_TIME, isThumb = true
                 )
+                user2 = chat.user2!!.user_id!!
             }
 
         })
@@ -78,14 +78,16 @@ class ConversationActivity : BaseActivity() {
 
         Utils.showProfilePic(
             pic1,
-            user.userDetails.profilePic,
-            user.userDetails.gender,
-            user.userDetails.updatedAt!!
+            user?.userDetails?.profilePic,
+            user?.userDetails?.gender,
+            user?.userDetails?.updatedAt
         )
 
         appPreferences.onPartnerFetched { partner ->
 
             partnerUpdatedAt = partner.userDetails.updatedAt
+            partnerId = partner.userDetails._id
+            partnerName = partner.userDetails.firstName!!
             Utils.showProfilePic(
                 pic2,
                 partner.userDetails.profilePic,
@@ -128,8 +130,8 @@ class ConversationActivity : BaseActivity() {
         adapter =
             MessagesAdapter(
                 messagesList,
-                user.userDetails._id,
-                user.userDetails.matchUserId!!,
+                user?.userDetails?._id!!,
+                user?.userDetails?.matchUserId!!,
                 partnerUpdatedAt
             )
         rv_messages.adapter = adapter
@@ -271,17 +273,25 @@ class ConversationActivity : BaseActivity() {
             Toast.makeText(this, "Please Enter Message", Toast.LENGTH_SHORT).show()
             return
         }
+        val messageText  = input_chat.getTrimmedText()
+        input_chat.setText("")
         val message = mutableMapOf<String, Any>()
         message["attachmentType"] = 6L
         message["matchId"] = matchId
-        message["sendName"] = user.userDetails.name
-        message["senderId"] = user.userDetails._id
-        message["body"] = input_chat.getTrimmedText()
+        message["sendName"] = user?.userDetails?.name!!
+        message["senderId"] = user?.userDetails?._id!!
+        message["body"] = messageText
         message["date"] = System.currentTimeMillis()
         message["msgStatus"] = 0
-        input_chat.setText("")
-
-
+        val notificationRequest: MutableMap<String, Any?> = mutableMapOf(
+            "user_ids" to arrayListOf(partnerId, user1, user2),
+            "message" to "${user?.userDetails?.firstName} send a message" ,
+            "body" to messageText,
+            "msgType" to "chat",
+            "image" to "",
+            "match_id" to matchId
+        )
+        apiViewModel.sendNotificationToUsers(notificationRequest)
         fireStoreViewModel.sendMessages(matchId, message)
         /*FirebaseFirestore.getInstance()
             .collection("chat_new")
@@ -308,7 +318,8 @@ class ConversationActivity : BaseActivity() {
     }
 
     private fun View.hideKeyboard() {
-        val inputMethodManager = context.getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
+        val inputMethodManager =
+            context.getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
         inputMethodManager.hideSoftInputFromWindow(windowToken, 0)
     }
 

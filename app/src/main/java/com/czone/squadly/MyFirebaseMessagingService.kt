@@ -40,7 +40,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         remoteMessage.data.isNotEmpty().let {
             Log.d(logTag, "Message data payload: " + remoteMessage.data)
             when {
-                remoteMessage.data["msgType"] == "messages" -> {
+                remoteMessage.data["msgType"] == "chat" -> {
 
                     //if (appPreferences.getStateBoolean(MESSAGES)) {
 
@@ -77,44 +77,6 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
         }
 
-        // Check if message contains a notification payload.
-        /*remoteMessage.notification?.let {
-            Log.d(logTag, "Message Notification Body: ${it.body}")
-        }*/
-
-        /*//If this is a message of type 'matches'
-        if (appPreferences.getStateBoolean(MATCHES)) {
-            // Check if message contains a notification payload.
-            remoteMessage.notification?.let {
-                Log.d(logTag, "Message Notification Body: ${it.body}")
-                //Message Services handle notification
-                val notification = NotificationCompat.Builder(this, "default")
-                    .setContentTitle(remoteMessage.from)
-                    .setContentText(it.body)
-                    .setSmallIcon(R.mipmap.ic_launcher_round)
-                    .build()
-                val manager = NotificationManagerCompat.from(applicationContext)
-                manager.notify(*//*notification id*//*0, notification)
-
-            }
-        }*/
-//
-//        if(AppState.prefs.getBoolean("messages", false)){
-//            // Check if message contains a notification payload.
-//            remoteMessage?.notification?.let {
-//                Log.d(TAG, "Message Notification Body: ${it.body}")
-//                //Message Services handle notification
-//                val notification = NotificationCompat.Builder(this)
-//                    .setContentTitle(remoteMessage.from)
-//                    .setContentText(it.body)
-//                    .setSmallIcon(R.mipmap.ic_launcher_square)
-//                    .build()
-//                val manager = NotificationManagerCompat.from(applicationContext)
-//                manager.notify(/*notification id*/0, notification)
-
-//            }
-//        }
-
     }
 
     override fun onNewToken(token: String) {
@@ -146,7 +108,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             // add intent to the task stack
             stackBuilder.addNextIntent(intent)
             stackBuilder.getPendingIntent(99, PendingIntent.FLAG_UPDATE_CURRENT)
-        } else if (msgType.contains("match", ignoreCase = true)) {
+        } else if (msgType.contains("match", ignoreCase = true) || msgType.contains("chat", ignoreCase = true)) {
             val intent = Intent(this, SplashActivity::class.java)
             intent.putExtra("match_id", matchId)
             pendingIntent =

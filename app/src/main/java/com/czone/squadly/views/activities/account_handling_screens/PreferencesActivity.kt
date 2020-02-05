@@ -237,6 +237,7 @@ class PreferencesActivity : BaseActivity(), LocationUtil.OnLocationGetListener {
     }
 
     override fun noRequest() {
+        apiViewModel.hideProgressDialog()
         checkProviderEnabled()
     }
 

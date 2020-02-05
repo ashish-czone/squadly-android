@@ -27,6 +27,7 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 import org.json.JSONObject
+import kotlin.collections.ArrayList
 
 class FireStoreViewModel(
     private val fireStoreInstance: FirebaseFirestore,
@@ -44,7 +45,7 @@ class FireStoreViewModel(
 
     fun getCurrentSquads(userId: String) {
         squadsListener?.remove()
-        
+
         val squadRef = fireStoreInstance.collection(CHAT_DATA)
             .document(SQUADS)
             .collection(userId)
@@ -56,7 +57,7 @@ class FireStoreViewModel(
                 checkForDelete(listOf())
                 return@addSnapshotListener
             }
-            var disposable:Disposable?=null
+            var disposable: Disposable? = null
             Observable.create<String> { emitter ->
                 if (collections != null && !collections.isEmpty) {
 
@@ -124,17 +125,19 @@ class FireStoreViewModel(
 
     }
 
-    // persistence true
     fun getSquadChats(matchId: String, lastDate: Long) {
         Log.i(tag, "Get Current Squads")
-        
+
+        //Timestamp(Date(lastDate))
+
         chatListener[matchId]?.remove()
         val chatsDao = appDatabase.getChatsDao()
         val msgRef = fireStoreInstance.collection(CHAT_DATA)
             .document(CHATS)
             .collection(matchId)
-            .whereGreaterThan(DATE, lastDate)
+            //.whereGreaterThan(DATE, lastDate)
             .orderBy(DATE)
+
 
         chatListener[matchId] = msgRef.addSnapshotListener { messages, e ->
 
@@ -146,34 +149,38 @@ class FireStoreViewModel(
             Observable.create<String> { emitter ->
                 val messageDao = appDatabase.getMessagesDao()
                 if (messages != null && !messages.isEmpty) {
-                    for (msg in messages) {
-
+                    for (msgChange in messages.documentChanges) {
+                        val msg = msgChange.document
                         val msgData = msg.toObject(ChatMessageModel::class.java)
+                        if (msgChange.type == DocumentChange.Type.ADDED) {
 
-                        if (messageDao.getMessageExistOrNot(msg.id) == 0) {
-                            val message = MessageModel(
-                                msg.id,
-                                msgData.matchId!!,
-                                msgData.attachmentType,
-                                msgData.sendName,
-                                msgData.senderId,
-                                msgData.body,
-                                msgData.date,
-                                msgData.msgStatus
-                            )
-                            messageDao.insert(message)
-                            emitter.onNext("new_message_arrived")
-
+                            if (messageDao.getMessageExistOrNot(msg.id) == 0) {
+                                val message = MessageModel(
+                                    msg.id,
+                                    msgData.matchId!!,
+                                    msgData.attachmentType,
+                                    msgData.sendName,
+                                    msgData.senderId,
+                                    msgData.body,
+                                    msgData.date,
+                                    msgData.msgStatus
+                                )
+                                messageDao.insert(message)
+                                emitter.onNext("new_message_arrived")
+                                chatsDao.updateChat(
+                                    false,
+                                    msgData.sendName!!,
+                                    msgData.senderId!!,
+                                    msgData.date!!,
+                                    msgData.body!!,
+                                    matchId
+                                )
+                                emitter.onNext("chat_updated")
+                            }
+                        } else if (msgChange.type == DocumentChange.Type.MODIFIED) {
+                           // messageDao.updateMessage(msgData.date!!, msg.id)
                         }
-                        chatsDao.updateChat(
-                            false,
-                            msgData.sendName!!,
-                            msgData.senderId!!,
-                            msgData.date!!,
-                            msgData.body!!,
-                            matchId
-                        )
-                        emitter.onNext("chat_updated")
+
 
                         /*chatModel.senderName = msgData.sendName
                         chatModel.senderId = msgData.senderId
@@ -181,8 +188,6 @@ class FireStoreViewModel(
                         chatModel.message = msgData.body
                         chatModel.isRead = false
                         chatsDao.update(chatModel)*/
-
-
                     }
                     emitter.onComplete()
                 }
@@ -215,7 +220,7 @@ class FireStoreViewModel(
 
     fun getPauseStatus(userId: String?) {
         //isPauseListener?.remove()
-        
+
         val docRef = fireStoreInstance.collection(USER_DATA).document(userId!!)
         docRef.addSnapshotListener { snapshot, e ->
             if (e != null) {
@@ -244,7 +249,7 @@ class FireStoreViewModel(
 
     fun registerWithFireStore(userId: String) {
         isSquadListener?.remove()
-        
+
 
         val docRef = fireStoreInstance.collection(USER_DATA).document(userId)
         isSquadListener = docRef.addSnapshotListener { snapshot, e ->
@@ -266,22 +271,21 @@ class FireStoreViewModel(
         }
     }
 
-    // persistence true
     fun sendMessages(matchId: String, message: MutableMap<String, Any>) {
-        
+
         val newMsgDoc =
             fireStoreInstance.collection(CHAT_DATA).document(CHATS).collection(matchId).document()
         val id = newMsgDoc.id
         newMsgDoc.set(message)
-       /* newMsgDoc.get().addOnCompleteListener {
-            if(it.isSuccessful){
-                val data = it.result?.data
-                (data?.get("date") as Timestamp).nanoseconds
-            }
-        }
-        newMsgDoc.get(Source.CACHE).addOnCompleteListener {
+        /* newMsgDoc.get().addOnCompleteListener {
+             if(it.isSuccessful){
+                 val data = it.result?.data
+                 (data?.get("date") as Timestamp).nanoseconds
+             }
+         }
+         newMsgDoc.get(Source.CACHE).addOnCompleteListener {
 
-        }*/
+         }*/
 
         // getting doc id to set key in db
         var insertDisposable: Disposable? = null
@@ -294,7 +298,7 @@ class FireStoreViewModel(
 
         messageModel.messageId = id
         // setting data of a message to db
-        Completable.fromAction {
+        /*Completable.fromAction {
             appDatabase.getMessagesDao().insert(messageModel)
         }.subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
@@ -313,7 +317,7 @@ class FireStoreViewModel(
                     Log.i("db_single_message_error", e.message!!)
                 }
 
-            })
+            })*/
 
     }
 

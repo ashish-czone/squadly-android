@@ -136,14 +136,11 @@ interface ApiCallInterface {
     ):
             Single<NormalStatusResponse>
 
-    /*@Multipart
-    @POST("fileUpload")
-    fun fileUpload(
-        @Part filePart: MultipartBody.Part,
-        @Part("bucket") bucket: RequestBody,
-        @Part("key") key: RequestBody
-    ):
-            Single<FileUploadResponse>*/
+    @Headers("Content-Type: application/json")
+    @POST("send_app_notification")
+    fun sendAppNotification(
+        @Body user: MutableMap<String, Any?>
+    ): Single<NormalStatusResponse>
 
 
     @Multipart

@@ -16,7 +16,6 @@ import com.czone.squadly.utils.Preferences
 import com.czone.squadly.views.activities.pair_un_pair_screens.UnPairedActivity
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.firestore.FirebaseFirestoreSettings
 import com.google.gson.Gson
 import dagger.Module
 import dagger.Provides
@@ -40,10 +39,10 @@ class UtilsModules {
     @Singleton
     @Provides
     fun providesFirestoreInstance(): FirebaseFirestore {
-        val firestoreInstance = FirebaseFirestore.getInstance()
-        firestoreInstance.firestoreSettings = FirebaseFirestoreSettings.Builder()
-            .setPersistenceEnabled(true).build()
-        return firestoreInstance
+        // by default true
+        /*firestoreInstance.firestoreSettings = FirebaseFirestoreSettings.Builder()
+            .setPersistenceEnabled(true).build()*/
+        return FirebaseFirestore.getInstance()
     }
 
     @Singleton
@@ -129,7 +128,7 @@ class UtilsModules {
             context,
             AppDatabase::class.java, AppConstants.SQUADLY_DB_NAME
         ).fallbackToDestructiveMigration() // clear previous data on migration
-        .build()
+            .build()
     }
 
     @Singleton

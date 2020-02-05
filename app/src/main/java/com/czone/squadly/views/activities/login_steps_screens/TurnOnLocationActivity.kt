@@ -260,6 +260,7 @@ class TurnOnLocationActivity : BaseActivity(), LocationUtil.OnLocationGetListene
     }
 
     override fun noRequest() {
+        apiViewModel.hideProgressDialog()
         checkProviderEnabled()
     }
 
