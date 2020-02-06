@@ -97,13 +97,13 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     ) {
 
         var pendingIntent: PendingIntent? = null
-        if (msgType == "messages") {
+        /*if (msgType == "messages") {
             val intent = Intent(this, HomeActivity::class.java)
             // Construct the PendingIntent for your Notification
             val stackBuilder = TaskStackBuilder.create(this)
             stackBuilder.addNextIntent(intent)
             stackBuilder.getPendingIntent(99, PendingIntent.FLAG_UPDATE_CURRENT)
-        } else if (msgType.contains("match", ignoreCase = true)
+        } else */if (msgType.contains("match", ignoreCase = true)
             || msgType.contains("chat", ignoreCase = true)
         ) {
             val intent = Intent(this, SplashActivity::class.java)

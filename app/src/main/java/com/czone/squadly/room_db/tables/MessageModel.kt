@@ -17,7 +17,6 @@ import androidx.room.PrimaryKey
     )]
 )
 class MessageModel(
-
     @PrimaryKey var messageId: String,
     @ColumnInfo(name = "match_id") var matchId: String,
     var attachmentType: Long?,
@@ -25,6 +24,6 @@ class MessageModel(
     var senderId: String?,
     var body: String?,
     var date: Long?,
-    var msgStatus: Long?
+    var msgStatus: Boolean?
 
 )

@@ -17,6 +17,6 @@ class ChatMessageModel(
     var senderId: String?=null,
     var body: String?=null,
     //var date: Long?=null,
-    var msgStatus: Long?=null,
+    var msgStatus: Boolean?=null,
     var date:Timestamp?=null
 )

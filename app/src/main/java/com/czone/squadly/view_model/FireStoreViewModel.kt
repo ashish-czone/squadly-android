@@ -153,8 +153,7 @@ class FireStoreViewModel(
                         val msg = msgChange.document
                         val msgData = msg.toObject(ChatMessageModel::class.java)
 
-                        val timeInMillis = if (msgData.date != null)
-                            msgData.date?.seconds!! * 1000 + msgData.date?.nanoseconds!! / 1000000
+                        val timeInMillis = if (msgData.date != null) msgData.date?.seconds!! * 1000 + msgData.date?.nanoseconds!! / 1000000
                         else System.currentTimeMillis()
 
                         if (msgChange.type == DocumentChange.Type.ADDED) {

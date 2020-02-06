@@ -282,10 +282,10 @@ class ConversationActivity : BaseActivity() {
         message["senderId"] = user?.userDetails?._id!!
         message["body"] = messageText
         message["date"] = Timestamp.now()
-        message["msgStatus"] = 0
+        message["msgStatus"] = false
         val notificationRequest: MutableMap<String, Any?> = mutableMapOf(
             "user_ids" to arrayListOf(partnerId, user1, user2),
-            "message" to "${user?.userDetails?.firstName} send a message",
+            "message" to "${user?.userDetails?.firstName} sent a message",
             "body" to messageText,
             "msgType" to "chat",
             "image" to "",
