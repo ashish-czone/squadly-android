@@ -1,0 +1,55 @@
+package me.neargroup.squadly.views.fragments
+
+
+import android.os.Bundle
+import androidx.fragment.app.Fragment
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+
+import me.neargroup.squadly.R
+import me.neargroup.squadly.views.fragments.home_fragment.HomeFragment
+import kotlinx.android.synthetic.main.fragment_home_host.*
+
+
+/**
+ * A simple [Fragment] subclass.
+ */
+class HomeHostFragment : Fragment() {
+
+    private val fragment: Fragment? = null
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+
+        // Inflate the layout for this fragment
+        val view = inflater.inflate(R.layout.fragment_home_host, container, false)
+
+        return view
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        HomeFragment.likeBtn = like_btn
+        HomeFragment.unlikeBtn = unlike_btn
+        if (fragment == null) {
+            replaceFragment(HomeFragment())
+        }
+    }
+
+
+    fun replaceFragment(fragment: Fragment){
+        val transaction = childFragmentManager.beginTransaction()
+
+        //val fragment = HomeFragment()
+        transaction.setCustomAnimations(R.anim.slide_in_bottom, R.anim.slide_out_top)
+
+        transaction.replace(R.id.hosted_fragment, fragment)
+        //transaction?.addToBackStack(null)
+        transaction.commit()
+
+
+    }
+}

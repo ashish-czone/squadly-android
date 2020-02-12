@@ -7,13 +7,12 @@
 
         <variable
                 name="user"
-                type="com.czone.squadly.models.UserPartnerProfileModel" />
+                type="me.neargroup.squadly.models.UserPartnerProfileModel" />
     </data>
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            tools:context=".views.activities.account_handling_screens.ViewProfileOfPartnerActivity">
+            android:layout_height="match_parent">
 
         <com.google.android.material.appbar.AppBarLayout
                 android:id="@+id/tabbar"

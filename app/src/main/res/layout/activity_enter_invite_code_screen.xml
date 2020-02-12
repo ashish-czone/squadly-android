@@ -22,7 +22,7 @@
             app:layout_constraintTop_toTopOf="parent" />
 
 
-    <com.czone.squadly.utils.pin.LinePinField
+    <me.neargroup.squadly.utils.pin.LinePinField
             android:id="@+id/invite_code_field"
             android:layout_width="@dimen/_220sdp"
             android:layout_height="@dimen/_50sdp"

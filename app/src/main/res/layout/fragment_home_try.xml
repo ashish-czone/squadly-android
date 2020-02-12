@@ -6,7 +6,7 @@
 
         <variable
                 name="squadUsers"
-                type="com.czone.squadly.models.SquadUsersModel" />
+                type="me.neargroup.squadly.models.SquadUsersModel" />
 
         <import type="android.view.View" />
 
@@ -671,9 +671,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:background="@color/windowBackground"
-                android:visibility="gone"
                 android:clickable="false"
                 android:elevation="@dimen/_8sdp"
+                android:visibility="gone"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
