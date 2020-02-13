@@ -110,11 +110,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             pendingIntent =
                 PendingIntent.getActivity(this, 99, intent, PendingIntent.FLAG_UPDATE_CURRENT)
 
-        } else if (msgType.contains(
-                "onboarding",
-                ignoreCase = true
-            ) || msgType.contains("invite_code", ignoreCase = true)
-        ) {
+        } else {
             val intent = Intent(this, SplashActivity::class.java)
             pendingIntent =
                 PendingIntent.getActivity(this, 99, intent, PendingIntent.FLAG_UPDATE_CURRENT)
@@ -150,8 +146,6 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         if (pendingIntent != null) notificationBuilder.setContentIntent(pendingIntent)
 
 
-
-
         /*try {
             if (image != null) {
                 notificationBuilder.setLargeIcon(image)
@@ -166,7 +160,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             1234
         }
 
-        if(isChat){
+        if (isChat) {
             notificationBuilder.setGroup(matchId)
             val groupNotification =
                 if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
@@ -194,8 +188,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
             notificationManager.notify(0, groupNotification.build())
             notificationManager.notify(msgId, notificationBuilder.build())
-        }
-        else
+        } else
             notificationManager.notify(msgId, notificationBuilder.build())
     }
 

@@ -51,7 +51,8 @@ class InviteYourFriendActivity : BaseActivity() {
                 action = Intent.ACTION_SEND
                 putExtra(
                     Intent.EXTRA_TEXT,
-                    "Be my partner on Squadly and let's find interesting people to hang out with, download the app here: <link>\n" +
+                    "Be my partner on Squadly and let's find interesting people to hang out with, download the app here:\n" +
+                            "https://play.google.com/store/apps/details?id=me.neargroup.squadly\n" +
                             "Sign up using my invite code: $inviteCode and let's get started!"
                 )
                 type = "text/plain"

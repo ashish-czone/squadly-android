@@ -26,18 +26,18 @@ class HelpCentreActivity : AppCompatActivity() {
 
         terms.setOnClickListener {
             val intent = Intent(this, MyWebViewActivity::class.java)
-            intent.putExtra("url", "http://google.com")
+            intent.putExtra("url", "http://squadly.me/t_c.html")
             startActivity(intent)
         }
         privacy_policy.setOnClickListener {
             val intent = Intent(this, MyWebViewActivity::class.java)
-            intent.putExtra("url", "http://google.com")
+            intent.putExtra("url", "https://squadly.me/privacy_policy.html")
             startActivity(intent)
         }
 
         about_us.setOnClickListener {
             val intent = Intent(this, MyWebViewActivity::class.java)
-            intent.putExtra("url", "http://google.com")
+            intent.putExtra("url", "https://www.facebook.com/Squadly.Me/")
             startActivity(intent)
         }
 
