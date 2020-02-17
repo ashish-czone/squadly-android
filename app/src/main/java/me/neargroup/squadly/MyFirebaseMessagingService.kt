@@ -15,7 +15,6 @@ import me.neargroup.squadly.utils.AppConstants.CHANNEL_ID
 import me.neargroup.squadly.utils.AppConstants.FIREBASE_TOKEN
 import me.neargroup.squadly.utils.AppConstants.OLD_FIREBASE_TOKEN
 import me.neargroup.squadly.utils.Preferences
-import me.neargroup.squadly.views.activities.starting_screens.HomeActivity
 import me.neargroup.squadly.views.activities.starting_screens.SplashActivity
 import java.util.*
 

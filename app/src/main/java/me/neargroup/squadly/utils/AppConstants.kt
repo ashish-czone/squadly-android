@@ -20,6 +20,7 @@ object AppConstants {
     const val PARTNER = "partner"
     const val PAGE = "page"
     const val NO_MATCH_ID = "no_match_id"
+    const val BASE_URL_NOT_FOR_TOAST = "app.squadly.me"
     //const val BASE_URL = "http://squadly-test.us-west-2.elasticbeanstalk.com/"
     const val BASE_URL = "http://app.squadly.me/"
 

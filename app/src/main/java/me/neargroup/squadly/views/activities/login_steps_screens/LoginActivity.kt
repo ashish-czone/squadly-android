@@ -21,6 +21,7 @@ import com.google.android.gms.tasks.OnCompleteListener
 import com.google.firebase.iid.FirebaseInstanceId
 import com.google.gson.Gson
 import kotlinx.android.synthetic.main.activity_login.*
+import me.neargroup.squadly.views.activities.MyWebViewActivity
 import java.lang.Exception
 import java.util.*
 
@@ -37,12 +38,14 @@ class LoginActivity : BaseActivity() {
         Utils.makeLinks(
             my_text_view,
             Pair("Terms of Service", View.OnClickListener {
-                Toast.makeText(applicationContext, "Terms of Service Clicked", Toast.LENGTH_SHORT)
-                    .show()
+                val intent = Intent(this, MyWebViewActivity::class.java)
+                intent.putExtra("url", "http://squadly.me/t_c.html")
+                startActivity(intent)
             }),
             Pair("Privacy Policy", View.OnClickListener {
-                Toast.makeText(applicationContext, "Privacy Policy Clicked", Toast.LENGTH_SHORT)
-                    .show()
+                val intent = Intent(this, MyWebViewActivity::class.java)
+                intent.putExtra("url", "https://squadly.me/privacy_policy.html")
+                startActivity(intent)
             })
         )
         Utils.makeLinks(
@@ -92,8 +95,11 @@ class LoginActivity : BaseActivity() {
                         try {
                             //here is the data that you want
                             Log.d("FBLOGIN_JSON_RES", resObject.toString())
-                            val fbLoginResponseModel = Gson().fromJson(resObject.toString(),FacebookLoginResponse::class.java)
-                            if (fbLoginResponseModel.id!=null)
+                            val fbLoginResponseModel = Gson().fromJson(
+                                resObject.toString(),
+                                FacebookLoginResponse::class.java
+                            )
+                            if (fbLoginResponseModel.id != null)
                             // handleSignInResultFacebook(resObject)
                                 login(fbLoginResponseModel)
                             else

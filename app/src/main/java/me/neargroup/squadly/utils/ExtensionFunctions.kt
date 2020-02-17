@@ -18,7 +18,7 @@ fun String.capFirst() = this[0].toUpperCase() + this.substring(1).toLowerCase(Lo
 fun EditText.getTrimmedText() = this.text.toString().trim()
 
 fun String.showToastLong(context: AppCompatActivity) {
-    Toast.makeText(context, this, Toast.LENGTH_LONG).show()
+    Toast.makeText(context, this.replace(AppConstants.BASE_URL_NOT_FOR_TOAST,""), Toast.LENGTH_LONG).show()
 }
 
 fun EditText.checkWithET(checkValue: String?): Boolean {

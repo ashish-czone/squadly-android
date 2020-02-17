@@ -30,8 +30,8 @@ android {
         applicationId "me.neargroup.squadly"
         minSdkVersion 21
         targetSdkVersion 29
-        versionCode 2 // .1 for internal .2 for live
-        versionName "0.2"
+        versionCode 4 // .1 in internal .4 in live
+        versionName "0.4"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
