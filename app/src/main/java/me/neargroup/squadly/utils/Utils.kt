@@ -160,7 +160,9 @@ object Utils {
                         .diskCacheStrategy(DiskCacheStrategy.ALL) // save as per updated time
                         .signature(ObjectKey(cT))
                 }
-                else -> requestOptions.diskCacheStrategy(DiskCacheStrategy.NONE).skipMemoryCache(
+                else -> requestOptions
+                    .diskCacheStrategy(DiskCacheStrategy.NONE)
+                    .skipMemoryCache(
                     true
                 )
             }

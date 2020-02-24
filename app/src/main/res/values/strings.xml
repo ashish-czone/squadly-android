@@ -203,5 +203,6 @@
     <string name="send">SEND</string>
     <string name="update_heading">There’s a new app version available. Please update your app to enjoy the latest features.</string>
     <string name="update">Update Now</string>
+    <string name="log_out">Log Out</string>
 
 </resources>

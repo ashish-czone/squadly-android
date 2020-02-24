@@ -6,6 +6,7 @@ import kotlinx.android.synthetic.main.activity_settings_screen.*
 import me.neargroup.squadly.R
 import me.neargroup.squadly.utils.showToastLong
 import me.neargroup.squadly.views.activities.BaseActivity
+import me.neargroup.squadly.views.activities.login_steps_screens.LoginActivity
 
 class SettingsActivity : BaseActivity() {
 
@@ -31,6 +32,15 @@ class SettingsActivity : BaseActivity() {
 
         delete_account.setOnClickListener {
             startActivity(Intent(this, DeleteAccountActivity::class.java))
+        }
+
+        log_out.setOnClickListener {
+            appPreferences.clearSharedPreferences()
+            val intent = Intent(this, LoginActivity::class.java)
+            // set the new task and clear flags
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            startActivity(intent)
+            finish()
         }
 
         toolbar_settings.setNavigationOnClickListener {

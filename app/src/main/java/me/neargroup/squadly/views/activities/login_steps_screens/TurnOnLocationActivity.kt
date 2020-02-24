@@ -144,9 +144,9 @@ class TurnOnLocationActivity : BaseActivity(), LocationUtil.OnLocationGetListene
         }
     }
 
-   /* private fun onLocationResult(latitude: Double, longitude: Double) {
+    /* private fun onLocationResult(latitude: Double, longitude: Double) {
 
-    }*/
+     }*/
 
     /*private fun onboarding(request: MutableMap<String, Any?>) {
 
@@ -218,11 +218,12 @@ class TurnOnLocationActivity : BaseActivity(), LocationUtil.OnLocationGetListene
             errorMessage.showToastLong(this)
         } else {
             val address =
-                addresses[0].getAddressLine(0) // If any additional address line present than only, check with max available address lines by getMaxAddressLineIndex()
-            val city = addresses[0].locality
-            val state = addresses[0].adminArea
-            val country = addresses[0].countryCode
-            val postalCode = addresses[0].postalCode.toInt()
+                addresses[0].getAddressLine(0)
+                    ?: "N/A" // If any additional address line present than only, check with max available address lines by getMaxAddressLineIndex()
+            val city = addresses[0].locality ?: "N/A"
+            val state = addresses[0].adminArea ?: "N/A"
+            val country = addresses[0].countryCode ?: "N/A"
+            val postalCode = addresses[0].postalCode ?: "0"
             val user = appPreferences.getUser()
 
 //        val codeName = intent.getStringExtra("inviteCodeUser")
@@ -248,7 +249,7 @@ class TurnOnLocationActivity : BaseActivity(), LocationUtil.OnLocationGetListene
                 "city" to city,
                 "state" to state,
                 "country" to country,
-                "areaCode" to postalCode
+                "areaCode" to postalCode.toInt()
             )
             apiViewModel.onBoarding(request)
         }
